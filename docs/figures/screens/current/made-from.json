@@ -1,6 +1,6 @@
 {
   "about": "Written by scripts/screens-stamp.py when these pictures were rendered: the newest nightly then, and each screen's source files' hash.",
-  "afterNightly": 250,
+  "afterNightly": 252,
   "screens": {
     "analysis": "8fa8e25b7a709b7366b9fc64bc517fd71772cbfb14e8e0f77e2c72ed1522962e",
     "analysis-open": "ec0404acf34b9c7b9724c1b50f17c531cbf48df99fc4bae39f48e39feab9b165",
@@ -24,8 +24,8 @@
     "pairing": "1ecd8672de8aed53779312e324d0349931d5ff89069398ac1c03e38ac71ecaaa",
     "paper-fold": "63dc2af9904ee91472762ba06a7902fb9eadf627de6d9a7c096cfae90c557cb8",
     "pool-conflict": "7699c01dfacd0385a7694ab217a5e904143022bc7a8de234374faa29928b2c22",
-    "problem-dialog": "d4a71668d36cb099388c4ae614cacf2c72c431dcd0756336e4ba006031f8db47",
-    "problem-dismissed": "3303d409a01f9cff2a0bd446caebf2c5d38976537310b1a75ee97a2ec15ad5ec",
+    "problem-dialog": "55f583957061ae1a197d0c2b2f9300832442a898e0d7747733fb4e7cd1694392",
+    "problem-dismissed": "e7e8dca9b9c8b8d6fafb57fb548f4335a5e1141a677b92296de8a7c71e0bbe38",
     "readings-here": "5fb62ebd190fe55f9c354e215f7ff7b62e2b11391af71bfefde78a8acfe532b5",
     "scale-markers": "c5bb0430f1c06c7be6f083d8c6c373045e569976b2e403e7997f042dbde0825f",
     "scope-unit": "c23377ff7c33e6e30a7804cfc010e9263e0ec7e39036eece3116d04cd802a27c",
@@ -63,7 +63,7 @@
     "targets": "647f71313cee891a0f04d4e7435f0ba692e6657726d7bc0cb61144be270d88e5",
     "targets-zero": "aaad1431d72721838f8010d1ea4645c6315cf4e19190fadef14912fcb04ae418",
     "velocity": "4a790bd1fb0974309242bf0ab752c0aec3a515f8be400513f01f6b990db31e60",
-    "which-target": "e6b67045c8a334dbd7600ae1ac40453fc4362fe123968c163bc3f7c3ce716f6b",
+    "which-target": "7bf4fc3954737dba469a05354fdae1fa987c4cdba09d20317ac43a57b65424bb",
     "word-explained": "6976314801a8e30415ef045d3b2fe1694a450e0512ea82a70705381aea177482",
     "zero-window": "7e8212830dbf1fb43b86dacf08a1d6f99327a7a374d6656405993a06af7f920c"
   }
