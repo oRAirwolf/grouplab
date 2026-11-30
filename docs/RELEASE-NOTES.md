@@ -467,7 +467,7 @@ From your reports and targets in this build: 2 fixes from 2 error reports.
 - Reading a target finds its holes about a fifth sooner on a large scan and on photographs, with every result exactly as before.
 - The phone's screen walk now pictures the Sync between devices page, using a sample folder in the app's own storage, for the website.
 
-[Downloads for this build](https://github.com/oRAirwolf/grouplab/releases/tag/v0.2.0-nightly.222)
+**This build's release no longer exists on GitHub**, so there is nothing to download from it. The entry stays as the record of what the build was.
 
 ---
 
