@@ -12,6 +12,21 @@ GroupLab 1.0 is ready to use and still in active development, so a new build arr
 
 ---
 
+## 1.0.0-nightly.252
+
+**2026-11-30**, commit `169c5e2`. Nightly.
+
+**What you will notice**
+
+- On the phone, Cancel on marking by hand from the choices for a picture GroupLab could not read now brings those choices back instead of running into an error. (Report 64) (found from an automatic error report).
+- The volunteer pack now says to lay a sheet of dark paper behind the target when you scan it, so the holes show against it.
+
+From your reports and targets in this build: 1 fix from 1 error report.
+
+[Downloads for this build](https://github.com/oRAirwolf/grouplab/releases/tag/v1.0.0-nightly.252)
+
+---
+
 ## 1.0.0-nightly.251
 
 **2026-11-28**, commit `3f2234d`. Nightly.
