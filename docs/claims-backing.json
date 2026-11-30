@@ -979,11 +979,11 @@
   },
   "4 Photograph it before you take it down Four photographs on your phone's main camera at 1x: not the wide lens, not zoomed, no flash, your shadow off the sheet.": {
    "kind": "decided",
-   "where": "the photograph instructions, docs/VOLUNTEER-PACK.md and research/photographing-targets"
+   "where": "the photograph instructions, docs/VOLUNTEER-PACK.md and research/photographing-targets; the dark sheet from error report 60 (docs/notes/error-reports.md, nightly 250), as docs/USER-GUIDE.md says under scanning (entry 519 finding 3)"
   },
-  "5 Send them as they came off the camera A 600 dpi flatbed scan too, if you have one.": {
+  "5 Send them as they came off the camera A 600 dpi flatbed scan too, if you have one, with a sheet of dark paper behind the target on the glass.": {
    "kind": "measured",
-   "where": "research/scanner-traps and research/scans-against-photos"
+   "where": "research/scanner-traps and research/scans-against-photos; the dark sheet from error report 60 (docs/notes/error-reports.md, nightly 250): over a white backer a hole is as white as the paper round it, as docs/USER-GUIDE.md says under scanning (entry 519 finding 3)"
   },
   "Send your target photos JPEG, PNG, HEIC or TIFF Free and open source under GPL-3.0.": {
    "kind": "code",
@@ -1609,9 +1609,9 @@
    "kind": "code",
    "where": "targets/GL-CF25-LTR.gltd.json: a 38.0 mm pitch, four pitches from bull 1 to bull 5"
   },
-  "- Photograph it from about 2.5 ft on your phone's main camera with the whole sheet in frame, or scan it flat at 600 dpi.": {
+  "- Photograph it from about 2.5 ft on your phone's main camera with the whole sheet in frame, or scan it flat at 600 dpi with a sheet of dark paper or card behind it on the glass, because over a white backer a hole is as white as the paper round it.": {
    "kind": "decided",
-   "where": "the photograph instructions, docs/VOLUNTEER-PACK.md and research/photographing-targets"
+   "where": "the photograph instructions, docs/VOLUNTEER-PACK.md and research/photographing-targets; the dark sheet from error report 60 (docs/notes/error-reports.md, nightly 250), as docs/USER-GUIDE.md says under scanning (entry 519 finding 3)"
   },
   "- **Two of the project's own gates have no material yet**: no 25-shot editor timing and no blank-paper photograph.": {
    "kind": "measured",
@@ -7481,7 +7481,7 @@
    "kind": "code",
    "where": "website/features.json six-figures and why, as published on the Features page with its own backing; the card links to it (website/build.py TESTPAGE_CARDS, entry 440, Alan's choice of concept B for the home page, 2026-10-17)"
   },
-  "LOADS 03 Compare loads honestly Two loads side by side, and a plain answer when the data cannot yet tell them apart.": {
+  "LOADS 03 Compare loads honestly Two or more loads side by side, and a plain answer when the data cannot yet tell them apart.": {
    "kind": "code",
    "where": "website/features.json compare, as published on the Features page with its own backing; the card links to it (website/build.py TESTPAGE_CARDS, entry 440, Alan's choice of concept B for the home page, 2026-10-17)"
   },
@@ -8507,6 +8507,12 @@
   }
  },
  "rules": [
+  {
+   "surface": "^site:download/",
+   "match": "Mac App Store yet: version [0-9.]+ is [a-z ]+ at Apple|GroupLab is in the Mac App Store, version [0-9.]+|Mac App Store yet: each new build goes to Apple's review",
+   "kind": "code",
+   "where": "website/build.py (mac_store_card): the Mac's App Store version and its state, read from docs/notes/external-status.md, which the testflight workflow writes from scripts/app-store.py and which asks for a publish when it changes (entry 519 finding 1, entry 516 section 1)."
+  },
   {
    "surface": "^site:download/",
    "match": "The App Store copy is version [0-9.]+, from build [0-9]+; what later builds changed on iPhone and iPad reaches it with the next version Apple approves",

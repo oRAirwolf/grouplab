@@ -110,6 +110,25 @@ def app_store_words() -> str:
             f"with the next version Apple approves")
 
 
+def mac_store_card() -> tuple[str, str]:
+    """Entry 519 finding 1: the download page's Mac App Store card, its heading and words, from the Mac line the App Store check last wrote
+    in docs/notes/external-status.md, so the card follows each Mac review by itself instead of saying what was true on one day."""
+    status = Path(__file__).resolve().parent.parent / "docs" / "notes" / "external-status.md"
+    text = status.read_text(encoding="utf-8") if status.exists() else ""
+    until = ("Until then, every Mac download here is the newest build, and GroupLab tells you when a newer one exists; you download it "
+             "yourself.")
+    live = re.search(r"App Store, Mac: nothing newer to submit; on the App Store: version (\d+\.\d+(?:\.\d+)?)\.", text)
+    if live:
+        return ("In the Mac App Store", f"GroupLab is in the Mac App Store, version {live.group(1)}; later builds reach it one review at "
+                "a time, each released by itself once Apple approves it. Every Mac download here is the newest build.")
+    busy = re.search(r"App Store, Mac: version (\d+\.\d+(?:\.\d+)?) \(build \d+\) is ([a-z ]+?)(?:;|\.)", text)
+    if busy:
+        return ("Not in the Mac App Store yet", f"GroupLab is not in the Mac App Store yet: version {busy.group(1)} is {busy.group(2)} at "
+                "Apple, and is released by itself once Apple approves it; later builds follow it one review at a time. " + until)
+    return ("Not in the Mac App Store yet", "GroupLab is not in the Mac App Store yet: each new build goes to Apple's review, and is "
+            "released by itself once Apple approves it. " + until)
+
+
 APP_STORE = "https://apps.apple.com/app/id6817635137"
 # Entry 129 section 1: the upload page moves to grouplab.org. It stays pointed at the old one until
 # the receiver is installed on the server and tested, because a button that leads nowhere is worse
@@ -937,9 +956,9 @@ def page_download() -> str:
         ["<strong>Run on two real Macs.</strong> Two testers, nightlies 93 and 190, and reports from nightlies 236 to 247",
          "Signed, notarized and stapled: opens like any other Mac application",
          "Any Mac with Apple silicon (M-series). Not an Intel Mac"],
-        "Download for Apple silicon") + """<div class="panel pad dl-none">
-<h3 class="h3">Not in the Mac App Store yet</h3>
-<p>GroupLab is not in the Mac App Store yet: Apple turned down the first version, sent on 23 November 2026, and the newest build has gone in its place, released automatically once Apple approves it. Until then, every Mac download here is the newest build, and GroupLab tells you when a newer one exists; you download it yourself.</p>
+        "Download for Apple silicon") + f"""<div class="panel pad dl-none">
+<h3 class="h3">{mac_store_card()[0]}</h3>
+<p>{mac_store_card()[1]}</p>
 </div>""",
         "Apple menu, then About This Mac. A chip whose name begins with M is Apple silicon, and this is its download; Which Mac have I got, below, says more.",
         [fold("The Intel build, untested", other(
@@ -1117,7 +1136,7 @@ def page_shoot() -> str:
 <div class="stack">
 <ol class="step-list" start="4">
 {st("4", "Photograph it before you take it down", "In GroupLab on your phone, Take a picture: Guided takes it when everything is right, Manual when you press, and the torch helps in dim light. It scores each picture and says what it corrected. Without GroupLab, two photographs on the main camera at 1x. A target still hanging where it was shot is the material the project most needs.")}
-{st("5", "Send them as they came off the camera", "A 600 dpi flatbed scan too, if you have one. Do not crop them and do not send them through a messaging app, which shrinks them.", "Send your photos, below" if limits().get("open") else "Sending opens here shortly")}
+{st("5", "Send them as they came off the camera", "A 600 dpi flatbed scan too, if you have one, with a sheet of dark paper behind the target on the glass. Do not crop them and do not send them through a messaging app, which shrinks them.", "Send your photos, below" if limits().get("open") else "Sending opens here shortly")}
 </ol>
 <div class="callout small-callout">
 <div class="stack">
@@ -1956,7 +1975,7 @@ HOME_CARDS = [
     ("Analysis", "02", "six-figures", "analysis-open", "Every figure with its range",
      "Mean radius, CEP, sigma and the rest, each with how big it could really be, and why."),
     ("Loads", "03", "compare", "compare", "Compare loads honestly",
-     "Two loads side by side, and a plain answer when the data cannot yet tell them apart."),
+     "Two or more loads side by side, and a plain answer when the data cannot yet tell them apart."),
     ("Ballistics", "04", "ballistics", "ballistics-hit", "Hit probability",
      "The chance of a hit on a plate or a ring at your distance, worked out from your own group."),
     ("Sets", "05", "pool-set", "groups", "Several sheets, one group",

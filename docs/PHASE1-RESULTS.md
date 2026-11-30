@@ -744,6 +744,20 @@ Two problems a user told Alan about directly; both are in docs/notes/error-repor
 - **Records:** both entry 517 reports in error-reports.md now say Android and what nightly 251 fixes on the phone; Alan's line in
   for-alan.md says it in the words that fit Android.
 
+## Entry 519: the consistency audit of 28 November, and error report 64 (2026-11-30)
+
+- **Error report 64 (and issue 9 reopened, the same session), Android, nightly 249:** the phone's page of choices for a picture it could
+  not read was wrapped in two scrollers round one list; Cancel on marking by hand showed the second while the first still held the list,
+  and the layout threw "already has a visual parent". One scroller now (`ResultView`); `ErrorReport64Tests` threw the report's error
+  before and passes after. No other phone page wraps one list twice.
+- **Finding 1, the Mac App Store card:** generated from external-status.md (`mac_store_card` in website/build.py), so it says version
+  1.0.248 is waiting for review today and follows each Mac review by itself; its claims backing is a rule, like the iPhone panel's.
+- **Finding 2:** docs/MAC-APP-STORE.md opens with 240 turned down, 247 withdrawn and 248 in review.
+- **Finding 3:** the dark sheet behind the target on the glass, on Shoot a target's step 5 and in TESTING-GUIDE.md (its PDF regenerated).
+- **Finding 4:** the home page's LOADS card says two or more loads.
+- **Finding 5:** PHONE-PARITY.md's `compare`, `other-targets` and `problem-dialog` rows carry suggestions 62 and 63 and entries 517 and 518.
+- **Also:** README's "What is not finished yet" names the Mac App Store's state.
+
 ## Decision log
 
 One line per method choice where there was a real alternative: what was rejected, and why.

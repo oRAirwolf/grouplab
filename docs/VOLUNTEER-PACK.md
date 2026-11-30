@@ -25,7 +25,7 @@ Thank you for shooting a sheet for GroupLab. This page goes with the sheet print
 
 ## Scan it, if you can
 
-- If you have a flatbed scanner, add one flat scan of the sheet at 600 dpi.
+- If you have a flatbed scanner, add one flat scan of the sheet at 600 dpi, with a sheet of dark paper behind it on the glass.
 
 ## Send it
 

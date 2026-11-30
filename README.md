@@ -357,7 +357,7 @@ Since the phone was brought level with the desktop (entries 258 and 259):
 - On the phone, the camera's level works upright at a sheet left on its backer as well as flat over a table, names which under the
   crosshair, and follows the sheet's own angle once its markers are read; Guided takes the picture in either position.
 
-What is not finished yet: finding holes by itself on blank paper (Find holes (Experimental) proposes them once the scale is set, for you to check, but its gate still needs a photograph of plain paper with real holes at a known scale), and the newest iOS builds on the App Store (Apple releases each nightly's version a day or so after the nightly, once it approves it).
+What is not finished yet: finding holes by itself on blank paper (Find holes (Experimental) proposes them once the scale is set, for you to check, but its gate still needs a photograph of plain paper with real holes at a known scale), and the newest iOS builds on the App Store (Apple releases each nightly's version a day or so after the nightly, once it approves it), and the Mac copy in the Mac App Store (not there yet; version 1.0.248 is waiting for Apple's review).
 
 #### Before the first numbered release
 

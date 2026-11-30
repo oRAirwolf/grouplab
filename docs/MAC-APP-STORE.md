@@ -1,7 +1,7 @@
 # GroupLab for Mac on the Mac App Store
 
 NOTES-FROM-PLANNING.md entry 501 (2026-11-18, on Alan's word): the desktop application, the same one as the notarized Mac download, on
-the Mac App Store, as far as TestFlight's internal group. **Entry 513 (2026-11-23) replaced that:** the Mac App Store copy is submitted with every new build and released automatically once Apple approves it. Its first version, 1.0 (build 240), went to App Review at 11:59 UTC on 2026-11-23 and is not approved yet. The README, the site and the guides say nothing about it until it is released.
+the Mac App Store, as far as TestFlight's internal group. **Entry 513 (2026-11-23) replaced that:** the Mac App Store copy is submitted with every new build and released automatically once Apple approves it. Its first version, 1.0 (build 240), was turned down on 25 November for closing on launch; 1.0.247 was withdrawn from review on 26 November because it closed on launch inside the sandbox (request 122); 1.0.248, the one-file store copy, has been waiting for App Review since 2026-11-26 23:17 UTC, and builds after it wait until that review ends. The download page on grouplab.org says the Mac copy is not in the Mac App Store yet (its card follows `docs/notes/external-status.md` by itself).
 
 ## The two copies
 

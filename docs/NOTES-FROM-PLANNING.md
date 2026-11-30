@@ -26,6 +26,80 @@ only written record of why much of this project is the way it is.
 
 ---
 
+## 2026-11-28, entry 519: consistency audit
+
+**Status: actioned 2026-11-30. Every section done; nothing waits.** 1: the download page's Mac App Store card is generated from external-status.md (`mac_store_card`), and says 1.0.248 is waiting for review; README names the Mac App Store's state. 2: MAC-APP-STORE.md opens with 240 turned down, 247 withdrawn, 248 in review. 3: the dark sheet on Shoot a target, TESTING-GUIDE.md and the volunteer pack (its nine donor PDFs and TESTING-GUIDE.pdf regenerated). 4: the LOADS card says two or more loads, its backing moved. 5: PHONE-PARITY.md's `compare`, `other-targets` and `problem-dialog` rows. The `tmp_obj_*` files are left for `git gc`.
+
+From the planning session's scheduled consistency audit (entry 267 section 2b). Read only: README.md and
+docs/notes/external-status.md from GitHub's main (raw.githubusercontent.com), the live grouplab.org pages (home, /download/,
+/features/, /tour/, /shoot-a-target/, /guides/, /releases/, /support/), website/features.json, docs/RELEASE-NOTES.md (nightlies 243
+to 251), STATE.md, for-alan.md, PLATFORM-SUPPORT.md, PHONE-PARITY.md, ANDROID.md, MAC-APP-STORE.md, USER-GUIDE.md, TESTING-GUIDE.md
+and the commits since entry 516. Five findings. Nothing here needs Alan.
+
+Not checked this time: the open GitHub issue labelled `consistency` (this run had no GitHub API access), so some of these may
+already be on it. The local clone at C:\Dev\grouplab was behind origin/main when read (local HEAD 776e4e4f; main's
+external-status.md already says the Microsoft Store carries 1.0.251, and the live download page agrees, so that is not a finding).
+A `git fetch --dry-run` from the planning session's shell left four `tmp_obj_*` files under `.git/objects` (it cannot delete
+them); they are harmless and `git gc` prunes them.
+
+### 1. The download page's Mac App Store card says the newest build is in review
+
+- **Where:** https://grouplab.org/download/, Mac, "Not in the Mac App Store yet"; source `website/build.py` line 942.
+- **What it says:** "Apple turned down the first version, sent on 23 November 2026, and the newest build has gone in its place,
+  released automatically once Apple approves it."
+- **What is true:** the newest build is 251, but the version in App Review is 1.0.248 (build 248), submitted 2026-11-26 at 23:17 UTC,
+  after Mac 1.0.247 was withdrawn because it closed on launch in the sandbox (request 122). Builds after 248 wait until that review
+  ends.
+- **Evidence:** docs/notes/external-status.md on main, "The App Store version, 2026-11-28 14:13 UTC": "App Store, Mac: version
+  1.0.248 (build 248) is waiting for review; build 251 waits until the review ends." STATE.md, In flight, request 122.
+- **What it should say:** for example, "Apple turned down the first version, sent on 23 November 2026, because it closed as soon as
+  it opened. Version 1.0.248, which fixes that, is waiting for Apple's review, and is released automatically once Apple approves it;
+  later builds follow it one review at a time." Better: generate the version from external-status.md, the way `app_store_words()`
+  does for the iPhone panel, so the card follows each Mac review by itself.
+- **Also, optional:** README.md line 360, "What is not finished yet", names the newest iOS builds on the App Store but not the Mac
+  App Store, which the download page does name. One clause there would make the two agree.
+
+### 2. docs/MAC-APP-STORE.md opens with the state of 23 November
+
+- **Where:** docs/MAC-APP-STORE.md line 4.
+- **What it says:** "Its first version, 1.0 (build 240), went to App Review at 11:59 UTC on 2026-11-23 and is not approved yet. The
+  README, the site and the guides say nothing about it until it is released."
+- **What is true:** build 240 was turned down on 25 November for crashing on launch (the same file, line 102, says so); 1.0.247 was
+  withdrawn on 26 November (request 122); 1.0.248, the one-file store copy, has been in App Review since 2026-11-26 23:17 UTC. The
+  site does say something: the download page has the "Not in the Mac App Store yet" card (finding 1).
+- **What it should say:** the current state in one or two lines (240 turned down, 247 withdrawn, 248 in review), and that the
+  download page says the Mac copy is not in the Mac App Store yet.
+
+### 3. Only the user guide gives report 60's scanning advice
+
+- **Where:** https://grouplab.org/shoot-a-target/ step 5 (source `website/build.py` line 1120): "A 600 dpi flatbed scan too, if you
+  have one." docs/TESTING-GUIDE.md line 82 (Trying GroupLab): "or scan it flat at 600 dpi."
+- **What the user guide says since df1c5901 (report 60, nightly 250):** docs/USER-GUIDE.md line 204, "Lay a sheet of dark paper or
+  card behind the target on the glass before you scan it", because over a white backer a hole is as white as the paper round it.
+- **What they should say:** the same advice in one short clause where a scan is asked for, for example "A 600 dpi flatbed scan too,
+  if you have one, with a sheet of dark paper behind the target on the glass." If the donor scans should instead come as they are for
+  the research corpus, say that on the page and leave Trying GroupLab with the dark sheet. Check the donor pack's own instruction
+  pages too, in case they mention scanning, and regenerate TESTING-GUIDE.pdf if its text changes.
+
+### 4. The home page's LOADS card still says two loads
+
+- **Where:** https://grouplab.org/, card LOADS 03, "Compare loads honestly"; source `website/build.py` line 1959.
+- **What it says:** "Two loads side by side, and a plain answer when the data cannot yet tell them apart."
+- **What is true:** Compare loads takes two or more loads, lettered A, B, C since nightly 251 (suggestion 63).
+- **Evidence:** README.md line 66, "Two or more groups side by side"; the tour, Compare loads, "Two or more sessions side by side";
+  docs/USER-GUIDE.md line 778, "the sessions of two or more loads side by side"; the Features sentence for `compare`.
+- **What it should say:** "Two or more loads side by side, and a plain answer when the data cannot yet tell them apart." Update the
+  card's backing in docs/CLAIMS.md (line 4856) with it.
+
+### 5. PHONE-PARITY.md does not record the newest phone work
+
+- **Where:** docs/PHONE-PARITY.md line 47 (`compare`) and lines 33 and 35 (`other-targets`, `problem-dialog`).
+- **What is missing:** the `compare` row ends at suggestion 61; suggestions 62 (how far each center sits from the aim, with ranges,
+  on the phone and the export) and 63 (Where each center sits, lettered loads, on the phone) are not listed. The `other-targets` and
+  `problem-dialog` rows do not list entries 517 and 518 (on the phone, Which target is this? fills the screen, Back comes back to it,
+  its first choice shows its title, and it says when the picture still has no scale).
+- **What it should say:** one clause each, as the rows already do for earlier entries.
+
 ## 2026-11-28, entry 518: entry 517's two problems were on Android; recheck the phone's scale path
 
 **Status: actioned 2026-11-28. Every section done; nothing waits.** 1: every Android route from "Which target is this?" walked: a GroupLab sheet, a recognized store-bought target with no size, Find holes, and Share or the camera each reach a scale; "It is a store-bought target" saves a reference file and gives the picture none. 2: the invisible "Mark it by hand" title is the explanation, since it was the only way to a scale; the question come back to now says the picture still has no scale and how (Entry517PhoneTests). 3: both reports corrected to Android with what nightly 251 fixes on the phone; Alan's line rewritten for Android.**

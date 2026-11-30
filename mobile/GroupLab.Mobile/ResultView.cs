@@ -388,6 +388,9 @@ public sealed class ResultView : UserControl, IOpenTarget
         if (result.Failure is { } failure)
         {
             column.Children.Add(Screens.Line(failure));
+            // Error report 64: the choices are one scroller, shown now and again on Back from marking by hand. A second scroller made for Back
+            // round the same list threw "already has a visual parent" when it was shown, because the first still held the list.
+            var choicesPage = Screens.Page(column);
             if (result.AskWhichSheet && result.Image is { } working)
             {
                 if (result.LooksLike is { } likely)
@@ -398,9 +401,8 @@ public sealed class ResultView : UserControl, IOpenTarget
                 }
 
                 // Entry 279 section 2: a target GroupLab did not print is marked by hand, Marking A.
-                var failed = Screens.Page(column);
                 column.Children.Add(Screens.Choice("Not a GroupLab sheet: mark it by hand", async () => Content = await MarkingAPage.ByHand(working.Path, working.Metadata.Orientation, setup, units,
-                    marked => Content = new ResultView(marked, setup, units, again), () => Content = failed)).Id("result-mark-by-hand"));
+                    marked => Content = new ResultView(marked, setup, units, again), () => Content = choicesPage)).Id("result-mark-by-hand"));
                 column.Children.Add(Screens.Line(result.LooksLike is null ? "Which sheet is it?" : "Or another sheet:"));
                 foreach (var sheet in PhoneAnalysis.Library().OrderBy(d => d.Name, StringComparer.CurrentCultureIgnoreCase))
                 {
@@ -413,20 +415,18 @@ public sealed class ResultView : UserControl, IOpenTarget
                 PhoneAnalysis.Discard(result.Image);
                 again();
             }));
-            Content = Screens.Page(column);
+            Content = choicesPage;
 
             // Entry 356 section 5, board "Not an error": a target GroupLab has not been told about asks which it is, calmly, over the choices,
             // marking it by hand first.
             if (result.Opening == GroupLab.Core.Registration.OpeningOutcome.NotGroupLab && result.Image is { } unknown)
             {
-                var choicesPage = (Control)Content!;
                 Content = null;
                 Content = WhichTargetIsThis(choicesPage, unknown, setup, units, again);
             }
             else if (result.Opening == GroupLab.Core.Registration.OpeningOutcome.LooksLikeGroupLab && result.Image is { } sheetLike)
             {
                 // Entry 356 section 7, board "B, final candidate, on a phone": it looks like a GroupLab sheet and its codes would not read.
-                var choicesPage = (Control)Content!;
                 Content = null;
                 Content = SheetProblem(choicesPage, result, sheetLike, setup, units, again);
             }

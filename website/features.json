@@ -10,6 +10,8 @@
   ],
   "checkedFrom": "0.2.0-nightly.113",
   "notFeatures": [
+    "On the phone, Cancel on marking by hand from the choices for a picture GroupLab could not read",
+    "The volunteer pack now says to lay a sheet of dark paper behind the target",
     "On Android, reading a photo or a scan now takes about half as long",
     "On iPhone and iPad, GroupLab is now built with the faster compiler",
     "On iPhone and iPad, the bar with Next above the keyboard no longer disappears",

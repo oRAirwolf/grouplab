@@ -2439,7 +2439,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 8 0 R >> >> /Contents 7 0 R >>
 endobj
 7 0 obj
-<< /Length 3894 >>
+<< /Length 3987 >>
 stream
 q
 0.141732 0 0 -0.141732 0 792 cm
@@ -2500,18 +2500,19 @@ BT /F1 88 Tf 1 0 0 -1 304 2740 Tm (Scan it, if you can) Tj ET
 f
 0.27451 0.27451 0.27451 rg
 BT /F1 71 Tf 1 0 0 -1 332 2882 Tm (-) Tj ET
-BT /F1 71 Tf 1 0 0 -1 403 2882 Tm (If you have a flatbed scanner, add one flat scan of the sheet at 600 dpi.) Tj ET
+BT /F1 71 Tf 1 0 0 -1 403 2882 Tm (If you have a flatbed scanner, add one flat scan of the sheet at 600 dpi, with a sheet of dark paper behind it on the) Tj ET
+BT /F1 71 Tf 1 0 0 -1 403 2970 Tm (glass.) Tj ET
 0.078431 0.078431 0.078431 rg
-BT /F1 88 Tf 1 0 0 -1 304 3043 Tm (Send it) Tj ET
+BT /F1 88 Tf 1 0 0 -1 304 3131 Tm (Send it) Tj ET
 0.745098 0.745098 0.745098 rg
-304 3071 3710 3 re
+304 3159 3710 3 re
 f
 0.27451 0.27451 0.27451 rg
-BT /F1 71 Tf 1 0 0 -1 332 3185 Tm (-) Tj ET
-BT /F1 71 Tf 1 0 0 -1 403 3185 Tm (Send it from GroupLab's result, or upload the photographs, and the scan if you made one, at) Tj ET
-BT /F1 71 Tf 1 0 0 -1 403 3273 Tm (https://grouplab.org/targets.) Tj ET
-BT /F1 71 Tf 1 0 0 -1 332 3361 Tm (-) Tj ET
-BT /F1 71 Tf 1 0 0 -1 403 3361 Tm (Submitting means following the terms on that page.) Tj ET
+BT /F1 71 Tf 1 0 0 -1 332 3273 Tm (-) Tj ET
+BT /F1 71 Tf 1 0 0 -1 403 3273 Tm (Send it from GroupLab's result, or upload the photographs, and the scan if you made one, at) Tj ET
+BT /F1 71 Tf 1 0 0 -1 403 3361 Tm (https://grouplab.org/targets.) Tj ET
+BT /F1 71 Tf 1 0 0 -1 332 3449 Tm (-) Tj ET
+BT /F1 71 Tf 1 0 0 -1 403 3449 Tm (Submitting means following the terms on that page.) Tj ET
 BT /F1 53 Tf 1 0 0 -1 304 5436 Tm (For GroupLab Zeroing Grid, MOA at 100 yd) Tj ET
 Q
 endstream
@@ -2529,9 +2530,9 @@ xref
 0000000405 00000 n 
 0000042609 00000 n 
 0000042745 00000 n 
-0000046691 00000 n 
+0000046784 00000 n 
 trailer
 << /Size 9 /Root 1 0 R >>
 startxref
-46793
+46886
 %%EOF

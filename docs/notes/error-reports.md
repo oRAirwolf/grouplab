@@ -11,6 +11,19 @@ iPhone, iPad or Mac is read for anything it could cause (a crash inside compiled
 the computer's on the same picture, a start-up failure), and if one could, `GroupLabAppleLlvm` goes to false at once (docs/RESTORE.md)
 before anything else. The Mac's copy carries no LLVM, so a Mac report that looks like it points at something else.
 
+## Issue 64 (and issue 9 reopened), 2026-11-28, Android, nightly 249: "StackPanel already has a visual parent ScrollContentPresenter"
+
+- **Seen:** twice in one session on Android (API level 37), GroupLab kept running; the same session also reopened issue 9, whose
+  catch-all bucket ("AggregateException in an unknown place") took the same message from an unobserved task.
+- **Doing:** a picked photo read as not a GroupLab sheet (`phone.detect`, `phone.opening`), then the camera, the open targets' sheet,
+  and back to the page of choices for that picture.
+- **Cause:** that page of choices (the reason it could not be read, "Not a GroupLab sheet: mark it by hand", the list of sheets, "Try
+  another picture") was wrapped in two scrollers round the same list: one shown, and a second made only for Cancel on the marking by
+  hand. Cancel showed the second while the first still held the list, so the layout threw and the page did not come back.
+- **Fixed:** the page is one scroller, shown at first and again on Cancel (`ResultView`, the failure branch).
+  `ErrorReport64Tests.BackFromMarkingByHandShowsTheChoicesAgain` threw the report's exact error before the fix and passes after it. No
+  other phone page wraps one list twice (checked every `Screens.Page` call under `mobile/`). Ships in the next nightly after 251.
+
 ## Told to Alan directly, 2026-11-28, on Android (entry 517 section 2, entry 518): "Which target is this?" opens unusually small, normal size after going back
 
 - **Said** (relayed by Alan, no issue and no log): the window asking whether it is a store-bought target, a GroupLab target or to do it
