@@ -27,11 +27,11 @@ before ending a turn, and at least hourly while waiting on CI) and writes each n
 - **Fits:** yes; a load ladder read in charge order is the point of Compare loads, and the exported page is what gets posted.
 - **Recommendation:** the order ticked, on both screens, with one line on Compare loads saying so (and Pool the chosen made to
   mean what it says); dragging later if that is not enough. Reply 67-1 says it is written up, no answer yet.
-- **Answered: yes, as recommended** (Alan, 2026-12-03, entry 521). **Built the same day**, for nightly 253, on the computer and the
+- **Answered: yes, as recommended** (Alan, 2026-12-03, entry 521). **Built the same day**, for nightly 254, on the computer and the
   phone: the ticks are kept in the order ticked (`SessionPools.Tick`, a row unticked and ticked again goes to the end), `SessionPools.Chosen`
   returns them so, and the letters, colors, chart, table and export follow; one line on Compare loads says so (`TickOrderWords`), and the
   phone's choosing page asks for them in that order. Pool the chosen now takes its sheets in the order ticked, so its words are true.
-  Dragging stays out unless Alan asks. Replies 67-2 (approved, built) and 67-3 (`post-after` nightly 253).
+  Dragging stays out unless Alan asks. Replies 67-2 (approved, built) and 67-3 (`post-after` nightly 254); issue 67 closed.
 
 ## Issue 63, 2026-11-28: draw where each load's center sits, instead of the sentences
 

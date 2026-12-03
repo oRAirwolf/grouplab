@@ -21,9 +21,9 @@ sheet pooled as one), entry 520 (the consistency audit of 1 December) and reques
   Apple error reports are read for an LLVM cause (switch off at once if one could be); the device comparison at request 50's sitting.
 - **Nightly 252, published 2026-11-30,** carries error report 64 and entry 519; every store has 1.0.252 except the Mac App Store.
 - **Error reports 65 and 66, fixed 2026-12-03** (Discord): holes over a dark backer on a dotted print (`DarkPrint`), and two pictures
-  of one set sheet pool apart (`SameSheetTwice`). Replies 65-2 and 66-2 wait for nightly 253.
+  of one set sheet pool apart (`SameSheetTwice`). In nightly 253; replies 65-2 and 66-2 follow it.
 - **Entry 521, done 2026-12-03** (suggestion 67, Alan's yes): Compare loads and Pool the chosen take the sessions in the order ticked,
-  on both screens (`SessionPools.Tick`, `TickOrderWords`); reply 67-3 waits for nightly 253. Dragging only if Alan asks.
+  on both screens (`SessionPools.Tick`, `TickOrderWords`); reply 67-3 waits for nightly 254. Dragging only if Alan asks.
 - **Entry 520, done 2026-12-03:** suggestions 61 to 63 counted; release-notes.py fails a suggestion note with no Reported-via and
   refuses "(Report N)"; TESTING-GUIDE on the Mac App Store. Section 4 (phone Compare pictures) not done: needs new scenario steps.
 - **Play production: applied for 2026-12-03 10:04 UTC** (request 119, done). Google says 7 days or less. Watch external-status.md's
