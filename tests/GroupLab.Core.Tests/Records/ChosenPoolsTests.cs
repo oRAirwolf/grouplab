@@ -48,6 +48,26 @@ public class ChosenPoolsTests
         Assert.Equal(ChosenPoolKind.Set, rescanned.Kind);
     }
 
+    /// <summary>Entry 521: the rows ticked keep the order they were ticked in; one unticked and ticked again goes to the end.</summary>
+    [Fact]
+    public void TickedRowsKeepTheOrderTheyWereTickedIn()
+    {
+        var chosen = new List<long>();
+        foreach (long id in new long[] { 3, 1, 2 })
+        {
+            SessionPools.Tick(chosen, id, true);
+        }
+
+        Assert.Equal([3, 1, 2], chosen);
+        SessionPools.Tick(chosen, 2, true);
+        Assert.Equal([3, 1, 2], chosen);
+        SessionPools.Tick(chosen, 1, false);
+        SessionPools.Tick(chosen, 1, true);
+        Assert.Equal([3, 2, 1], chosen);
+        SessionPools.Tick(chosen, 3, false);
+        Assert.Equal([2, 1], chosen);
+    }
+
     [Fact]
     public void ALooseSheetWithTheSetsBullsStandsInAndOneTooManyPoolsAsSeparateSheets()
     {

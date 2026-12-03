@@ -551,7 +551,7 @@ When the intervals overlap, the screen says the data do not separate the loads. 
 page: each load's group at one scale in its color, the figures with their 95 percent intervals, the mean radius and sigma charts with
 the range each could really be (beside the groups where there is room), what the difference means, the chart and table of where each center sits, the tests and what they could detect, Top Gun where the rifle's weight is known, and the
 shots to resolve a difference as a table, with "Made with GroupLab" and grouplab.org small at the foot. A picture shows where a PDF does not, such as in a Discord channel; it is always one image, while the PDF goes on to a second page
-where the comparison does not fit on one. Each load's name starts with its letter, A, B, C, which the chart uses. On the phone, the **Export** card at the foot of Compare loads shares the picture or the PDF, or saves the picture
+where the comparison does not fit on one. Each load's name starts with its letter, A, B, C, which the chart uses. The loads are lettered in the order you ticked them, on the screen and in the export, so tick a load ladder in charge order to read it that way; a load unticked and ticked again goes to the end. On the phone, the **Export** card at the foot of Compare loads shares the picture or the PDF, or saves the picture
 to the gallery.
 
 ### Each session is named by what tells it apart

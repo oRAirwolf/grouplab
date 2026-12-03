@@ -98,12 +98,13 @@ public sealed class PoolRecordTests : IDisposable
         Assert.Equal(4, merged.Count);
         Assert.Equal(row.Id, merged[0].Id);
 
-        // Compare takes it as one group beside the sessions.
+        // Compare takes it as one group beside the sessions, in the order ticked (entry 521).
         var chosen = SessionPools.Chosen(store, UnitSettings.Imperial, [row.Id, ids[0]]);
-        Assert.Equal([ids[0], row.Id], chosen.Select(c => c.Id));
+        Assert.Equal([row.Id, ids[0]], chosen.Select(c => c.Id));
         var setup = CompareSessions.From(chosen, UnitSettings.Imperial);
         Assert.Equal(2, setup.Groups.Count);
-        Assert.Equal(9, setup.Groups[1].Offsets.Count);
+        Assert.Equal(9, setup.Groups[0].Offsets.Count);
+        Assert.Equal([ids[0], row.Id], SessionPools.Chosen(store, UnitSettings.Imperial, [ids[0], row.Id]).Select(c => c.Id));
     }
 
     [Fact]

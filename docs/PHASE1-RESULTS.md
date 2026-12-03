@@ -771,6 +771,17 @@ Two problems a user told Alan about directly; both are in docs/notes/error-repor
 - **Finding 4 (optional), not done:** Compare loads on the phone cannot be reached by the screenshot scenario without new steps (a
   load on a sheet, or sessions of two loads); the tour says "not yet pictured there", which is true.
 
+## Entry 521: Compare loads lettered in the order ticked (suggestion 67, 2026-12-03)
+
+- **Order:** Session records on the computer and Compare loads on the phone keep the rows ticked as a list in the order ticked
+  (`SessionPools.Tick`): a row unticked and ticked again goes to the end, one ticked twice stays put. `SessionPools.Chosen` returns the
+  sessions and pools in that order, so the letters A, B, C, the colors, Where each center sits and its table, the range charts and the
+  exported page all follow it. One line under the comparison on both screens says so; the phone's choosing page asks for them in that order.
+- **Pool the chosen:** both screens now take the sheets in the order ticked, so "in the order ticked" in its words is true; a mixed pool is
+  saved with its sheets in that order. A set still counts its sheets by their codes.
+- **Tests:** `Entry521TickOrderTests`, `Entry521PhoneTickOrderTests`, `ChosenPoolsTests.TickedRowsKeepTheOrderTheyWereTickedIn`;
+  `PoolRecordTests` now expects the order given.
+
 ## Decision log
 
 One line per method choice where there was a real alternative: what was rejected, and why.

@@ -164,16 +164,16 @@ public sealed class SessionsPage : UserControl
             s.MeanRadiusInches is { } mr ? "mean radius " + units.Length(mr) : null,
         }.OfType<string>());
 
-    private Control Choose(IReadOnlyList<SessionSummary> saved, HashSet<long> chosen)
+    private Control Choose(IReadOnlyList<SessionSummary> saved, List<long> chosen)
     {
         var units = Phone.Settings.LoadUnits();
-        var column = new StackPanel { Spacing = 8, Children = { Screens.Title("Compare loads"), Screens.Line("Choose two or more sessions.") } };
+        var column = new StackPanel { Spacing = 8, Children = { Screens.Title("Compare loads"), Screens.Line(ChooseWords) } };
         var compare = Screens.Primary("Compare", () =>
         {
             // Entry 495 section 5: a chosen pool is one group beside the sessions.
             var records = SessionPools.Chosen(PhoneAnalysis.Store(), units, chosen);
             Content = new ComparePage(records, units, () => Content = Choose(saved, chosen), () => Content = List());
-        });
+        }).Id("sessions-compare-chosen");
         compare.IsEnabled = chosen.Count >= 2;
         var rows = new StackPanel { Spacing = 4 };
         foreach (var (s, name) in Named(saved))
@@ -186,14 +186,8 @@ public sealed class SessionsPage : UserControl
             }.Id(string.Create(CultureInfo.InvariantCulture, $"sessions-choose-{s.Id}"));
             box.IsCheckedChanged += (_, _) =>
             {
-                if (box.IsChecked == true)
-                {
-                    chosen.Add(s.Id);
-                }
-                else
-                {
-                    chosen.Remove(s.Id);
-                }
+                // Entry 521: kept in the order ticked, which Compare loads letters them by.
+                SessionPools.Tick(chosen, s.Id, box.IsChecked == true);
 
                 compare.IsEnabled = chosen.Count >= 2;
             };
@@ -212,6 +206,9 @@ public sealed class SessionsPage : UserControl
         return Screens.Page(column);
     }
 
+    /// <summary>Entry 521: the phone's Compare loads asks for the sessions in the order they are to be lettered.</summary>
+    internal const string ChooseWords = "Choose two or more sessions, in the order you want them lettered A, B, C.";
+
     /// <summary>Under Pool the chosen on the phone, as beside it on the computer.</summary>
     internal const string PoolChosenWords = "Pool the chosen reads two or more sheets as one group, each shot about its own bull; the sheets of a set count by their codes.";
 
@@ -219,10 +216,11 @@ public sealed class SessionsPage : UserControl
     /// The sessions ticked pooled (pooled sets ticked are left out, as on the computer): a refusal said in amber under the button, a loose sheet
     /// that could stand in for several of a set's sheets asked about one at a time, and otherwise the pool saved and opened.
     /// </summary>
-    private void PoolChosen(IReadOnlyList<SessionSummary> saved, HashSet<long> chosen, Border refused)
+    private void PoolChosen(IReadOnlyList<SessionSummary> saved, List<long> chosen, Border refused)
     {
         var store = PhoneAnalysis.Store();
-        var records = saved.Where(s => s.Id > 0 && chosen.Contains(s.Id)).Select(s => store.Get(s.Id)).OfType<SessionRecord>().ToList();
+        // Entry 521: in the order ticked, as Pool the chosen says.
+        var records = chosen.Where(id => id > 0 && saved.Any(s => s.Id == id)).Select(id => store.Get(id)).OfType<SessionRecord>().ToList();
         var plan = ChosenPools.Plan(records);
         DiagnosticLog.Info("sessions.pool.chosen", ("sheets", records.Count), ("kind", plan.Kind.ToString()));
         switch (plan.Kind)

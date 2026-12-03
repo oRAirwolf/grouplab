@@ -257,19 +257,39 @@ public static class SessionPools
         [.. sessions.Concat(pools).OrderByDescending(s => s.CreatedUtc, StringComparer.Ordinal).ThenByDescending(s => s.Id < 0 ? long.MaxValue : s.Id)];
 
     /// <summary>
-    /// Entry 495 section 5: the chosen rows of Session records as records to compare, oldest first, a pool as one group beside the sessions
-    /// and other pools (<see cref="CompareSessions.From"/>).
+    /// Entry 495 section 5: the chosen rows of Session records as records to compare, a pool as one group beside the sessions and other
+    /// pools (<see cref="CompareSessions.From"/>). Entry 521 (suggestion 67): in the order they were ticked, so the letters A, B, C, the
+    /// colors and the export follow the order a person chose; a row no longer here is left out.
     /// </summary>
-    public static IReadOnlyList<SessionRecord> Chosen(SessionStore store, UnitSettings units, IReadOnlyCollection<long> rowIds)
+    public static IReadOnlyList<SessionRecord> Chosen(SessionStore store, UnitSettings units, IReadOnlyList<long> rowIds)
     {
         ArgumentNullException.ThrowIfNull(store);
         ArgumentNullException.ThrowIfNull(rowIds);
         var pools = rowIds.Any(id => id < 0) ? Rows(store, units).ToDictionary(p => p.Row.Id, p => AsRecord(p.Pool, units)) : [];
-        return [.. Merged(store.List(), pools.Values.Select(Summary)).Where(s => rowIds.Contains(s.Id)).Reverse()
-            .Select(s => s.Id < 0 ? pools[s.Id] : store.Get(s.Id)).OfType<SessionRecord>()];
+        return [.. rowIds.Distinct().Select(id => id < 0 ? pools.GetValueOrDefault(id) : store.Get(id)).OfType<SessionRecord>()];
+    }
+
+    /// <summary>
+    /// Entry 521: ticks a row of Session records, or unticks it, keeping the ticked rows in the order they were ticked: a row unticked and
+    /// ticked again goes to the end, and a row already ticked stays where it is. The computer's and the phone's lists of chosen rows both keep their order this way.
+    /// </summary>
+    public static void Tick(List<long> chosen, long id, bool ticked)
+    {
+        ArgumentNullException.ThrowIfNull(chosen);
+        if (!ticked)
+        {
+            chosen.Remove(id);
+        }
+        else if (!chosen.Contains(id))
+        {
+            chosen.Add(id);
+        }
     }
 
     // ---- Words, the same on the computer and the phone.
+
+    /// <summary>Entry 521 (suggestion 67): on Compare loads, on the computer and the phone, under compared sessions.</summary>
+    public const string TickOrderWords = "The loads are lettered A, B, C in the order you ticked them; to read a ladder in charge order, tick it in that order.";
 
     /// <summary>What a pool's row is called in Session records: "Pooled set of 3 sheets".</summary>
     public static string RowName(int sheets) => "Pooled set of " + Counted(sheets, "sheet");

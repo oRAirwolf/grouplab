@@ -28,7 +28,11 @@ namespace GroupLab.App;
 public sealed partial class MainWindow
 {
     private readonly StackPanel compareColumn = new() { Margin = new Thickness(Tokens.Space24, Tokens.Space20), Spacing = Tokens.Space12 };
-    private readonly HashSet<long> sessionChosen = [];
+    /// <summary>Entry 521: the rows ticked in Session records, in the order they were ticked.</summary>
+    private readonly List<long> sessionChosen = [];
+
+    /// <summary>Entry 521: whether the comparison shown is of sessions ticked, which are lettered in the order ticked.</summary>
+    private bool compareTicked;
     private readonly Control compareBody;
     private List<(string Name, IReadOnlyList<PointD> Offsets, string Detail, string? Speed)> compareGroups = [];
 
@@ -42,14 +46,7 @@ public sealed partial class MainWindow
     /// <summary>Chooses or unchooses a session for comparing, as its row's box does.</summary>
     internal void ChooseSession(long id, bool chosen)
     {
-        if (chosen)
-        {
-            sessionChosen.Add(id);
-        }
-        else
-        {
-            sessionChosen.Remove(id);
-        }
+        SessionPools.Tick(sessionChosen, id, chosen);
     }
 
     /// <summary>
@@ -70,7 +67,8 @@ public sealed partial class MainWindow
             return;
         }
 
-        var records = sessions.List().Where(s => sessionChosen.Contains(s.Id)).Select(s => sessions.Get(s.Id)!).ToList();
+        // Entry 521: in the order ticked, as Pool the chosen says; a pooled set ticked is left out here as before.
+        var records = sessionChosen.Where(id => id > 0).Select(id => sessions.Get(id)).OfType<SessionRecord>().ToList();
         // Report 57's suggestion, Alan's yes to the general case (2026-11-24): any sheets pool; the planner is the phone's too.
         var plan = ChosenPools.Plan(records);
         switch (plan.Kind)
@@ -278,6 +276,7 @@ public sealed partial class MainWindow
         // Entry 495 section 5: a chosen pooled set is one group beside the sessions.
         var records = SessionPools.Chosen(sessions, units, sessionChosen).ToList();
         var setup = CompareSessions.From(records, units);
+        compareTicked = true;
         compareFooting = setup.Footing;
         compareDistance = setup.Distance;
         if (setup.Refusal is { } refusal)
@@ -317,6 +316,7 @@ public sealed partial class MainWindow
         // A subgroup is named by its load, so each is Top Gun's load in the sheet's rifle.
         compareTopGun = GroupLab.Core.Ballistics.TopGun.Lines(groups.Select(g => (state.Rifle?.Name, (string?)g.Item1, g.Item1, g.Item2)), book, state.ShotDistanceInches);
         compareFooting = null;
+        compareTicked = false;
         compareDistance = state.ShotDistanceInches;
         DiagnosticLog.Info("compare.subgroups", ("groups", groups.Count));
         ShowComparison(groups, null);
@@ -375,6 +375,11 @@ public sealed partial class MainWindow
 
         compareCharts.Clear();
         compareColumn.Children.Add(Line(CompareSummary(report)));
+        if (compareTicked)
+        {
+            compareColumn.Children.Add(Detail(SessionPools.TickOrderWords));
+        }
+
         compareColumn.Children.Add(Row(ExportComparisonButton()));
 
         // Entry 309 section 2: the groups first, each about its own center at one scale in its load's color, and a tap stacks them.

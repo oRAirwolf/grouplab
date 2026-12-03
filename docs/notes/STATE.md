@@ -9,7 +9,8 @@ him is mirrored in `docs/notes/panel.md` (local, not committed), and what needs 
 
 If something here disagrees with the logs, the logs are right and this file is out of date. Say so.
 
-**Last rewritten:** 2026-12-03, after error reports 65 and 66 (holes over a dark backer on a dotted print; two copies of one set
+**Last rewritten:** 2026-12-03, after entry 521 (Compare loads lettered in the order ticked, suggestion 67); before it the same day,
+error reports 65 and 66, entry 520 and request 119 (Play production applied for); the inbox is empty.
 sheet pooled as one), entry 520 (the consistency audit of 1 December) and request 119 (Play production applied for); the inbox is empty.
 
 ---
@@ -19,12 +20,12 @@ sheet pooled as one), entry 520 (the consistency audit of 1 December) and reques
 - **Question 120 (b): LLVM on for the iPhone and iPad** (`GroupLabAppleLlvm`; RESTORE.md has the undo): nightly 247 says `llvm: ran`.
   Apple error reports are read for an LLVM cause (switch off at once if one could be); the device comparison at request 50's sitting.
 - **Nightly 252, published 2026-11-30,** carries error report 64 and entry 519; every store has 1.0.252 except the Mac App Store.
-- **Error reports 65 and 66, fixed 2026-12-03** (one tester, Discord): holes over a dark backer on a laser's gray dot print are found
-  again (`DarkPrint`; report 60's rule had refused them), and two pictures of one set sheet pool as separate sheets
-  (`PoolRefusal.SameSheetTwice`). Replies 65-1 and 66-1 posted; 65-2 and 66-2 wait for nightly 253 (`post-after`).
-- **Entry 520, done 2026-12-03:** suggestions 61 to 63 counted (9 changes people suggested); release-notes.py fails a suggestion
-  note with no Reported-via and refuses "(Report N)"; TESTING-GUIDE says the Mac copy is not in the Mac App Store yet. Section 4
-  (phone pictures of Compare loads) not done: the screenshot scenario cannot give sheets loads without new steps.
+- **Error reports 65 and 66, fixed 2026-12-03** (Discord): holes over a dark backer on a dotted print (`DarkPrint`), and two pictures
+  of one set sheet pool apart (`SameSheetTwice`). Replies 65-2 and 66-2 wait for nightly 253.
+- **Entry 521, done 2026-12-03** (suggestion 67, Alan's yes): Compare loads and Pool the chosen take the sessions in the order ticked,
+  on both screens (`SessionPools.Tick`, `TickOrderWords`); reply 67-3 waits for nightly 253. Dragging only if Alan asks.
+- **Entry 520, done 2026-12-03:** suggestions 61 to 63 counted; release-notes.py fails a suggestion note with no Reported-via and
+  refuses "(Report N)"; TESTING-GUIDE on the Mac App Store. Section 4 (phone Compare pictures) not done: needs new scenario steps.
 - **Play production: applied for 2026-12-03 10:04 UTC** (request 119, done). Google says 7 days or less. Watch external-status.md's
   Google Play production section each run: it says "refused (Precondition check failed)" until approved, then the first accepted upload.
 - **Entry507SplashTests fail here** (6, thread ownership; pass in CI). closed-replies.py stays (entry 510).

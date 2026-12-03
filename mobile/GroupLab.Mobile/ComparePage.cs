@@ -79,6 +79,9 @@ internal sealed class ComparePage : UserControl
                 column.Children.Add(Screens.Dim(footing));
             }
 
+            // Entry 521 (suggestion 67): the loads are lettered in the order they were ticked.
+            column.Children.Add(Screens.Quiet(SessionPools.TickOrderWords).Id("compare-tick-order"));
+
             // Entry 309 section 2: each load's group about its own center at one scale, in its color; a tap stacks them on one center.
             // Entry 465 item 7B: with two loads, what the difference means under the pictures, or beside them on a wide screen.
             Groups = new LoadGroups([.. report.Groups.Select(g => new LoadGroup(g.Name, g.Offsets, g.Centre, g.MeanRadius.Value))], Size, cell: 150, touch: Screens.Touch, fill: true, report: report);
@@ -176,6 +179,9 @@ internal sealed class ComparePage : UserControl
     /// Suggestion 61: the comparison as a PDF through the share sheet, or as a picture of the same page through the share sheet or into the
     /// gallery. The file goes in the shared folder, where only the newest shared file is kept.
     /// </summary>
+    /// <summary>Entry 521: the page Export would write, for the tests; null where there is nothing to compare.</summary>
+    internal GroupLab.Core.Reporting.ComparisonPage? ExportPage => exportPage?.Invoke();
+
     internal void Export(bool picture, bool gallery)
     {
         if (exportPage is null)

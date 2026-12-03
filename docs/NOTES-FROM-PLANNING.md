@@ -26,6 +26,47 @@ only written record of why much of this project is the way it is.
 
 ---
 
+## 2026-12-03, entry 521: suggestion 67 approved, Compare loads letters the loads in the order they were ticked
+
+**Status: actioned 2026-12-03. Every section done; nothing waits.** 1: the ticks are a list in the order ticked on both screens (`SessionPools.Tick`; unticked and ticked again goes to the end), `SessionPools.Chosen` returns them so, and the letters, colors, chart, table, range charts and export follow; one line on Compare loads (`SessionPools.TickOrderWords`) on both screens, and the phone's choosing page asks for them in that order. No comparison is saved or shared except its export, which follows the order. 2: Pool the chosen now takes its sheets in the order ticked on both screens, so "in the order ticked" is true; a mixed pool saves its sheets in that order. 3: `Entry521TickOrderTests` (computer) and `Entry521PhoneTickOrderTests` (phone): C, A, B ticked are lettered so on screen and in the export, a load reticked goes to the end, and a saved pool lists its sheets as ticked; `ChosenPoolsTests.TickedRowsKeepTheOrderTheyWereTickedIn`. 4: the user guide and the Features sentence say it; suggestion 67 answered; replies 67-2 and 67-3.
+
+From the planning session. Alan's answer to suggestion 67 (choose the order of the loads on Compare loads), 2026-12-03 04:19 Denver:
+"Yes on the suggestion". He was given Code's recommendation from docs/notes/suggestions.md and said yes to it as written: the order
+ticked, on both screens, with one line on Compare loads saying so, and Pool the chosen made to mean what it says. Dragging to reorder
+is not part of this entry; it comes back only if Alan asks after using this.
+
+### 1. Compare loads follows the order the loads were ticked
+
+- On the computer and on the phone, the ticked sessions are kept as a list in the order they were ticked, not as a set
+  (`sessionChosen` on the computer and its phone counterpart). Unticking removes a session from the list; ticking it again puts it at
+  the end.
+- `SessionPools.Chosen` returns the sessions in that order, and the letters (A, B, C, D), the colors, "Where each center sits", the
+  table of centers and shifts, the range charts, the shots table and the export all follow it.
+- One short line on Compare loads, on both screens, says the loads are lettered in the order they were ticked, so somebody who wants a
+  ladder in charge order knows to tick it in that order.
+- If a comparison is saved or shared anywhere, its order is kept with it. If the existing structure makes that a design question,
+  record it in docs/QUESTIONS-FOR-PLANNING.md, build the rest, and carry on.
+
+### 2. Pool the chosen means what it says
+
+suggestions.md found that Pool the chosen says its sheets are pooled "in the order ticked" (`PoolRefusal.Mixed`, and the new
+`PoolRefusal.SameSheetTwice` from error report 66) but takes them in the list's order. Make it take the tick order through the same
+ordered list. If the order cannot change any pooled figure, the words must still be true: either the sheets are taken in the order
+ticked, or the message stops saying so. Say in the report which it was.
+
+### 3. Tests
+
+Computer and phone: ticking three loads in the order C, A, B letters them C as A, A as B, B as C on screen and in the export; unticking
+and reticking moves a load to the end; Pool the chosen takes its sheets in the order ticked (or its message no longer claims it).
+
+### 4. Words and replies
+
+- The user guide's Compare loads paragraph, and the Features page and tour if they describe how loads are lettered.
+- The commit carries a Release-note naming suggestion 67 with its Reported-via trailer (the entry 520 check).
+- Mark suggestion 67 answered in suggestions.md with Alan's yes and today's date.
+- Reply on the suggestion's Discord thread now that it was approved and is being built, and a `post-after` reply for the nightly that
+  carries it.
+
 ## 2026-12-01, entry 520: consistency audit
 
 **Status: actioned 2026-12-03. Sections 1 to 3 done; 4 (optional) not done, its reason below.** 1: attributions for nightlies 245, 249 and 251 in docs/release-note-corrections.json, so the running total reads 9 changes people suggested (README regenerated; the releases page follows at the next site build), and release-notes.py now fails a new note naming "(Suggestion N)" with no Reported-via trailer unless the corrections mark it "reported": "none". 2: nightly 252 is published, and the corrections file changes only notes still to be published, so its "(Report 64)" stays; release-notes.py now refuses "(Report N)" in a new note. 3: TESTING-GUIDE.md's macOS item says the Mac copy is not in the Mac App Store yet and the download page says where its review stands; its PDF regenerated. 4: not done: the phone's screenshot scenario has no step that gives a sheet a load or seeds sessions of two loads, so reaching Compare loads needs new test plumbing, and the entry says to skip it then; the tour stays honest as it stands.
