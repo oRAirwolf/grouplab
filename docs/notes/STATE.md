@@ -19,11 +19,11 @@ sheet pooled as one), entry 520 (the consistency audit of 1 December) and reques
 
 - **Question 120 (b): LLVM on for the iPhone and iPad** (`GroupLabAppleLlvm`; RESTORE.md has the undo): nightly 247 says `llvm: ran`.
   Apple error reports are read for an LLVM cause (switch off at once if one could be); the device comparison at request 50's sitting.
-- **Nightly 252, published 2026-11-30,** carries error report 64 and entry 519; every store has 1.0.252 except the Mac App Store.
+- **Nightly 254, published 2026-12-03,** carries entry 521 (suggestion 67); nightly 253 (the same day) error reports 65 and 66.
 - **Error reports 65 and 66, fixed 2026-12-03** (Discord): holes over a dark backer on a dotted print (`DarkPrint`), and two pictures
   of one set sheet pool apart (`SameSheetTwice`). In nightly 253; replies 65-2 and 66-2 follow it.
 - **Entry 521, done 2026-12-03** (suggestion 67, Alan's yes): Compare loads and Pool the chosen take the sessions in the order ticked,
-  on both screens (`SessionPools.Tick`, `TickOrderWords`); reply 67-3 waits for nightly 254. Dragging only if Alan asks.
+  on both screens (`SessionPools.Tick`, `TickOrderWords`); reply 67-3 follows it. Dragging only if Alan asks.
 - **Entry 520, done 2026-12-03:** suggestions 61 to 63 counted; release-notes.py fails a suggestion note with no Reported-via and
   refuses "(Report N)"; TESTING-GUIDE on the Mac App Store. Section 4 (phone Compare pictures) not done: needs new scenario steps.
 - **Play production: applied for 2026-12-03 10:04 UTC** (request 119, done). Google says 7 days or less. Watch external-status.md's
@@ -72,8 +72,8 @@ Two, in `docs/QUESTIONS-FOR-PLANNING.md` (120 answered (b), 2026-11-25; 118 answ
 
 ## Builds and the site
 
-- **Last nightly:** 1.0.0-nightly.252 (2026-11-30), error report 64 and entry 519; Mac 1.0.248 is in App Review. GitHub's
-  Mac runners are sometimes short: rerun a job "not acquired" with --failed.
+- **Last nightly:** 1.0.0-nightly.254 (2026-12-03), entry 521; Mac 1.0.248 is in App Review. GitHub's Mac runners were short
+  today (two "not acquired"): rerun such a job with --failed.
 - **The site** follows main by itself (website.yml), and now also after the Store's version and either screenshot job (entry 476).
 
 ## The inbox
