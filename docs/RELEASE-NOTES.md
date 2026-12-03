@@ -12,6 +12,20 @@ GroupLab 1.0 is ready to use and still in active development, so a new build arr
 
 ---
 
+## 1.0.0-nightly.254
+
+**2026-12-03**, commit `1a7f791`. Nightly.
+
+**What you will notice**
+
+- Compare loads now letters the loads in the order you ticked them, on the screen and the exported page, so a load ladder ticked in charge order reads that way, on the computer and the phone. (Suggestion 67) (suggested in a Discord post).
+
+From your reports and targets in this build: 1 change suggested in a Discord post.
+
+[Downloads for this build](https://github.com/oRAirwolf/grouplab/releases/tag/v1.0.0-nightly.254)
+
+---
+
 ## 1.0.0-nightly.253
 
 **2026-12-03**, commit `688cd42`. Nightly.
