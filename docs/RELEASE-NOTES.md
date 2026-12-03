@@ -12,6 +12,21 @@ GroupLab 1.0 is ready to use and still in active development, so a new build arr
 
 ---
 
+## 1.0.0-nightly.253
+
+**2026-12-03**, commit `688cd42`. Nightly.
+
+**What you will notice**
+
+- On a flatbed scan with dark paper behind the target, holes in bulls printed as a gray made of dots are found again instead of being taken for the dots. (Error report 65) (found from 2 Discord posts).
+- Pool the chosen now pools two printed copies of the same sheet of a set as separate sheets, such as two sheet 3s relabeled for another load, instead of showing only one. (Error report 66).
+
+From your reports and targets in this build: 1 fix from 2 error reports.
+
+[Downloads for this build](https://github.com/oRAirwolf/grouplab/releases/tag/v1.0.0-nightly.253)
+
+---
+
 ## 1.0.0-nightly.252
 
 **2026-11-30**, commit `169c5e2`. Nightly.
