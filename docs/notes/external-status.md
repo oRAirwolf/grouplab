@@ -3,10 +3,8 @@
 Written by scripts/status-note.py from the testflight and store status workflows (entries 335 and 336), only when a state changes. Both sessions read it at the start of a run; anything here that needs Alan goes into for-alan.md the same day.
 
 <!-- status:testflight -->
-## TestFlight, 2026-12-03 14:13 UTC
+## TestFlight, 2026-12-03 14:14 UTC
 
-- Build 254 added to Public Beta, with its release notes as What to Test.
-- Build 254 submitted for Beta App Review.
 - Build 254 for Public Beta: waiting for beta review, review waiting for review.
 - Both groups have build 252.
 - GroupLab Team also has build 254, 253, newer than Public Beta's; it was added by hand and is left there.
