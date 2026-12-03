@@ -26,6 +26,28 @@ public class ChosenPoolsTests
         Assert.NotNull(plan.Set);
     }
 
+    /// <summary>
+    /// Error report 66: two printed copies of sheet 3 of one set, relabelled and shot as one load, pooled as one sheet read twice, so only the
+    /// last showed. Two different pictures of one sheet of a set are two sheets and pool separately; one picture ticked twice still counts once.
+    /// </summary>
+    [Fact]
+    public void TwoPicturesOfOneSheetOfASetPoolAsSeparateSheets()
+    {
+        var copies = ChosenPools.Plan([Sheet("GL-CF9-T-C.gltd.json", "SET", 2) with { ImageSha256 = "first" }, Sheet("GL-CF9-T-C.gltd.json", "SET", 2) with { ImageSha256 = "second" }]);
+        Assert.Equal(ChosenPoolKind.Mixed, copies.Kind);
+        Assert.Equal(2, copies.Records.Count);
+        Assert.StartsWith("Two different pictures ticked are both sheet 3 of ", copies.Words, StringComparison.Ordinal);
+        Assert.Contains("The 2 sheets are pooled as separate sheets", copies.Words, StringComparison.Ordinal);
+
+        var withTheRest = ChosenPools.Plan([Sheet("GL-CF9-T-C.gltd.json", "SET", 0) with { ImageSha256 = "a" }, Sheet("GL-CF9-T-C.gltd.json", "SET", 0) with { ImageSha256 = "b" },
+            Sheet("GL-CF9-T-C.gltd.json", "SET", 2) with { ImageSha256 = "c" }, Sheet("GL-CF9-T-C.gltd.json", "SET", 2) with { ImageSha256 = "d" }]);
+        Assert.Equal(ChosenPoolKind.Mixed, withTheRest.Kind);
+        Assert.StartsWith("Sheets 1 and 3 of ", withTheRest.Words, StringComparison.Ordinal);
+
+        var rescanned = ChosenPools.Plan([Sheet("GL-CF9-T-C.gltd.json", "SET", 2) with { ImageSha256 = "same" }, Sheet("GL-CF9-T-C.gltd.json", "SET", 2) with { ImageSha256 = "same" }]);
+        Assert.Equal(ChosenPoolKind.Set, rescanned.Kind);
+    }
+
     [Fact]
     public void ALooseSheetWithTheSetsBullsStandsInAndOneTooManyPoolsAsSeparateSheets()
     {

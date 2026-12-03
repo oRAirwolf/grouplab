@@ -295,6 +295,7 @@ public static partial class RenderDifferenceHoleDetector
         HalftoneRead? halftone = null;
         GrayImage? smooth = null;
         double smoothPaper = 1;
+        DarkPrint? darkPrint = null;
         if (options.Scan)
         {
             var lightness = luminance is { } l && l.Width == width && l.Height == height ? l : observed;
@@ -306,6 +307,9 @@ public static partial class RenderDifferenceHoleDetector
             {
                 smooth = Smoothed(lightness, Math.Max(1, (int)Math.Round(HalftoneSmoothInches * dpi)));
                 smoothPaper = lightPaper / Math.Max(1, SheetPaper(observed, expected, inside));
+
+                // Error report 65: over a dark backer a hole in the dotted print reads far darker than the print, never near the paper's white.
+                darkPrint = DarkPrint.Of(lightness, expected, inside, dpi);
             }
         }
 
@@ -344,6 +348,7 @@ public static partial class RenderDifferenceHoleDetector
         var over = new byte[width * height];
         var white = smooth is null ? null : new byte[width * height];
         var pattern = smooth is null ? null : new byte[width * height];
+        var dark = smooth is null ? null : new byte[width * height];
         // Entry 474 section 1: the paper level's place along a row is the same on every row, so it is worked out once, and the level itself
         // by the same sum PaperAt makes.
         int paperWidth = (width + block - 1) / block;
@@ -378,6 +383,10 @@ public static partial class RenderDifferenceHoleDetector
                     {
                         white![i] = 1;
                     }
+                    else if (n < e && darkPrint!.Through(x, y))
+                    {
+                        dark![i] = 1;
+                    }
                     else
                     {
                         pattern![i] = 1;
@@ -394,11 +403,25 @@ public static partial class RenderDifferenceHoleDetector
             var beside = Grown(middles.Pixels, width, height, Math.Max(1, (int)Math.Round(TornEdgeInches * dpi)));
             besideMiddles = beside;
             middlePixels = middles.Pixels;
+
+            // Error report 65: a hole seen through to a dark backer keeps its torn edge too, without being taken for a white middle.
+            var keep = beside;
+            if (darkPrint is not null)
+            {
+                var darkMiddles = backend.Morphology(new GrayImage(width, height, dark!), MorphologyOperation.Open, open0);
+                var nearDark = Grown(darkMiddles.Pixels, width, height, Math.Max(1, (int)Math.Round(DarkPrint.EdgeInches * dpi)));
+                keep = new byte[width * height];
+                for (int i = 0; i < keep.Length; i++)
+                {
+                    keep[i] = (byte)(beside[i] | nearDark[i]);
+                }
+            }
+
             Parallel.For(0, height, y =>
             {
                 for (int i = y * width, end = i + width; i < end; i++)
                 {
-                    if (pattern![i] == 1 && beside[i] == 0)
+                    if (pattern![i] == 1 && keep[i] == 0)
                     {
                         residual[i] = 0;
                         over[i] = 0;
@@ -509,7 +532,11 @@ public static partial class RenderDifferenceHoleDetector
 
             // Error report 60: on a scan whose print is a dot pattern, a mark that never reaches near the paper's white is a band of the
             // pattern. A hole there shows the scanner's white lid through it.
-            bool notPaperWhite = smooth is not null && !tooSmall && zone is null && BrightestTenth(smooth, paper, block, blob) / smoothPaper < HoleReachesPaper;
+            // Error report 65: over a dark backer the hole reads far darker than the print instead, and that is not the pattern either.
+            // Error report 65 too: the pattern is only on the print, so a mark lying mostly on bare paper is judged as on any scan.
+            bool notPaperWhite = smooth is not null && !tooSmall && zone is null && PrintShare(expected, blob) >= 0.5
+                && BrightestTenth(smooth, paper, block, blob) / smoothPaper < HoleReachesPaper
+                && !(darkPrint is not null && darkPrint.Through(blob));
 
             string? why = shape
                 ?? (zone is not null ? $"inside {zone.Name}"

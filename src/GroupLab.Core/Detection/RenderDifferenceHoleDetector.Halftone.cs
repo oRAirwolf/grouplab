@@ -247,6 +247,24 @@ public static partial class RenderDifferenceHoleDetector
     }
 
     /// <summary>The level the brightest tenth of the pixels inside a mark's outline reach, as a share of the local paper.</summary>
+    /// <summary>Error report 65: the share of a mark's pixels the render calls printed.</summary>
+    internal static double PrintShare(GrayImage expected, ImageBlob blob)
+    {
+        int width = expected.Width;
+        long printed = 0, all = 0;
+        for (int y = blob.Top; y < blob.Top + blob.Height; y++)
+        {
+            var (from, to) = RowInside(blob, y);
+            for (int x = from; x <= to; x++)
+            {
+                all++;
+                printed += expected.Pixels[(y * width) + x] < 230 ? 1 : 0;
+            }
+        }
+
+        return all == 0 ? 0 : (double)printed / all;
+    }
+
     private static double BrightestTenth(GrayImage image, double[] paper, int block, ImageBlob blob)
     {
         int width = image.Width;
@@ -267,5 +285,124 @@ public static partial class RenderDifferenceHoleDetector
 
         ratios.Sort();
         return ratios[(int)(0.9 * (ratios.Count - 1))];
+    }
+}
+
+/// <summary>
+/// Error report 65: on a scan whose print is a dot pattern, a hole seen through to a dark backer, as the user guide asks for, reads far darker
+/// than the print round it and never near the paper's white, so error report 60's rule refused every one (2 of 9 found on the poster's 200 dpi
+/// scans over black paper; with this, 8 of 9 and 3 of 4, the rest inside a corner code, where no hole is looked for). A band of the pattern is never much darker than the print round it, because the print round it is the band. So
+/// printed paper also shows a hole where, smoothed past the dots, it reads under <see cref="Share"/> of the mean of the print within
+/// <see cref="ReachInches"/>, the print alone, so the paper beside a bull never lightens it.
+/// </summary>
+internal sealed class DarkPrint
+{
+    /// <summary>
+    /// How dark a hole reads against the print round it. On the poster's scans the gray bulls read 116 to 124 of 255 smoothed and the holes 46
+    /// to 56, 0.38 to 0.47 of the print, and from 0.5 to 0.7 they read alike. The synthetic sheet of DotPatternScanTests, with bands up to
+    /// four fifths dots, is the tighter: at 0.5 a hole is missed and at 0.7 bands are taken for holes.
+    /// </summary>
+    internal const double Share = 0.6;
+
+    /// <summary>
+    /// How far the picture is smoothed to look for a dark hole, inches: past the dots and their bands' speckle, well inside a .17 hole. From
+    /// 0.01 to 0.03 in the poster's scans and the synthetic sheet read alike.
+    /// </summary>
+    internal const double SmoothInches = 0.02;
+
+    /// <summary>How far round a mark the print's own level is taken, inches: wide enough that a hole is a small part of it.</summary>
+    internal const double ReachInches = 0.25;
+
+    /// <summary>
+    /// How far from a dark hole's middle the print beside it is still taken as the hole's, inches. Over a dark backer the torn edge reads dark
+    /// and is in the middle already, so this is narrower than <see cref="RenderDifferenceHoleDetector.TornEdgeInches"/>: wider, and the
+    /// pattern beside the hole pulls its center off (at 0.06 in, up to 0.054 in on the synthetic sheet; at this, 0.003 in). From 0.02 to 0.04
+    /// in the poster's scans and the synthetic sheet read alike.
+    /// </summary>
+    internal const double EdgeInches = 0.03;
+
+    private readonly GrayImage smooth;
+    private readonly double[] level;
+    private readonly int cell, cols, rows;
+
+    private DarkPrint(GrayImage smooth, double[] level, int cell, int cols, int rows) =>
+        (this.smooth, this.level, this.cell, this.cols, this.rows) = (smooth, level, cell, cols, rows);
+
+    /// <summary>The smoothed picture and, cell by cell, the mean of the solid print within the reach, from <paramref name="lightness"/>.</summary>
+    internal static DarkPrint Of(GrayImage lightness, GrayImage expected, bool[] inside, double dpi)
+    {
+        var smooth = RenderDifferenceHoleDetector.Smoothed(lightness, Math.Max(1, (int)Math.Round(SmoothInches * dpi)));
+        int width = lightness.Width, height = lightness.Height;
+        int cell = Math.Max(2, (int)Math.Round(0.05 * dpi));
+        int cols = (width + cell - 1) / cell, rows = (height + cell - 1) / cell;
+        var sum = new double[cols * rows];
+        var count = new long[cols * rows];
+        for (int y = 0; y < height; y++)
+        {
+            for (int x = 0; x < width; x++)
+            {
+                int i = (y * width) + x;
+                if (inside[i] && expected.Pixels[i] <= 20)
+                {
+                    int c = ((y / cell) * cols) + (x / cell);
+                    sum[c] += smooth.Pixels[i];
+                    count[c]++;
+                }
+            }
+        }
+
+        int reach = Math.Max(1, (int)Math.Round(ReachInches * dpi / cell));
+        var level = new double[cols * rows];
+        for (int r = 0; r < rows; r++)
+        {
+            for (int c = 0; c < cols; c++)
+            {
+                double s = 0;
+                long n = 0;
+                for (int v = Math.Max(0, r - reach); v <= Math.Min(rows - 1, r + reach); v++)
+                {
+                    for (int u = Math.Max(0, c - reach); u <= Math.Min(cols - 1, c + reach); u++)
+                    {
+                        s += sum[(v * cols) + u];
+                        n += count[(v * cols) + u];
+                    }
+                }
+
+                // Too little print round a place to say what its level is, and nothing there is judged dark.
+                level[(r * cols) + c] = n >= cell * cell * 4 ? s / n : 0;
+            }
+        }
+
+        return new DarkPrint(smooth, level, cell, cols, rows);
+    }
+
+    private double Below(int x, int y) => Share * level[(Math.Min(rows - 1, y / cell) * cols) + Math.Min(cols - 1, x / cell)];
+
+    /// <summary>Whether the pixel reads, smoothed, darker than the share of the print round it.</summary>
+    internal bool Through(int x, int y) => smooth.Pixels[(y * smooth.Width) + x] < Below(x, y);
+
+    /// <summary>
+    /// Whether a mark reads so, the darkest tenth of its pixels against the print round its middle: the mark the residual makes of a hole
+    /// is wider than the hole, by its torn edge and the print beside it.
+    /// </summary>
+    internal bool Through(ImageBlob blob)
+    {
+        var values = new List<byte>();
+        for (int y = blob.Top; y < blob.Top + blob.Height; y++)
+        {
+            var (from, to) = RenderDifferenceHoleDetector.RowInside(blob, y);
+            for (int x = from; x <= to; x++)
+            {
+                values.Add(smooth.Pixels[(y * smooth.Width) + x]);
+            }
+        }
+
+        if (values.Count == 0)
+        {
+            return false;
+        }
+
+        values.Sort();
+        return values[(values.Count - 1) / 10] < Below(blob.Left + (blob.Width / 2), blob.Top + (blob.Height / 2));
     }
 }

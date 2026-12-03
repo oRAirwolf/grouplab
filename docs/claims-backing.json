@@ -5,6 +5,10 @@
   "A rule is not a reading, and docs/CLAIMS.md counts the two apart."
  ],
  "backed": {
+  "The same picture ticked twice counts once; two different pictures of one sheet of the set, such as two printed copies of sheet 3 relabeled for another load, pool as separate sheets, and GroupLab says why.": {
+   "kind": "code",
+   "where": "src/GroupLab.Core/Records/ChosenPools.cs Plan and PoolRefusal.SameSheetTwice; ChosenPoolsTests.TwoPicturesOfOneSheetOfASetPoolAsSeparateSheets (error report 66)"
+  },
   "What is supported and tested What is supported, and what is not Windows is where GroupLab is developed and tested by hand.": {
    "kind": "decided",
    "where": "docs/PLATFORM-SUPPORT.md, Alan's statement, entries 147 and 166, its Windows and Mac sentences replaced by his answer to request 120 (2026-11-26); README and download page generated from it"

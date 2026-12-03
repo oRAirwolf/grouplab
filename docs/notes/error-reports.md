@@ -11,6 +11,37 @@ iPhone, iPad or Mac is read for anything it could cause (a crash inside compiled
 the computer's on the same picture, a start-up failure), and if one could, `GroupLabAppleLlvm` goes to false at once (docs/RESTORE.md)
 before anything else. The Mac's copy carries no LLVM, so a Mac report that looks like it points at something else.
 
+## Issue 66, 2026-12-03, nightly 252 on a Mac (Discord bug-reports forum, with the two sessions and their scans): Pool the chosen shows one sheet
+
+- **Said:** two spare sheets, each sheet 3 of 3 of a printed set of the same design, relabeled by hand for one more load and shot with
+  it; Pool the chosen on the two showed only the last one.
+- **Cause (read from the two session files attached):** both sheets' codes say sheet 3 of the same set, so Pool the chosen read them
+  as that set and counted sheet 3 once, the rule meant for one sheet scanned twice (`SetPool`, "a sheet read twice counts once").
+- **Fixed:** the shared planner (`ChosenPools.Plan`, computer and phone) now pools the sheets of a set as separate sheets, in the order
+  ticked, when two different pictures are the same sheet of it, and says why (`PoolRefusal.SameSheetTwice`); the same picture ticked
+  twice still counts once. `ChosenPoolsTests.TwoPicturesOfOneSheetOfASetPoolAsSeparateSheets`; the user guide's pooling paragraph says
+  it. Reply 66-1 said what was found; 66-2 waits for the nightly (`post-after`).
+
+## Issue 65, 2026-12-03, nightly 252 on a Mac (Discord help forum, with a screenshot): holes poorly found on a 200 dpi scan over black paper
+
+- **Said:** new 3x3 2 MOA E bull sheets, printed gray on a black and white laser printer, shot, laid on black paper as the user guide
+  now asks and scanned at 200 dpi: 2 of 9 holes found. Asks how to send the ten sheets.
+- **Cause (reproduced on the two scans attached to issue 66, same printer, scanner and backer: 2 holes each where the poster marked 9
+  and 4):** error report 60's rule. On a scan whose print is a laser's dot pattern, printed paper showed a hole only where it read
+  near the paper's white, as a white lid or backer does through a hole; over black paper a hole reads dark (46 to 56 of 255 smoothed,
+  against 116 to 124 for the gray bull), so every hole on the print was refused as "a band of the printed dot pattern". The rule also
+  refused dark marks lying on bare paper, where no pattern is. With the rule switched off the scans gave 8 and 5.
+- **Fixed:** on such a scan, printed paper also shows a hole where, smoothed past the dots, it reads under 0.6 of the mean of the
+  print within a quarter inch (`DarkPrint`), with its torn edge taken within 0.03 in; a band is never much darker than the print round
+  it. A mark lying mostly on bare paper is no longer judged by the pattern rule at all. **Measured:** 8 of 9 and 3 of 4 holes, the
+  rest on a corner code, where no hole is looked for; one new mark, the black backer showing at a turned-down corner (another such
+  corner was marked before too, and the poster had marked it not a shot). From 0.5 to 0.7 of the print, smoothing 0.01 to 0.03 in and
+  edges 0.02 to 0.04 in the scans read alike; `DotPatternScanTests` gains the same synthetic sheet over a dark backer (every hole
+  within 0.003 in, nothing else), which holds the share between 0.5 and 0.7. The local bench (every local scan and photograph with its stated caliber or none,
+  and again forced to .338: 487 runs that read a sheet) finds the same holes before and after, hole for hole.
+- **Status:** fixed in the next nightly. Reply 65-1 answered the question (the upload page, or GroupLab's own sending) and said what
+  was found; 65-2 waits for the nightly (`post-after`).
+
 ## Issue 64 (and issue 9 reopened), 2026-11-28, Android, nightly 249: "StackPanel already has a visual parent ScrollContentPresenter"
 
 - **Seen:** twice in one session on Android (API level 37), GroupLab kept running; the same session also reopened issue 9, whose

@@ -69,7 +69,17 @@ public static class ChosenPools
 
         if (ids.Count == 1 && definitions[ids[0]] is { Tiling: { } t } set && t.Cols * t.Rows >= 2 && states.All(s => s.SetSheet is not null))
         {
-            return new ChosenPlan(ChosenPoolKind.Set, records, states, set, null, null);
+            // Error report 66: two printed copies of one sheet of a set, both read as that sheet, are two sheets, not one read twice; the
+            // set's numbering would keep only one of them, so they pool as separate sheets. The same picture ticked twice still counts once.
+            var twice = Enumerable.Range(0, records.Count).GroupBy(i => states[i].SetSheet!.Value)
+                .Where(g => g.Select(i => records[i].ImageSha256 ?? records[i].Id.ToString(CultureInfo.InvariantCulture)).Distinct().Count() > 1)
+                .Select(g => g.Key).Order().ToList();
+            if (twice.Count == 0)
+            {
+                return new ChosenPlan(ChosenPoolKind.Set, records, states, set, null, null);
+            }
+
+            why = PoolRefusal.SameSheetTwice(set.Name, twice);
         }
 
         if (records.Count < 2)
@@ -120,6 +130,19 @@ public static class PoolRefusal
     public static string Mixed(int sheets, string? why = null) =>
         (why is null ? "" : why + " ")
         + string.Create(CultureInfo.InvariantCulture, $"The {sheets} sheets are pooled as separate sheets, in the order ticked: each shot is measured about its own bull, with its own sheet's scale, and shot 2.5 is bull 5 on the second sheet.");
+
+    /// <summary>
+    /// Error report 66: sheets of a set ticked where two different pictures are the same sheet of it, such as two printed copies of sheet 3,
+    /// so the set's numbering cannot hold them both. <paramref name="sheets"/> count from 0.
+    /// </summary>
+    public static string SameSheetTwice(string set, IReadOnlyList<int> sheets)
+    {
+        var named = sheets.Select(k => (k + 1).ToString(CultureInfo.InvariantCulture)).ToList();
+        string which = named.Count == 1 ? named[0] : string.Join(", ", named.Take(named.Count - 1)) + " and " + named[^1];
+        return named.Count == 1
+            ? $"Two different pictures ticked are both sheet {which} of {set}, so the set's numbering cannot count them both."
+            : $"Sheets {which} of {set} are each ticked from more than one picture, so the set's numbering cannot count them all.";
+    }
 
     /// <summary>Entry 512 section 3: more loose sheets ticked than the set has sheets missing from those ticked.</summary>
     public static string NoPlaceLeft(string set, int loose, int places) => places == 0

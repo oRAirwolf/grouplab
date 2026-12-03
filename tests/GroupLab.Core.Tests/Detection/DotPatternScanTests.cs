@@ -19,7 +19,7 @@ public class DotPatternScanTests
     private const double Dpi = 150;
     private const string Target = "GL-CF9-LTR-E.gltd.json";
 
-    private static (GrayImage Value, GrayImage Luminance, IPageMapping Truth, GrayImage Render, List<PointD> Holes) Sheet(bool dots)
+    private static (GrayImage Value, GrayImage Luminance, IPageMapping Truth, GrayImage Render, List<PointD> Holes) Sheet(bool dots, bool darkBacker = false)
     {
         var definition = BuiltIns.Load(Target);
         var render = SceneRasterizer.Rasterize(SceneBuilder.Build(definition).Pages[0], Dpi);
@@ -56,7 +56,8 @@ public class DotPatternScanTests
             }
         }
 
-        // A .22 hole on each bull's ring, about 0.2 in across, showing the scanner's white lid through a torn grey edge.
+        // A .22 hole on each bull's ring, about 0.2 in across, showing the scanner's white lid through a torn grey edge, or (error report 65)
+        // a dark sheet laid behind the target.
         var holes = new List<PointD>();
         for (int k = 0; k < bulls.Count; k++)
         {
@@ -71,7 +72,7 @@ public class DotPatternScanTests
                     double edge = 0.1 + (0.012 * Math.Sin(7 * Math.Atan2(y - at.Y, x - at.X)));
                     if (r <= edge)
                     {
-                        pixels[(y * width) + x] = r <= edge - 0.025 ? (byte)238 : (byte)150;
+                        pixels[(y * width) + x] = darkBacker ? (r <= edge - 0.025 ? (byte)40 : (byte)90) : r <= edge - 0.025 ? (byte)238 : (byte)150;
                         colour[(y * width) + x] = 0;
                     }
                 }
@@ -100,6 +101,27 @@ public class DotPatternScanTests
     public void OnAScanPrintedAsDotsOnlyTheHolesAreFound(double? calibre)
     {
         var (value, luminance, truth, render, holes) = Sheet(dots: true);
+        var result = Detect(value, luminance, truth, render, scan: true, calibre);
+
+        Assert.True(result.Halftone is { DotPattern: true }, $"texture {result.Halftone?.Texture}");
+        foreach (var hole in holes)
+        {
+            Assert.Contains(result.Holes, h => Inches(truth, h.X, h.Y, hole) <= 0.04);
+        }
+
+        Assert.Equal(holes.Count, result.Holes.Count);
+    }
+
+    /// <summary>
+    /// Error report 65: the poster laid black paper behind the target, as the user guide asks, and scanned at 200 dpi; every hole read far
+    /// darker than the print and none near the paper's white, so error report 60's rule refused 7 of 9. They are holes, and the bands still are not.
+    /// </summary>
+    [Theory]
+    [InlineData(null)]
+    [InlineData(0.212)]
+    public void OnAScanPrintedAsDotsOverADarkBackerOnlyTheHolesAreFound(double? calibre)
+    {
+        var (value, luminance, truth, render, holes) = Sheet(dots: true, darkBacker: true);
         var result = Detect(value, luminance, truth, render, scan: true, calibre);
 
         Assert.True(result.Halftone is { DotPattern: true }, $"texture {result.Halftone?.Texture}");
