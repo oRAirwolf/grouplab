@@ -12,6 +12,22 @@ it ships in. A suggestion that is really a bug goes to `docs/notes/error-reports
 Claude Code lists the open `suggestion` issues at the same points as the error reports (the start of a run, before each inbox entry,
 before ending a turn, and at least hourly while waiting on CI) and writes each new one here at once.
 
+## Issue 67, 2026-12-03: choose the order of the loads on Compare loads
+
+- **Asked** (feature-requests forum, nightly 252 on a Mac, with two annotated screenshots): the loads ticked for Compare loads are
+  lettered A, B, C, D in the order their sessions were made, oldest first, so a ladder scanned out of order, or heaviest charge first,
+  reads out of order on the screen and the exported page. Asks to reorder them, for example by dragging, before exporting.
+- **Already done?** No. `SessionPools.Chosen` gives the ticked sessions oldest first on the computer and the phone, and the letters,
+  colors, the chart and the table all follow that order; nothing lets a person change it. The computer keeps the ticked sessions as a
+  set (`sessionChosen`), so the order they were ticked in is not kept anywhere. Found on the way: Pool the chosen says its sheets are
+  pooled "in the order ticked" (`PoolRefusal.Mixed`) but takes them in the list's order; to be checked before building this either way.
+- **Size:** small for "in the order ticked" (each screen keeps the ticks as a list instead of a set, and `SessionPools.Chosen` returns
+  them in that order; the letters, colors and export follow); medium for dragging (a reorder list on Compare loads on the computer and up and down
+  buttons on the phone, kept with the comparison). A third small option: sort by the load's name, so 22.2, 22.6, 22.8 read in order.
+- **Fits:** yes; a load ladder read in charge order is the point of Compare loads, and the exported page is what gets posted.
+- **Recommendation:** the order ticked, on both screens, with one line on Compare loads saying so (and Pool the chosen made to
+  mean what it says); dragging later if that is not enough. Reply 67-1 says it is written up, no answer yet.
+
 ## Issue 63, 2026-11-28: draw where each load's center sits, instead of the sentences
 
 - **Asked** (feature-requests forum, nightly 250 on a Mac, following on from issue 62): the centers from the aim and the shift between
