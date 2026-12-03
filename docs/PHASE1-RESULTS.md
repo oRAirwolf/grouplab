@@ -758,6 +758,19 @@ Two problems a user told Alan about directly; both are in docs/notes/error-repor
 - **Finding 5:** PHONE-PARITY.md's `compare`, `other-targets` and `problem-dialog` rows carry suggestions 62 and 63 and entries 517 and 518.
 - **Also:** README's "What is not finished yet" names the Mac App Store's state.
 
+## Entry 520: the consistency audit of 1 December (2026-12-03)
+
+- **Finding 1, suggestions not counted:** nightlies 245, 249 and 251 each carried a change asked for in the Discord (suggestions 61, 62
+  and 63) whose commit had no Reported-via trailer; an `attributions` record for each in docs/release-note-corrections.json makes the
+  running total 9 changes people suggested (README regenerated). `release-notes.py` now fails a new commit whose note names a
+  suggestion with no Reported-via trailer, as it does for an error report; its self-test holds the pattern.
+- **Finding 2, "(Report 64)":** nightly 252 is published, so its note stays as it is; a new note saying "(Report N)" is refused from
+  here on (self-test: refused in a new note, not in an old one).
+- **Finding 3:** TESTING-GUIDE.md's macOS item says the Mac copy is not in the Mac App Store yet, and the download page says where its
+  review stands; testing-guide PDF regenerated.
+- **Finding 4 (optional), not done:** Compare loads on the phone cannot be reached by the screenshot scenario without new steps (a
+  load on a sheet, or sessions of two loads); the tour says "not yet pictured there", which is true.
+
 ## Decision log
 
 One line per method choice where there was a real alternative: what was rejected, and why.

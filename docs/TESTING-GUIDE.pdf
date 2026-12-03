@@ -217,7 +217,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 11 0 R >>
 endobj
 11 0 obj
-<< /Length 7112 >>
+<< /Length 7135 >>
 stream
 q
 0.141732 0 0 -0.141732 0 792 cm
@@ -288,16 +288,16 @@ BT /F1 71 Tf 1 0 0 -1 494 4374 Tm (been proved against a large body of real targ
 BT /F1 71 Tf 1 0 0 -1 395 4476 Tm (-) Tj ET
 BT /F1 71 Tf 1 0 0 -1 494 4476 Tm (Linux and macOS are built and tested on every push. Nobody uses Linux day to day, and the Apple silicon) Tj ET
 BT /F1 71 Tf 1 0 0 -1 494 4564 Tm (Mac build has been run on two Macs with Apple silicon, by two testers; the platform statement on the) Tj ET
-BT /F1 71 Tf 1 0 0 -1 494 4652 Tm (download page says exactly what has been checked.) Tj ET
+BT /F1 71 Tf 1 0 0 -1 494 4652 Tm (download page says exactly what has been checked. The Mac copy is not in the Mac App Store yet; it goes) Tj ET
+BT /F1 71 Tf 1 0 0 -1 494 4740 Tm (there once Apple approves it, and the download page says where its review stands.) Tj ET
 0.078431 0.078431 0.078431 rg
-BT /F1 99 Tf 1 0 0 -1 381 4838 Tm (Telling somebody when it is wrong) Tj ET
+BT /F1 99 Tf 1 0 0 -1 381 4926 Tm (Telling somebody when it is wrong) Tj ET
 0.745098 0.745098 0.745098 rg
-381 4868 3556 3 re
+381 4956 3556 3 re
 f
 0.27451 0.27451 0.27451 rg
-BT /F1 71 Tf 1 0 0 -1 381 4968 Tm (The gear at the bottom left opens the settings. Updates and about names the build under This build: copy that) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 5056 Tm (line into any report, because a new build arrives often. Report a problem in Settings, Help and problems, opens a) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 5144 Tm (window that lists what the report holds, with a box for what happened and one for a way to reach you. Write what) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 5056 Tm (The gear at the bottom left opens the settings. Updates and about names the build under This build: copy that) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 5144 Tm (line into any report, because a new build arrives often. Report a problem in Settings, Help and problems, opens a) Tj ET
 BT /F1 56 Tf 1 0 0 -1 3656 5398 Tm (page 4 of 5) Tj ET
 Q
 endstream
@@ -306,22 +306,23 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 13 0 R >>
 endobj
 13 0 obj
-<< /Length 1687 >>
+<< /Length 1841 >>
 stream
 q
 0.141732 0 0 -0.141732 0 792 cm
 0.27451 0.27451 0.27451 rg
-BT /F1 71 Tf 1 0 0 -1 381 452 Tm (happened and press Send: the report goes to the project with the error and the logs of its run, carrying no) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 540 Tm (location data and no photographs. A contact you type stays in a saved report only; Send does not carry it. Save) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 628 Tm (only writes it as a zip instead. Only when sending is not open yet, or a send fails, does the window say so and) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 716 Tm (suggest sending the saved zip by opening an issue at <https://github.com/oRAirwolf/grouplab/issues> or by email) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 804 Tm (to support@grouplab.org, with a line about what you were doing. The support page at) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 892 Tm (<https://grouplab.org/support/> explains the same and is easier to find again.) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 1015 Tm (GroupLab keeps everything in %APPDATA%\\GroupLab on Windows, and under your home folder on macOS) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 1103 Tm (and Linux \(in the app's own storage on a phone\): settings, your sessions database, the daily copies of your) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 1191 Tm (records, any sheet you design, and the log. If you turned on Sync between devices, the records are also in the) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 1279 Tm (folder you chose, which is yours to delete, since the project never holds it. To remove it, uninstall or delete the) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 1367 Tm (folder you unzipped, and delete that folder when you want the data gone.) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 452 Tm (window that lists what the report holds, with a box for what happened and one for a way to reach you. Write what) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 540 Tm (happened and press Send: the report goes to the project with the error and the logs of its run, carrying no) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 628 Tm (location data and no photographs. A contact you type stays in a saved report only; Send does not carry it. Save) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 716 Tm (only writes it as a zip instead. Only when sending is not open yet, or a send fails, does the window say so and) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 804 Tm (suggest sending the saved zip by opening an issue at <https://github.com/oRAirwolf/grouplab/issues> or by email) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 892 Tm (to support@grouplab.org, with a line about what you were doing. The support page at) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 980 Tm (<https://grouplab.org/support/> explains the same and is easier to find again.) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 1103 Tm (GroupLab keeps everything in %APPDATA%\\GroupLab on Windows, and under your home folder on macOS) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 1191 Tm (and Linux \(in the app's own storage on a phone\): settings, your sessions database, the daily copies of your) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 1279 Tm (records, any sheet you design, and the log. If you turned on Sync between devices, the records are also in the) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 1367 Tm (folder you chose, which is yours to delete, since the project never holds it. To remove it, uninstall or delete the) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 1455 Tm (folder you unzipped, and delete that folder when you want the data gone.) Tj ET
 BT /F1 56 Tf 1 0 0 -1 3656 5398 Tm (page 5 of 5) Tj ET
 Q
 endstream
@@ -1433,7 +1434,7 @@ endobj
 << /Title (What is not done yet) /Parent 15 0 R /Prev 24 0 R /Next 26 0 R /Dest [10 0 R /XYZ 0 493.795276 null] >>
 endobj
 26 0 obj
-<< /Title (Telling somebody when it is wrong) /Parent 15 0 R /Prev 25 0 R /Dest [10 0 R /XYZ 0 120.330709 null] >>
+<< /Title (Telling somebody when it is wrong) /Parent 15 0 R /Prev 25 0 R /Dest [10 0 R /XYZ 0 107.858268 null] >>
 endobj
 xref
 0 27
@@ -1449,23 +1450,23 @@ xref
 0000014056 00000 n 
 0000017670 00000 n 
 0000017798 00000 n 
-0000024963 00000 n 
-0000025091 00000 n 
-0000026831 00000 n 
-0000291669 00000 n 
-0000291743 00000 n 
-0000291869 00000 n 
-0000291989 00000 n 
-0000292110 00000 n 
-0000292283 00000 n 
-0000292407 00000 n 
-0000292533 00000 n 
-0000292674 00000 n 
-0000292809 00000 n 
-0000292952 00000 n 
-0000293083 00000 n 
+0000024986 00000 n 
+0000025114 00000 n 
+0000027008 00000 n 
+0000291846 00000 n 
+0000291920 00000 n 
+0000292046 00000 n 
+0000292166 00000 n 
+0000292287 00000 n 
+0000292460 00000 n 
+0000292584 00000 n 
+0000292710 00000 n 
+0000292851 00000 n 
+0000292986 00000 n 
+0000293129 00000 n 
+0000293260 00000 n 
 trailer
 << /Size 27 /Root 1 0 R >>
 startxref
-293214
+293391
 %%EOF

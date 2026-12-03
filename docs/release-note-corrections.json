@@ -17,6 +17,27 @@
       "asked": 1,
       "via": "error reports sent from GroupLab",
       "why": "Entry 483 section 4: 76f6d8b8 (the Rifles and loads row in the phone's Settings) was a change a person suggested in an error report, and nightly 224's notes counted it as a fix and named the report twice. Its published notes are not edited; the running total moves it from fixes to suggestions here, and the next build's notes carry a Correction line."
+    },
+    {
+      "build": "1.0.0-nightly.245",
+      "suggested": 1,
+      "asked": 1,
+      "via": "Discord",
+      "why": "Entry 520 finding 1: f22bf20f (Suggestion 61) was asked in the Discord feature-requests forum but its commit has no Reported-via trailer, so nightly 245's notes did not count it. Its published notes are not edited; the running total counts it from here."
+    },
+    {
+      "build": "1.0.0-nightly.249",
+      "suggested": 1,
+      "asked": 1,
+      "via": "Discord",
+      "why": "Entry 520 finding 1: ab13fd1d (Suggestion 62) was asked in the Discord feature-requests forum but its commit has no Reported-via trailer, so nightly 249's notes did not count it. Its published notes are not edited; the running total counts it from here."
+    },
+    {
+      "build": "1.0.0-nightly.251",
+      "suggested": 1,
+      "asked": 1,
+      "via": "Discord",
+      "why": "Entry 520 finding 1: b56f84e4 (Suggestion 63) was asked in the Discord feature-requests forum but its commit has no Reported-via trailer, so nightly 251's notes did not count it. Its published notes are not edited; the running total counts it from here."
     }
   ],
   "corrections": {

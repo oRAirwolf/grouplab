@@ -9,22 +9,24 @@ him is mirrored in `docs/notes/panel.md` (local, not committed), and what needs 
 
 If something here disagrees with the logs, the logs are right and this file is out of date. Say so.
 
-**Last rewritten:** 2026-11-30, after error report 64 (the phone's choices page, Back from marking by hand) and entry 519 (the consistency audit of 28 November); the inbox is empty.
+**Last rewritten:** 2026-12-03, after error reports 65 and 66 (holes over a dark backer on a dotted print; two copies of one set
+sheet pooled as one), entry 520 (the consistency audit of 1 December) and request 119 (Play production applied for); the inbox is empty.
 
 ---
 
 ## In flight
 
-- **Request 122, done 2026-11-26** (Alan: "cancel 247"): Mac 1.0.247, which crashes on launch in the sandbox (request 121's cause), was
-  taken out of App Review by `app-store.py --withdraw` (testflight.yml's withdraw input, run by hand only); Mac 1.0.248, the one-file
-  store copy that passes the sandbox check, was submitted at 23:17 UTC. iPhone and iPad 1.0.248 is released on the App Store.
 - **Question 120 (b): LLVM on for the iPhone and iPad** (`GroupLabAppleLlvm`; RESTORE.md has the undo): nightly 247 says `llvm: ran`.
   Apple error reports are read for an LLVM cause (switch off at once if one could be); the device comparison at request 50's sitting.
-- **Nightly 251, published 2026-11-28,** carries suggestion 63 (Where each center sits; reply 63-2 posts after it) and entries 517 and 518 (Set the scale on the computer; on the phone Mark it by hand shows and the question says when there is no scale).
-- **Error report 64, fixed 2026-11-30** (issue 9's reopening was the same session): the phone's page of choices for a picture it could
-  not read is one scroller, so Cancel on marking by hand brings it back instead of throwing. In the next nightly after 251.
-- **Entry 519, done 2026-11-30:** the download page's Mac App Store card follows external-status.md (`mac_store_card`); the dark sheet
-  behind a scan on Shoot a target, TESTING-GUIDE and the volunteer pack (donor PDFs regenerated); LOADS card two or more loads.
+- **Nightly 252, published 2026-11-30,** carries error report 64 and entry 519; every store has 1.0.252 except the Mac App Store.
+- **Error reports 65 and 66, fixed 2026-12-03** (one tester, Discord): holes over a dark backer on a laser's gray dot print are found
+  again (`DarkPrint`; report 60's rule had refused them), and two pictures of one set sheet pool as separate sheets
+  (`PoolRefusal.SameSheetTwice`). Replies 65-1 and 66-1 posted; 65-2 and 66-2 wait for nightly 253 (`post-after`).
+- **Entry 520, done 2026-12-03:** suggestions 61 to 63 counted (9 changes people suggested); release-notes.py fails a suggestion
+  note with no Reported-via and refuses "(Report N)"; TESTING-GUIDE says the Mac copy is not in the Mac App Store yet. Section 4
+  (phone pictures of Compare loads) not done: the screenshot scenario cannot give sheets loads without new steps.
+- **Play production: applied for 2026-12-03 10:04 UTC** (request 119, done). Google says 7 days or less. Watch external-status.md's
+  Google Play production section each run: it says "refused (Precondition check failed)" until approved, then the first accepted upload.
 - **Entry507SplashTests fail here** (6, thread ownership; pass in CI). closed-replies.py stays (entry 510).
 
 ## The next three
@@ -44,20 +46,20 @@ If something here disagrees with the logs, the logs are right and this file is o
 - **Deferred on purpose**: the designer's canvas and automatic detection on a bought target; nine are recognized by fingerprint.
 - **A numbered release** (made by release.yml from a tag): only when Alan asks, after the eight checks in `docs/RELEASE-PLAN.md`.
 
-1. Apple's answer on Mac 1.0.248 (later builds wait behind it); reply 63-2 posted 2026-11-28.
+1. Google's answer on Play production (about 10 December), and Apple's on Mac 1.0.248 (later builds wait behind it).
 2. Report 60's .338 fix is in nightly 250 (reply 60-5 follows it); what it still misses is in error-reports.md.
 3. Request 83, the M834 printing from the computer; request 50's sitting, when Alan has it.
 
 ## Blocked, and on what
 
 - **The Mac App Store**: 1.0.248 waits for App Review (247 withdrawn). Request 111 needs build 248 or later.
-- **Google Play production**: Google's 14 days (about 2 December) and Alan's application.
+- **Google Play production**: Google's review of the application of 3 December (7 days or less).
 - **The iPhone Duo's inner screen**: the Duo leg on Xcode 27.2 (simulator starts folded; IOS-PLAN.md); nothing needed from Alan.
 - **Entry 380 section 3**: measuring the M220 labels waits on request 77's photos in `m220-labels`.
 - **The iOS GroupLab Dev upload**: request 61 (its App ID, profiles and record).
 - **The phones**: not reachable over adb since 2026-09-30. **Entry 170 section 4.4.** Request 9. **Entry 166 section 3.2.** Request 16.
 
-Open requests in `docs/notes/for-alan.md`: **28**; waiting on him: 119 (Google's production answers, on or after 2 December, most urgent), 118 (a Discord post for Android testers), 111 (the Mac TestFlight build on a real Mac), 105 (a screen reader sitting, later), 83, 70, 72, 74 to 77, 104 (104 the point blank card on the M220; 86 aim points through the other optics, for later; 83 the M834 from the computer; 77 M220 labels; 76 scale markers on real paper; 75 two reference files and a tape measure; 74 a kitchen table photo; 70 Fenix's report package; 67 TestFlight team distribution off; 59 TestFlight groups; 62 Firebase Test Lab; 56 printer scale; 50 the device sitting,
+Open requests in `docs/notes/for-alan.md`: **27**; waiting on him: 118 (a Discord post for Android testers), 111 (the Mac TestFlight build on a real Mac), 105 (a screen reader sitting, later), 83, 70, 72, 74 to 77, 104 (104 the point blank card on the M220; 86 aim points through the other optics, for later; 83 the M834 from the computer; 77 M220 labels; 76 scale markers on real paper; 75 two reference files and a tape measure; 74 a kitchen table photo; 70 Fenix's report package; 67 TestFlight team distribution off; 59 TestFlight groups; 62 Firebase Test Lab; 56 printer scale; 50 the device sitting,
 now with a look at the velocity card; 54, 57, 58 at the range; 46 backups on 4 October; 61 GroupLab Dev's Apple
 steps; then 33, 9, 16 and 20).
 
@@ -69,7 +71,7 @@ Two, in `docs/QUESTIONS-FOR-PLANNING.md` (120 answered (b), 2026-11-25; 118 answ
 
 ## Builds and the site
 
-- **Last nightly:** 1.0.0-nightly.251 (2026-11-28), suggestion 63 and entries 517 and 518; Mac 1.0.248 is in App Review. GitHub's
+- **Last nightly:** 1.0.0-nightly.252 (2026-11-30), error report 64 and entry 519; Mac 1.0.248 is in App Review. GitHub's
   Mac runners are sometimes short: rerun a job "not acquired" with --failed.
 - **The site** follows main by itself (website.yml), and now also after the Store's version and either screenshot job (entry 476).
 
@@ -84,8 +86,6 @@ Inbox files are never committed, so CI sees an empty inbox and this line says no
 
 ## Things that would surprise somebody who was not here yesterday
 
-- **An App Store refusal now says why** (entry 516): `said_by` in testflight.py keeps Apple's associated errors; `app-store.py --inspect`
-  (testflight.yml run by hand with inspect) lists each platform's review submissions. Both status workflows publish the site on a version change.
 - **Android is compiled with LLVM** (`EnableLLVM` in GroupLab.Android.csproj, Release only); `android-emulator.yml`'s `no_llvm` builds
   without, for comparing. The phone's log has `read.holes` (the hole finder's nine steps, cores, `jit`) and a `result=` fingerprint on
   `phone.detect` (`ReadFingerprint`); the same fingerprint on the same picture means the same result to the bit.

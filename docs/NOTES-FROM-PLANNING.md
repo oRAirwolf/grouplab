@@ -26,6 +26,80 @@ only written record of why much of this project is the way it is.
 
 ---
 
+## 2026-12-01, entry 520: consistency audit
+
+**Status: actioned 2026-12-03. Sections 1 to 3 done; 4 (optional) not done, its reason below.** 1: attributions for nightlies 245, 249 and 251 in docs/release-note-corrections.json, so the running total reads 9 changes people suggested (README regenerated; the releases page follows at the next site build), and release-notes.py now fails a new note naming "(Suggestion N)" with no Reported-via trailer unless the corrections mark it "reported": "none". 2: nightly 252 is published, and the corrections file changes only notes still to be published, so its "(Report 64)" stays; release-notes.py now refuses "(Report N)" in a new note. 3: TESTING-GUIDE.md's macOS item says the Mac copy is not in the Mac App Store yet and the download page says where its review stands; its PDF regenerated. 4: not done: the phone's screenshot scenario has no step that gives a sheet a load or seeds sessions of two loads, so reaching Compare loads needs new test plumbing, and the entry says to skip it then; the tour stays honest as it stands.
+
+From the planning session's scheduled consistency audit (entry 267 section 2b). Read only: README.md, docs/notes/external-status.md,
+docs/RELEASE-NOTES.md, STATE.md, for-alan.md, PLATFORM-SUPPORT.md, PHONE-PARITY.md, ANDROID.md, MAC-APP-STORE.md, USER-GUIDE.md,
+TESTING-GUIDE.md and website/features.json from GitHub's main (raw.githubusercontent.com); the live grouplab.org pages (home,
+/download/, /features/, /tour/, /shoot-a-target/, /guides/, /releases/, /support/); docs/notes/suggestions.md, website/build.py,
+scripts/release-notes.py and the commits since entry 519 from the local clone. Four findings; the first matters, the other three are
+small. Nothing here needs Alan.
+
+Not checked this time: the open GitHub issue labelled `consistency` (this run had no GitHub API access), so some of these may already be
+on it. The local clone at C:\Dev\grouplab was at 169c5e22 when read; main has newer status and screenshot commits, so main was read
+for the files above.
+
+Checked and in agreement, so not findings: entry 519's five fixes are all live (the Mac App Store card names 1.0.248 in review, the dark
+sheet on Shoot a target step 5 and in TESTING-GUIDE, "Two or more loads" on the home page, PHONE-PARITY rows); the README, download
+page, releases page and Features all name nightly 252; the Microsoft Store (1.0.252), App Store (1.0.252) and Play (closed test, public
+listing after 12 testers and 14 days) wording matches external-status.md; every features anchor the README and home page link to exists;
+no page says a lawyer is reviewing anything; "What GroupLab is not" is gone; Justin appears by first name only.
+
+### 1. Suggestions 61, 62 and 63 are not counted as changes people suggested
+
+- **Where:** https://grouplab.org/releases/ and docs/RELEASE-NOTES.md, builds 1.0.0-nightly.245 (line 116), 249 (line 58) and 251
+  (line 30); the running total "Since nightly 206: 17 fixes from 24 error reports and 6 changes people suggested." at the top of the
+  releases page ("What your reports and targets changed") and in README.md (the line after the whats-new block, about line 181).
+- **What it says:** builds 245, 249 and 251 each carry a note ending "(Suggestion 61)", "(Suggestion 62)" and "(Suggestion 63)", but none
+  of them has a "From your reports and targets in this build:" line, and the total says 6 changes people suggested.
+- **What is true:** all three were asked in the Discord feature-requests forum: docs/notes/suggestions.md, "Issue 63, 2026-11-28"
+  ("Asked (feature-requests forum, nightly 250 on a Mac, following on from issue 62)"), "Issue 62, 2026-11-26" and "Issue 61,
+  2026-11-24", each with its Discord reply (61, 62-1, 63-1 and 63-2). Nightly 246, a Discord suggestion too, does say "1 change suggested
+  in a Discord post."
+- **Why:** the commits that built them, f22bf20f (61), ab13fd1d (62) and b56f84e4 (63), have no `Reported-via: Discord` trailer.
+  scripts/release-notes.py line 559 asks for one only when a commit closes a crash or error report (`CLOSES_REPORT`, line 327), so a
+  suggestion with no trailer passes silently.
+- **What it should say:** count the three the way entry 476 finding 2 did for missed reports: an `attributions` record for each of
+  f22bf20f, ab13fd1d and b56f84e4 in docs/release-note-corrections.json ("Discord", one change suggested), so the running total on the
+  site and in the README becomes 9 changes people suggested (check the figure the script then gives), and the next build's notes carry
+  the Correction line. Then make the check catch it next time: a commit whose Release-note names "(Suggestion N)" and has no
+  Reported-via trailer should fail the same way an error report does, unless release-note-corrections.json marks it "reported": "none".
+
+### 2. Nightly 252's note says "(Report 64)" where every other build says "(Error report N)"
+
+- **Where:** docs/RELEASE-NOTES.md line 21, https://grouplab.org/releases/ (build 252), README.md whats-new (nightly 252).
+- **What it says:** "... instead of running into an error. (Report 64) (found from an automatic error report)."
+- **What the others say:** 19 notes use "(Error report N)", for example nightly 250's "(Error report 60) (found from a Discord post)".
+  Only two use "(Report N)": nightly 252 and line 283.
+- **What it should say:** "(Error report 64)". The trailer of 169c5e22 cannot be rewritten, so either a release-note-corrections.json
+  entry, or leave the published note and add the label to the check so the wording stays one way from here (release-notes.py could
+  refuse "(Report N)" in a new note).
+
+### 3. Trying GroupLab's "What is not done yet" does not mention the Mac App Store
+
+- **Where:** docs/TESTING-GUIDE.md, "What is not done yet" (lines 85 to 95), published as Trying GroupLab on /guides/ and as
+  testing-guide.pdf.
+- **What it says:** the iPhone and iPad item (line 92) and the Linux and macOS item (line 95) say nothing about the Mac App Store.
+- **What is true and said elsewhere:** README.md line 361, "What is not finished yet", names "the Mac copy in the Mac App Store (not
+  there yet; version 1.0.248 is waiting for Apple's review)", and the download page's card says the same (external-status.md: "App Store,
+  Mac: version 1.0.248 (build 248) is waiting for review").
+- **What it should say:** one clause on the macOS item, for example "The Mac copy is not in the Mac App Store yet; it goes there once
+  Apple approves it, and the download page says where its review stands." Keep it general, so it does not go stale with each review, and
+  regenerate TESTING-GUIDE.pdf.
+
+### 4. Optional: the tour's phone pictures still have no Compare loads
+
+- **Where:** https://grouplab.org/tour/, Mobile, "Compare loads" (also "Showing the work" and "Ballistics"), each marked "On the phone;
+  not yet pictured there"; docs/figures/screens/phone/ has no compare, ballistics or show-the-work shot (scripts/android-screens.sh).
+- **Why it matters now:** Compare loads on the phone changed in three of the last eight builds (export in 245, centers from the aim in
+  249, Where each center sits lettered A, B, C in 251), and the README and Features describe it on the phone, but a phone user sees only
+  the desktop picture.
+- **What to do:** add Compare loads (two loads, from the generated sample sessions) to the emulator's screenshot run, and Ballistics if it
+  is cheap, then drop "not yet pictured there" for each one pictured. Only material nobody owns, as SOURCES.md requires. Skip it if the
+  emulator run cannot reach the page without new test plumbing; the page is honest as it stands.
+
 ## 2026-11-28, entry 519: consistency audit
 
 **Status: actioned 2026-11-30. Every section done; nothing waits.** 1: the download page's Mac App Store card is generated from external-status.md (`mac_store_card`), and says 1.0.248 is waiting for review; README names the Mac App Store's state. 2: MAC-APP-STORE.md opens with 240 turned down, 247 withdrawn, 248 in review. 3: the dark sheet on Shoot a target, TESTING-GUIDE.md and the volunteer pack (its nine donor PDFs and TESTING-GUIDE.pdf regenerated). 4: the LOADS card says two or more loads, its backing moved. 5: PHONE-PARITY.md's `compare`, `other-targets` and `problem-dialog` rows. The `tmp_obj_*` files are left for `git gc`.

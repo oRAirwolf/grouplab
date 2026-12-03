@@ -3,6 +3,66 @@
 NOTES-FROM-PLANNING.md entry 317 section 4: answered requests and old summaries moved here whole from
 `for-alan.md` on 2026-09-30, so the file read every day holds only what is open. Nothing here needs anything from Alan.
 
+## 119. Google's "Apply for production" questions, answers to copy, on or after 2 December (entry 514 section 1)
+
+**Answered 2026-12-03** (in the session): you applied for production in Play Console on 3 December 2026 at 03:04 Denver time (10:04 UTC); Google says the review usually takes 7 days or less, so its answer is expected by about 10 December. Code watches for it at the start of every run: the play upload workflow tries production after each nightly and writes Google Play production in `docs/notes/external-status.md` when its answer changes, and an approval shows there as the first build accepted on production. A refusal, with Google's words, comes back here as a new request the same day.
+
+**Opened 2026-11-23.** Once Play Console shows 14 days of 12 testers, it offers **Apply for production** (Dashboard, or Testing, Closed
+testing). These answers come only from the record: the test's dates, the reports in `docs/notes/error-reports.md` and the release notes.
+Two answers need a number only Play Console has; they say so in brackets. No tester is named. Once Google approves, the play upload
+workflow sends each nightly to production by itself (entry 513).
+
+### About your closed test
+
+**How easy was it to recruit testers for your app?** Your choice; the record: twelve opted in within the first days and the count has
+held, with no paid recruiting.
+
+**Describe the engagement you received from testers during your closed test.**
+> The closed test opened on 15 November 2026, and new builds that passed their checks went to testers through Google Play. Testers were
+> people from the GroupLab Discord and visitors to grouplab.org/android-test/, which explains how to join. They used it the way the app
+> is meant to be used, on their own targets. One tester went through every screen and Settings page on the first build and sent the
+> app's own diagnostics; another photographed a sheet they had shot, corrected the count by hand, sent the target the hole finder
+> had miscounted, with a note, and posted the same case with screenshots on the Discord. [Add the number of testers who installed it and
+> any activity figure from Play Console's statistics.]
+
+**Provide a summary of the feedback you received from testers, and how you collected it.**
+> Feedback came two ways: Report a problem inside the app (Settings, Help and problems), which sends the app's log and diagnostics with
+> the person's note, and the GroupLab Discord's bug-reports, feature-requests and help forums. Every report was read the same day. On
+> Android: a first run through every screen found nothing wrong; a tap on the result picture that crashed an old build was already fixed
+> in current builds; and on the 2 MOA sheet the printed center dots photographed darker than the rest of the print and were counted as
+> shots, so real holes were flagged as several shots each, which was fixed. Testers on the other platforms in the same weeks asked for
+> sessions with names of their own, a sheet's place in a printed set, and pooling a spare sheet in place of a spoiled one; all three were
+> built.
+
+### About your app
+
+**Who is the intended audience of your app?**
+> Adults who shoot at paper targets and want to measure their groups: hunters checking their zero,
+> competitors, and handloaders comparing loads. The listing is rated for adults.
+
+**Describe how your app provides value to users.**
+> It turns a photograph of a shot target into the measurements a shooter otherwise works out with calipers: extreme spread, mean
+> radius, the group's center against the point of aim, and how sure each figure is from the number of shots, in inches, centimeters, MOA
+> or mils. It prints its own targets at an exact size, so the photograph can be measured accurately, and it keeps sessions so loads and
+> days can be compared. It is free and open source, and sends nothing unless the person chooses to.
+
+**How many installs do you expect your app to have in your first year?** Your estimate; pick the range you think fits.
+
+### Production readiness
+
+**What changes did you make to your app based on what you learned during closed testing?**
+> The miscounted 2 MOA sheet: a dark mark lying wholly inside a printed center dot is now taken as the dot, not a shot (build 237),
+> with a test made from the case. Sessions can be given names of their own (build 241). Each sheet of a printed set now prints its
+> place in the set, and a spare sheet can stand in for a spoiled one when pooling a set (build 242).
+
+**How did you decide that your app is ready for production?**
+> Every build runs the automated test suite on Windows, macOS and Linux before it reaches anybody, and only a build that passes is
+> sent to testers. Reports from testers were answered and fixed within days, the problems found were in measuring particular targets
+> rather than in stability, and GroupLab 1.0 has been on Apple's App Store since 17 November.
+
+**A good answer:** none needed; copy these into Play Console when it offers Apply for production, change what you like, then say it is
+sent.
+
 ## 123. Mark your point of aim on Compare loads' pictures? One answer, whenever suits (suggestion 62)
 
 **Answered 2026-11-26: (a)** (in the session: "62: a, leave the pictures as they are; the numbers say where each group sits"). Nothing changed; reply 62-3 tells the poster. **Opened 2026-11-26.** You said yes to suggestion 62 as recommended, and that is built: What the difference means, on the screen and on

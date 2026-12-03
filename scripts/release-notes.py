@@ -325,6 +325,10 @@ CONSENTED = ("Quack", "Jylee", "Unholy", "Fenix", "Justin")
 
 # A commit that closes a crash report issue says where it came from; CI fails it otherwise.
 CLOSES_REPORT = re.compile(r"\b(?:crash reports?|error reports?|grouplab-crash-reports#)\s*#?(\d+)", re.IGNORECASE)
+# Entry 520 finding 1: a note ending "(Suggestion N)" is a change somebody asked for, so it says where it was asked, like a report does.
+NAMES_SUGGESTION = re.compile(r"\(Suggestions?\s+\d+", re.IGNORECASE)
+# Entry 520 finding 2: one label for a report in a note, "(Error report N)", never "(Report N)".
+BARE_REPORT = re.compile(r"\((?:Reports?)\s+\d+", re.IGNORECASE)
 
 
 def parts(value):
@@ -448,6 +452,9 @@ def problems(sha, note, generated=False, new=True):
     if len(words) < LEAST_WORDS and not generated:
         found.append(f"it is {len(words)} words, and a note has to be a sentence a person can read")
 
+    if new and BARE_REPORT.search(note):
+        found.append('it says "(Report N)"; every other build says "(Error report N)" (entry 520 finding 2)')
+
     if re.fullmatch(r"\(?[Ee]ntry[^)]*\)?\.?", note.strip()):
         found.append("it is only a reference")
 
@@ -558,6 +565,8 @@ def build_notes(version, head, previous, heading=True, new=True):
         wrong += [f"{sha}: {b}" for b in bad]
         if new and CLOSES_REPORT.search(message) and not reported and not fixes_no_report(sha):
             wrong.append(f"{sha}: it closes a crash or error report and has no Reported-via trailer saying where the report came from (entries 458 and 476)")
+        if new and read_notes and NAMES_SUGGESTION.search(read_notes[0][0]) and not reported and not fixes_no_report(sha):
+            wrong.append(f"{sha}: its note names a suggestion and it has no Reported-via trailer saying where it was asked (entry 520 finding 1)")
         fix = bool(read_notes) and read_notes[0][1] == "fixed"
         if new and read_notes and (twice := names_source(read_notes[0][0], reported)):
             wrong.append(f"{sha}: its note names {', '.join(twice)} in its own words and its Reported-via trailer gives it too, so the "
@@ -768,6 +777,12 @@ def self_test():
     _, _, named = sources("\n".join(["Subject", "", "Reported-via: email from Bob"]))
     check("a name in Reported-via is refused", len(named) == 1 and "never named" in named[0])
     check("a fix naming an error report is recognized too (entry 476 finding 2)", CLOSES_REPORT.search("(Error reports 39 and 40)") is not None)
+    check("a note naming a suggestion is recognized (entry 520 finding 1)", NAMES_SUGGESTION.search("Compare loads exports. (Suggestion 61)") is not None
+          and NAMES_SUGGESTION.search("Compare loads exports. (Error report 61)") is None)
+    check("a bare (Report N) is refused in a new note and not in an old one (entry 520 finding 2)",
+          any("Error report" in p for p in problems("0000000", "On the phone, Cancel now brings the choices back instead of an error. (Report 64)"))
+          and not any("Error report" in p for p in problems("0000000", "On the phone, Cancel now brings the choices back instead of an error. (Error report 64)"))
+          and not any("Error report" in p for p in problems("0000000", "On the phone, Cancel now brings the choices back instead of an error. (Report 64)", new=False)))
     check("a fix that closes a crash report is recognized", CLOSES_REPORT.search("Crash report 37 (nightly 204)") is not None
           and CLOSES_REPORT.search("grouplab-crash-reports#36") is not None and CLOSES_REPORT.search("an error report") is None)
     print("release-notes self-test: " + ("passed" if not failed else f"{failed} failed"))
