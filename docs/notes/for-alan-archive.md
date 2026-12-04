@@ -3,6 +3,28 @@
 NOTES-FROM-PLANNING.md entry 317 section 4: answered requests and old summaries moved here whole from
 `for-alan.md` on 2026-09-30, so the file read every day holds only what is open. Nothing here needs anything from Alan.
 
+## 124. One paste so the nightly backup runs with no window, about a minute, whenever suits (the stopped backup of 3 December)
+
+**Answered 2026-12-04** (in the session): you pasted it and both tasks printed `conhost.exe --headless powershell.exe ...`, Nightly and Weekly; Code checked the times are unchanged (02:30 nightly, 03:30 Sunday). Tonight's 02:30 backup is the first with no window. **Opened 2026-12-04.** **Why:** on 3 December the nightly backup stopped 90 seconds after it started at 02:30, part way through
+packing the files on this computer, and left no result. Nothing was wrong with the backup itself: Windows 11 runs it in a Windows
+Terminal window, which ignores the setting that should hide it, and closing that window ends the backup on the spot (the task
+says 0xC000013A, "ended from its window"). It may well have been closed by hand: a Claude Code session started on this computer three
+minutes later. Code ran the backup again by hand on 4 December (the line above says how it went). The fix is to run both scheduled
+tasks through a console with no window at all, so there is nothing to close. Code tried to make the change and the permission check
+stopped it, because it changes Windows' scheduled tasks rather than a file here, so it is yours to paste. Only how the two tasks
+start changes; their times, settings and what they run stay the same. `docs/RESTORE.md` has the command that puts it back.
+
+**What to do:** paste this into an ordinary PowerShell window (not as administrator):
+
+```powershell
+try { foreach ($j in 'Nightly', 'Weekly') { $n = @{ Nightly = 'Nightly backup'; Weekly = 'Weekly check' }[$j]; Set-ScheduledTask -TaskPath '\GroupLab\' -TaskName $n -Action (New-ScheduledTaskAction -Execute 'conhost.exe' -Argument "--headless powershell.exe -NoProfile -ExecutionPolicy Bypass -File `"C:\Dev\grouplab\scripts\Run-Automation.ps1`" -Job $j") -ErrorAction Stop | Out-Null }; Get-ScheduledTask -TaskPath '\GroupLab\' | ForEach-Object { "$($_.TaskName): $($_.Actions.Execute) $($_.Actions.Arguments)" } } catch { "STOP: $($_.Exception.Message)" }
+```
+
+**A good answer:** it prints two lines, `Nightly backup: conhost.exe --headless powershell.exe ... -Job Nightly` and
+`Weekly check: conhost.exe --headless powershell.exe ... -Job Weekly`. A line starting `STOP:` means nothing useful changed; send
+Code that line. Until it is pasted, if you see a terminal window open at 02:30, or early on a Sunday morning, leave it open; it closes
+by itself in about twelve minutes.
+
 ## 119. Google's "Apply for production" questions, answers to copy, on or after 2 December (entry 514 section 1)
 
 **Answered 2026-12-03** (in the session): you applied for production in Play Console on 3 December 2026 at 03:04 Denver time (10:04 UTC); Google says the review usually takes 7 days or less, so its answer is expected by about 10 December. Code watches for it at the start of every run: the play upload workflow tries production after each nightly and writes Google Play production in `docs/notes/external-status.md` when its answer changes, and an approval shows there as the first build accepted on production. A refusal, with Google's words, comes back here as a new request the same day.

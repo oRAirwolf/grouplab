@@ -9,7 +9,7 @@ him is mirrored in `docs/notes/panel.md` (local, not committed), and what needs 
 
 If something here disagrees with the logs, the logs are right and this file is out of date. Say so.
 
-**Last rewritten:** 2026-12-04, after the stopped nightly backup of 3 December (run again by hand, request 124); before it 2026-12-03, entry 521 (Compare loads lettered in the order ticked, suggestion 67); before it the same day,
+**Last rewritten:** 2026-12-04, after the stopped nightly backup of 3 December (run again by hand; request 124 done); before it 2026-12-03, entry 521 (Compare loads lettered in the order ticked, suggestion 67); before it the same day,
 error reports 65 and 66, entry 520 and request 119 (Play production applied for); the inbox is empty.
 
 ---
@@ -27,8 +27,8 @@ error reports 65 and 66, entry 520 and request 119 (Play production applied for)
   refuses "(Report N)"; TESTING-GUIDE on the Mac App Store. Section 4 (phone Compare pictures) not done: needs new scenario steps.
 - **Play production: applied for 2026-12-03 10:04 UTC** (request 119, done). Google says 7 days or less. Watch external-status.md's
   Google Play production section each run: it says "refused (Precondition check failed)" until approved, then the first accepted upload.
-- **3 December's backup stopped 90 seconds in** (its terminal window closed, 0xC000013A); rerun 2026-12-04, ok. Request 124 makes the
-  tasks windowless (`conhost.exe --headless`, as the installer now does); `stopped_run` flags one that never ends.
+- **3 December's backup stopped 90 seconds in** (its terminal window closed, 0xC000013A); rerun 2026-12-04, ok. Both tasks now
+  run windowless (`conhost.exe --headless`, request 124 done 2026-12-04); `stopped_run` flags a backup that never ends.
 - **Entry507SplashTests fail here** (6, thread ownership; pass in CI). closed-replies.py stays (entry 510).
 
 ## The next three
@@ -61,7 +61,7 @@ error reports 65 and 66, entry 520 and request 119 (Play production applied for)
 - **The iOS GroupLab Dev upload**: request 61 (its App ID, profiles and record).
 - **The phones**: not reachable over adb since 2026-09-30. **Entry 170 section 4.4.** Request 9. **Entry 166 section 3.2.** Request 16.
 
-Open requests in `docs/notes/for-alan.md`: **28**; waiting on him: 124 (one paste: the backup tasks windowless), 118 (a Discord post for Android testers), 111 (the Mac TestFlight build on a real Mac), 105 (a screen reader sitting, later), 83, 70, 72, 74 to 77, 104 (104 the point blank card on the M220; 86 aim points through the other optics, for later; 83 the M834 from the computer; 77 M220 labels; 76 scale markers on real paper; 75 two reference files and a tape measure; 74 a kitchen table photo; 70 Fenix's report package; 67 TestFlight team distribution off; 59 TestFlight groups; 62 Firebase Test Lab; 56 printer scale; 50 the device sitting,
+Open requests in `docs/notes/for-alan.md`: **27**; waiting on him: 118 (a Discord post for Android testers), 111 (the Mac TestFlight build on a real Mac), 105 (a screen reader sitting, later), 83, 70, 72, 74 to 77, 104 (104 the point blank card on the M220; 86 aim points through the other optics, for later; 83 the M834 from the computer; 77 M220 labels; 76 scale markers on real paper; 75 two reference files and a tape measure; 74 a kitchen table photo; 70 Fenix's report package; 67 TestFlight team distribution off; 59 TestFlight groups; 62 Firebase Test Lab; 56 printer scale; 50 the device sitting,
 now with a look at the velocity card; 54, 57, 58 at the range; 46 backups on 4 October; 61 GroupLab Dev's Apple
 steps; then 33, 9, 16 and 20).
 
