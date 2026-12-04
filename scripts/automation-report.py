@@ -78,7 +78,25 @@ FAILED = "**The nightly backup failed on"
 STALE_HOURS = 26
 
 
-def failure(s: dict, now: datetime | None = None) -> str | None:
+#: backup.py stops itself after 50 minutes and writes its result; a "started" line older than this with no "exit" line after it was ended
+#: from outside.
+STOPPED_MINUTES = 60
+
+
+def stopped_run(log_text: str | None, now: datetime | None = None) -> datetime | None:
+    """3 December 2026: the nightly backup's window was closed 90 seconds in, so the log ends at "Nightly, backup, started" with no exit
+    line and automation.json still holds the night before, which is not yet STALE_HOURS old. Returns when the newest such step started,
+    if it is older than STOPPED_MINUTES (the log's stamps are UTC)."""
+    if not log_text:
+        return None
+    starts = list(re.finditer(r"^(\d{4}-\d\d-\d\d \d\d:\d\d) Nightly, backup, started\s*$", log_text, re.M))
+    if not starts or re.search(r"^\d{4}-\d\d-\d\d \d\d:\d\d Nightly, backup, exit", log_text[starts[-1].end():], re.M):
+        return None
+    began = datetime.strptime(starts[-1].group(1), "%Y-%m-%d %H:%M").replace(tzinfo=timezone.utc)
+    return began if (now or datetime.now(timezone.utc)) - began > timedelta(minutes=STOPPED_MINUTES) else None
+
+
+def failure(s: dict, now: datetime | None = None, log_text: str | None = None) -> str | None:
     """Entry of 17 November 2026: a failed backup or restore test puts its own line in for-alan.md the same day, above the week's line,
     instead of waiting for Sunday. Two nights failed unseen because their error reports landed on a closed issue. Entry 499 section 0: a
     night that never started writes nothing at all (18 November: Windows Update restarted the computer and nobody signed in, and the task
@@ -86,6 +104,11 @@ def failure(s: dict, now: datetime | None = None) -> str | None:
     b, r = s.get("backup") or {}, s.get("restoreTest") or {}
     if b and not b.get("ok"):
         return f"{FAILED} {day(b.get('at'))}** (not a request; Code fixes it at the start of its next run): {b.get('error', 'no reason recorded')}"
+    began = stopped_run(log_text, now)
+    if began:
+        return (f"{FAILED} {began.strftime('%d %B').lstrip('0')}** (not a request; Code runs it by hand at the start of its next run): it "
+                f"started at {began:%H:%M} UTC and never wrote its result, so something ended it from outside: its window closed, a sign out "
+                "or a restart.")
     if b.get("at") and (now or datetime.now(timezone.utc)) - datetime.fromisoformat(b["at"].replace("Z", "+00:00")) > timedelta(hours=STALE_HOURS):
         return (f"**No nightly backup since {day(b.get('at'))}** (not a request; Code runs it by hand at the start of its next run): the "
                 "nightly did not start, most likely because the computer was off, asleep or signed out at 02:30; signing in after a restart "
@@ -100,15 +123,16 @@ def main() -> int:
     parser.add_argument("--print", action="store_true", help="print it and write nothing")
     args = parser.parse_args()
     s = json.loads(STATUS.read_text(encoding="utf-8")) if STATUS.is_file() else {}
-    words = line(s, LOG.read_text(encoding="utf-8-sig", errors="replace") if LOG.is_file() else None)
+    log_text = LOG.read_text(encoding="utf-8-sig", errors="replace") if LOG.is_file() else None
+    words = line(s, log_text)
     if args.print:
-        print(failure(s) or "")
+        print(failure(s, log_text=log_text) or "")
         print(words)
         return 0
     raw = FOR_ALAN.read_bytes().decode("utf-8")
     crlf = "\r\n" in raw
     text = raw.replace("\r\n", "\n")
-    failed = failure(s)
+    failed = failure(s, log_text=log_text)
     block = f"{START}\n" + (f"{failed}\n" if failed else "") + f"{words}\n{END}"
     if START in text:
         text = re.sub(re.escape(START) + r".*?" + re.escape(END), lambda _: block, text, flags=re.S)

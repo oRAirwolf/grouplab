@@ -9,6 +9,11 @@
     Both run as the person who registers them, only while they are logged on, so no password is stored or asked for. A run missed
     because the computer was asleep or off runs as soon as it can. Running this again replaces the two tasks; -Remove takes them away.
     It needs no administrator rights and changes nothing else.
+
+    Each runs through `conhost.exe --headless`, so it has no window at all (2026-12-04). Windows 11 hands a console program to Windows
+    Terminal, which ignores -WindowStyle Hidden; the job then sat in an open terminal window, and closing it at 02:31 on 3 December ended
+    that night's backup part way, with 0xC000013A and no line in the log. Headless conhost reports 0 whatever the job returns; nothing
+    reads the task's result, because each run's outcome is the "result:" line in the log and backup.py's own error report.
 #>
 [CmdletBinding(SupportsShouldProcess)]
 param([switch] $Remove)
@@ -29,7 +34,7 @@ foreach ($t in $tasks) {
         continue
     }
 
-    $action = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$runner`" -Job $($t.Job)"
+    $action = New-ScheduledTaskAction -Execute 'conhost.exe' -Argument "--headless powershell.exe -NoProfile -ExecutionPolicy Bypass -File `"$runner`" -Job $($t.Job)"
     $principal = New-ScheduledTaskPrincipal -UserId ([Security.Principal.WindowsIdentity]::GetCurrent().Name) -LogonType Interactive -RunLevel Limited
     $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Hours 2)
     if ($PSCmdlet.ShouldProcess($t.Name, 'register the scheduled task')) {

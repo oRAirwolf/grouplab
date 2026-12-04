@@ -105,6 +105,17 @@ now = datetime(2026, 11, 18, 16, 0, tzinfo=timezone.utc)
 check("a backup 30 hours old is a night that never started", "No nightly backup since 17 November" in (report.failure(
     {"backup": {"at": "2026-11-17T09:30:00Z", "ok": True}, "restoreTest": {"ok": True}}, now) or ""))
 check("a backup 7 hours old is not", report.failure({"backup": {"at": "2026-11-18T09:30:00Z", "ok": True}, "restoreTest": {"ok": True}}, now) is None)
+# 3 December 2026: the backup's window was closed part way, so the log stops at "started" while automation.json holds a good night.
+good = {"backup": {"at": "2026-12-02T09:41:52Z", "ok": True}, "restoreTest": {"ok": True}}
+cut = ("2026-12-02 09:30 Nightly, backup, started\n2026-12-02 09:41 Nightly, backup, exit 0\n09:41:52 result: backup ok\n"
+       "2026-12-03 09:30 Nightly, Discord attachments, started\n2026-12-03 09:30 Nightly, Discord attachments, exit 0\n"
+       "2026-12-03 09:30 Nightly, backup, started\n")
+later = datetime(2026, 12, 3, 11, 0, tzinfo=timezone.utc)
+check("a backup that started and never ended says so the same day", (report.failure(good, later, cut) or "").startswith(
+    "**The nightly backup failed on 3 December**") and "09:30 UTC" in report.failure(good, later, cut))
+check("one still inside its hour is left running", report.failure(good, datetime(2026, 12, 3, 10, 0, tzinfo=timezone.utc), cut) is None)
+check("one that wrote its exit line is not stopped", report.failure(good, later, cut + "2026-12-03 09:42 Nightly, backup, exit 0\n") is None)
+check("a log ending on a finished night is not stopped", report.stopped_run(cut.rsplit("2026-12-03", 1)[0], later) is None)
 
 print(f"backup tests: {passed} passed, {len(failed)} failed")
 for f in failed:

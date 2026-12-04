@@ -72,7 +72,7 @@ on, with no password stored: `\GroupLab\Nightly backup` at 03:30 (`scripts\backu
 `\GroupLab\Weekly check` on Sundays at 04:30 (the restore test, `scripts\cleanup.py`, and the week's line in `docs/notes/for-alan.md`).
 Each writes to `C:\Dev\grouplab-local\automation.log`; a failure is also sent as an error report, so it reaches Code, and (since 17
 November 2026, after two failed nights went unseen on a closed issue) puts its own line in `docs/notes/for-alan.md` at once, above the
-week's line, which the next good run removes. Until the whole-server gap is closed, Code's use of sudo on the
+week's line, which the next good run removes. A backup that started over an hour ago and wrote no exit line says so there too (`stopped_run` in `scripts/automation-report.py`, 4 December 2026). **Both tasks run through `conhost.exe --headless`** (4 December 2026): on 3 December the plain `powershell.exe -WindowStyle Hidden` action opened in a Windows Terminal window, which ignores Hidden, and closing it stopped the backup 90 seconds in. To undo, in PowerShell as Alan, for each task: `Set-ScheduledTask -TaskPath '\GroupLab\' -TaskName 'Nightly backup' -Action (New-ScheduledTaskAction -Execute 'powershell.exe' -Argument '-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "C:\Dev\grouplab\scripts\Run-Automation.ps1" -Job Nightly')`, and the same with `Weekly check` and `-Job Weekly`. Until the whole-server gap is closed, Code's use of sudo on the
 server is limited to GroupLab's own files and its installer.
 
 ## The standing rules
