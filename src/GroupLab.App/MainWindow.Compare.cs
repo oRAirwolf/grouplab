@@ -103,7 +103,8 @@ public sealed partial class MainWindow
             return;
         }
 
-        OpenPooled(null, composite, [.. plan.States.Select(s => s.Scale)]);
+        // Error report 68: sheets of one design, or of designs with the same bulls, keep that design's picture and rings.
+        OpenPooled(SessionPools.PicturesDesign(plan.Records), composite, [.. plan.States.Select(s => s.Scale)]);
         poolSources = new PoolSources([.. plan.Records.Select(r => r.Id)], SessionPools.Choices(pictures: true), null);
     }
 

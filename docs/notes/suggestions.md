@@ -12,6 +12,22 @@ it ships in. A suggestion that is really a bug goes to `docs/notes/error-reports
 Claude Code lists the open `suggestion` issues at the same points as the error reports (the start of a run, before each inbox entry,
 before ending a turn, and at least hourly while waiting on CI) and writes each new one here at once.
 
+## Issue 68 (its request B), 2026-12-05 (4 December here): pool sheets with the same bull centers but different bull shapes, drawn as one
+
+- **Asked** (bug-reports forum, nightly 254 on a Mac, inside error report 68): sheets whose bulls sit in the same places on the page but
+  have a different shape, such as a C bull sheet and an E bull sheet of the 3x3 2 MOA layout, should pool with one sheet's picture
+  drawn, chosen arbitrarily; what matters is the bulls' offsets from each other and their positions on the page.
+- **Already done?** Partly. They pool today, as separate sheets in the order ticked, each shot about its own bull with its own sheet's
+  scale, so the figures are right; only the drawing is missing ("no bull drawn"). Error report 68's fix draws the design where every
+  sheet has the same bulls ring for ring in any color; different shapes are left undrawn on purpose, because drawing the C bull's rings
+  under shots from an E bull would show rings those shots were never aimed at.
+- **Size:** small: one more rule beside `SetPool.SameBulls` (same page and bull centers, rings ignored) and a line on the pooled tab
+  saying which sheet's picture is shown and that the other sheets' bulls differ.
+- **Fits:** yes, with the line saying so; the poster's own caveat (whether "Load block" on or off moves a bull) is answered by comparing
+  the bull centers themselves, which that option would change if it moved them.
+- **Recommendation:** yes, drawn from the first sheet ticked, with the line "Drawn as <design>; the other sheets' bulls have another
+  shape". Reply 68-1 says it is written up, no answer yet.
+
 ## Issue 67, 2026-12-03: choose the order of the loads on Compare loads
 
 - **Asked** (feature-requests forum, nightly 252 on a Mac, with two annotated screenshots): the loads ticked for Compare loads are

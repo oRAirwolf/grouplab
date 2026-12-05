@@ -49,6 +49,8 @@ public class Report57PoolRefusalTests
             Assert.Equal(tabs + 1, window.Targets.Count);
             Assert.Equal([0, 1, 2], window.Plot.PooledSheets);
             Assert.True(window.ShowingPool);
+            // Error report 68: the three print the same bulls, so the pooled tab keeps their design's picture and rings.
+            Assert.True(window.Thumbnail.IsVisible);
 
             // Saved when the tab is accepted, as a pool of pictures, and opened again the same.
             window.BackToEditor();
@@ -61,6 +63,7 @@ public class Report57PoolRefusalTests
             window.OpenSavedPool(pool.Id);
             Dispatcher.UIThread.RunJobs();
             Assert.Equal([0, 1, 2], window.Plot.PooledSheets);
+            Assert.True(window.Thumbnail.IsVisible);
 
             // One loose sheet alone: nothing to pool it with, refused in amber and in the status bar.
             window.ShowSessions();

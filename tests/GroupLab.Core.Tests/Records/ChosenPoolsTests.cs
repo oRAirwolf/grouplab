@@ -48,6 +48,36 @@ public class ChosenPoolsTests
         Assert.Equal(ChosenPoolKind.Set, rescanned.Kind);
     }
 
+    /// <summary>
+    /// Error report 68: two copies of one sheet of a set, pooled as separate sheets, opened as "Marked by hand" with no bull drawn. Sheets of
+    /// one design, or of designs with the same bulls ring for ring, keep the first sheet's design; different bulls, or a sheet with no design,
+    /// still draw none.
+    /// </summary>
+    [Fact]
+    public void SheetsWithTheSameBullsPooledAsSeparateSheetsKeepTheirDesign()
+    {
+        var copies = SessionPools.PicturesDesign([Sheet("GL-CF9-T-C.gltd.json", "SET", 2), Sheet("GL-CF9-T-C.gltd.json", "SET", 2)]);
+        Assert.NotNull(copies);
+        Assert.NotNull(copies.Tiling);
+
+        var looseOfOneDesign = SessionPools.PicturesDesign([Sheet("GL-CF25-LTR-D-C.gltd.json", "OTHER", null), Sheet("GL-CF25-LTR-D-C.gltd.json", "OTHER", null)]);
+        Assert.NotNull(looseOfOneDesign);
+
+        var setAndLoose = SessionPools.PicturesDesign([Sheet("GL-CF9-LTR-C.gltd.json", "LOOSE", null), Sheet("GL-CF9-T-C.gltd.json", "SET", 2)]);
+        Assert.NotNull(setAndLoose);
+        Assert.Null(setAndLoose.Tiling);
+
+        // The same design printed in red keeps the first sheet's design; a stand-in still needs the set's own inks.
+        var black = Sheet("GL-CF9-LTR-C.gltd.json", "BLACK", null);
+        var red = black with { DefinitionId = "RED", DefinitionJson = black.DefinitionJson!.Replace("\"black\"", "\"red\"", StringComparison.Ordinal).Replace("#000000", "#C00000", StringComparison.Ordinal) };
+        Assert.NotNull(SessionPools.PicturesDesign([black, red]));
+        Assert.NotEqual(black.DefinitionJson, red.DefinitionJson);
+
+        Assert.Null(SessionPools.PicturesDesign([Sheet("GL-CF9-LTR-C.gltd.json", "C", null), Sheet("GL-CF9-LTR-E.gltd.json", "E", null)]));
+        Assert.Null(SessionPools.PicturesDesign([Sheet("GL-CF9-LTR-C.gltd.json", "C", null), Sheet("GL-CF9-LTR-C.gltd.json", "C", null) with { DefinitionJson = null }]));
+        Assert.Null(SessionPools.PicturesDesign([]));
+    }
+
     /// <summary>Entry 521: the rows ticked keep the order they were ticked in; one unticked and ticked again goes to the end.</summary>
     [Fact]
     public void TickedRowsKeepTheOrderTheyWereTickedIn()

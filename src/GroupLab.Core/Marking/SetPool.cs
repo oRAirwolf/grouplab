@@ -129,16 +129,29 @@ public static class SetPool
     {
         ArgumentNullException.ThrowIfNull(set);
         ArgumentNullException.ThrowIfNull(loose);
-        if (set.Tiling is not { } t || t.Cols * t.Rows < 2 || loose.Tiling is not null
-            || loose.Page.Width != set.Page.Width || loose.Page.Height != set.Page.Height || !loose.Bulls.SequenceEqual(set.Bulls))
+        return set.Tiling is { } t && t.Cols * t.Rows >= 2 && loose.Tiling is null && SameBulls(set, loose);
+    }
+
+    /// <summary>
+    /// Error report 68: whether two designs print the same bulls on the same page, ring for ring: the same page size, every bull in the same
+    /// place with the same rings. A set's sheet and a loose sheet of its design are the same bulls; with <paramref name="anyInk"/>, so is one
+    /// design printed in another color.
+    /// </summary>
+    public static bool SameBulls(TargetDefinition a, TargetDefinition b, bool anyInk = false)
+    {
+        ArgumentNullException.ThrowIfNull(a);
+        ArgumentNullException.ThrowIfNull(b);
+        if (a.Page.Width != b.Page.Width || a.Page.Height != b.Page.Height || !a.Bulls.SequenceEqual(b.Bulls))
         {
             return false;
         }
 
-        foreach (string key in set.Bulls.Select(b => b.RingSet).Distinct())
+        // A ring is the same ring in another color: its size, shape and turn, and whether it is ink or bare paper, not which ink.
+        object Ring(TargetDefinition d, Disc disc) => anyInk ? (disc.Diameter, disc.Shape, disc.Rotation, d.Inks.FirstOrDefault(i => i.Key == disc.Ink)?.Role) : disc;
+        foreach (string key in a.Bulls.Select(x => x.RingSet).Distinct())
         {
-            if (set.RingSets.FirstOrDefault(r => r.Key == key) is not { } a || loose.RingSets.FirstOrDefault(r => r.Key == key) is not { } b
-                || !a.Discs.SequenceEqual(b.Discs))
+            if (a.RingSets.FirstOrDefault(r => r.Key == key) is not { } ra || b.RingSets.FirstOrDefault(r => r.Key == key) is not { } rb
+                || !ra.Discs.Select(x => Ring(a, x)).SequenceEqual(rb.Discs.Select(x => Ring(b, x))))
             {
                 return false;
             }

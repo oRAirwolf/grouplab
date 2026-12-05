@@ -175,7 +175,7 @@ public static class SessionPools
         {
             composite = SetPool.CompositeOfPictures(states);
             said = composite.SheetLabel + ".";
-            definition = null;
+            definition = PicturesDesign(sheets);
         }
 
         if (missing > 0)
@@ -382,6 +382,20 @@ public static class SessionPools
         // Entry 512 section 3: a loose sheet standing in for a sheet of a set pools as the set, its place kept in the pool's numbers.
         var sets = designs.Where(d => d is { Tiling: { } t } && t.Cols * t.Rows >= 2).ToList();
         return sets.Count == 1 && designs.All(d => d is not null && (ReferenceEquals(d, sets[0]) || SetPool.StandsIn(sets[0]!, d))) ? sets[0] : null;
+    }
+
+    /// <summary>
+    /// Error report 68: the design to draw a pool of sheets each pooled as its own sheet: where every sheet is one design, or designs with the
+    /// same bulls ring for ring in any color (<see cref="SetPool.SameBulls"/>), such as two copies of one sheet of a set or one design printed in two colors,
+    /// the first sheet's design, so the pooled tab shows the sheet and its rings as a pooled set does; otherwise none, and no bull is drawn.
+    /// </summary>
+    public static TargetDefinition? PicturesDesign(IReadOnlyList<SessionRecord> sheets)
+    {
+        ArgumentNullException.ThrowIfNull(sheets);
+        var designs = sheets.Select(Definition).ToList();
+        return designs.Count > 0 && designs[0] is { } first && designs.All(d => d is not null && (ReferenceEquals(d, first) || SetPool.SameBulls(first, d, anyInk: true)))
+            ? first
+            : null;
     }
 
     private static TargetDefinition? Definition(SessionRecord sheet)

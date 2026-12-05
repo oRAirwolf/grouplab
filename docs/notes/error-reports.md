@@ -11,6 +11,24 @@ iPhone, iPad or Mac is read for anything it could cause (a crash inside compiled
 the computer's on the same picture, a start-up failure), and if one could, `GroupLabAppleLlvm` goes to false at once (docs/RESTORE.md)
 before anything else. The Mac's copy carries no LLVM, so a Mac report that looks like it points at something else.
 
+## Issue 68, 2026-12-05 (4 December here), nightly 254 on a Mac (Discord bug-reports forum, with two screenshots): a pool of copies of one sheet has no target drawn
+
+- **Said:** following issue 66, two copies of sheet 3 of the 3x3 2 MOA E bull set, pooled with Pool the chosen, open as "2 pictures
+  pooled, Marked by hand": no sheet picture at the top left, and the plot's key says "no bull drawn: the sheet's definition is not
+  known", where a set pooled the usual way shows the sheet. The poster expects the same for one loose sheet of a design pooled with
+  copies of itself, and for the same design in another color; and asks, as a feature, for sheets with the same bull centers but a
+  different bull shape to borrow one sheet's picture (that part is suggestion 68 in suggestions.md).
+- **Cause:** sheets pooled as separate sheets (issue 66's copies, several loose sheets of one design, or any mix) were opened with no
+  design at all, on the computer when pooled (`PoolMixed` passed none) and on both platforms when a saved pool opens (`SessionPools.Open`
+  dropped it), so nothing could draw the sheet, its rings or its name. The shots and figures were right.
+- **Fixed:** where every sheet ticked prints the same bulls in the same places, ring for ring, whatever the ink color
+  (`SetPool.SameBulls` with `anyInk`), the pool keeps the first sheet's design (`SessionPools.PicturesDesign`), so the pooled tab shows
+  its picture, draws its rings and carries its name, on the computer and the phone, and a pool saved before the fix shows it when opened.
+  Sheets with different bulls still draw none. `ChosenPoolsTests.SheetsWithTheSameBullsPooledAsSeparateSheetsKeepTheirDesign` (copies
+  of a set's sheet, loose sheets of one design, a set's sheet with its loose design, the design in red; not a C bull with an E bull);
+  `Report57PoolRefusalTests` holds the sheet's picture on the pooled tab, pooled and reopened. Stand-ins (entry 512) still need the set's
+  own inks. Reply 68-1 says what was found; 68-2 waits for the nightly (`post-after`).
+
 ## Issue 66, 2026-12-03, nightly 252 on a Mac (Discord bug-reports forum, with the two sessions and their scans): Pool the chosen shows one sheet
 
 - **Said:** two spare sheets, each sheet 3 of 3 of a printed set of the same design, relabeled by hand for one more load and shot with
