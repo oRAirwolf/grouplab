@@ -12,6 +12,20 @@ GroupLab 1.0 is ready to use and still in active development, so a new build arr
 
 ---
 
+## 1.0.0-nightly.255
+
+**2026-12-05**, commit `4fd1bd5`. Nightly.
+
+**What you will notice**
+
+- Pool the chosen now keeps the target's picture and rings when the sheets pooled print the same bulls, such as two copies of the same sheet, instead of opening them as marked by hand with no bull drawn. (Error report 68) (found from a Discord post).
+
+From your reports and targets in this build: 1 fix from 1 error report.
+
+[Downloads for this build](https://github.com/oRAirwolf/grouplab/releases/tag/v1.0.0-nightly.255)
+
+---
+
 ## 1.0.0-nightly.254
 
 **2026-12-03**, commit `1a7f791`. Nightly.
