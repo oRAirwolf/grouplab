@@ -26,7 +26,12 @@ before ending a turn, and at least hourly while waiting on CI) and writes each n
 - **Fits:** yes, with the line saying so; the poster's own caveat (whether "Load block" on or off moves a bull) is answered by comparing
   the bull centers themselves, which that option would change if it moved them.
 - **Recommendation:** yes, drawn from the first sheet ticked, with the line "Drawn as <design>; the other sheets' bulls have another
-  shape". Reply 68-1 says it is written up, no answer yet.
+  shape". Reply 68-1 says it is written up.
+- **Answered yes** (Alan, 2026-12-05), and built the same day: `SetPool.SameBullPlaces` (same page size, every bull at the same center in
+  the same order) beside `SameBulls`; `SessionPools.PicturesDrawing` draws the first sheet ticked and gives the line, shown under Pool the
+  chosen and in the status bar on the computer, and on the phone's pooled result (`result-pool-drawn-as`), pooled or reopened. Tests:
+  `ChosenPoolsTests.BullsInTheSamePlacesWithAnotherShapeAreDrawnAsTheFirstSheetTickedAndSaySo`, `Suggestion68PoolTests`,
+  `Suggestion68PhonePoolTests`. Reply 68-3 waits for nightly 256 (`post-after`).
 
 ## Issue 67, 2026-12-03: choose the order of the loads on Compare loads
 

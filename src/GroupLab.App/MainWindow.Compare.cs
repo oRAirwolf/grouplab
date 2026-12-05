@@ -103,8 +103,20 @@ public sealed partial class MainWindow
             return;
         }
 
-        // Error report 68: sheets of one design, or of designs with the same bulls, keep that design's picture and rings.
-        OpenPooled(SessionPools.PicturesDesign(plan.Records), composite, [.. plan.States.Select(s => s.Scale)]);
+        // Error report 68: sheets of one design, or of designs with the same bulls, keep that design's picture and rings. Suggestion 68:
+        // bulls in the same places with another shape are drawn as the first sheet ticked, and the pooled tab says so.
+        var (design, drawnAs) = SessionPools.PicturesDrawing(plan.Records);
+        if (drawnAs is not null)
+        {
+            sessionPoolPanel.Children.Add(Line(drawnAs));
+        }
+
+        OpenPooled(design, composite, [.. plan.States.Select(s => s.Scale)]);
+        if (drawnAs is not null)
+        {
+            status.Text = drawnAs + " " + status.Text;
+        }
+
         poolSources = new PoolSources([.. plan.Records.Select(r => r.Id)], SessionPools.Choices(pictures: true), null);
     }
 

@@ -9,8 +9,8 @@ him is mirrored in `docs/notes/panel.md` (local, not committed), and what needs 
 
 If something here disagrees with the logs, the logs are right and this file is out of date. Say so.
 
-**Last rewritten:** 2026-12-04 evening, after Alan's request (error report 68 fixed, Google's refusal of Play production recorded as
-request 125) and entry 522 (the consistency audit of 4 December); before it the same day, the stopped backup of 3 December; the inbox is empty.
+**Last rewritten:** 2026-12-05, after Alan's yes to suggestion 68 (built); before it, error report 68 fixed, Google's refusal of Play
+production recorded as request 125, and entry 522 (the consistency audit of 4 December); the inbox is empty.
 
 ---
 
@@ -22,8 +22,10 @@ request 125) and entry 522 (the consistency audit of 4 December); before it the 
   real testers. Request 125: reapply no earlier than **2026-12-18** with 12 or more testers opted in throughout; answers drafted there,
   and request 118's Discord post rewritten (more testers, two weeks of use). Add each Android-relevant fix to 125's last list as it ships.
   The opted-in count is only in Play Console. Site, README, ANDROID.md say Google asked for more testing; change them the day it approves.
-- **Error report 68, fixed 2026-12-04** (Discord, Mac): a pool of sheets with the same bulls keeps the first sheet's design
-  (`SessionPools.PicturesDesign`, `SetPool.SameBulls` `anyInk`); reply 68-2 waits for nightly 255. Its request B is suggestion 68 (Alan).
+- **Error report 68, fixed in nightly 255** (Discord, Mac): a pool of sheets with the same bulls keeps the first sheet's design
+  (`SessionPools.PicturesDesign`, `SetPool.SameBulls` `anyInk`). **Suggestion 68 (its request B), Alan's yes 2026-12-05, built:** bulls in
+  the same places with another shape (`SetPool.SameBullPlaces`) pool drawn as the first sheet ticked, with the line "Drawn as ...", on both
+  (`SessionPools.PicturesDrawing`); reply 68-3 waits for nightly 256; in request 125's second-period list.
 - **Nightly 254, published 2026-12-03,** carries entry 521 (suggestion 67); nightly 253 (the same day) error reports 65 and 66.
 - **Entry 522, done 2026-12-04:** release-notes.py counts one fix a named error report (`split_reports`); nightly 253 attributed one more
   fix (total 19); the Mac tester's range and PHONE-PARITY.md brought up to date.
@@ -46,7 +48,7 @@ request 125) and entry 522 (the consistency audit of 4 December); before it the 
 - **Deferred on purpose**: the designer's canvas and automatic detection on a bought target; nine are recognized by fingerprint.
 - **A numbered release** (made by release.yml from a tag): only when Alan asks, after the eight checks in `docs/RELEASE-PLAN.md`.
 
-1. Nightly 255 with error report 68; then Play production applied for again on or after 18 December (request 125), and Apple's on Mac 1.0.248.
+1. Nightly 256 with suggestion 68 (reply 68-3 follows it); then Play production applied for again on or after 18 December (request 125), and Apple's on Mac 1.0.248.
 2. Report 60's .338 fix is in nightly 250 (reply 60-5 follows it); what it still misses is in error-reports.md.
 3. Request 83, the M834 printing from the computer; request 50's sitting, when Alan has it.
 
@@ -71,7 +73,7 @@ Two, in `docs/QUESTIONS-FOR-PLANNING.md` (120 answered (b), 2026-11-25; 118 answ
 
 ## Builds and the site
 
-- **Last nightly:** 1.0.0-nightly.254 (2026-12-03), entry 521; Mac 1.0.248 is in App Review.
+- **Last nightly:** 1.0.0-nightly.255 (2026-12-05), error report 68; Mac 1.0.248 is in App Review.
 - **The site** follows main by itself (website.yml), and now also after the Store's version and either screenshot job (entry 476).
 
 ## The inbox

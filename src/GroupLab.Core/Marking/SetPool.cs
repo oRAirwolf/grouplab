@@ -161,6 +161,19 @@ public static class SetPool
     }
 
     /// <summary>
+    /// Suggestion 68 (Alan's yes, 2026-12-05): whether two designs put their bulls in the same places on the same page, whatever their shape:
+    /// the same page size and every bull at the same center, in the same order, such as the C bull and E bull sheets of one layout. A bull
+    /// that an option such as "Load block" moves is a center that differs, so those sheets are not the same places.
+    /// </summary>
+    public static bool SameBullPlaces(TargetDefinition a, TargetDefinition b)
+    {
+        ArgumentNullException.ThrowIfNull(a);
+        ArgumentNullException.ThrowIfNull(b);
+        return a.Page.Width == b.Page.Width && a.Page.Height == b.Page.Height && a.Bulls.Count == b.Bulls.Count
+            && a.Bulls.Zip(b.Bulls).All(p => p.First.X == p.Second.X && p.First.Y == p.Second.Y);
+    }
+
+    /// <summary>
     /// Entry 512 section 3: sheets chosen together where one design is a set and every other is a loose sheet that stands in for its sheets
     /// (<see cref="StandsIn"/>): the set, which of the chosen are loose (their indices), and the set's sheets missing from those chosen, which
     /// they may stand in for, counting from 0. Null when the sheets are not that: one design only, two sets, a loose sheet whose bulls differ,

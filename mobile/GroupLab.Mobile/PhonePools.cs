@@ -51,7 +51,7 @@ internal static class PhonePools
         }
 
         return (new PhoneResult(opened.Composite, opened.Definition, null, null, Pooled: true, PoolSheets: opened.SessionIds,
-            PoolChoices: pool.Choices ?? SessionPools.Choices(pool.Pictures), PoolId: pool.Id), opened.Said);
+            PoolChoices: pool.Choices ?? SessionPools.Choices(pool.Pictures), PoolId: pool.Id, PoolDrawnAs: opened.DrawnAs), opened.Said);
     }
 
     /// <summary>Entry 495 section 4: the pool and its sheets' session files in one file, offered to the share sheet. Returns what to say.</summary>

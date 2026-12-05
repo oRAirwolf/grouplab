@@ -5,6 +5,10 @@
   "A rule is not a reading, and docs/CLAIMS.md counts the two apart."
  ],
  "backed": {
+  "Where the bulls are in the same places but have another shape, such as a C bull sheet and an E bull sheet of the 3x3 2 MOA layout, it is drawn as the first sheet ticked and says so: \"Drawn as GroupLab 3x3 2 MOA, C Bull, Letter; the other sheets' bulls have another shape.\" Where the bulls are in other places, no bull is drawn.": {
+   "kind": "code",
+   "where": "src/GroupLab.Core/Marking/SetPool.cs SameBullPlaces and src/GroupLab.Core/Records/SessionPools.cs PicturesDrawing and DrawnAsWords (suggestion 68, Alan's yes of 2026-12-05); ChosenPoolsTests.BullsInTheSamePlacesWithAnotherShapeAreDrawnAsTheFirstSheetTickedAndSaySo, Suggestion68PoolTests, Suggestion68PhonePoolTests"
+  },
   "Android Join the Android test GroupLab is not yet listed publicly on Google Play: Google has asked for 14 more days of closed testing with testers who use the app, so the test runs until at least 18 December 2026.": {
    "kind": "decided",
    "where": "Google's answer of 2026-12-04 to the production application of 2026-12-03 (request 119), copied by Alan into the session; docs/notes/for-alan.md request 125 and docs/notes/external-status.md; reapply no earlier than 2026-12-18 (4 December plus Google's 14 days)."

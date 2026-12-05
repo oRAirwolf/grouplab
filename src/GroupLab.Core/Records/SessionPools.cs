@@ -10,7 +10,7 @@ namespace GroupLab.Core.Records;
 
 /// <summary>A saved pool opened: its sheets as they are now, how many it has lost, and the pooled marking and what pooling found.</summary>
 public sealed record OpenedPool(PoolRecord Pool, IReadOnlyList<SessionRecord> Sheets, IReadOnlyList<long> SessionIds, int Missing, TargetDefinition? Definition,
-    MarkingState Composite, SetPoolResult? Result, IReadOnlyList<ScaleReference?> Scales, string Said)
+    MarkingState Composite, SetPoolResult? Result, IReadOnlyList<ScaleReference?> Scales, string Said, string? DrawnAs = null)
 {
     /// <summary>Entry 495 section 2: a pool needs two sheets to be one; with fewer it still opens, and says so.</summary>
     public bool TooFew => Sheets.Count < 2;
@@ -165,6 +165,7 @@ public static class SessionPools
         MarkingState composite;
         SetPoolResult? result = null;
         string said;
+        string? drawnAs = null;
         if (definition is { Tiling: { } set } && set.Cols * set.Rows >= 2 && states.Count > 0 && states.All(s => s.SetSheet is not null))
         {
             result = SetPool.Pool(definition, states);
@@ -175,7 +176,11 @@ public static class SessionPools
         {
             composite = SetPool.CompositeOfPictures(states);
             said = composite.SheetLabel + ".";
-            definition = PicturesDesign(sheets);
+            (definition, drawnAs) = PicturesDrawing(sheets);
+            if (drawnAs is not null)
+            {
+                said += " " + drawnAs;
+            }
         }
 
         if (missing > 0)
@@ -188,7 +193,7 @@ public static class SessionPools
             said += " " + TooFewWords(sheets.Count);
         }
 
-        return new OpenedPool(pool, sheets, ids, missing, definition, composite, result, [.. states.Select(s => s.Scale)], said);
+        return new OpenedPool(pool, sheets, ids, missing, definition, composite, result, [.. states.Select(s => s.Scale)], said, drawnAs);
     }
 
     /// <summary>
@@ -387,16 +392,31 @@ public static class SessionPools
     /// <summary>
     /// Error report 68: the design to draw a pool of sheets each pooled as its own sheet: where every sheet is one design, or designs with the
     /// same bulls ring for ring in any color (<see cref="SetPool.SameBulls"/>), such as two copies of one sheet of a set or one design printed in two colors,
-    /// the first sheet's design, so the pooled tab shows the sheet and its rings as a pooled set does; otherwise none, and no bull is drawn.
+    /// the first sheet's design, so the pooled tab shows the sheet and its rings as a pooled set does. Suggestion 68: where the bulls are in the
+    /// same places but have another shape (<see cref="SetPool.SameBullPlaces"/>), the first sheet's design too, and <see cref="PicturesDrawing"/>
+    /// says so. Otherwise none, and no bull is drawn.
     /// </summary>
-    public static TargetDefinition? PicturesDesign(IReadOnlyList<SessionRecord> sheets)
+    public static TargetDefinition? PicturesDesign(IReadOnlyList<SessionRecord> sheets) => PicturesDrawing(sheets).Design;
+
+    /// <summary>
+    /// Suggestion 68 (Alan's yes, 2026-12-05): the design to draw a pool of separate sheets (<see cref="PicturesDesign"/>), the first sheet
+    /// ticked's, and where another sheet's bulls are in the same places but have another shape, the line that says the drawing is the first
+    /// sheet's (<see cref="DrawnAsWords"/>); no words where every sheet has the same bulls or nothing is drawn.
+    /// </summary>
+    public static (TargetDefinition? Design, string? Words) PicturesDrawing(IReadOnlyList<SessionRecord> sheets)
     {
         ArgumentNullException.ThrowIfNull(sheets);
         var designs = sheets.Select(Definition).ToList();
-        return designs.Count > 0 && designs[0] is { } first && designs.All(d => d is not null && (ReferenceEquals(d, first) || SetPool.SameBulls(first, d, anyInk: true)))
-            ? first
-            : null;
+        if (designs.Count == 0 || designs[0] is not { } first || designs.Skip(1).Any(d => d is null || !SetPool.SameBullPlaces(first, d)))
+        {
+            return (null, null);
+        }
+
+        return (first, designs.Skip(1).All(d => SetPool.SameBulls(first, d!, anyInk: true)) ? null : DrawnAsWords(first.Name));
     }
+
+    /// <summary>Suggestion 68, Alan's words: "Drawn as GroupLab 3x3 2 MOA, C Bull, Letter; the other sheets' bulls have another shape."</summary>
+    public static string DrawnAsWords(string design) => "Drawn as " + design + "; the other sheets' bulls have another shape.";
 
     private static TargetDefinition? Definition(SessionRecord sheet)
     {

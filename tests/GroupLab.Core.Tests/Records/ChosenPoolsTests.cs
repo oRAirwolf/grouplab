@@ -73,9 +73,31 @@ public class ChosenPoolsTests
         Assert.NotNull(SessionPools.PicturesDesign([black, red]));
         Assert.NotEqual(black.DefinitionJson, red.DefinitionJson);
 
-        Assert.Null(SessionPools.PicturesDesign([Sheet("GL-CF9-LTR-C.gltd.json", "C", null), Sheet("GL-CF9-LTR-E.gltd.json", "E", null)]));
+        Assert.Null(SessionPools.PicturesDrawing([Sheet("GL-CF9-LTR-C.gltd.json", "C", null), Sheet("GL-CF9-LTR-C.gltd.json", "C", null)]).Words);
+        Assert.Null(SessionPools.PicturesDesign([Sheet("GL-CF9-LTR-C.gltd.json", "C", null), Sheet("GL-CF25-LTR-D-C.gltd.json", "D", null)]));
         Assert.Null(SessionPools.PicturesDesign([Sheet("GL-CF9-LTR-C.gltd.json", "C", null), Sheet("GL-CF9-LTR-C.gltd.json", "C", null) with { DefinitionJson = null }]));
         Assert.Null(SessionPools.PicturesDesign([]));
+    }
+
+    /// <summary>
+    /// Suggestion 68 (Alan's yes, 2026-12-05): a C bull sheet and an E bull sheet of the 3x3 2 MOA layout have their bulls in the same places
+    /// with another shape, so the pool is drawn as the first sheet ticked and says so; a bull moved, or another page, draws nothing.
+    /// </summary>
+    [Fact]
+    public void BullsInTheSamePlacesWithAnotherShapeAreDrawnAsTheFirstSheetTickedAndSaySo()
+    {
+        var c = Sheet("GL-CF9-LTR-C.gltd.json", "C", null);
+        var e = Sheet("GL-CF9-LTR-E.gltd.json", "E", null);
+        var (design, words) = SessionPools.PicturesDrawing([c, e, c]);
+        Assert.Equal("GroupLab 3x3 2 MOA, C Bull, Letter", design!.Name);
+        Assert.Equal("Drawn as GroupLab 3x3 2 MOA, C Bull, Letter; the other sheets' bulls have another shape.", words);
+        Assert.Equal("GroupLab 3x3 2 MOA, E Bull, Letter", SessionPools.PicturesDesign([e, c])!.Name);
+
+        // A bull an inch to the side, as an option that moves a bull would put it, is not the same places.
+        var moved = e with { DefinitionJson = e.DefinitionJson!.Replace("\"x\": 446", "\"x\": 700", StringComparison.Ordinal) };
+        Assert.NotEqual(e.DefinitionJson, moved.DefinitionJson);
+        Assert.Equal((null, null), SessionPools.PicturesDrawing([c, moved]));
+        Assert.False(SetPool.SameBullPlaces(SessionPools.PicturesDesign([e])!, SessionPools.PicturesDesign([moved])!));
     }
 
     /// <summary>Entry 521: the rows ticked keep the order they were ticked in; one unticked and ticked again goes to the end.</summary>

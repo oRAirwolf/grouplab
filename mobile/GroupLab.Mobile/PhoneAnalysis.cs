@@ -22,7 +22,7 @@ internal sealed record PhoneResult(MarkingState State, TargetDefinition? Definit
     GroupLab.Core.Capture.PictureVerdict? Check = null, GroupLab.Core.Measurement.ScaleReport? Measured = null, PaperEdge? Paper = null,
     TargetDefinition? LooksLike = null, StoreTargetSeen? Recognized = null, GroupLab.Core.Registration.OpeningOutcome? Opening = null,
     GroupLab.Core.Registration.SheetLook? Look = null, string? PictureHash = null, bool Pooled = false,
-    IReadOnlyList<long>? PoolSheets = null, string? PoolChoices = null, long? PoolId = null);
+    IReadOnlyList<long>? PoolSheets = null, string? PoolChoices = null, long? PoolId = null, string? PoolDrawnAs = null);
 
 /// <summary>
 /// NOTES-FROM-PLANNING.md entry 340: a store-bought target recognized in a picture that named no GroupLab sheet, and the working image's size

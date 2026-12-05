@@ -466,6 +466,11 @@ public sealed class ResultView : UserControl, IOpenTarget
             }, "result-session-name", out var box).Id("result-session-name-card"));
             nameBox = box;
         }
+        else if (result.PoolDrawnAs is { } drawnAs)
+        {
+            // Suggestion 68: sheets whose bulls are in the same places but have another shape are drawn as the first sheet, and say so.
+            numbers.Children.Add(Screens.Line(drawnAs).Id("result-pool-drawn-as"));
+        }
 
         numbers.Children.Add(full);
         // Entry 280 section 2, board MultiAim: on a target GroupLab did not print, a chip per aim point in its own color, its own figures,
