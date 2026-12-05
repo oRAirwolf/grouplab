@@ -12,6 +12,18 @@ it ships in. A suggestion that is really a bug goes to `docs/notes/error-reports
 Claude Code lists the open `suggestion` issues at the same points as the error reports (the start of a run, before each inbox entry,
 before ending a turn, and at least hourly while waiting on CI) and writes each new one here at once.
 
+## Issue 46 again, 2026-12-05: save a pool on the computer as soon as it shows (from error report 46's thread, nightly 255)
+
+- **Asked:** after Pool the chosen, the pooled row should be in Session records at once; the poster suggests an orange "Accept and save
+  as a new session" button at the top beside Show work.
+- **Already done?** On the phone, yes: a pooled group is saved as soon as it shows (entry 495 section 3). On the computer, no: it is saved
+  by Accept and analyze, Save or closing the pooled tab, as entry 495 section 3 says; switching to Session records saves nothing.
+- **Size:** small: `SavePoolHere(quietly: true)` when the pooled tab first shows, as the phone's `ResultView.SavePool` does; Accept, Save
+  and closing then update it. A pool opened only to look at would be listed until deleted, as on the phone.
+- **Fits:** yes; it makes the two platforms behave alike, and nothing else in Session records needs a button to appear.
+- **Recommendation:** save on showing, like the phone, rather than a new button. Needs Alan's yes, because it changes what entry 495
+  decided for the computer.
+
 ## Issue 69, 2026-12-05: on the phone, check the holes before the figures (from a diagnostics note, nightly 255 on Android)
 
 - **Asked** (Send to GroupLab's note, the same tester as error report 70): the result page jumps to the figures, and the picture with

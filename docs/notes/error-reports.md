@@ -11,6 +11,15 @@ iPhone, iPad or Mac is read for anything it could cause (a crash inside compiled
 the computer's on the same picture, a start-up failure), and if one could, `GroupLabAppleLlvm` goes to false at once (docs/RESTORE.md)
 before anything else. The Mac's copy carries no LLVM, so a Mac report that looks like it points at something else.
 
+## Issue 46 again, 2026-12-05, nightly 255 on the computer (a new message in the old Discord thread): a pool still not in Session records at once
+
+- **Said:** the issue appears still present: after Pool the chosen, going back to Session records shows no pooled row. Suggested: an
+  orange "Accept and save as a new session" button at the top beside Show work.
+- **Cause:** none in the code; it is entry 495 section 3 as built: on the computer the pool is saved by Accept and analyze, Save or
+  closing its tab, and switching to Session records does none of those, so the row appears only after one of them. The phone saves a
+  pool as soon as it shows. Whether the computer should do the same is a change to entry 495, so it is suggestions.md, "Issue 46 again",
+  for Alan; reply 46-3 says so. Closed again as assessed.
+
 ## Issue 70, 2026-12-05, nightly 255 on Android (Discord bug-reports forum, with a screenshot): the version and a report's reference cannot be copied
 
 - **Said:** on the phone, the version in About and the reference shown after Send to GroupLab ("quote the reference if you write about
