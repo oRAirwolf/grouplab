@@ -3,22 +3,25 @@
 Written by scripts/status-note.py from the testflight and store status workflows (entries 335 and 336), only when a state changes. Both sessions read it at the start of a run; anything here that needs Alan goes into for-alan.md the same day.
 
 <!-- status:testflight -->
-## TestFlight, 2026-12-05 12:19 UTC
+## TestFlight, 2026-12-05 15:21 UTC
 
-- Build 256 for Public Beta: waiting for beta review, review waiting for review.
+- Build 257 added to Public Beta, with its release notes as What to Test.
+- Build 257 submitted for Beta App Review.
+- Build 257 for Public Beta: waiting for beta review, review waiting for review.
 - Both groups have build 254.
-- GroupLab Team also has build 256, 255, newer than Public Beta's; it was added by hand and is left there.
+- GroupLab Team also has build 257, 256, 255, newer than Public Beta's; it was added by hand and is left there.
 - Apple approved Mac build 252 for Mac testers, who can install it; Alan copies the public link from App Store Connect (Apps, GroupLab, TestFlight, Mac testers, Public Link). The link is never written here.
 <!-- /status:testflight -->
 
 <!-- status:app-store -->
-## The App Store version, 2026-12-05 12:09 UTC
+## The App Store version, 2026-12-05 15:21 UTC
 
 - App Store version 1.0.255 (build 255): waiting for review.
 - The App Store page: https://apps.apple.com/app/id6817635137
 - On the App Store now: version 1.0.254; TestFlight stays the way in.
-- App Store, iPhone and iPad: version 1.0.255 (build 255) is waiting for review; build 256 waits until the review ends.
-- App Store, Mac: version 1.0.248 (build 248) is waiting for review; build 252 waits until the review ends.
+- App Store, iPhone and iPad: version 1.0.255 (build 255) is waiting for review; build 257 waits until the review ends.
+- App Store, Mac: build 252 submitted for App Review as version 1.0.252, released by itself once approved.
+- Apple's App Review turned down GroupLab for Mac 1.0.248 (build 248). Apple's words are under App Review in App Store Connect; build 252 was submitted in its place.
 <!-- /status:app-store -->
 
 <!-- status:store -->
