@@ -26,9 +26,9 @@ If something here disagrees with the logs, the logs are right and this file is o
   pool drawn as the first sheet ticked, saying so (`SessionPools.PicturesDrawing`); error report 70 (Android): Copy under About's version
   and a sent report's reference (`Screens.Copy`, `IOutsideWorld.WriteClipboardTextAsync`). Replies 68-3 and 70-2 follow it; both are
   in request 125's second-period list.
-- **For nightly 257 (Alan's yes, 2026-12-05):** suggestion "46 again": the computer saves a pool as soon as it shows (`SavePoolOnShowing`,
+- **In nightly 257 (published 2026-12-05; Alan's yes the same day):** suggestion "46 again": the computer saves a pool as soon as it shows (`SavePoolOnShowing`,
   Pool the chosen and a set's pool), like the phone; suggestion 69: on a phone the result shows the sheet, its holes and Fix holes above
-  the figures (no tabs). Replies 46-4 and 70-3 wait in discord-replies with `post-after: nightly 257`; 69 is in request 125's list.
+  the figures (no tabs). Replies 46-4 and 70-3 posted (links in for-alan.md); 69 is in request 125's list.
 - **Entry507SplashTests fail here** (6, thread ownership; pass in CI). closed-replies.py stays (entry 510).
 
 ## The next three
@@ -73,7 +73,7 @@ Two, in `docs/QUESTIONS-FOR-PLANNING.md` (120 answered (b), 2026-11-25; 118 answ
 
 ## Builds and the site
 
-- **Last nightly:** 1.0.0-nightly.256 (2026-12-05), suggestion 68 and error report 70; Mac 1.0.248 is in App Review.
+- **Last nightly:** 1.0.0-nightly.257 (2026-12-05), suggestions "46 again" and 69; Mac 1.0.248 is in App Review.
 - **The site** follows main by itself (website.yml), and now also after the Store's version and either screenshot job (entry 476).
 
 ## The inbox
