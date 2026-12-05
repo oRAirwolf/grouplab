@@ -449,7 +449,7 @@ These notes were written afterwards, from this build's own commits, because the 
 
 [Every change in this build](https://github.com/oRAirwolf/grouplab/compare/v0.2.0-nightly.225...05abdd8066c8f416b3cf34493a5af7e34b240b47), from commit `05abdd8`.
 
-[Downloads for this build](https://github.com/oRAirwolf/grouplab/releases/tag/v1.0.0-nightly.226)
+**This build's release no longer exists on GitHub**, so there is nothing to download from it. The entry stays as the record of what the build was.
 
 ---
 
