@@ -12,6 +12,21 @@ GroupLab 1.0 is ready to use and still in active development, so a new build arr
 
 ---
 
+## 1.0.0-nightly.257
+
+**2026-12-05**, commit `3441cb7`. Nightly.
+
+**What you will notice**
+
+- On the computer, a pooled set is now saved in Session records as soon as it shows, as on the phone, so its row is there before you accept it, and Accept and analyze, Save or closing its tab update that same row. (Suggestion on issue 46) (suggested in a Discord post and an error report sent from GroupLab).
+- On a phone the result now shows the sheet with its holes and Fix holes first, with the figures under it, so you check what was found before you read the numbers. (Suggestion 69).
+
+From your reports and targets in this build: 1 change suggested in a Discord post and an error report sent from GroupLab.
+
+[Downloads for this build](https://github.com/oRAirwolf/grouplab/releases/tag/v1.0.0-nightly.257)
+
+---
+
 ## 1.0.0-nightly.256
 
 **2026-12-05**, commit `5ee4cbc`. Nightly.
