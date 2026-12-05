@@ -12,6 +12,21 @@ GroupLab 1.0 is ready to use and still in active development, so a new build arr
 
 ---
 
+## 1.0.0-nightly.256
+
+**2026-12-05**, commit `5ee4cbc`. Nightly.
+
+**What you will notice**
+
+- Pool the chosen now draws sheets whose bulls are in the same places but have another shape, such as a C bull and an E bull sheet of the 3x3 2 MOA layout, as the first sheet ticked, and says so. (Suggestion 68) (suggested in a Discord post).
+- On the phone, Settings, Updates and about now has Copy under the version, and Help and problems has Copy under the reference a sent report gives, since neither could be selected. (Error report 70) (found from a Discord post).
+
+From your reports and targets in this build: 1 fix from 1 error report, 1 change suggested in a Discord post.
+
+[Downloads for this build](https://github.com/oRAirwolf/grouplab/releases/tag/v1.0.0-nightly.256)
+
+---
+
 ## 1.0.0-nightly.255
 
 **2026-12-05**, commit `4fd1bd5`. Nightly.
