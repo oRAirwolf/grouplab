@@ -450,7 +450,7 @@ These notes were written afterwards, from this build's own commits, because the 
 - Find holes on a target GroupLab did not print now finishes in about a third of the time, proposing exactly the same holes.
 - The contact box in Report a problem no longer promises a reply; it says an email address you type is kept only in a saved report.
 
-[Downloads for this build](https://github.com/oRAirwolf/grouplab/releases/tag/v0.2.0-nightly.225)
+**This build's release no longer exists on GitHub**, so there is nothing to download from it. The entry stays as the record of what the build was.
 
 ---
 
