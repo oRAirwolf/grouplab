@@ -22,11 +22,10 @@ production recorded as request 125, and entry 522 (the consistency audit of 4 De
   real testers. Request 125: reapply no earlier than **2026-12-18** with 12 or more testers opted in throughout; answers drafted there,
   and request 118's Discord post rewritten (more testers, two weeks of use). Add each Android-relevant fix to 125's last list as it ships.
   The opted-in count is only in Play Console. Site, README, ANDROID.md say Google asked for more testing; change them the day it approves.
-- **Error report 68, fixed in nightly 255** (Discord, Mac): a pool of sheets with the same bulls keeps the first sheet's design
-  (`SessionPools.PicturesDesign`, `SetPool.SameBulls` `anyInk`). **Suggestion 68 (its request B), Alan's yes 2026-12-05, built:** bulls in
-  the same places with another shape (`SetPool.SameBullPlaces`) pool drawn as the first sheet ticked, with the line "Drawn as ...", on both
-  (`SessionPools.PicturesDrawing`); reply 68-3 waits for nightly 256; in request 125's second-period list.
-- **Nightly 254, published 2026-12-03,** carries entry 521 (suggestion 67); nightly 253 (the same day) error reports 65 and 66.
+- **For nightly 256:** suggestion 68 (Alan's yes 2026-12-05): bulls in the same places with another shape (`SetPool.SameBullPlaces`)
+  pool drawn as the first sheet ticked, saying so (`SessionPools.PicturesDrawing`); error report 70 (Android): Copy under About's version
+  and a sent report's reference (`Screens.Copy`, `IOutsideWorld.WriteClipboardTextAsync`). Replies 68-3 and 70-2 wait for it; both are
+  in request 125's second-period list. Issue 69 (report 70's in-app note) is suggestion 69, for Alan. Nightly 255 had error report 68.
 - **Entry 522, done 2026-12-04:** release-notes.py counts one fix a named error report (`split_reports`); nightly 253 attributed one more
   fix (total 19); the Mac tester's range and PHONE-PARITY.md brought up to date.
 - **Entry507SplashTests fail here** (6, thread ownership; pass in CI). closed-replies.py stays (entry 510).
@@ -48,7 +47,7 @@ production recorded as request 125, and entry 522 (the consistency audit of 4 De
 - **Deferred on purpose**: the designer's canvas and automatic detection on a bought target; nine are recognized by fingerprint.
 - **A numbered release** (made by release.yml from a tag): only when Alan asks, after the eight checks in `docs/RELEASE-PLAN.md`.
 
-1. Nightly 256 with suggestion 68 (reply 68-3 follows it); then Play production applied for again on or after 18 December (request 125), and Apple's on Mac 1.0.248.
+1. Nightly 256 with suggestion 68 and error report 70 (replies 68-3 and 70-2 follow it); then Play production applied for again on or after 18 December (request 125), and Apple's on Mac 1.0.248.
 2. Report 60's .338 fix is in nightly 250 (reply 60-5 follows it); what it still misses is in error-reports.md.
 3. Request 83, the M834 printing from the computer; request 50's sitting, when Alan has it.
 

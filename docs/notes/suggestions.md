@@ -12,6 +12,20 @@ it ships in. A suggestion that is really a bug goes to `docs/notes/error-reports
 Claude Code lists the open `suggestion` issues at the same points as the error reports (the start of a run, before each inbox entry,
 before ending a turn, and at least hourly while waiting on CI) and writes each new one here at once.
 
+## Issue 69, 2026-12-05: on the phone, check the holes before the figures (from a diagnostics note, nightly 255 on Android)
+
+- **Asked** (Send to GroupLab's note, the same tester as error report 70): the result page jumps to the figures, and the picture with
+  the detected holes, where detection is checked and fixed, is at the very bottom. Suggested: three steps as tabs at the top on a phone,
+  (1) taking the picture, (2) the holes and the range details, (3) the results.
+- **Already done?** Partly. The page has every part, in the order entry 243 set: the figures, then the sheet with its holes and Fix
+  holes, then what to do next; on a tablet in landscape the sheet sits beside the figures.
+  Nothing makes the check come first on a phone.
+- **Size:** small for the order (the sheet and Fix holes above the figures on a phone, the figures one scroll down); large for three
+  tabs, which would change how every result opens, the tests that walk it, the guide and the tour.
+- **Fits:** yes; checking what was found before trusting the numbers is what GroupLab asks of people elsewhere.
+- **Recommendation:** the small one first: on a phone, the sheet with its holes and Fix holes at the top, the figures under it; tabs only
+  if that is not enough. Needs Alan's yes, because it changes a screen's layout.
+
 ## Issue 68 (its request B), 2026-12-05 (4 December here): pool sheets with the same bull centers but different bull shapes, drawn as one
 
 - **Asked** (bug-reports forum, nightly 254 on a Mac, inside error report 68): sheets whose bulls sit in the same places on the page but

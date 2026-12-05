@@ -1773,7 +1773,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 77 0 R >>
 endobj
 77 0 obj
-<< /Length 7100 >>
+<< /Length 7122 >>
 stream
 q
 0.141732 0 0 -0.141732 0 792 cm
@@ -1825,17 +1825,17 @@ BT /F1 81 Tf 1 0 0 -1 381 3933 Tm (Send to GroupLab and Send diagnostics, on the
 BT /F1 71 Tf 1 0 0 -1 381 4059 Tm (With "Ask me each time", when an error is waiting, a note along the top of the phone offers Send the error report;) Tj ET
 BT /F1 71 Tf 1 0 0 -1 381 4147 Tm (it carries the error and what was done just before, never a picture. Settings, Help and problems, Send to) Tj ET
 BT /F1 71 Tf 1 0 0 -1 381 4235 Tm (GroupLab sends the two newest logs and any crash record straight to GroupLab's maker by the same route as) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 4323 Tm (an error report, with a note if you write one, and says the reference it was given; nothing about where you are, no) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 4411 Tm (picture, no file names, and no name you typed goes with it. Send diagnostics puts GroupLab's newest logs, any) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 4499 Tm (crash records and the pictures kept of a sitting into one file and opens the share sheet, so you choose where it) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 4587 Tm (goes: AirDrop, Files, OneDrive, email or a message. GroupLab sends nothing itself. The logs hold no location) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 4675 Tm (and no file names, and a kept picture has had its metadata taken out.) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 4323 Tm (an error report, with a note if you write one, and says the reference it was given, with Copy under it to put the) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 4411 Tm (reference on the clipboard, as Copy under the version in Settings, Updates and about does the version; nothing) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 4499 Tm (about where you are, no picture, no file names, and no name you typed goes with it. Send diagnostics puts) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 4587 Tm (GroupLab's newest logs, any crash records and the pictures kept of a sitting into one file and opens the share) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 4675 Tm (sheet, so you choose where it goes: AirDrop, Files, OneDrive, email or a message. GroupLab sends nothing) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 4763 Tm (itself. The logs hold no location and no file names, and a kept picture has had its metadata taken out.) Tj ET
 0.078431 0.078431 0.078431 rg
-BT /F1 81 Tf 1 0 0 -1 381 4864 Tm (Sending in targets) Tj ET
+BT /F1 81 Tf 1 0 0 -1 381 4952 Tm (Sending in targets) Tj ET
 0.27451 0.27451 0.27451 rg
-BT /F1 71 Tf 1 0 0 -1 381 4990 Tm (The page at grouplab.org/targets/ takes scans and photographs of targets that help GroupLab get better at) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 5078 Tm (reading them. You choose how they may be used: testing only, kept by the project and never published, or may) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 5166 Tm (be published in GroupLab's public test data and research. GroupLab can also send a target itself once you have) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 5078 Tm (The page at grouplab.org/targets/ takes scans and photographs of targets that help GroupLab get better at) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 5166 Tm (reading them. You choose how they may be used: testing only, kept by the project and never published, or may) Tj ET
 BT /F1 56 Tf 1 0 0 -1 3594 5398 Tm (page 37 of 52) Tj ET
 Q
 endstream
@@ -1844,71 +1844,71 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 79 0 R >>
 endobj
 79 0 obj
-<< /Length 6879 >>
+<< /Length 6884 >>
 stream
 q
 0.141732 0 0 -0.141732 0 792 cm
 0.27451 0.27451 0.27451 rg
-BT /F1 71 Tf 1 0 0 -1 381 452 Tm (analyzed it, with the holes it found and the ones you corrected, and it asks first every time unless you say) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 540 Tm (otherwise in Settings.) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 452 Tm (be published in GroupLab's public test data and research. GroupLab can also send a target itself once you have) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 540 Tm (analyzed it, with the holes it found and the ones you corrected, and it asks first every time unless you say) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 628 Tm (otherwise in Settings.) Tj ET
 0.078431 0.078431 0.078431 rg
-BT /F1 99 Tf 1 0 0 -1 381 747 Tm (12. Settings) Tj ET
+BT /F1 99 Tf 1 0 0 -1 381 835 Tm (12. Settings) Tj ET
 0.745098 0.745098 0.745098 rg
-381 777 3556 3 re
+381 865 3556 3 re
 f
 0.27451 0.27451 0.27451 rg
-BT /F1 71 Tf 1 0 0 -1 381 877 Tm (The gear opens the settings. On the computer they are a menu of eight categories down the left, with Find a) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 965 Tm (setting at its top, and one page at a time on the right; the menu is reached with Tab and moved through with the) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 1053 Tm (Up and Down keys. The page shown last is the one Settings opens at. On the phone, Settings opens the list of) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 1141 Tm (the same eight, each with its current choices in one line under its name \(for example "MOA · in · yd"\), and the) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 1229 Tm (search box at the top; a tap opens that page, and ? Settings comes back. Every choice is remembered as soon) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 1317 Tm (as it is made. Each page ends with Put this page back as it came, which asks first and then puts only that page's) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 1405 Tm (choices back as GroupLab starts with them; it never touches your sessions, rifles, printers, copies or) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 1493 Tm (synchronization.) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 1616 Tm (Find a setting finds rows by their names, their lines of help and other words a person might use, such as "metric",) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 1704 Tm ("MOA", "dark" or "backup", and shows the rows it found on every page, each under its page's name. A choice) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 1792 Tm (made there is the same as on its page.) Tj ET
-BT /F1 71 Tf 1 0 0 -1 395 1915 Tm (-) Tj ET
-BT /F1 71 Tf 1 0 0 -1 494 1915 Tm (General: the Theme \(dark, light, high contrast, or follow the system\); on the computer, the Text size \(Normal,) Tj ET
-BT /F1 71 Tf 1 0 0 -1 494 2003 Tm (Larger or) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 2105 Tm (Largest, every word in GroupLab larger, with nothing cut off at any size; the phones follow the phone's own text) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 2193 Tm (size, and say so\); Reduce motion \(follow the system, on or off: on, every flash and animation is a still tint) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 2281 Tm (instead\); the guided demo; and Reset layout. Every split between panes, on the marking and analysis screens,) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 2369 Tm (Targets, Equipment and Ballistics, can be dragged by its grip, and GroupLab remembers where you left each) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 2457 Tm (one; Reset layout puts every pane back to its default size at once. On a tablet or an unfolded phone held) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 2545 Tm (sideways, the line between the sheet and the numbers on a result is dragged the same way.) Tj ET
-BT /F1 71 Tf 1 0 0 -1 395 2668 Tm (-) Tj ET
-BT /F1 71 Tf 1 0 0 -1 494 2668 Tm (Units and figures: first the Scope unit: mil / MOA, with a line saying what it changes \(see Mil or MOA\), then) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 2770 Tm (lengths and distances, each chosen on its own. They change only how figures are shown. Then Size on the) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 2858 Tm (paper first, which puts a group's size on the paper before its angle; what the caliber box offers; The analysis) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 2946 Tm (opens with the main figures, or every figure with Advanced and the other folded ones open at once; and what the) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 3034 Tm (zero correction says when an axis is inside the scatter.) Tj ET
-BT /F1 71 Tf 1 0 0 -1 395 3157 Tm (-) Tj ET
-BT /F1 71 Tf 1 0 0 -1 494 3157 Tm (Shooting defaults: what a new target starts with. The Distance is the last one used, or always the one you) Tj ET
-BT /F1 71 Tf 1 0 0 -1 494 3245 Tm (type; on the computer,) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 3347 Tm (Rounds fired is asked for \(Ask\), one for each of the sheet's bulls once they are found, or not known, and Rifle) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 3435 Tm (and load is none or the last used, filled in on each new target and changed there as before. The Paper, Letter or) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 3523 Tm (A4, is shown here too. The caliber is still asked for every target. On the phone, The camera Starts in Guided or) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 3611 Tm (Manual, and makes A sound when it takes the picture unless you turn it off; where the phone makes the sound) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 3699 Tm (itself, as the iPhone and iPad do, the page says so and leaves it on.) Tj ET
-BT /F1 71 Tf 1 0 0 -1 395 3822 Tm (-) Tj ET
-BT /F1 71 Tf 1 0 0 -1 494 3822 Tm (Rifles and loads, on the phone only: not a page of its own but a row that says where they are kept and opens) Tj ET
-BT /F1 71 Tf 1 0 0 -1 494 3910 Tm (them, Open) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 4012 Tm (Ballistics, at the rifle and load forms; ? Settings or the phone's back brings you back. Ballistics is still the one) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 4100 Tm (place on the phone where rifles and loads are added, renamed and deleted. On the computer they are in) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 4188 Tm (Equipment.) Tj ET
-BT /F1 71 Tf 1 0 0 -1 395 4311 Tm (-) Tj ET
-BT /F1 71 Tf 1 0 0 -1 494 4311 Tm (Printers and paper: the printers GroupLab has checked, each with both its numbers to type into another) Tj ET
-BT /F1 71 Tf 1 0 0 -1 494 4399 Tm (GroupLab, which one) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 4501 Tm (photographs are corrected for, Check again, Delete and Add a printer, on the computer and the phone alike; and) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 4589 Tm (the Paper GroupLab prints and designs its sheets on, Letter or A4, which starts as your region's.) Tj ET
-BT /F1 71 Tf 1 0 0 -1 395 4712 Tm (-) Tj ET
-BT /F1 71 Tf 1 0 0 -1 494 4712 Tm (Sync and your data: first Daily copies of your records \(below\), then Sync between devices \(see [Sync) Tj ET
-BT /F1 71 Tf 1 0 0 -1 494 4800 Tm (between) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 4902 Tm (devices]\(#sync-between-devices\)\), on the computer how a target is saved \(by itself, or with a Save button\), and) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 4990 Tm (Your data: Export all my data writes one file, ending .grouplab, holding every session with GroupLab's own) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 5078 Tm (picture of the sheet and its marks, your rifles, barrels and loads, your designed sheets, and your printers and) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 5166 Tm (units; Import data reads one on any GroupLab, on the computer or the phone. Importing never overwrites or) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 965 Tm (The gear opens the settings. On the computer they are a menu of eight categories down the left, with Find a) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 1053 Tm (setting at its top, and one page at a time on the right; the menu is reached with Tab and moved through with the) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 1141 Tm (Up and Down keys. The page shown last is the one Settings opens at. On the phone, Settings opens the list of) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 1229 Tm (the same eight, each with its current choices in one line under its name \(for example "MOA · in · yd"\), and the) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 1317 Tm (search box at the top; a tap opens that page, and ? Settings comes back. Every choice is remembered as soon) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 1405 Tm (as it is made. Each page ends with Put this page back as it came, which asks first and then puts only that page's) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 1493 Tm (choices back as GroupLab starts with them; it never touches your sessions, rifles, printers, copies or) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 1581 Tm (synchronization.) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 1704 Tm (Find a setting finds rows by their names, their lines of help and other words a person might use, such as "metric",) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 1792 Tm ("MOA", "dark" or "backup", and shows the rows it found on every page, each under its page's name. A choice) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 1880 Tm (made there is the same as on its page.) Tj ET
+BT /F1 71 Tf 1 0 0 -1 395 2003 Tm (-) Tj ET
+BT /F1 71 Tf 1 0 0 -1 494 2003 Tm (General: the Theme \(dark, light, high contrast, or follow the system\); on the computer, the Text size \(Normal,) Tj ET
+BT /F1 71 Tf 1 0 0 -1 494 2091 Tm (Larger or) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 2193 Tm (Largest, every word in GroupLab larger, with nothing cut off at any size; the phones follow the phone's own text) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 2281 Tm (size, and say so\); Reduce motion \(follow the system, on or off: on, every flash and animation is a still tint) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 2369 Tm (instead\); the guided demo; and Reset layout. Every split between panes, on the marking and analysis screens,) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 2457 Tm (Targets, Equipment and Ballistics, can be dragged by its grip, and GroupLab remembers where you left each) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 2545 Tm (one; Reset layout puts every pane back to its default size at once. On a tablet or an unfolded phone held) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 2633 Tm (sideways, the line between the sheet and the numbers on a result is dragged the same way.) Tj ET
+BT /F1 71 Tf 1 0 0 -1 395 2756 Tm (-) Tj ET
+BT /F1 71 Tf 1 0 0 -1 494 2756 Tm (Units and figures: first the Scope unit: mil / MOA, with a line saying what it changes \(see Mil or MOA\), then) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 2858 Tm (lengths and distances, each chosen on its own. They change only how figures are shown. Then Size on the) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 2946 Tm (paper first, which puts a group's size on the paper before its angle; what the caliber box offers; The analysis) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 3034 Tm (opens with the main figures, or every figure with Advanced and the other folded ones open at once; and what the) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 3122 Tm (zero correction says when an axis is inside the scatter.) Tj ET
+BT /F1 71 Tf 1 0 0 -1 395 3245 Tm (-) Tj ET
+BT /F1 71 Tf 1 0 0 -1 494 3245 Tm (Shooting defaults: what a new target starts with. The Distance is the last one used, or always the one you) Tj ET
+BT /F1 71 Tf 1 0 0 -1 494 3333 Tm (type; on the computer,) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 3435 Tm (Rounds fired is asked for \(Ask\), one for each of the sheet's bulls once they are found, or not known, and Rifle) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 3523 Tm (and load is none or the last used, filled in on each new target and changed there as before. The Paper, Letter or) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 3611 Tm (A4, is shown here too. The caliber is still asked for every target. On the phone, The camera Starts in Guided or) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 3699 Tm (Manual, and makes A sound when it takes the picture unless you turn it off; where the phone makes the sound) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 3787 Tm (itself, as the iPhone and iPad do, the page says so and leaves it on.) Tj ET
+BT /F1 71 Tf 1 0 0 -1 395 3910 Tm (-) Tj ET
+BT /F1 71 Tf 1 0 0 -1 494 3910 Tm (Rifles and loads, on the phone only: not a page of its own but a row that says where they are kept and opens) Tj ET
+BT /F1 71 Tf 1 0 0 -1 494 3998 Tm (them, Open) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 4100 Tm (Ballistics, at the rifle and load forms; ? Settings or the phone's back brings you back. Ballistics is still the one) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 4188 Tm (place on the phone where rifles and loads are added, renamed and deleted. On the computer they are in) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 4276 Tm (Equipment.) Tj ET
+BT /F1 71 Tf 1 0 0 -1 395 4399 Tm (-) Tj ET
+BT /F1 71 Tf 1 0 0 -1 494 4399 Tm (Printers and paper: the printers GroupLab has checked, each with both its numbers to type into another) Tj ET
+BT /F1 71 Tf 1 0 0 -1 494 4487 Tm (GroupLab, which one) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 4589 Tm (photographs are corrected for, Check again, Delete and Add a printer, on the computer and the phone alike; and) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 4677 Tm (the Paper GroupLab prints and designs its sheets on, Letter or A4, which starts as your region's.) Tj ET
+BT /F1 71 Tf 1 0 0 -1 395 4800 Tm (-) Tj ET
+BT /F1 71 Tf 1 0 0 -1 494 4800 Tm (Sync and your data: first Daily copies of your records \(below\), then Sync between devices \(see [Sync) Tj ET
+BT /F1 71 Tf 1 0 0 -1 494 4888 Tm (between) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 4990 Tm (devices]\(#sync-between-devices\)\), on the computer how a target is saved \(by itself, or with a Save button\), and) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 5078 Tm (Your data: Export all my data writes one file, ending .grouplab, holding every session with GroupLab's own) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 5166 Tm (picture of the sheet and its marks, your rifles, barrels and loads, your designed sheets, and your printers and) Tj ET
 BT /F1 56 Tf 1 0 0 -1 3594 5398 Tm (page 38 of 52) Tj ET
 Q
 endstream
@@ -1917,42 +1917,39 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> /XObject << /Im0 131 0 R >> >> /Contents 81 0 R >>
 endobj
 81 0 obj
-<< /Length 3627 >>
+<< /Length 3496 >>
 stream
 q
 0.141732 0 0 -0.141732 0 792 cm
 0.27451 0.27451 0.27451 rg
-BT /F1 71 Tf 1 0 0 -1 381 452 Tm (duplicates anything: before anything is written it says what it would add and lists anything here that differs from) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 540 Tm (the file, which is kept as it is here, and you can cancel. The file follows GroupLab's rule for photographs \(no) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 628 Tm (location, no metadata, not where the original photograph is kept\) and stays with you. On the phone, Export all my) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 716 Tm (data opens the share sheet, so the file can be saved to Files or sent to your computer, and a .grouplab file) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 804 Tm (opened with GroupLab from another app offers to import it.) Tj ET
-BT /F1 71 Tf 1 0 0 -1 395 927 Tm (-) Tj ET
-BT /F1 71 Tf 1 0 0 -1 494 927 Tm (Sharing and privacy: the three things GroupLab may send, in the order the first run screen asks them. Each) Tj ET
-BT /F1 71 Tf 1 0 0 -1 494 1015 Tm (shows its choice and one) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 1117 Tm (short line; More opens the full explanation of what it sends, and stays open once you have opened it. What) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 1205 Tm (GroupLab sends, above them, opens the page on grouplab.org that says exactly what leaves your device.) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 1293 Tm (Sending targets: send every target you analyze to the project, ask each time, or never, and which consent goes) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 1381 Tm (with them; Send everything I open, which sends every picture you open, read or not; a phone sends over Wi-Fi) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 1469 Tm (unless you allow mobile data. Error reports: send them automatically, ask each time, or never, and what a report) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 1557 Tm (holds. Hardware survey: take part or not, what a report holds, the benchmark, and a button that gives this copy of) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 1645 Tm (GroupLab a new random number. The benchmark runs only when you start it, from Run the benchmark now; it) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 1733 Tm (shows how far it has got, can be canceled, and says when it finished and what it found. On the first run screen,) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 1821 Tm (Yes to the survey asks whether to run the benchmark now or later.) Tj ET
-BT /F1 71 Tf 1 0 0 -1 395 1944 Tm (-) Tj ET
-BT /F1 71 Tf 1 0 0 -1 494 1944 Tm (Updates and about: the update train, how often GroupLab looks and Check now; this build's version and) Tj ET
-BT /F1 71 Tf 1 0 0 -1 494 2032 Tm (commit, to copy into a) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 2134 Tm (report; the project on GitHub; and Support GroupLab.) Tj ET
-BT /F1 71 Tf 1 0 0 -1 395 2257 Tm (-) Tj ET
-BT /F1 71 Tf 1 0 0 -1 494 2257 Tm (Help and problems: a way to report a problem, how much the diagnostic log records and where it is, and any) Tj ET
-BT /F1 71 Tf 1 0 0 -1 494 2345 Tm (crash records not yet) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 2447 Tm (dealt with. On the phone, sending the diagnostics, and Show diagnostics on the camera.) Tj ET
-q 3556 0 0 -2286 381 4813 cm /Im0 Do Q
-BT /F1 56 Tf 1 0 0 -1 381 4869 Tm (Settings on the computer: the eight categories down the left, Find a setting above them, and the Units and figures page) Tj ET
-0.078431 0.078431 0.078431 rg
-BT /F1 81 Tf 1 0 0 -1 381 5062 Tm (Daily copies of your records) Tj ET
-0.27451 0.27451 0.27451 rg
-BT /F1 71 Tf 1 0 0 -1 381 5188 Tm (Keep a daily copy of your records is on unless you turn it off. Once a day, the first time GroupLab opens, it) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 452 Tm (units; Import data reads one on any GroupLab, on the computer or the phone. Importing never overwrites or) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 540 Tm (duplicates anything: before anything is written it says what it would add and lists anything here that differs from) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 628 Tm (the file, which is kept as it is here, and you can cancel. The file follows GroupLab's rule for photographs \(no) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 716 Tm (location, no metadata, not where the original photograph is kept\) and stays with you. On the phone, Export all my) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 804 Tm (data opens the share sheet, so the file can be saved to Files or sent to your computer, and a .grouplab file) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 892 Tm (opened with GroupLab from another app offers to import it.) Tj ET
+BT /F1 71 Tf 1 0 0 -1 395 1015 Tm (-) Tj ET
+BT /F1 71 Tf 1 0 0 -1 494 1015 Tm (Sharing and privacy: the three things GroupLab may send, in the order the first run screen asks them. Each) Tj ET
+BT /F1 71 Tf 1 0 0 -1 494 1103 Tm (shows its choice and one) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 1205 Tm (short line; More opens the full explanation of what it sends, and stays open once you have opened it. What) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 1293 Tm (GroupLab sends, above them, opens the page on grouplab.org that says exactly what leaves your device.) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 1381 Tm (Sending targets: send every target you analyze to the project, ask each time, or never, and which consent goes) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 1469 Tm (with them; Send everything I open, which sends every picture you open, read or not; a phone sends over Wi-Fi) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 1557 Tm (unless you allow mobile data. Error reports: send them automatically, ask each time, or never, and what a report) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 1645 Tm (holds. Hardware survey: take part or not, what a report holds, the benchmark, and a button that gives this copy of) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 1733 Tm (GroupLab a new random number. The benchmark runs only when you start it, from Run the benchmark now; it) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 1821 Tm (shows how far it has got, can be canceled, and says when it finished and what it found. On the first run screen,) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 1909 Tm (Yes to the survey asks whether to run the benchmark now or later.) Tj ET
+BT /F1 71 Tf 1 0 0 -1 395 2032 Tm (-) Tj ET
+BT /F1 71 Tf 1 0 0 -1 494 2032 Tm (Updates and about: the update train, how often GroupLab looks and Check now; this build's version and) Tj ET
+BT /F1 71 Tf 1 0 0 -1 494 2120 Tm (commit, to copy into a) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 2222 Tm (report; the project on GitHub; and Support GroupLab.) Tj ET
+BT /F1 71 Tf 1 0 0 -1 395 2345 Tm (-) Tj ET
+BT /F1 71 Tf 1 0 0 -1 494 2345 Tm (Help and problems: a way to report a problem, how much the diagnostic log records and where it is, and any) Tj ET
+BT /F1 71 Tf 1 0 0 -1 494 2433 Tm (crash records not yet) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 2535 Tm (dealt with. On the phone, sending the diagnostics, and Show diagnostics on the camera.) Tj ET
+q 3556 0 0 -2286 381 4901 cm /Im0 Do Q
+BT /F1 56 Tf 1 0 0 -1 381 4957 Tm (Settings on the computer: the eight categories down the left, Find a setting above them, and the Units and figures page) Tj ET
 BT /F1 56 Tf 1 0 0 -1 3594 5398 Tm (page 39 of 52) Tj ET
 Q
 endstream
@@ -1961,126 +1958,128 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> /XObject << /Im0 132 0 R >> >> /Contents 83 0 R >>
 endobj
 83 0 obj
-<< /Length 3640 >>
+<< /Length 3501 >>
 stream
 q
 0.141732 0 0 -0.141732 0 792 cm
-0.27451 0.27451 0.27451 rg
-BT /F1 71 Tf 1 0 0 -1 381 452 Tm (makes a whole copy of your records while it runs; the newest 14 are kept, and older ones wait 14 days in) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 540 Tm (GroupLab's trash before they are removed. A line says when the last copy was made and how big it is. Back up) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 628 Tm (now \(1\) makes one at once. Restore a copy... \(2\) lists the copies with their day and how many sessions each) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 716 Tm (holds; choose one and answer the one question, and GroupLab first copies your records as they are now, then) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 804 Tm (puts the chosen copy in their place and opens it, so a restore can itself be undone the same way. On the) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 892 Tm (computer Open the folder shows where the copies are. On the phone they stay in GroupLab's own storage, and) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 980 Tm (Export all my data is the way to keep one off the phone; the page says so. A copy that cannot be finished, on a) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 1068 Tm (full disk for example, leaves nothing behind and changes nothing.) Tj ET
-q 3556 0 0 -2286 381 3434 cm /Im0 Do Q
-BT /F1 56 Tf 1 0 0 -1 381 3490 Tm (Sync and your data: 1 Back up now, 2 Restore a copy..., 3 Export all my data) Tj ET
 0.078431 0.078431 0.078431 rg
-BT /F1 81 Tf 1 0 0 -1 381 3683 Tm (Sync between devices) Tj ET
+BT /F1 81 Tf 1 0 0 -1 381 518 Tm (Daily copies of your records) Tj ET
 0.27451 0.27451 0.27451 rg
-BT /F1 71 Tf 1 0 0 -1 381 3809 Tm (Your sessions, rifles, loads and designed sheets can stay the same on your computer and your phones.) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 3897 Tm (GroupLab does it through a folder your own cloud app already keeps in step, such as OneDrive, Dropbox,) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 3985 Tm (Google Drive or iCloud Drive. There is no GroupLab account, and nothing goes anywhere but that folder: each) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 4073 Tm (device writes small files of its own changes there and reads the others'.) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 4196 Tm (In Settings, Sync and your data, under Sync between devices, choose a folder inside your cloud app's folder; on) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 4284 Tm (the phone, Settings, Sync and your data, Sync between devices opens the same items on a page of their own,) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 4372 Tm (and the folder is chosen through the phone's own folder picker \(on iPhone and iPad, a folder in Files\). Then:) Tj ET
-BT /F1 71 Tf 1 0 0 -1 395 4495 Tm (-) Tj ET
-BT /F1 71 Tf 1 0 0 -1 494 4495 Tm (This device's name \(1\) is what the other devices see it called.) Tj ET
-BT /F1 71 Tf 1 0 0 -1 395 4597 Tm (-) Tj ET
-BT /F1 71 Tf 1 0 0 -1 494 4597 Tm (The line beside Sync now \(2\) says when it last synced and what came in and went out. GroupLab syncs) Tj ET
-BT /F1 71 Tf 1 0 0 -1 494 4685 Tm (every five minutes while it is) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 4787 Tm (open, and at once when you press it.) Tj ET
-BT /F1 71 Tf 1 0 0 -1 395 4910 Tm (-) Tj ET
-BT /F1 71 Tf 1 0 0 -1 494 4910 Tm (Once a day GroupLab tidies its own old change files: a session changed again is written again whole, so the) Tj ET
-BT /F1 71 Tf 1 0 0 -1 494 4998 Tm (old copies would otherwise) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 5100 Tm (build up. A file is tidied only when every other device in the folder has said it has read it, a later file holds a newer) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 5188 Tm (version of everything in it, and nothing in it is waiting for you to choose between two versions. While any device in) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 644 Tm (Keep a daily copy of your records is on unless you turn it off. Once a day, the first time GroupLab opens, it) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 732 Tm (makes a whole copy of your records while it runs; the newest 14 are kept, and older ones wait 14 days in) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 820 Tm (GroupLab's trash before they are removed. A line says when the last copy was made and how big it is. Back up) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 908 Tm (now \(1\) makes one at once. Restore a copy... \(2\) lists the copies with their day and how many sessions each) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 996 Tm (holds; choose one and answer the one question, and GroupLab first copies your records as they are now, then) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 1084 Tm (puts the chosen copy in their place and opens it, so a restore can itself be undone the same way. On the) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 1172 Tm (computer Open the folder shows where the copies are. On the phone they stay in GroupLab's own storage, and) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 1260 Tm (Export all my data is the way to keep one off the phone; the page says so. A copy that cannot be finished, on a) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 1348 Tm (full disk for example, leaves nothing behind and changes nothing.) Tj ET
+q 3556 0 0 -2286 381 3714 cm /Im0 Do Q
+BT /F1 56 Tf 1 0 0 -1 381 3770 Tm (Sync and your data: 1 Back up now, 2 Restore a copy..., 3 Export all my data) Tj ET
+0.078431 0.078431 0.078431 rg
+BT /F1 81 Tf 1 0 0 -1 381 3963 Tm (Sync between devices) Tj ET
+0.27451 0.27451 0.27451 rg
+BT /F1 71 Tf 1 0 0 -1 381 4089 Tm (Your sessions, rifles, loads and designed sheets can stay the same on your computer and your phones.) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 4177 Tm (GroupLab does it through a folder your own cloud app already keeps in step, such as OneDrive, Dropbox,) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 4265 Tm (Google Drive or iCloud Drive. There is no GroupLab account, and nothing goes anywhere but that folder: each) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 4353 Tm (device writes small files of its own changes there and reads the others'.) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 4476 Tm (In Settings, Sync and your data, under Sync between devices, choose a folder inside your cloud app's folder; on) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 4564 Tm (the phone, Settings, Sync and your data, Sync between devices opens the same items on a page of their own,) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 4652 Tm (and the folder is chosen through the phone's own folder picker \(on iPhone and iPad, a folder in Files\). Then:) Tj ET
+BT /F1 71 Tf 1 0 0 -1 395 4775 Tm (-) Tj ET
+BT /F1 71 Tf 1 0 0 -1 494 4775 Tm (This device's name \(1\) is what the other devices see it called.) Tj ET
+BT /F1 71 Tf 1 0 0 -1 395 4877 Tm (-) Tj ET
+BT /F1 71 Tf 1 0 0 -1 494 4877 Tm (The line beside Sync now \(2\) says when it last synced and what came in and went out. GroupLab syncs) Tj ET
+BT /F1 71 Tf 1 0 0 -1 494 4965 Tm (every five minutes while it is) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 5067 Tm (open, and at once when you press it.) Tj ET
+BT /F1 71 Tf 1 0 0 -1 395 5190 Tm (-) Tj ET
+BT /F1 71 Tf 1 0 0 -1 494 5190 Tm (Once a day GroupLab tidies its own old change files: a session changed again is written again whole, so the) Tj ET
 BT /F1 56 Tf 1 0 0 -1 3594 5398 Tm (page 40 of 52) Tj ET
 Q
 endstream
 endobj
 84 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> /XObject << /Im0 133 0 R >> >> /Contents 85 0 R >>
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 85 0 R >>
 endobj
 85 0 obj
-<< /Length 3565 >>
+<< /Length 3759 >>
 stream
 q
 0.141732 0 0 -0.141732 0 792 cm
 0.27451 0.27451 0.27451 rg
-BT /F1 71 Tf 1 0 0 -1 381 452 Tm (the folder has not yet said what it has read \(one that has not synced for a while, or an older GroupLab\), nothing is) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 540 Tm (tidied, unless you forget it \(below\). Tidied files go to a trash folder inside the sync folder and are removed 14) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 628 Tm (days after they were moved there. A line under the status says what the last tidying did, for example "Tidied 2) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 716 Tm (hours ago: 12 old change files, 3.4 MB, moved to the sync folder's trash for 14 days", and there is no line until) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 804 Tm (there is something to say.) Tj ET
-BT /F1 71 Tf 1 0 0 -1 395 927 Tm (-) Tj ET
-BT /F1 71 Tf 1 0 0 -1 494 927 Tm (Other devices in the folder lists each with when it last wrote. Forget this device beside one is for a device that) Tj ET
-BT /F1 71 Tf 1 0 0 -1 494 1015 Tm (will not) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 1117 Tm (sync again, such as a phone GroupLab was taken off, which would otherwise hold tidying back for good.) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 1205 Tm (GroupLab asks once on the page first. Nothing in the folder is deleted: that device's records stay, and if it ever) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 1293 Tm (syncs again it is listed again.) Tj ET
-BT /F1 71 Tf 1 0 0 -1 395 1416 Tm (-) Tj ET
-BT /F1 71 Tf 1 0 0 -1 494 1416 Tm (Change folder writes all your records to the new folder, so a new, empty folder starts with everything this) Tj ET
-BT /F1 71 Tf 1 0 0 -1 494 1504 Tm (device has.) Tj ET
-BT /F1 71 Tf 1 0 0 -1 395 1606 Tm (-) Tj ET
-BT /F1 71 Tf 1 0 0 -1 494 1606 Tm (Also copy the original photographs is two cards: Marks and proof pictures, the usual choice, which is enough) Tj ET
-BT /F1 71 Tf 1 0 0 -1 494 1694 Tm (to see and work with) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 1796 Tm (every session anywhere, or Also the original photographs, so another device can open the full picture. Each card) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 1884 Tm (shows what your records weigh now and in a year at your own pace \(or at 200 sessions a year where there are) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 1972 Tm (too few to tell\), with bars on one scale.) Tj ET
-BT /F1 71 Tf 1 0 0 -1 395 2095 Tm (-) Tj ET
-BT /F1 71 Tf 1 0 0 -1 494 2095 Tm (Stop syncing \(3\) stops on this device only. Nothing here or in the folder is deleted.) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 2197 Tm (If the folder cannot be reached \(the drive is unplugged, or the cloud app has signed out\), the section says so at) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 2285 Tm (the top in amber, with Choose the folder again, and the first time it happens GroupLab says it in the middle of the) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 2373 Tm (window too. Nothing is lost: changes made here wait on this device and go as soon as the folder is back.) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 2496 Tm (A change file from another device that your cloud app has not finished copying, or that arrived damaged, is left) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 2584 Tm (alone and taken only once it is whole, so nothing half-written is ever applied. A change that seems late is usually) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 2672 Tm (still on its way through the cloud app.) Tj ET
-q 3556 0 0 -2286 381 5038 cm /Im0 Do Q
-BT /F1 56 Tf 1 0 0 -1 381 5094 Tm (Sync between devices in Settings, with another device in the folder: 1 This device's name, 2 Sync now, 3 Stop syncing) Tj ET
+BT /F1 71 Tf 1 0 0 -1 494 452 Tm (old copies would otherwise) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 554 Tm (build up. A file is tidied only when every other device in the folder has said it has read it, a later file holds a newer) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 642 Tm (version of everything in it, and nothing in it is waiting for you to choose between two versions. While any device in) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 730 Tm (the folder has not yet said what it has read \(one that has not synced for a while, or an older GroupLab\), nothing is) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 818 Tm (tidied, unless you forget it \(below\). Tidied files go to a trash folder inside the sync folder and are removed 14) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 906 Tm (days after they were moved there. A line under the status says what the last tidying did, for example "Tidied 2) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 994 Tm (hours ago: 12 old change files, 3.4 MB, moved to the sync folder's trash for 14 days", and there is no line until) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 1082 Tm (there is something to say.) Tj ET
+BT /F1 71 Tf 1 0 0 -1 395 1205 Tm (-) Tj ET
+BT /F1 71 Tf 1 0 0 -1 494 1205 Tm (Other devices in the folder lists each with when it last wrote. Forget this device beside one is for a device that) Tj ET
+BT /F1 71 Tf 1 0 0 -1 494 1293 Tm (will not) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 1395 Tm (sync again, such as a phone GroupLab was taken off, which would otherwise hold tidying back for good.) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 1483 Tm (GroupLab asks once on the page first. Nothing in the folder is deleted: that device's records stay, and if it ever) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 1571 Tm (syncs again it is listed again.) Tj ET
+BT /F1 71 Tf 1 0 0 -1 395 1694 Tm (-) Tj ET
+BT /F1 71 Tf 1 0 0 -1 494 1694 Tm (Change folder writes all your records to the new folder, so a new, empty folder starts with everything this) Tj ET
+BT /F1 71 Tf 1 0 0 -1 494 1782 Tm (device has.) Tj ET
+BT /F1 71 Tf 1 0 0 -1 395 1884 Tm (-) Tj ET
+BT /F1 71 Tf 1 0 0 -1 494 1884 Tm (Also copy the original photographs is two cards: Marks and proof pictures, the usual choice, which is enough) Tj ET
+BT /F1 71 Tf 1 0 0 -1 494 1972 Tm (to see and work with) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 2074 Tm (every session anywhere, or Also the original photographs, so another device can open the full picture. Each card) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 2162 Tm (shows what your records weigh now and in a year at your own pace \(or at 200 sessions a year where there are) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 2250 Tm (too few to tell\), with bars on one scale.) Tj ET
+BT /F1 71 Tf 1 0 0 -1 395 2373 Tm (-) Tj ET
+BT /F1 71 Tf 1 0 0 -1 494 2373 Tm (Stop syncing \(3\) stops on this device only. Nothing here or in the folder is deleted.) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 2475 Tm (If the folder cannot be reached \(the drive is unplugged, or the cloud app has signed out\), the section says so at) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 2563 Tm (the top in amber, with Choose the folder again, and the first time it happens GroupLab says it in the middle of the) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 2651 Tm (window too. Nothing is lost: changes made here wait on this device and go as soon as the folder is back.) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 2774 Tm (A change file from another device that your cloud app has not finished copying, or that arrived damaged, is left) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 2862 Tm (alone and taken only once it is whole, so nothing half-written is ever applied. A change that seems late is usually) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 2950 Tm (still on its way through the cloud app.) Tj ET
 BT /F1 56 Tf 1 0 0 -1 3594 5398 Tm (page 41 of 52) Tj ET
 Q
 endstream
 endobj
 86 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 87 0 R >>
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> /XObject << /Im0 133 0 R >> >> /Contents 87 0 R >>
 endobj
 87 0 obj
-<< /Length 4000 >>
+<< /Length 3960 >>
 stream
 q
 0.141732 0 0 -0.141732 0 792 cm
-0.078431 0.078431 0.078431 rg
-BT /F1 81 Tf 1 0 0 -1 381 518 Tm (When a session was changed on two devices) Tj ET
+q 3556 0 0 -2286 381 2695 cm /Im0 Do Q
 0.27451 0.27451 0.27451 rg
-BT /F1 71 Tf 1 0 0 -1 381 644 Tm (If the same session was changed on two devices before they synced, GroupLab never picks one by itself. Both) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 732 Tm (versions are kept, Sessions shows a banner, "1 session to choose between", and the session's row a 2 versions) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 820 Tm (tag. Either opens the two side by side: each device's name and time, its holes drawn small on one scale, and its) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 908 Tm (figures, with differs beside every one that is not the same. Keep one device's version, Keep both as two sessions) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 996 Tm (\(1\), or Decide later \(2\). The version you do not keep is kept aside too, so it can be got back. On the phone the) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 1084 Tm (two stack, one above the other.) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 1207 Tm (A pooled set changed on two devices waits the same way: the banner counts it, "1 pooled set to choose) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 1295 Tm (between", and its row in Session records has the 2 versions tag. Either opens This pooled set was changed on) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 1383 Tm (two devices. The line under the title gives the pool's name and date and how many differences there are, and) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 1471 Tm (what they are, such as "2 differences: how the sheets were pooled, and sheet 3". This computer's version is on) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 1559 Tm (the left and the other device's on the right, each with when it was made or arrived, how its sheets were pooled) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 1647 Tm (\(an amber differs where the two disagree\), and its sheets in order. Each sheet is tagged same when both) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 1735 Tm (versions have it, only in this one \(amber\) when the other does not, or not here yet \(gray, with a dashed edge\)) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 1823 Tm (when the sheet has not reached this device; a sheet not here yet is never counted as a difference by itself. Then) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 1911 Tm (Decide later, Keep both as two pooled sets, Keep this computer's, or Keep the other device's. On the phone it is) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 1999 Tm (a page of its own, Choose a version, with Back: the two versions stacked, this phone's first, and the four choices) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 2087 Tm (along the bottom.) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 2210 Tm (A printer checked on two devices under the same name waits the same way: the banner counts it, "1 printer to) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 2298 Tm (choose between", and Printers and paper says so under the printer with a Choose button. Either opens Two) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 2386 Tm (checks of this printer: this computer's check and the other device's side by side, each with when it was checked,) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 2474 Tm (its across and down numbers and how it was made \(card, scan, typed in, caliper or ruler\), an amber differs where) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 2562 Tm (they disagree. Then Decide later, Keep both under two names \(the other check is kept as, for example, "Office) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 2650 Tm (laser \(Desk\)"\), Use this computer's, or Use the other device's. On the phone it is a page of its own, Choose a) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 2738 Tm (check. Each printer travels on its own, so a printer you delete on one device stays deleted on the others;) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 2826 Tm (GroupLab 1.0 and older nightlies, which only know the whole list, never lose a printer from a newer build, and a) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 2914 Tm (newer build never deletes one because an older build's list leaves it out.) Tj ET
+BT /F1 56 Tf 1 0 0 -1 381 2751 Tm (Sync between devices in Settings, with another device in the folder: 1 This device's name, 2 Sync now, 3 Stop syncing) Tj ET
+0.078431 0.078431 0.078431 rg
+BT /F1 81 Tf 1 0 0 -1 381 2944 Tm (When a session was changed on two devices) Tj ET
+0.27451 0.27451 0.27451 rg
+BT /F1 71 Tf 1 0 0 -1 381 3070 Tm (If the same session was changed on two devices before they synced, GroupLab never picks one by itself. Both) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 3158 Tm (versions are kept, Sessions shows a banner, "1 session to choose between", and the session's row a 2 versions) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 3246 Tm (tag. Either opens the two side by side: each device's name and time, its holes drawn small on one scale, and its) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 3334 Tm (figures, with differs beside every one that is not the same. Keep one device's version, Keep both as two sessions) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 3422 Tm (\(1\), or Decide later \(2\). The version you do not keep is kept aside too, so it can be got back. On the phone the) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 3510 Tm (two stack, one above the other.) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 3633 Tm (A pooled set changed on two devices waits the same way: the banner counts it, "1 pooled set to choose) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 3721 Tm (between", and its row in Session records has the 2 versions tag. Either opens This pooled set was changed on) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 3809 Tm (two devices. The line under the title gives the pool's name and date and how many differences there are, and) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 3897 Tm (what they are, such as "2 differences: how the sheets were pooled, and sheet 3". This computer's version is on) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 3985 Tm (the left and the other device's on the right, each with when it was made or arrived, how its sheets were pooled) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 4073 Tm (\(an amber differs where the two disagree\), and its sheets in order. Each sheet is tagged same when both) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 4161 Tm (versions have it, only in this one \(amber\) when the other does not, or not here yet \(gray, with a dashed edge\)) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 4249 Tm (when the sheet has not reached this device; a sheet not here yet is never counted as a difference by itself. Then) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 4337 Tm (Decide later, Keep both as two pooled sets, Keep this computer's, or Keep the other device's. On the phone it is) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 4425 Tm (a page of its own, Choose a version, with Back: the two versions stacked, this phone's first, and the four choices) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 4513 Tm (along the bottom.) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 4636 Tm (A printer checked on two devices under the same name waits the same way: the banner counts it, "1 printer to) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 4724 Tm (choose between", and Printers and paper says so under the printer with a Choose button. Either opens Two) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 4812 Tm (checks of this printer: this computer's check and the other device's side by side, each with when it was checked,) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 4900 Tm (its across and down numbers and how it was made \(card, scan, typed in, caliper or ruler\), an amber differs where) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 4988 Tm (they disagree. Then Decide later, Keep both under two names \(the other check is kept as, for example, "Office) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 5076 Tm (laser \(Desk\)"\), Use this computer's, or Use the other device's. On the phone it is a page of its own, Choose a) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 5164 Tm (check. Each printer travels on its own, so a printer you delete on one device stays deleted on the others;) Tj ET
 BT /F1 56 Tf 1 0 0 -1 3594 5398 Tm (page 42 of 52) Tj ET
 Q
 endstream
@@ -2089,13 +2088,15 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> /XObject << /Im0 134 0 R >> >> /Contents 89 0 R >>
 endobj
 89 0 obj
-<< /Length 309 >>
+<< /Length 579 >>
 stream
 q
 0.141732 0 0 -0.141732 0 792 cm
-q 3556 0 0 -2286 381 2695 cm /Im0 Do Q
 0.27451 0.27451 0.27451 rg
-BT /F1 56 Tf 1 0 0 -1 381 2751 Tm (A pooled set changed on two devices: this computer's version and the other's side by side, each sheet tagged) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 452 Tm (GroupLab 1.0 and older nightlies, which only know the whole list, never lose a printer from a newer build, and a) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 540 Tm (newer build never deletes one because an older build's list leaves it out.) Tj ET
+q 3556 0 0 -2286 381 2906 cm /Im0 Do Q
+BT /F1 56 Tf 1 0 0 -1 381 2962 Tm (A pooled set changed on two devices: this computer's version and the other's side by side, each sheet tagged) Tj ET
 BT /F1 56 Tf 1 0 0 -1 3594 5398 Tm (page 43 of 52) Tj ET
 Q
 endstream
@@ -27816,7 +27817,7 @@ UÆ#Ï‘ÎzzWªQBĞ§ÌzŸÁÜÜ]ŞÎ<9ªÙë+©Øê—Wæğ	ƒˆdÏË…Èà@¹«©iãÍCâÅı?Á©¡4·­§Û^E¤
 endstream
 endobj
 142 0 obj
-<< /Type /XObject /Subtype /Image /Width 1400 /Height 530 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length 54113 >>
+<< /Type /XObject /Subtype /Image /Width 1400 /Height 530 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length 53169 >>
 stream
 ÿØÿà JFIF      ÿÛ C 	!"$"$ÿÛ CÿÀ x" ÿÄ           	
 ÿÄ µ   } !1AQa"q2‘¡#B±ÁRÑğ$3br‚	
@@ -27995,62 +27996,115 @@ Qøìz7ÅË½JÏöğLúFı¡¨dİ-½¹"³àncÑGR}×KğóâŠn¾"^øÇZŸ§j±Ù‹ÛYl%g†h³‚>bNyëìx¬ï
 »ÿ ®ÿ  š³Uµoù]ÿ ×ÿ ĞM
 6¿ñëûƒùT•§üzÅşâÿ *–  ¢Š( ¢Š(+¿øõ—ıÆşUIÿ U§ıpOıU¿øõ—ıÆşUIÿ U§ıpOıSBeš(¢¨AEsüs¢xÃ‡ZÖÚwW‘a¶¶·Mó\Êßv4^ä×áÿ ĞÍâÍ7Ã¾,ğ^¿áõfÙ¦Í¨ 1NÜaIu¹sÔg¡jìé«=rŠà¾'üOÓ|¨éÚ$:N£¯øƒR­4½=JÈ:»Â¯Ÿcèj/†ì<a®_xnûDÕ<7â+ÄÒéºŠ íş4#†N´-v¦ç¡Q^Kâ/ÁâKFğŸ‚üAâöÒ_ËÔn4øÀ†P1ûÌ0xµv?üw¡üCğ²kú™bóà6Ë«Õr3È<„PµW@ôv:š+Ï­~&E¬|DŸÁşÑ'ÖÅÛ«jBa­“gîn ï~¿*ÿ =—¶
 *¾¥}g¦éóê…ÌV¶–ñ™&šV
-¨ d’Ojò_üw°ñÄ;/ÙxcQ¶³ÔcškJâ@«s{¿x±ã ¤hZ»Ñ\ö*+ø£ñFği.¡åış¡7Ùôı:Ê=óİIè£Ó‘“î;×9à¯Œ–Ú¿Œàğ‰<)­xKY»ŒËe  ¥È$+øŒvëš»Ğõ:(®/âŸÄm#À¶+wi{©êz”¾NŸ¦ØÇ¾{—ã8€ÈÉ÷ïEÀí(¯4ğÅË_ø·şwÃ:Ç…5÷€Ü[Úê(1sêQ‡R98Çcèjü`m7ÅWŞğ×¼Gâ«Í7oÛŞÊ‘@Xn¹¾ó`ç ~4êTWğ§â‰ñBŸRÒ#ºµ–ÖsoygwÉ­åÂÃ§ãõîv5`
-+”ø£ãÍáÿ ‡«ª™'Wò¬¬¡æk¹OHĞ3Ú²şüHm5™@¹Ñ.4›Óe=¼ó	8<€1ƒÅPzıÏüBñf›àŸŞø‹TÜÑ['îáO¿<‡„vcúÖ/Á_ˆ‘|KğÍŞµq¤5­ü–R[Í(vŠ¤œ€1÷±j ô;ª)ÍÁŒ2¤X©*Àà£ë^YñÃãf‘ğÂêÚÉô‹jöH~Ñq¼>ÍàªîH8ÜÇ {R¸Zç«Q\ß¼i¢x/ÁÒø£^•â³E]¨‹ºI¾ìj;±ÿ Ò¸Mã”¯izoŠ¼â/
-[ëˆ´ëİB1äÊí÷Uˆû„äzûâªÚØWÒç¯ÑE†QE QE QT<G6©o _Ï¢YÅ{©Çníio,›Y@;T·`N9¡èú+'Á÷:íß†,.|M§A§kDİ¬‰'ô	Ïæ~¦µ©µ`AER ¢¹ÏˆŞ4Ğüá‰¼A¯K"Û£ãŠ%İ,Ò7İD^ìk‚Ñş9Â<I¦hş.ğ?ˆ¼$š¼‚->ïPŒyR¹Æ±Ê“‘Ç=yÅWdMO`¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ªÚ·ü‚®ÿ ëƒÿ è&¬Õm[şAWõÁÿ ôC…§üzÅşâÿ *–¢´ÿ X¿Ü_åRÔQE QE Ewÿ ²ÿ ¸ßÊ¯é?ò
-´ÿ ®	ÿ  Š¡wÿ ²ÿ ¸ßÊ¯é?ò
-´ÿ ®	ÿ  ŠhL³EU§ªÙé—P¤º¥µ¤ÑZ¸¸F¸Ea'!Á?tŒg=«Âu¹ßãÅ?Bßğ‡øFüİ]jäao.\E	ş 6ò}óéûãï5ÿ ˆ~‹ÃúˆSEG¸x]Y–â îÈSÓ88éÅrŞğÆıÎÏM°øáËm6Ô*%´h¡ä/Z#½Ø¥±WJİ/í·«ı¤!ğº}—w`Z<ãñ/úÒøãt_¶WšØbIt+…¸ÛÕ£qöÍu¿~ŞxÄÚgŒ¼-â)<9â:&.„hæˆç1È‡¨äúõéÓü5øc©h¾1¼ñÏŒ¼LŞ%ñ5Å¸´an!ŠÚä¢ õ=øêxä’G¥ú_õÿ 1Ë¯¿Oò/|Jñ¯†şinÖÚ|Skš¬§ìZ]”@OpF£8é–?Î¸h:ÿ ÂOÙÃÅúåû,~$¿[Rhâ9[Y¤Pª£ıŞ	÷ÈíLƒŸ-~#êş5Ò~ hé}+ˆe¼Ó>Ñ%¼%ØĞ¾v€0>\t¯DğŸ…¼asáíoDø™â;ÛjQm¬–ßdl¬® É9=±J×ƒî×ô‡{IvLñ_xwâ§…şYx·Â~)ÒtÛh¬«.–úzÊ×¹]îòÎÇ;Èè   {×¥Iñs^„¾ñ¦‡ğÿ Rñ-Ö®¸¹³ÓÙónÀÍÂ9Û¹HõÖ*üñü^oÛüV™<PÂ-Îš†é`'ıP—=1Æ};v¯dğ¦…§xgÃz‡ô˜ŒV6,©98©=ÉêO©ªn÷±	Z×8ï	Ş?Å¿‡Ú¯¼¨xz	nM»é×îáåEâ@v¡q#ÕO5ÅøŠÖÚÇö½ğ=œÛÛAáÙãŠ(Ô*¢0  è{G‰`Õ®´ë}
-ú+NHYmneˆH‘I©ê¥xUïÂ?Œ—8±ñ¥ÇÄ½µ«f¶·˜i *ÆÙÈÛ§ïH¥ö¯ılĞÚ÷mın{®µK«ëØªiÁ§[«•_ôl™Ã»Æy¯ÑE×Æ?z/tûIm|áA*ØŞJ…[R¸b€óåŒ}½øÖø­ğ»ÇŞ=ğ_‡´[ÏX­Õ“¼º£B ¿}ÀÇ˜×
-CÁ«^ğ‡Æ½.ÿ Nïâ.&‘m$b[;}8·B¤e…ùxàc¥8­oÛú¸Kkwş¬'Ä/‹>4ğ×‹¯t]'àßˆ¼Cgo³ËÔmZAÙ@Ç…‡‘Ôô¬Í5ßíğõ¯ 1B|?4ÑÅ'ü³”‰÷¨ÂşUïµçÿ >ÿ Âk6‘¬izÔÚˆôYLš~¡bM¹ûÈêHÜ§Ï®H¤šÖÖÕ4q´	h¾:üšÔbèê3¡+÷ŒgË>˜'ó5èŸÄxm-›áµ¯†¤¹v¶[Ì`l)°Œ¿{•Îx'án»müsñÅÿ ğ“k04tqZ-¼¡¸f
-:±ƒ¯~1³ğ×â‰µ]WÀ¿n4Ë]Zs=Í£h/' cf'  1À gGKz…õ¹Ÿû&14¿Zº^Çâ¸õwo­ÉN.8Ù³/†Ç~¾Õíµç~Ûü:ğæ¹,šÕŞ¥¬ê®÷z–©$9y$ÁÁXÆx$I$ı*?ÙÎ×Æ6ÿ #“ÆÚıõıÅÔ³@×À‰ÖÜŸİ‡•$ÛOMÀv§¿É!m÷³®Õü)áı[Äz_ˆu2KJ,¦|Ÿ+v2@é8$qÚ¼ŸöUÿ ÇÄÿ û.?™¯Dø•¥øóS¶²_ø¢ÇA–7ct÷VKp%RĞ9üëÌ~ü&øµàıfòîËâ&ö}SRúœ_Ù`™Ø¶_i#åÈÈã¥ÿ ®èrÛúó+ë4ğ‡Œ>7É‰¼O£é~ğ]ÆÛk[ëÈákİDpd*Ä‘tí
-“ö8×4KÅD:µŒ—óx†öî;dL¯(\ä¦xİÒ½RûáŸÃ»ëÉ¯o|á»‹™äi&š]6&yK1+’I9ÍsŸ¾éÿ `Õex´»Jîúy`¼‚Ô$Û>İ°n<ís”GEgÛü¿¯@–®ë¿ù’éÚ…>ü>ñ&³i.£5ˆ•õ	ÅÌŞc´…T\€NĞ3Ï<“_<|DÕ<5yğÄšæ¡â½RñÇ‰îí®îí­ï£’Kx–E1Û¢‚HT^¾ùÏJúWÀÕl¼9«è¾=ñ ñ¤…ãL©} dH²
+¨ d’Ojò_üw°ñÄ;/ÙxcQ¶³ÔcškJâ@«s{¿x±ã ¤hZ»Ñ\ö*+ø£ñFği.¡åış¡7Ùôı:Ê=óİIè£Ó‘“î;×9à¯Œ–Ú¿Œàğ‰<)­xKY»ŒËe  ¥È$+øŒvëš»Ğõ:(®/âŸÄm#À¶+wi{©êz”¾NŸ¦ØÇ¾{—ã8€ÈÉ÷ïEÀí(¯4ğÅË_ø·şwÃ:Ç…5÷€Ü[Úê(1sêQ‡R98ÇcèjŸŒ¾.êºGÄGÁúÃÍ[Ä×:tÍq-Â¨A"år8£°¯Er_|U®ø¦ÖòmsÁZ—…U;ÙÌÀ‚I¦1ø×[E€(®;âŸÄ=áö™iq¨Áy}{?Ùì4û8÷Ïu'¢lŒŸqÜÖş/Ûk^/‹Â>"ğ¶³á-jê&šÊEFË¥B0ş 8Çj»Ğôê+ÇuŸŒúÜ^5×|5áÿ †ZÏˆ[Ea¸¸´¹@¹e8+ÇÊµ>|W¸ñ×Šõ¯Şx>ÿ Ã÷š<H÷+s:Éµœğ‡ `ã'ğ¡k°=7=:Šd3E0c© V*J°8#¨ú×–|pøÙ¤|0º¶²}"çZ½’´\Co O³C¸*»’71ÀÔ®¹êÔUi/­ Ó£u*[[$>t’HØX×$Ÿ@+økñü}{yu£xzî/Âí¾±s Œ^0à˜¢Æâ¹ÏÌHüò[[
+ú\îè¢ŠC
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+(¢€
+­«È*ïş¸?ş‚jÍVÕ¿äwÿ \ÿ A40(ZÇ¬_î/ò©j+Oøõ‹ıÅşU-AAEPEPWñë/ûüªş“ÿ  «OúàŸúªñë/ûüªş“ÿ  «OúàŸú¦„Ë4QEPŠz­™u
+Kª[ZM«‹„k„V²r÷HÆsÚ¼'[ş8üSğøğô-ÿ „oÍÕÖ®FòàÄPŸâo'ß>™ï¾>ø_ø‡àè¼?¡ø…4T{€÷…Õ™n" şì…=3ƒœW-áï|oÑ,ìôÛˆş¶ÓmB¢[A ÆŠ@Âñõ¢;İŠ[t­ÒşÛz¿Ú@"§Ùwv£Î?ÿ ­/7Eûex­†$—B¸[½Z1çŸl×[ñGáçˆüM¦xËÂŞ"“Ã(Ó¢hè@&hsˆzO¯^1Ã_†:–‹ãÏøËÄÍâ_\[‹Hæâ­¡ÎJ"Sß§I$z_¥ÿ _óºùÛôÿ "÷Ä¯øoá¦–ím§Å6¹ªÊ~Å¥ÙD÷÷`1
+3™cüë€ğ¶ƒ¯ü$ıœ<_®_²ÇâKõ¹Õ&#•µšE
+ª?İàŸ|ÔÇø9ñB×â>¯ã]'â—÷Ò¸†[Í3í[ÂXíçhåÇJôO	ø[Æ>ÖôO‰#°ñ-¶¥VÚÉmöFÊÊàà“‘ƒÛ­x>íHw´—dÏğ7‡~*x_àe—‹|'â'M¶ŠÀê²éo§¬­{•Şï,ìs¼€   g½zTŸ5çøKáhõ/İjë‹›==Ÿ6ìÜ#»”ŸQÍb¯ÁÅáöğM¿Åi“Á¥"Üé¨n–Õ	sÓgÓ·jöO
+hZw†|7§øIˆÅcaÁ
+““€:“Ü¤úš¦ï{•­sğãü[ø}¨ÚøëÀZ‡‡ –äÛ¾~îTP$j78Tó\_ˆ­m¬kßÙÙÁ½´8¢Bª(ó  €W´x–Zë@¾·Ğ¯¢°Ôä…–ÖæX„‰˜áŠ zW…^ü#øÉyã‹\|KÑZ±¶kky†¬mœ¸Ú~ñäŠ_jÿ ÖÍ¯vßÖçºëQèÑDº¾±Š¦œuº¹Uÿ FÀùœ1û¼gšñ]|cø×¢øçO´–×ÁŞ­ä¨Uµ)Û†(>XÀçÛßoŠß¼}ãßø{E¼ñµŠİY;Ëª1´"÷Üyp0 t<µá|kÒïôèîş"èiÒF%³·Ñ#‹t*FQH_—:SŠÖı¿«„¶·êÂ|Bø³ãOxº÷EÒ~ø‹Ä6vû<½FÕ¤M”qˆXpIOJÁñ|Ó]şØZò'ÃóMRË9HŸpúŒ/å^û^ñsá¿ü&³iÆ—­M øE”É§êF$ÛŸ¼¤ÊqüúäŠIÙ§ıma½SGû@–‹ã¯Áé­F.£:¿xÆ|°Ãé‚3Z:ŸÃÿ ‰-ñGÆ> ğß‰4Û\[5Šõ­şÕ:,1("l(Ëdî$ñÛšĞğOÂİv/Ûøçâ‹ÿ á&Ö,`h4èâ´[x-CpÌub	^üaŞ/øwãsã;ïøâ-Æ‹&¢¨·vW¶âîß*00Çäã°Ï=¨Z$½½İı
+¿ümâÍKÅ^+ğ&´½Ö<9$eoí£òÖæ'¨à‡€>÷¶O¯W›ü5ørÓ¼C«ßë×Z¿ˆuœÏ¨ê¯ÌJ«m	Ï’qßò~Îv¾1·øq6Ôoï¯î.¥š¾N¶äşì8<© Úznµ=şám÷œ‡Å]Ò~Õÿ a¸¶[K§ˆ7O7È÷áiiñüKøG=°ÅØ×Š){a1îLWuñáÌ~;ƒK¼³Õ§Ñ5íãín£
+11ÆU”ãrœ3Ûê„şø†OXxÓâ/Œ‡‰u*7M2lÖŞvn˜[Ã·\
+Qè»;ş¡%{Ûª±Ôx…<1ğçFñ_ã²[yçˆŞjæ±72"ƒ	$(Àk•ı–|;wağöoë@¶µâ»—Õ/¸m®O–¿M¤Ÿøn|nğ¡ñCÓ|?«”/ã¸ÔÑ³ÜD„-qÓ=r{]ä0Ç²[À«q DU( BÑ?»åı~CzÛïş¿®§œéÚ…>ü>ñ&³i.£5ˆ•õ	ÅÌŞc´…T\€NĞ3Ï<“_<|DÕ<5yğÄšæ¡â½RñÇ‰îí®îí­ï£’Kx–E1Û¢‚HT^¾ùÏJúWÀÕl¼9«è¾=ñ ñ¤…ãL©} dH²
 ÆU‰3ƒµsßşøCÄş
-ºÑü3áÿ xS•ãhï¢ÓQY°,2€@#ñ¥ÿ  küÎ;öÖ4İÃß'Òµ=KG›Å©4¶ó,‘3¨ÆÒFG~+wöÙ~
-ùÈ1q«lÖä}àù==ñšìücğ§Ã!øn<¤5´R-Å¬–¬g¸^’ªŒäœúä×'Áÿ kºÆÿ ş!Ÿi5ÂÜÛXE`°	äOºÒ°?7¿\óÏ5oY|ïù‘1Ò+ÒßŸùÉb]¬ 2}ó–úãšÍñ²ëàíe|<BëÆabN8›aÙ×¸ë\7Œ ñßÇ¿
-WÔaĞmm%—X¶²Ú‘ÈL·İwbp’¡3ÆkÑ5Û5=óNŠúæÁîah–æÙ€–F7)=¨—½ıGu¥è|‰àèÚ®‹/õ‰ñzÜ§ÛuÉ[\K»”bÀî:w®»ã6¹7‰¾;\ø+W·ñ•ç†ô5'kBÏ-ÄÏ´ï—iË±õÖºmGà×|Iimáß|O:Ï…à9ZİtÔK›€‡*¯.søä×Mñá§«xÆÛÇ
-ñ;xgÄ‘ZıiM¸š˜s®‡Ğãz8NÚ]ºÿ ]Nà[øÃKñg‰¼=¤é^2·ğ¬šq¸ÑŸÄÖmt Xvà©$œg ú“æ^}Iš	ş)^|NğÏŒVì›gÌ³gÌà‚6ĞÂ¾—ğƒ|S¤Ç«]x«Çš†¹©jqˆ÷EÁ  €aœç¿Wªüø‹­éOá=wâÄº‡…duóc—MCy$jÁ‚IÎxäı;QÕCö‹Q¹ñŞ‰w®Yx¯VøxtâY|>ç&à’CÉ·¨Û·=»Õ¿	j>›özñü>ñ/ˆ5(m¬nË[k´iäÀØŒd‚G'œúî|iàOÉa}àÜxylìÒÏìËsjÈ½ièØïÏáT<;ğŠïNğmµÿ jøÅğH—Ú‹Ûˆ£V1² XÔô‰÷ö©kİ’^™Q~ô[ò<ßP×õ´øğÂz^©u¦¿Šf†ÎîúÄÉñnÄîû{Ö—Œ¼6Ÿü]à­cÂ:Ş¹%¦¯¬Å¦jv7·<w	'ñàôqÉÏ®=óÜŞ|‡Qø=áß^kmªø|E-«jŸ43¦páIäsÈÏ§¥UÑ¾ø«Sñn¯|IñĞñ$zŞ~eŠÛÄ&vWÇŞa€zujî¹ÛóüÒ|‰y~''{á´ñíOã
-ÿ VÕ-4Ó¢[<ÑY\š_õxRÃ¹9 c8ã ì~Î+{áïˆ¿~Röÿ GÑ® “Oû\¦G…dRJäöéùg¹®ÛEğÖŸñ·]ø€ú„/m©éÑY¥¨B
-mù‰èGËKà¯]xâŒ|a.¡ğø€Áå@¨CCå®OCŸj˜ioGù•-oê¿#³Ôìtëûpš•¥­Ì18”ˆÕÕyÏB:æ¼Æ—'ãŸÄAğÄfO
-xgS[íOZÇîæ™:C	ş.§$qÎ{ú?ÇoëŞ>ğ3xsAñ ÑiÔÜÊUˆ–c;yÁ$~UÅxsáçÆßévºN“ñÃvzuª„Ş5P¿÷ÏSëÖˆïwĞrÚÇ¹QMŒ0C°f n u4ê (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢ º½³µšŞ›¨a’åü¸G
-elµAêp	Àô 	è¢Š *¶­ÿ  «¿úàÿ ú	«5[Vÿ UßıpıĞÀ¡iÿ ±¸¿Ê¥¨­?ãÖ/÷ùTµQ@Q@]ÿ Ç¬¿î7ò«úOü‚­?ë‚è"¨]ÿ Ç¬¿î7ò«úOü‚­?ë‚è"š,ÑEB
-+'Å!Òü/¢Ë«êó­ã  £,ìz*ä×#añVÈßZÃ¬øo]Ğí¯Gmw{o¶&cĞÛ?4›Ø±è”QE 
-(¢€
-(¬¯ëpøoÃWÚäğI<Vqù†@ã?Z Õ¢ªé©©i6z„hÈ—P$Ê­ÕC(8?Z¡«h	Ü(®oÄ)şÆñW‡ô?°ùÿ Û2Jw›·ÉØ çnìçÔWIGK‡QX<ñ4^Ğ×S’Æâø½ÄvñÁ7»¹À5™áojšÎ³…×õí&'V&æî,F¸Á>ı)¥pnÇeEËøûÅëáEÓ•4‹İVãP™¡†Ş×É“ÁëH¢Šå|â½G_¾šÚóÂ:Îˆ‘Ç¼K{Õs6~õkÇ>(·ğ¦Ÿiysk-ÂÜŞGh« «>pN{qNÏa\è(¢ŠC
-(¢€
-+›ñ¿Šá—Dì?kşÔÔ£±Ï›³ÊßŸŸ¡İŒtãë[:Õòiz=æ¥"4‰kÌÊ½X*“ùQÒáÖÅº+Ë­>0+éñj×^
-ñ¾’à7Û„!ãıìÕé:eõ¦§§Ûê3,ö×‰"‘z2†›M
-é–(¢ŠC
-(®wâ'‰ÿ áğËë_aûnÉ£‹Êó|¼ï`¹ÎLúPEE"È¦Fih ¢Š( ¢Š( ¢Š( ¢²<QâÃe-òNëyyœb%‡|àœ‘Ç¯@Q@ÎYø–åtÍwQÖ4+½2ßI–m…˜3\ÅÏ˜ƒ p3øÕ?øæáÜ~2µÓä¼‚T…ã‚ILVB É°F}éÛúõ¯¢€rõ¬ÏëxÃ—úÜğ¼ÑÙÂehĞ€ÌašO@ZìiÑTô;ôÕtk-N8Ú4»&TcÊ† àşur†­ 'p¢Š( ¢°¼}âøE|%}¯ıíŸdUo'Ìò÷å‚ıìuô­m>ãív÷{6yÑ,›sœdŒş4=æ|Zì]K§øÄ7ÖÖÓ</=ºL¡ç‘Zz¯Ä½:†gÇe”—°	3m$S«
-A8lŸ|Ó³å­€(¢¹Ïx£ûsÄ~!ÑşÃöìk„‡ÍówyÛ9ÆŞ¦Àèè¢¢»˜[ÚMpÀ°‰Èğ3CvZ+ÀŞ"ƒÅ~³×í­ä·Šë~Øä ²ív^qşímÓjÎÌ¸QY>.ñ—†495}A'{xä2!P[.áGäw¦ø›ÄV·±ù'u½»Ò!‚C¿BrGsI+ƒĞØ¢Š( ¢Š( ¢‘™QK1
- d’x¼Öçã=Üz¹>†’ùM«%¿î3œdsÈÏÒ…¨—Er5ñ¬°Òî­´Û­aµIDv±Z`³å73×Š<âİG^Ôeµ¼ğ~µ¢¢D\M{Ôc6~søS³Î®Š*¦µ{ı›£ŞêW›öXm›¶îÚ¤ã<ã¥&ì4®[¢±ü®ÂIá];]û/Ù~Ù™äù›örF7`g§ ­ŠmYÙ‰;«…_S¼‹OÓnoçb¶‰¥p£$ª‚N=ø¨<;ªÛkš–±f²­½ä+4b@## 3øÒ~Š( Š( Š( Š( Š( Š( Š+›×<Sı™ãmÃ_aóµ’fóüİ¾W–û¸;³ŸQŠ®Áæt”V?‡5mCR¹Õ"¾Ğî4Ä³»h ’WÜ.t‘xñúÖÅ QE Wâ?‰–Zn¹u¤iÚ±®Ob¾kw%¾yÁ>µÔxW^Ó¼K¡[ë:T¦KiÁ#pÃ)Xv ñNÚ\:ØÔ¢¹øÒÃÂòÚY›;İOS¼ÏÙ¬lãß+Õ½‡½Gài¾'[ø…­æ›}§cív—‘í’0{û)[KÕÑ^g/Æ-*"/$ğö¼º—Ë©¶Ä'œnëœgñöí]7Œ¼i¥øjÒÉŞBëP8²´³MòÏÀ9ÓsïNÌ.tÔW%àoØxşóKm>ÿ JÕlÔ<Öw±íp§£QÈüÅjø§VÔ4˜lßOĞî5fé!‘!}¦n²ü‘E˜®lQE†QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE å_´ß‚´ß|>}NëZşÃ¾Ğw^Øê1D‰À\ äc¸>«^}ñ§á¤m4}2÷[¼°Ò­/÷¶ĞËÚíáIìAèyÆOÅ sß²Oõÿ ˆ¥»ñÉo4û³f.‚í7
-X;vİó`‘×ìUŸáİJğöm£h¶0ØØ[ H¡‰pSêO&´( ªÚ·ü‚®ÿ ëƒÿ è&¬Õm[şAWõÁÿ ôC…§üzÅşâÿ *–¢´ÿ X¿Ü_åRÔQE QE Ewÿ ²ÿ ¸ßÊ¯é?ò
+ºÑü3áÿ xS•ãhï¢ÓQY°,2€@#ñ¥ÿ  küÎcöœñ\:¯Á}ÇÂÚ•¶¡kâ^ÛL–kK…duÃzäYTÆ«xÖÿ âÁ}7HñÏˆ´mWÂÑ\Ãeq¢[é¢´ˆğO’Í€1¹\MzŒ>øgÄSÁ–ÖĞè°A*\ÚK§Â±ıšåzJª03’së“õ®I¾xÏÄ—Úl>"ÿ oèzmÊ\Gao§­¿Ú]>é•çÜsÔò*ïï?_Ãú¹	{«ÓúıiÄ‘«¯F Šu  0 ¢¤ ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š‚êöÎÖkxnn¡†K—òàI)•°NÕ©À'Ò€'¢Š( ªÚ·ü‚®ÿ ëƒÿ è&¬Õm[şAWõÁÿ ôC…§üzÅşâÿ *–¢´ÿ X¿Ü_åRÔQE QE Ewÿ ²ÿ ¸ßÊ¯é?ò
 ´ÿ ®	ÿ  Š¡wÿ ²ÿ ¸ßÊ¯é?ò
-´ÿ ®	ÿ  ŠhL³EUó&·àY®Š=5ØşĞ_î‘´··Ş«¼Kâ[NÇJÑ/4h„eÚñ˜È&.@Ú Œãƒ½k´ñ.‡¦xG›IÕíVâÖaó)8 „È#Ö¸—ø7á©l¥´»Õ|Cy(X~Ñz$û0È?»pä)§ ™›ã9üAñ‡GÒŸT¿°¶ºĞšIÅœÆ6a¼œÛ>½qÅEq£?‰>#Üø*çYÕí4mL„Ã½ÉG¸fçvş,g‡Ö½	¼-§·‹lüLfºûe¥‘³7/–PœäŒg?=ª‡Œ¼¢øŸP‡RãQÓµ£ò…ŞŸqäÊS®ÒpAÔî´ùş¡g¯Ëô<Êÿ QÕm>|Eğìš¥åìzñGgw,„Ë±œ|…º’¸ık¦ø‹w2h¿š+™Í¬X*äoR£9õÖéğî™á[¿ÃjòYŞ†ûSK!i&fêÌŞ¿Ê°´ÿ „>³}=Æ¥®NÚ}äwVÆ{°â?,äF\ÏP 'ši«ëåø
-Ú}ÿ ‰‰6ŠŞ'øÃâ½"ïXÕ-,’ÒÕÌV—2ço¯aß¯†÷Wñ|1øá»­FãQ·Ñgò-n'}îP°ùIïŒ~µÑ\ø)üAñ[Åj	«éö²[[}–şÑÚ,ñƒî9®¦Óáß‡­<{á;oµÇi}“s?˜ò1 –,AàvÅOØ·—ê?µó6<ÿ "f‰ÿ `ø?ôZ×…xÎêŞîËXñN…ã»ÙáŞQ$	eÖû dƒ§½CÃßl´MJÎòßÅ~,m¶ŸPÀR¡WÚ¢·øEáXf»>¬l®CçO7‡ìÑ³‚*c¨Ï'ÛWlIicñÇÚ5İoá‹K{5¬÷ĞÈÒO
-ê^,Tö<œÕoÃ6wøÅ†,uFÿ KÔ´×¹xo'2˜dR~`OLãñÏ°®‚ãáƒs¦èvwºµÄz*Ê¶Í%Âï`ÿ Ş` ü¼mÛŒ`zU¿xEğ¶§sª[\j:†¡p[]_Üy²ÎvƒÇßŠw_˜YÛî‰ú-Î·¦iÚjVS[j\«]µÊ… u$ãõËÁ{âï	|JÑ4m[ÄŸÛö:çš
-½ºÆğ:Œäü=?Zï<aá'ÅZIÓux]â$ãr’Dã£+v5á/‡:‡uíuºÕ5MAPÇÆ£sç<Jz…àJ.ÛZuãBÿ Â2½ğ‘­¬:ˆZ7’I˜éLíµˆ?Âg·1]·Š<pÓxRßBÖmtæÒ¼å…®¿y#–nõï°å¹­5ø ¾›­ÙŞ5ÕóëR.înL¹ş¤(
-øF8÷¤Ö¾hÚÆƒ§izŞ¥4ºjâ×P„ºOø¨€NÃ¿4'¢ş¿«µş¿­NÁÚ‰ô?Šx+\×?·­çÓşÛÃBHˆla€ìyı*OÚşE­şÃ–¿Í«¡ğW4_
-İ\^ÚI}{r¡%¼¾ŸÍ™”p …Yñç„ôÿ èñéšÍí´qÎ³¤–’*8e•>¾”_Tû˜[Gıt%ñö©s¢ø+XÕ¬Ô5Å­¤’Å‘=ºşä®{áÿ †¶_­<W­Í­´v÷2ù·eáŸÌ+˜Êz|İ=«Ñü5ğòËE½–âOø“VX	-µ+Ñ4,­×+´sş&¨Y|!ğ­­ô3bâÎ	|ØtéïÚÆÀä˜ÏæM
-ÉƒÕ?¦Ó¼Aât²y|cuoe“iÚ)	³8ÜÉ#,Aµ…gâÏÁğ
-úàj7‚ö-TéÉu3fx¢,¼³gï HÎx¯Jñ'Ã}[ñ!×ŞóV±»‘.>Ãva[…Q€8À‚)Ö_ü7k§kz`[¹tíbA$¶’K˜¡ab §$§ ô¡5oë¸Yßúìp5ğ„>¹ğX¶Öõ[øçñ¯˜—“ùŠ_Ÿ»s¹•êŞ<ÿ ‘#]ÿ °|ÿ ú-«˜±øIáëWÓämO]¹“O»êİî.Ä…6tŒ¸	ê Ívú½ŒZ•w§NÎ±]Bğ¹B`AÆsÏ4§¬mıt4’gğÕí£ø!¦=áAn4¶2—û»pÙÏµyu«­Y|ğN‹lúœQj×Ó¤†ÀrĞ‰„Œ’0[>½z¯ÁEv“ëŞ(¼° YO¨ Ûj ãéŠë<Gàí]ğô:İ¡ŠÒÛi¶òcÛ•R„t U6®ßrRvK±æÒõ¸¼O>‹maâÛoêVÅp5‰š	ppèU=;søUxu½SSøu£ø®f]n]_ûíÕÈ‘b·;ç¯Ü
-3õ¯Hğo€ô¯êê0ßêú•ì‘ù^~¡veeLçhà 2j[/hv<¸ñ”Mvoæû¢ëä£2…gUÛÄN{š.¯¨YØó?Oy®üHÖ4K«İiš4PEmk¢H©‚È™&æ>zUËâ3ğGP´ñ:‚µ®­v’_ãÏ’1vï œ°äkÓ¼]ğóDñ¬º»İêš^¡åˆŞçN¹ò^DpAştù¾øz_IáôÅ±‘üÖ—Ï&c&àÛ÷ó‘éjIÙ]Çm®Ç3ãHîüOñCOğdú¥ş¤¦–od[I|§¸}Ûp[Ğc§Ö²¬§Ô43ñÁëªŞßØéÚ_Úm&¸”¼°Œå7~XôÅvÚ×ÃVÓ4Û[«İYnôØü»}J;­·{{åñƒŸ¥V¸ğFáÏ xŠËD†òîöúÎ_6iœÍqrûPN9<ğ ïIµgóV«äyæ£¢]Ø|Ó¼oâi5{[;ycë÷8%WËÙéƒÏ©ëÖ·µØ.|OñcE°›R¿Óíï|0&¸[YLls!%Aíé¸â¬xCáNá­ç[şÙŠHía{-î
-[™BŒ–ŒŒƒ¸"»Ù<1§¿Œ­üUæ\-å½‰²H•—ÊòËÎ1œäúãÚ®M_ï";^G”x[ÃZÔş+ğµïŠ5ß°hX±ÙrCåÔ]º°]£Éªw>+ñß¼#Ûu¹Õ5²¹¹µoô—$u
-ŒHùÈ dq^Ã¢ø_OÒu]sQ¶šéåÖ¥YnDŒ¥P€@Ù€09ïšÌ‡á×‡WÀÑx>ausa,RI #—-¸2‚qÓ®joßËş	VıN+áõ¾½£øöÎ7Mñt:Ô.·±ëN®#p2²!qÏëù`hºÎ³ğÓÄ ›ÄZÔ:eİì¶‰ÑTBŸ6HêIÆ:ñÚ½[ÂôŸêm©Ç¨k•áŒÄ“j†Sª  1ÀíV4ŸéZo…5?ÁqzÖš‹NÓ;º™Ê0ÛHP;dÆ†ûv»UñÁ|Iàÿ ‡úö¥uvo/f´µ˜Ç.Õ!òYñÙóŞ½³HÒ­ôÍ"'’bò•¦}ÎG»w5ƒ«øEÔü§x^{B;m8Æm®"˜,èÈ0vÜgŸJè´kÓ4«]=nnn–Ş%ŒMrûå|¬Ø>ôI§t»‰'£ò<@\j×
-_†ö÷Ó¦«ı½=˜¹ó¼dÍ¿=q‚£é[>Öî¼[­x
-ÄÍ({I¯55FdˆˆT7¯Î	æ»«_èÖŞ>¹ñ¤muı£q–Ñ—_%NÕRÁqÄ(Ï­ğ>‹áÏêÚåƒİ5Î¦Ù‘eu),X„A “IéB}ÿ §ıjvş¿­/’Äk^ø–/n®È±×/&‡dÄ`¢œ)ÿ g•‰t;]öiómfº‘¯…Ät»Â±)Âú/µzÆà­ËO×ìİM½q5ÅÚÈã†”a‚¦r}ë->èÃÁ>—VÖî,'™%5Ê<‘mÛ„BS~QÆ;š·áøn>·õüNgWÒnüñ'Â—¶zş­vu›§‚ş;©÷G'ÊBô\gÛÙ|cÿ ’]â/úñzÒñ†l5­WFÔ®¦¹It‰Ìöâ&P¬Äcr8íŠµâ]Û_Ğ/t[Çš;{ÈŒR4D úÏáJZÆÃå? ¾ĞØãN„ãşÙŠò}F»ñ—ƒµoê>(Ö­5Hä¹{t·»1Åh#ÎÔÛéÇ=:×o |.±Ñoìî­¼WâÙRÑÕ£¶›QV…‚ôR¡ËíIªü$ğÅş¥sv.u‹8.ä2İYZŞíæbrK&;ûM´Ûk©1Ñ$ÎWQ×âñ/¼#±yâ&Ôµ^W°Ñ@YnÂeK1ãÆî¸äñéÃİsVÑ¬ü{gkN“j·6ú«(ÇŒdŒÿ Zô|;ğş½š›ï´¹4Èü«I´éü©#LcnpxãëK¢ü<Ğ4jMRÒKòÓÙı’æn7Çr?¿ #,ıyÏsÅ§;ÿ Àš·•'Öü2ëğ:çÅÓx“X»¿¿´[¥šç|2n‘~]§Ó±ÏQøW¼xş@ızÅÿ  
-áàÇ…M•Õˆ¾×Eœàùvßl+rNs•#=²Ùë^‰gZÙÃkbÆ±©n¤šri§`IèxWÂëoˆÓèz¿ü"š†obuK‘‹Äs.üòA ŒtÅgßMffíRÆÚÚX'±ÕE½æùïœJ…˜0 r;v¯@_ƒš<R\_øºÎ9åi^+}A#su·ÿ 
-çÃCÀ’ø5#¹M>Vó$‘eıóIw–#²lqÒ…$¿Àv×ï9ï¥ß‰¾(i¾›T¾Ó´¡¦5ì¢Ò_)îvĞ¥½\V$ZÆ¯à™üwáûJóR¶ÒtÔ»±’íü×·wQ•$õvà=¾µÜëtMWIÓ,î¯uµi¨RßRK­·`¹|`çéVü/à]ÃúeõŒOyı ½šòO6[€AvãŒÓitkÔO‘ÈxCÁ­ki x¥|oªÇuåKtn®¼Èn·®LAIœàrzW¯øƒVÒ<UãË]:+«{kJİuNİö(ÊÄ´wqéÍznğŸÃ:f«mz·:½ÔV’y¶¶W7~e¼Øªc·¹5¹eàİŞëÄ·ŸrºûyÌ¥® =É¦ä¯ë $ícGÃ66nƒgi¦9–Ñb9Ë™çqcÔœç56µÿ  {ßú÷“ÿ A5Áë?çFğß‡ô{ıMítíInæ{¥W’˜Pz/w8¯Cº…n-¥·rBÊ…¸#WNÃ/ìõÿ $CúOÿ £ä¯>Õn5x×ÄcP·ñÔZuÙµ³‹E‘;p¹ù˜cŒÿ _NÓMø;¥i±Å—‹|c6RõXÇ9#hŒOó­_ü3Ğµ­f]]oµ*îuåôë¿$\c¼`çLUÉ§+’“JÇ˜xçOÖ5Oƒ}ÿ ‹£«§ß-²y¯´ÍH ;œ¶03 Ö§Åßiv_„`†óTuşÓŠÏ2];$vbs½“Áì+Òuh7¾_•¹‡NM¥9š¬vàÍsÏ#½A©ü>Òµ/Ùøj÷SÖ&Îo:Ö¹è8$ƒ¿n8ÜGN˜£›ó~GñíV&Ğ<jŞ$ŸG‡OiäM”}ªä† v# cŸ¯OGø`øNğÿ ´ùí|A‰•,ÚsêÌğ¿”Û“r“ÆyJîµß‡º.³¤i–W—z§ÚtÈö[j)s¶ì`’øÁ'¿&‡à-IĞõ].+Jàê±4WwW7>dî
-•êF œqùÒoİkÔktı_‚¾øsIñ5Î«©ŞŞİiÉIçİhp@Uìx÷çÖºj&Ón´„ğş„šœWB;×gÇ‘7QïÏ==ëSÃzM¶ƒ ÙhÖo+ÛÙÂ±FÒ\ê@?…hQ'y\QVV€e*ÀF=ëÊüs¨E7ÃYÂĞ³ÔïcŒ-µ’nË(ÇÉì=ıñê71-Å´°32¬ˆP•8 =ëÍ,>hÚ|E‡‹<ciKlƒQD\øÒV¾¥=´4ü]á;©¿áµÑµ‹==ô‚É\ÎØ‹`(¿ÄÊ8<Vg…5hGƒu½wû~ÖòÁ®ááXä„‚Féï]·àYğşŸ¤êŒÒiÀ}šÿ íºCıíøäŸ¥;Á~Ñ|-y=ı¬·÷ú…Â’òş6bŸİÎ §nÔï«¹6ĞÌøİkâ;¿ÚG %ì±‹µ7ğÙOåO,9To®8ã\§¯tèü;âí&ñE¥äzkÊÚ~µ&ÿ )v0İô$Œôí^—ã?i¾+°ŠÓQ’òl3ZÎb’7Æ2ã§¨5›áï‡š&‹g©ÅÎ§ys©Àmîoo.<ÙÊFŒúRû-Õ3ÈäÑ®´Ÿƒ:',¼A«Å¨Ú¬>TK> XÌ›v\Ÿ^õÚkğÜø×â›x^ûUÔ4ı*ËJK¿&Îo(ÜHärOp3úWYwà="çáü>
-{›á§B¨«"ºyÄ+n;q×Ú“ÅŞÑ|K5­ÜóêÖ±ùQ^X\ySlşé8 Ã½S’mú’•—Èóƒg=ÖñÁº†­¨ßYh.,®|Ê3·–íüJéõ«7†õ{?€ËáAµJyçAu‡ÛÆõˆœlÈí^áÿ h:'‡¯tKH¦’ğÂîY¥/,å†	fõÅféÿ ô;_
-\xjMCZ»±–U’3=æ^Ü¯İ•héƒJú5è;jŸ©Êüº°±ñ\ÚD‰âı2ú{S"ØjóyÉƒóH‡ŸË½zµ/i^7~Ñ×V¿óQ|†l‡«uÇQğÃíÃz«ê±Şjºù‹ÉKFëÎxÓ9*¼ uÔIŞÁb;W–KXxü©YtÎv¶9ïƒ^¦hø‡Gñ½üş Ö-›LÕnŞÒ;{’ˆ®«¸Üô Üã­{Õsš?ƒ´Í/OÖìmç¼hõ™åà»©*Ò.&`zg5=ÆºC¬A«¯Ã=âSx—W}h=¾WÏÄ%„Û°qÏSêIÏZÔø‰¨_ëŸ$ğıÄ>%ŸK²°ak¢:£ÈïÉw,Ã*3ı>µè7^Ñî|màÇ¹¿}¾Í’O8ì}Ã'n:ûQã è¾&»·¾ãQÓõxü¤¼°¸òeÙıÒpA{w«rWù’“·Èá¼;©júG€|Mmâ{¿é:u¼ªšmåÀzøØ0NX^7ví“á‰.´‰·Ócñ}•¦¦ÒÇu· e¸Âd2€ÇyçãŞ½2?‡^_]xbE¼ÖîO6y¦¸/3ÉÆqïÀíjÏ‡áFveµM~k»;•ÉowL¸ÿ –y+€ õ¡5{ƒZXå´¯?‹¼aãÛKÍwWµ¶µÔÅ­ÁA¸£`ŸP1Ààs]À­Nÿ Vøi§ÜjW2]\ÆòÂeåœ#•ç s[º†,4mWZÔ­f¹yµ‰–k…‘”ª°|˜ Ï|Ó¼á»
-h1èÚt·2ÛÇ#ÈvV|³<€SéJú[É­oæÏ:“Coübñf—y¬j–¶0ÛZ¹†ÒàÇ¼”àØu8
-Ëø€l5{]¸±ºñÆ¥q§æ0úsªZØÈ«ÊòFpFIëo†¬,<Y©ø–nZïR8æGe1¨A´}rMaÜ|0ğìŞ$¹ÖÅÆ«Úåó®¬¢»+m;÷.€dçÓ8¤‰«8]G_×5†^±—W¹µ“_¼[KÛØßl¥ÆïSÇ×voEáŸŒ	°¶ÔõÛsã"ŞMæ´g`ÎÁôúú×Z¿<7ÿ ƒø^Y5ì~Òn`i'Kf=lÊ<zœæá‰¤ëZn²š†³w}§ù›%»º™C®Ü9+Ğ€c©ëWÌ¹¯ılMŸ-¿­Î{»¿øAş,8ºŸ|:¼ëy‡(7Ğ}+kâÜÉà_IÌŠòêxfY.
-s“Ş»KhÖ–Ş µo´\Á¯\ÉqyÎã¸ éœŸzç¬şøjÙ-ûG]›ìw1Ü[y×aÄ[B(+€¤õÀÏšQjêş_€ä¯{yş'%ñBË_ÿ „æşóW±ñUöŠ±¡°}ëh¶ÂüÅyÉÇøz·€5=SÁº]í…íİõ¼ ³İ®r¤©ßşÖAéX¾&øi¢kºÄú£jZæŸ5Èål¯Li80 öãŒWS éV:m¤é--“dIœàuëÜ’Iüi'îØÅsÏş·^4K‚>ÖºôÆ`~öÓ÷síÖ“ö~‘cğÖ»1tK6×.M»…Û‘ÓÛ5¯â†>×u™µcw«i—7*èé÷^RÜıñƒ>•sTğ‡¯¼ƒÖ;‹M2&VQo&×ÊÙ$ƒ’Ns‘Ş‹é÷ k_Ä·ã=w@ğÅ²kZ²D×@­BFâRåœ}ùãÛÖ¹ï†z6ªº¾µã¯Âš}æ¬¨Ğ·ü{@ƒçûØ>˜ü¿ü6Ò<Q¨é÷÷:¦µc>Ÿ ‚²¸XÈë’¤çÜ—Ãì´;»‰¤×üC¬GqlÖò[êw¢hJ±»G<c>„ÒVKÌÈügO\h—WßjÒî|û™e‚ÍöİIÊN©\ä`ôÅvú¦¹ámÃ"½Xb¶İ‰hƒM†Aµ#wÆãXà×…<à­y®>œ²oc_js¸Î?Öñ×ÃÍÅÓi’İßjš{iªËmö	–-¹Çªœ´c§¥¬nf|8ÒuKÅº—ÄvÌéÒßÛ­µ•‹}ø Ò´p8íÍ/Ç9çƒLğé‚i"-¯[+b2	lƒÕ§á? ÛøwW]J?xŸQ`ŒMıø–#ûvkWÅŞ°ñ5½”7òÜÆ¶w‘ŞF`eºg ä9öúÑuuåşbÖÌóíSH“ÄŸ5Í}_R³±D2:ZNc/ó3Øs“¸­sß.Ÿ¯è·—÷É¤kZ[Ë;î,c “øşuÕZøjÂßÆW*InMíİªÚÉeò‚)1œñëKáXxz}Vk)ndmRõï'ó™HWn¡p×'Ş„ô·õ¸Ú»¿õ±µETŒ(¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š *¶­ÿ  «¿úàÿ ú	«5[Vÿ UßıpıĞÀ¡iÿ ±¸¿Ê¥¨­?ãÖ/÷ùTµQ@Q@]ÿ Ç¬¿î7ò«úOü‚­?ë‚è"¨]ÿ Ç¬¿î7ò«úOü‚­?ë‚è"š,ÑEB
+´ÿ ®	ÿ  ŠhL³EU(¬Ÿx‡Kğ¾‹.¯«Ìb·Œ€Œ³±èª;“\‡Å[#}k³á½wC¶¼qµİí¾Ø™@Olş4Òo`nÇ¢QE€(¢Š (¢²¼_­Ãá¿_k“Á$ñYÇæ4h@fŒıhVŠ«¤^¦¥¤Ùê£"]@“*·U àşuj†­ 'p¢¹¿x§ûÅ^ĞşÃçÿ lÉ*yŞnß'bƒ¸;³ŸQ]%.AE`xóÄÑxOC]NK‹â÷ÛÇŞîç Ög…¼iªk:Ìv^×´˜X››¸±àgûô¦•Á»•W/ãï¯…NTÒ/u[Bf†{\$.O­ :Š+•ğoŠõ~úkkÏë:"Gñ-ì{UÎ@Ú=ûÕ¯ø¢ßÂš}¥åÍ¬·sy¢¬d¬ùÁ9íÅ;=…s ¢Š)(¢Š (®oÆş)ÿ „j]?°ı¯ûSRÇ>nÏ+~~~‡v1Ó­lëWÉ¥è÷š”ˆÒ%¬3*õ`ªNåGK‡[è¯.´øÀ¯§Å«]x+ÄvúK€ßn‡Œ/÷²;W¤é—ÖšŸo¨XÌ³Û\F$ŠEèÊzm4+¦X¢Š)(¢¹ßˆ'ÿ „GÃ/­}‡í»&/+Íòó½‚ç8=3é@ˆw n™¥ Š( Š( Š( ŠÈñGˆl|;”·É;­åävqˆ”ó‚rGV½ QE W9gâ[•Ó5İGXĞ®ôË}&Y¶`Ísc>b:ÀÏãTüWã˜4o‡qøÊ×O’ò	R	$1Y$Á÷§oëÔ¾ŠÈÖ³<W¬Eáÿ _ësÂóGg	•£B0†i=k±§ESĞïÓUÑ¬µ8ãhÒî™Q*ƒùÕÊ¶€ÂŠ( ŠÂñ÷ˆáğ•ö¿ö?¶}‘U¼Ÿ3Ëß–÷°q×Òµ´ûµØ[İìÙçD²mÎq3øĞôW˜Añj{±u.ŸàOß[[Lğ¼öè2‡Eiê¿ôè~Ÿi–R^À$XÍ´’yN¬\)á°F}óNÌ.w”P@>´R ¢Šç<-âíÏø‡GûÙÿ ±®7Íİçnçzzš7£¢ŠŠîaoi5ÃÂ$g wÀÍØ	h¬OxŠøZÏ_¶·’Ş+­ûc‚ËµÙyÇûµ·M«;0NáEdø»Ä^ĞäÕõíã’8È…Al»…;‘Ş›âoXx~ŞÆ{äÖöî;H„J	ı	ÉqÍ$®CbŠ( Š( ŠFeE,Ä*’Ià
+ó[ŸŒZ<L÷qèZäúKå6¬–ÿ ¸Îq‘Ï#=ÿ J z]Êx×Æ°xvÃKº¶Ónµ†Õ%ÚÅi‚Ï”ÜÏ^(ğw‹u{Q–ÖóÁúÖŠ‰q5ì{Q@Ú=ùÏáNÌW:º(ªšÕïön{¨y^oÙ`y¶nÛ»j“Œó”›°Ò¹nŠÇğV¹ÿ 	'…tíwì¿eûd^g“æoÙÉİ‚¶)µgf$î®U}Nò-?M¹¿œ1ŠÚ&•ÂŒ’ª	8÷â ğî«m®hvZÅšÊ¶÷¬Ñ‰ ŒŒ€HÏãHeú(¢€
 (¢€
 (¢€
 (¢€
 (¢€
 (¢€
+(®o\ñOög´/}‡ÍşÖI›Ïóvù^XîàîÎ}F(Z»™ÒQXşÕµJçTŠûC¸ÓÎí ‚I_pºAÒEà`Çë[ QE Q\ˆş&YiºåÖ‘§hZÆ¹=ˆù¬aÜ–ùçú×Qá]{Nñ.…o¬éR™-§Ã¤aØƒÅ;ipëcRŠæ<oãKËiflïu=Nó?f±³|®Vöõ‚<u¦øoâ·šmöµÚ^G¶HÁïî8¥m.WEyœ¿´¨ˆ¼“ÃÚòèf_,j¦Ûq»®qŸÇÛµtŞ2ñ¦—á«K'xnu­@âÊÒÍ7Ë? äLÏ½;0¹ÓQ\—¼waâ{ûÍ-´ûı+U³PóYŞÇµÂŒ=G#ó«â[PÒa³}?C¸Õš{¤†D…ö˜QºÈx<òEb¹±ERQE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE W•~Ó~
+Ó|Uğùõ;­kûûAİ{c¨4Å' d6=p #qàú­y÷ÆŸ†‘üM´ÑôËİnòÃJ´¼3ŞÛAÿ /k·…'±¡ç<gÏ~É>?×ş |6–ïÄ{%¼ÓîÍ˜º´Ü(E`íÛwÍ‚G\W±V‡t]+ÃÚ5¶¢ØÃcal"†%ÀQıO©<šĞ «jßò
+»ÿ ®ÿ  š³Uµoù]ÿ ×ÿ ĞM
+Ÿñëû‹üªZŠÓş=bÿ q•KPPQE QEßüzËşã*¿¤ÿ È*Óş¸'ş‚*…ßüzËşã*¿¤ÿ È*Óş¸'ş‚)¡2ÍQT#Ì~8šßfº*4ô×cûA¸FÒŞßz¬|bñ/‰ü1l5;+D¼Ñ¢—kÆc ˜¹j‚3zõ®ÓÄº™â=m'Wµ[‹Y‡Ì¤à‚:G Zâ_àß†¥²–ÒïUñäl¡aûEè“ìÃ şìÀ<cx¦‚foŒ,çñÆJ}RşÂÚëBi'sÙ†òplúõÇÆŒş$øsà«gW´Ñ´-2V÷%á˜Ûø±œ~Zô&ğ¶Ş-³ñ1šëí––FÎ4Ü¾YBs’1œş8öª2ğ‹â}BJ{GNÔbÊz}Ç“)N»IÁr{SºÓçú…¿/Ğó+ıGU´øyñÃ²j——±èsÅÜ².ÆqòêJãõ®›â-ÜÉ¢ü:h®dS6±`«‘½JŒçÔW[¤xÃºg…nü7«ÉgzíM,…¤™›«3zÿ *ÂÓşørÍô÷–¹;i÷‘İ[îÃˆü³‘p=@ œi¦¯¯—à+i÷ş&$Ú+xŸãŠô‹½cT´²KKW1Z\Ë¾½‡|¼Vİ_ÅğÇâ?†îµFßEŸÈµ¸÷¹BÃå'¾1ú×Esà§ñÅoM¨&¯§ÚÉmmö[ûGhX°\0GÆ¸æº›O‡~´ğEï„í¾×¥öMÌş`3ÈÄ‚X±gÛ?bŞ_¨ş×ÌØğOü‰š'ıƒàÿ Ñk^ã;«{»-cÅ:ÿ ïg†wx5D%”[[îvœ
+õ|1²Ñ5+;Ëø²u´`RÚ}@4,J„_jŠßá…ašì,ú±²¹<Ş³FÎ,©£<dœSm]±%¥wÇh×u¿†--ìÖ³ßC#I<+©xP±SØòp{U¿ÙÜx;ã±Ö5ı/RÓ^åá¼œÊa‘Iù=3Ç>Âº†:Î›¡Ø]Şê×è«*Û4—½ƒÿ y‚ƒòñ·n1éVüàÂÚÎ©mq¨ê…ÂymuqæÈ9Ú~)İ~ago¸>'è·:Ş™¦Ci¨YYMmªAr­tN×(NÔ“;×/ï‹¼%ñ+DÑµooØëh*öëÀê3ğôık¼ñ‡†tŸi'MÕáwˆ8’7ÊIŒ­ØÖ?„¾è^Õÿ µÖëTÕ5CwÏœñ)ê€(»n9jy×uÿ 
+xÊ÷ÂzF¶°éş!hŞI$vc¥3¶Ö ÿ aœÜtÅvŞ(ğ}ÃMáK}YµÓ›Jó–ºıäZ=»Ô¾Ã–æ´×áş‚ún·gx×WÏ­Hd»¹¸u2çøB (_áãŞ“Zø}£k¥ê7z”Òé«‹]@Né?àj  ;üĞ‹úş¬×úşµ9ÿ j>'Ğş(Ià­s\şŞ·ŸOûlI"!±†±çô©?hOù´_ûZÿ 6®‡Á^Ñ|+uq{i%õíıÊ„–òú6fQü9À ~gÇÓüc£Ç¦j77¶ÑÇ:Î’ZH¨á”rTúúQ}SíşamõĞ—ÇÚ¥Î‹à­cV³P×¶’KF@`88öëøWjº=ï‡şÙ|F´ñ^·6¶ÑÛÜËæİ—†0®c)éótö¯Gğ×ÃË-ö[‰<CâMZ9`x$¶Ô¯DĞ²·\®ÑÏøš¡eğ‡Â¶·ĞÌn5‹‹8%óaÓ§¼/kBc?™4+&T`üB›Nñ‰ÒÉåñıÕ½”rM§h¤$vÌãpg$Œ±zÖŸ‹<CÀ+ë¨ŞØµS§%ÔÍ™âˆ²òÍŸ¼#9â½+ÄŸô-oÄ‡_{ÍZÆîDT¸ûÙ…nF |ã §Y|7ğİ®­énåÓµ‰’ÚI.b…†yˆ 
+œzƒÒ„Õ¿®ágë±Àx×ÂøVçÁbÛ[ÕoãŸÄ¾b^Oæ)~~uşîyÎ:äzW«xóşDwşÁóÿ è¶®bÇá'‡­_O‘µ=væM>î;«w¸»ÙÒ0
+à'¨ 5Ûêö1jzUŞ;:ÅuÂåÏ<Ò±·õĞpÒIœgÃW¶à†˜÷…¸ÒØÊ_îíÃg>ÕåÖ:®µeğÁ:-³êqE«_N’ËB$b2HÁlúôèV¿ü=ÚO¯x¢òÂ<e> <‚mªƒ¦+¬ñƒ´wÃĞèWv†+Km¦ÛÈmnTaJĞTÚ»}ÉIÙ.Çšx/KÖâñ<ú-µ‡‹m¼7©XKÀÖ$Vh%ÁÃ¡V8ôíÏáUáÖõMOáÖàV¹™u¹uì{·W"EŠÜï¿p(ÏÖ½#Á¾Ò¼3¨K¨Ã«êW²Gåyú…Ù••3£€ È©l¼¡ÚxòãÆQ5Ù¿˜7î‹¯’ŒÊWnC99îhº¾¡gcÌüY=æ»ñ#XÑ.­üWu¦hÑAµ®‰"¦ >d›˜dúuéUüC/ˆÏÁBÓÄPê
+Öº´1ÚI>H<ÅÛ¼‚rÃy¯NñwÃÍÄz²êïwªiz‡–#{:çÉytÁùÓæø{áé|'„ÓÆGóZ_<™Œ›ƒoÜsÎG¦=©'eıwµş»Ï#»ñ?Å?Á“ê—úv’šY½‘m%òá÷mÁoAŸZÊ²ŸPĞÏÄ®«{c§ii´šâRòÀZ3”İùcÓÛk_tM[LÓmn¯ue»Ócòíõ(î¶İíï—Æ~•ZãÁw‡<â+-Ë»Ûë9|Ù¦s5ÅËì!A8äóÀ½&ÕŸÌqZ¯‘çš‰wağ{Nñı¿Šu¤ÕílíåŒ¯Üà•_/g¦>§¯ZŞ×`¹ñ?ÅÂmJÿ O·½ğÀšáme1±Ì„•·¦zãŠ±á…:5ÿ †´oûf)#µ…î4·¸)ne
+2Z22zàŠïdğÆş2·ñW™p·–ö&É"V_+Ë,[8Æs“ëj¹5¼ˆíıyQáo]kSø¯Â×¾(×~Á ]bÇeÉ—RAvêÁvŒ&©Üø¯Ä3|ğŒ?mÔ^çTÔÊææÕ¿Ò^4‘Ô*1#ç ’yÅ{‹á}?IÕuÍFÚk§—Z•e¹2•Bf Àç¾k2‡^_Eàù…ÕÍ„24±I$€L\¶àÊ,qÇN¹©¿/ø%[õ8¯‡ÖúöãÛ84İ7ÅĞè7PºŞÇ­:¸ÀÊÈ„1Ç<¯å¢è:ÏÃOx‚okP\é—w²Ú$7EQ
+|Ù#©'ëÇjõo|?Ò|7©¶§¡¬jW†3M¨^Lhzª€ ÇµXÒ|¥i¾Ôü7ÅëZj-;LîêdS(Ãm!@ííØîyWÄkñ'ƒşëÚ•ÕÙ¼½šÒÖc»T‡ÉgÇgÏzöÍ#J·Ó484ˆdH!‹ÊV™÷9íÜÖ¯àSğváyî5í´ã¶¸Š`³£ ÀmÛq}+¢Ñ¬WLÒ­tõ¹¹º[x–15Ëï•ğ:³`dûÑ&Òî$Èñq«^x)~ÛßNš¯öôöbçÌñ“6üõÆ
+¥løo[ºñnµà+4¡ì-&¼ÔÔ1’"!PŞ¿8'šî­|£[xúçÆ‘µ×öÄ~[F]|•;UKÆC g>´x[Àú/‡<C«k–t×:›fE•Ô¤@±bNy'¥	÷şŸõ¨5Ûúş¶<¾K­xâX½º»"Ç\¼š“‚Šp§ızT>%ĞítÙ§ÍµšêF¾wyÒï
+Ä§è¾Õëw‚´{-?_°u4õÄ×k#Q†@™É÷¬´øc£\øF][[¸°d”<×(òE·n	LùGîhNß‡á¸úß×ñ9_I»ğÄŸ
+^ÙëúµÙÖnøî§İŸ(9ÑqlWeñşIwˆ¿ëÅëKÄ°Öµ]Rºšå%Ò'3Ûˆ™B³Œ6AÈã¶*×‰t{m@½Ñohíï"1HÑèH#?…)k:;”üvøC`3:ûf+ÉôïÆ^Õ¼w¨ø£Z´Õ#’åíÒŞìÇ ;So§ôë]¾ğºÇE¿³º¶ñ_‹eKGVÚmEZÑJ„/µ&«ğ“Ãú•ÍØ¹Ö,à»Ëuekxc·™‰É,˜ïìE6Óm®¤ÇD“9]G_‹Ä¾ğŒzÅçˆ›RÔ!y^ÃEe»	•,ÇŒ/ºã“Ç¤uÍ[F³ñíœM¬y:MªÜXÛê¬x£13ıkĞ|QğïÃúô:jo¾ÒäÓ#ò­&Ó§ò¤1¹Áã­.‹ğó@Ò5©5KI/ËOgöK˜e¸ßÈşü€Œ³õç=Ï6üïÿ  jŞV<Ÿ[ğË¯ÀëŸMâMbîşşÒ9n–kğÉºEùvŸNÇ=Gá^ñáÿ ù iÿ õëş€+„oƒ6WV"û]sƒåÛ}°­É9ÌjTŒöËg­z%œ	kg¬eŠCÆ¥ºiÉ¦'¡á_­¾#O¡êÿ ğŠj½‰Õ.F/Ì»óÉ1ÓŸ}5™ı›µKki`ÇU÷›ä¾q*`À AÈíÚ½~hñIpm|Sâë8ç•¥x­õ=ÌrxÖßü+ŸKàÔå4ù[Ì’E—÷Í&AŞXŒÈ±ÇJ’ü?Û_¼ç¼r—~&ø¡¦ø.mRûNÒ†˜×²‹I|§¸}ÛB–ôqX‘k¿‚gñß‡ìu+ÍJÛIÓRîÆK·ó^İİFT“ÔÛ€öú×s¬|9Ñ5]'L³º½ÕşÕ¦¡K}I.¶İ€zåñƒŸ¥[ğ¿té—Ö0E=çö€"ökÉ<ÙnaÛ0OLu¥Ñ¯P]>G!áµ­¦â•ñ¾«ı×•-Ñººó!ºŞ¹1$rsÉé\V¿â[HñW-tè®­í®u+uÔ58SwØ ?+şÑİÇ§5éº7Âéš­µêÜê÷QZIæÚÙ\İù–ğ7b©ŞäÖå—ƒt{{¯NŞ}ÊëìäS2”R¸P  `÷&›’½ÿ ®€“µØØiº¦˜æ[Eˆäg.dÅRsœÔÚ×üïëŞOı×¬ü?=Ã~Ñïõ7µÓµ%¸k™î”a^Ja@-è¼qÜâ½ê¸¶–İÉ*b:àŒTM];:4p¿³×ü‘ıé?ş’¼ûU¸Ô<Uã_BßÆwQi×fÖÎ-DHíÂçæ`Xe3ı};M7àî•¦Ç6^-ñŒDÙHcÔUcä¢09?Îµ|KğÏBÖµ™uu¾Ö4«¹Ô—Ó®ü‘qñƒ=1W&œ®JM+aã?XÕ>i÷ş,Œ:®Ÿ|¶Éæ¾Ó4M"€îrØÀÎzƒZŸ|¥Øi~‚ÍQ×ûN+<ÉtXì‘Ù‰Î>öO°¯IÔ|	 Şø!|Væ96”hæ>j°mÛƒ6yÏ<õ§ğûJÔ¼gá«İOXš;9¼èoZä à’ı¸ãq:boÌ-ùÄoµZx›@ğ«x’}=§’=6Qö«’€ØŒ~½=áƒâ=;Ãş6Óçµñ$zT³iÏ«03ÂşSnMÊOä}+º×~èºÎ‘¦Y^]êŸiÓ#Ùm¨¥ÎÛ°1‚KãüTš€´m'CÕt¸®u+ƒªÄÑ]İ\Üù“¸*W©qÇçI¿u¯Q­Óô1~
+ø|GáÍ'Ä×:®§{{u§$e'ŸtQ¡ÁW±àsßŸZè|iªx›MºÒÃújq\]ï]ŸD||İG¿<ô÷­Oé6Úƒe£Y¼¯og
+ÅJAr© ş¡DåqEYXF”« A ÷¯+ñÎ <Uß<gBÌS½0¶ÖI»,£'°÷÷Ç¨ÜÄ·ÒÀÌÊ²!BTà€F8÷¯4°ø-£iğy,ñ¤Y-²Er{àGIZú”öĞÓñw„î¦ÿ „J×FÖ,ô÷Ò$r7;b-€¢ÿ (àñYÔ|Q |QÖõßíû[Ë»†w…c’	 v8?§½tzß€4]gÃú~“¨\j3I§ökÿ ´bé÷·ã’~”ïøEğµä÷ö²ßßêKËùüÙŠw8 »S¾®äÛC3ãu¯ˆîü7i€—²Æ.ÔßÃe?•<°`åQ¾¸àr½Ó£ğï‹´h›Å—‘é¯+iúÔ›ü¥ØÃtgĞ’3Óµz_Œü-¦ø®Â+MFKÈLy°Ík9ŠHßÈ# Öo‡¾hš-§w:åÎ§·¹½¼¸óg(AF3éKì´WTÏ#“FºÒ~è8²ñ¯£j°ùQ,øc2mØ}r}{×i¯Ãsã_Šmá{íWPÓô«-).ü›9¼£q#‘É=ÀÏé]eß€ô‹Ÿ‡ğø)îo†
+¢¬Šéç­¸díÇ_jOxEñ,Ö·sÏ¨X_ZÇåEyaqåM³û¤à‚?õNI·êJV_#Îœ÷ZÄê¶£}e ¸²¸yó(ÌNŞ[·ñ(#§Ö¬hŞÕìşC/„nuÔu(mçÖoÖ"q³#µz7‡ü è½Ñ-"šHoÃ¹f”¼³–%›×›§ü3Ğí|)qá©5jîÆYVHÌ÷™{r¿tFT c¦+è× íª~§+ğrêÂÇÅsi'‹ôËéíL‹a«ÍæC&Í".õè>>Ô¼A¥x|İøgG]Zÿ ÍEò°6­Ôg~uGÁÿ ´oê¯ªÇyªêwæ/%.5¯9ãLäªğ ×Q'{Uˆí^Y-byãò¥dÓ9ÚØäg¾xN™ OâÆ÷óøƒX¶m3U»{HíîJ"º®àOsĞ ;sµïUÎhşÓ4½?[±·ñ£Ög–{‚î¤«H¸`˜QéœÔ÷èy±®¿ô_‰Mâ]]õ öù_?”.nÁÇ=O©'=kSâ&¡®|L“Ã÷ø–}.ÊÂ9…®ˆê#¿%Ü³¨Î;ôú× İxG¹ğ·ƒæüiöû6H<ã±÷¸ëíGŒ<¢øšîŞú{GOÔ-ãò’òÂãÉ—g÷IÁuíŞ­É_æJNß#†ğî¥«éñ5·‰îüC¤éÖòªi·— 5èGã`Á9`@xİÛ¶O†$ºĞ~&xnßMÅöVš›KÔZÜ–ã	ÊAçœczôÈşxq|!uá‰ò{[¹<Ùæšà¼Ï'}Ç¿¶=«>…qÙ–Õ5ù®ìîVxo%½İ2ãşYä®z€Ö„Õîic–Ò¼8ş.ñ‡m/5İ^ÖÚ×PCV·â‚}@ÇÍuÿ µ;ı[á¦Ÿq©\ÉusË	–C–pT{œÍnè>°Ñµ]kRµšåæÖ&Y®FRªÀò`=óNğ_†ì|) Ç£iÒÜËo iÙYòÌXò O¥+éo$6µ¿›<êM¼Sñ‹Åš]æ±ªZØÃmjæKƒòS€OaÔàuü+/â°Ö5ívâÆëÇ•ÆŸ˜ÃéÎ©kc"¯+ÉÁ$W¬i¾°°ñf§âXe¹k½J8ã™”Æ¡ĞAõÉ5‡qğÃÃ³x’ç[¬_k—Îº²Šì­´ïÜº“ŸLâ’z$>¬áu\Ö>xÆ]^æÖM~ñm/oc}²”W½O\UÙ¼9†~0x&ÂÛSÔ/mÌwŒ‹y7šÑƒ8lgÓëë]jü0ğßü"áydÔg±ûI¹¤œ-˜ô°(ğAêsš4?†z&“­iºÊjÍİöŸæl–îèJe»pä¯@:§­_2æ¿õ±6|¶ş·8Iîîÿ áø°âê}ğêó¬Mæ Ü8_Aô­¯ˆ7s'|$W2+Ë¨iá™d ¸)ÎOzí,<£Z[x‚Õ¾Ñs½s%Åäs8 3Bà¦r}ë³ø?á«d´_ívo±ÜÇqmç]‡l9 ®“×<iE««ù~’½íçøœ—Å-ş›ûÍ^ÇÅWÚ*Æ†ÁôK­¢ÛóAüYç'áêŞ Ô,õOéw¶·wÖò@Ïuş¹Ê’§ûY¥bø›á¦‰®ëê©kš|× •²½1¤à|ÀƒÛ1]Nƒ¥Xèz=¶“¦@ ´¶M‘&s×¯rI'ñ¤Ÿ»`Ï?øBİxÑ.ûZëÓûÛOİÏ·ZOÙúEÃZìÅÑ,Û\¹6ìNnGOlÖ¿Š>ø]ÖfÕŞ­¦\Ü¨[£§İyKp÷ÆxúUÍSÀ¾ğD^Xî-4È™YE¼›_*wd’I9ÎGz/§Ü­ßŒõİÃÉ­jÉ] bµ	{‰Iÿ –q÷çoZç¾èÚªêú×¼K
+i÷š² KBßñí7Ÿï`úcğügğÛHñF£§ßÜêšÕŒú|Êác g®J“Ÿpj_|?²Ğîî&“_ñ±Å³[Éo©Ş‰¡*ÄvíñŒúIY/0g#ñ<Iq¢]_}«K¹ğ7îe–7Ûu$_)8r¥p[‘ƒÓÛêšç…´_XxŠõaŠÚ;t6%¢6ÔŒuÜG`ƒ^ó‚µæ¸úrÉ¼i|M¨9Î6ã8ük[Ç_4M¦Kw}ªií¦«-·Ø&X¶çªpFÑŒb–°u¹™ğãIÖ5/ê_5Û3§Kn¶ÖV-÷â€CIşÑÀã·4¿ç3Ã¦	¤ˆ¶½l¬QˆÈ%²;VŸ„üoáİ]u(üMâ}E‚2y7÷âX{íÚ9­_xjÃÄÖöPßËsÙŞGy”éœxçÛëEÕ×—ù‹[3ÏµM"O|l×4iõ}JÎÄiÈéi9Œ¿Ì8ÏaÎN:âµşÏ|º~¿¢Ş_Ü_&‘¬Mio,ï¹ü±ŒOãù×Uká«^x©%¹7·v«k$e—Ê¤@ÆsÇ­/…ü5aáéõY¬¥¹‘µK×¼ŸÎe!]º…À\ŸzÒßÖãjîÿ ÖÆÕQR0¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ªÚ·ü‚®ÿ ëƒÿ è&¬Õm[şAWõÁÿ ôC…§üzÅşâÿ *–¢´ÿ X¿Ü_åRÔQE QE Ewÿ ²ÿ ¸ßÊ¯é?ò
+´ÿ ®	ÿ  Š¡wÿ ²ÿ ¸ßÊ¯é?ò
+´ÿ ®	ÿ  ŠhL³EU(¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š *¶­ÿ  «¿úàÿ ú	«5[Vÿ UßıpıĞÀ¡iÿ ±¸¿Ê¥¨­?ãÖ/÷ùTµQ@	‘ê(Èõ7ö>™ÿ >qş´céŸóçëNÌW*İ‘öYypÿ *½¥0şË´ä¨Nÿ ìŠûLÿ Ÿ8ÿ Z?±ôÏùóõ¡&€»¹}GçFåõRşÇÓ?çÎ?Öì}3ş|ãıiê"îåõ—Ô~uKûLÿ Ÿ8ÿ Z?±ôÏùóõ£P.î_QùÑ¹}GçT¿±ôÏùóõ£ûLÿ Ÿ8ÿ Z5îåõ—Ô~uKûLÿ Ÿ8ÿ Z?±ôÏùóõ£P.î_QùÑ¹}GçT¿±ôÏùóõ£ûLÿ Ÿ8ÿ Z5îåõ—Ô~uKûLÿ Ÿ8ÿ Z?±ôÏùóõ£P.î_QùÑ¹}GçT¿±ôÏùóõ£ûLÿ Ÿ8ÿ Z5îåõ—Ô~uKûLÿ Ÿ8ÿ Z?±ôÏùóõ£P.î_QùÑ¹}GçT¿±ôÏùóõ£ûLÿ Ÿ8ÿ Z5îåõ—Ô~uKûLÿ Ÿ8ÿ Z?±ôÏùóõ£P.î_QùÑ¹}GçT¿±ôÏùóõ£ûLÿ Ÿ8ÿ Z5îåõ—Ô~uKûLÿ Ÿ8ÿ Z?±ôÏùóõ£P.î_QùÑ¹}GçT¿±ôÏùóõ£ûLÿ Ÿ8ÿ Z5îåõ—Ô~uKûLÿ Ÿ8ÿ Z?±ôÏùóõ£P.î_QùÑ¹}GçT¿±ôÏùóõ£ûLÿ Ÿ8ÿ Z5îåõ—Ô~uKûLÿ Ÿ8ÿ Z?±ôÏùóõ£P.î_QùÑ¹}GçT¿±ôÏùóõ£ûLÿ Ÿ8ÿ Z5îåõ—Ô~uKûLÿ Ÿ8ÿ Z?±ôÏùóõ£P.î_QùÑ¹}GçT¿±ôÏùóõ£ûLÿ Ÿ8ÿ Z5îåõ—Ô~uKûLÿ Ÿ8ÿ Z?±ôÏùóõ£P.î_QùÑ¹}GçT¿±ôÏùóõ£ûLÿ Ÿ8ÿ Z5îåõ—Ô~uKûLÿ Ÿ8ÿ Z?±ôÏùóõ£P.î_QùÑ¹}GçT¿±ôÏùóõ£ûLÿ Ÿ8ÿ Z5îåõ—Ô~uKûLÿ Ÿ8ÿ Z?±ôÏùóõ£P.î_QùÑ¹}GçT¿±ôÏùóõ£ûLÿ Ÿ8ÿ Z5îåõ—Ô~uKûLÿ Ÿ8ÿ Z?±ôÏùóõ£P.î_QùÑ¹}GçT¿±ôÏùóõ£ûLÿ Ÿ8ÿ Z5îåõ—Ô~uKûLÿ Ÿ8ÿ Z?±ôÏùóõ£P.î_QùÑ¹}GçT¿±ôÏùóõ£ûLÿ Ÿ8ÿ Z5îåõ—Ô~uKûLÿ Ÿ8ÿ Z?±ôÏùóõ£P.î_QùÑ¹}GçT¿±ôÏùóõ£ûLÿ Ÿ8ÿ Z5îåõ—Ô~uKûLÿ Ÿ8ÿ Z?±ôÏùóõ£P.î_QùÑ¹}GçT¿±ôÏùóõ£ûLÿ Ÿ8ÿ Z5îåõ—Ô~uKûLÿ Ÿ8ÿ Z?±ôÏùóõ£P.î_QùÑ¹}GçT¿±ôÏùóõ£ûLÿ Ÿ8ÿ Z5îåõ—Ô~uKûLÿ Ÿ8ÿ Z?±ôÏùóõ£P.î_QùÑ¹}GçT¿±ôÏùóõ£ûLÿ Ÿ8ÿ Z5îåõ—Ô~uKûLÿ Ÿ8ÿ Z?±ôÏùóõ£P.î_QùÑ¹}GçT¿±ôÏùóõ£ûLÿ Ÿ8ÿ Z5îåõ—Ô~uKûLÿ Ÿ8ÿ Z?±ôÏùóõ£P.î_QùÑ¹}GçT¿±ôÏùóõ£ûLÿ Ÿ8ÿ Z5îåõ—Ô~uKûLÿ Ÿ8ÿ Z?±ôÏùóõ£P.î_QùÑ¹}GçT¿±ôÏùóõ£ûLÿ Ÿ8ÿ Z5îåõ—Ô~uKûLÿ Ÿ8ÿ Z?±ôÏùóõ£P.î_QùÑ¹}GçT¿±ôÏùóõ£ûLÿ Ÿ8ÿ Z5îåõ—Ô~uKûLÿ Ÿ8ÿ Z?±ôÏùóõ£P.î_QùÑ¹}GçT¿±ôÏùóõ£ûLÿ Ÿ8ÿ Z5îåõ—Ô~uKûLÿ Ÿ8ÿ Z?±ôÏùóõ£P.î_QùÑ¹}GçT¿±ôÏùóõ£ûLÿ Ÿ8ÿ Z5îåõ—Ô~uKûLÿ Ÿ8ÿ Z?±ôÏùóõ£P.î_QùÑ¹}GçT¿±ôÏùóõ£ûLÿ Ÿ8ÿ Z5îåõ—Ô~uKûLÿ Ÿ8ÿ Z?±ôÏùóõ£P.î_QùÑ¹}GçT¿±ôÏùóõ£ûLÿ Ÿ8ÿ Z5îåõ—Ô~uKûLÿ Ÿ8ÿ Z?±ôÏùóõ£P.î_QùÑ¹}GçT¿±ôÏùóõ£ûLÿ Ÿ8ÿ Z5îåõ—Ô~uKûLÿ Ÿ8ÿ Z?±ôÏùóõ£P.î_QùÑ¹}GçT¿±ôÏùóõ£ûLÿ Ÿ8ÿ Z5îåõ—Ô~uKûLÿ Ÿ8ÿ Z?±ôÏùóõ£P.î_QùÑ¹}GçT¿±ôÏùóõ£ûLÿ Ÿ8ÿ Z5îåõ—Ô~uKûLÿ Ÿ8ÿ Z?±ôÏùóõ£P.î_QùÑ¹}GçT¿±ôÏùóõ£ûLÿ Ÿ8ÿ Z5îåõ—Ô~uKûLÿ Ÿ8ÿ Z?±ôÏùóõ£P.î_QùÑ¹}GçT¿±ôÏùóõ£ûLÿ Ÿ8ÿ Z5îåõ—Ô~uKûLÿ Ÿ8ÿ Z?±ôÏùóõ£P.î_QùÑ¹}GçT¿±ôÏùóõ£ûLÿ Ÿ8ÿ Z5îåõ—Ô~uKûLÿ Ÿ8ÿ Z?±ôÏùóõ£P.î_QùÑ¹}GçT¿±ôÏùóõ£ûLÿ Ÿ8ÿ Z5îåõ—Ô~uKûLÿ Ÿ8ÿ Z?±ôÏùóõ£P.î_QùÑ¹}GçT¿±ôÏùóõ£ûLÿ Ÿ8ÿ Z5îåõ—Ô~uKûLÿ Ÿ8ÿ Z?±ôÏùóõ£P.î_QùÑ¹}GçT¿±ôÏùóõ£ûLÿ Ÿ8ÿ Z5îåõ—Ô~uKûLÿ Ÿ8ÿ Z?±ôÏùóõ£P.î_QùÑ¹}GçT¿±ôÏùóõ£ûLÿ Ÿ8ÿ Z5îåõ—Ô~uKûLÿ Ÿ8ÿ Z?±ôÏùóõ£P.î_QùÑ¹}GçT¿±ôÏùóõ£ûLÿ Ÿ8ÿ Z5îåõ—Ô~uKûLÿ Ÿ8ÿ Z?±ôÏùóõ£P.î_QùÑ¹}GçT¿±ôÏùóõ£ûLÿ Ÿ8ÿ Z5îåõ—Ô~uKûLÿ Ÿ8ÿ Z?±ôÏùóõ£P.î_QùÑ¹}GçT¿±ôÏùóõ£ûLÿ Ÿ8ÿ Z5îåõ—Ô~uKûLÿ Ÿ8ÿ Z?±ôÏùóõ£P.î_QùÑ¹}GçT¿±ôÏùóõ£ûLÿ Ÿ8ÿ Z5îåõ—Ô~uKûLÿ Ÿ8ÿ Z?±ôÏùóõ£P.î_QùÑ¹}GçT¿±ôÏùóõ£ûLÿ Ÿ8ÿ Z5îåõVÕXeİò?Ô?öMGı¦Ïœ­ØúgüùÇúÑ¨mû,\¸?•I‘ê*oì}3ş|ãıhşÇÓ?çÎ?Ö•˜îC‘ê(©¿±ôÏùóõ¢‹0¹zŠ(ªQE QE QE QE QE QE QE QEbOâ&ÛøNI%¤öÆæ5¥ïâõùM mÑE QE QE QE QE QE QE QE QE QE QE QE QE QE QE Q\ıŞ©u+Ûé,"…Ù.˜g'¸AßëUÎ‘m/7r\]¹êÒÊOéÒ±u•\ÑC¹ÔQ\œš.‹î’Ò_Vbó¨ÿ ³<=ÿ <íïïÿ ^—µ—e÷ÿ À${şğNÂŠãÿ ³<=ÿ <íïïÿ ^ìÏÏ;_ûûÿ ×¥í¥Ù}ÿ ğÙ®ÿ ‡ü°¢¹8ômUİ¬.3Œ«ıjA£ÚGÍ±Õ‡F†VR?Z~Ö]¿øÉçQEs¶ú•æ–êšœŸi´'ä.?÷Ç§¸®…He¤yVš‘‹ˆ´QEY!EPEPEPEPEPEPEPEPEPEPEPEPEPEV¿Ô,,}õõµªÿ ziUêh°Ô,5üËëk´şô«Ì ³EPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEPEËøëÇğ[Ú¦»4ñ› Æ/*ùÛŒç:Š ê(¯1ÿ …éğÿ ş~ï¿ğ« ğ?ÄOøÊş{-{‰&‚/5Ä”rSîiÙŠèë¨¢ŠC
 (¢€
 (¢€
 (¢€
@@ -28066,6 +28120,11 @@ s“Ş»KhÖ–Ş µo´\Á¯\ÉqyÎã¸ éœŸzç¬şøjÙ-ûG]›ìw1Ü[y×aÄ[B(+€¤õÀÏšQjêş_€ä¯{yş
 (¢€
 (¢€
 (¢€
+(®rãÆº6‡ÁòK0Õf@è‚#³K}î Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š+ÆÒø–äğµÎ©æ.Øî#+Ÿ›¸çôÊ|LñÖ«c®[x;ÁÖqŞøŠíw1~RÕñ7lãxr+Ï®¼	ñEş&YİËâ	_P6%¿µÖß÷ŸŸ÷=1ÃøºR|0¸ñÃülÖ¥º°ÒÎ òFº¾öær3äüÜŒş÷jú"­¾RV§™ü>ñ¾»Š[Àş;¶Šh!{[¨€Ş(äcŒàÆ:€Eze|ıñÒ'Ä¿=½–œwª4WVıì§äÈ“æû»¸è8&½ƒÀ3øº}Wñ…® .F–g(bÚ¸'ænwnïØRk¨Óèt4QEHÂŠ( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( ±¼Uq ·ƒOŠKxåª€eåÇã[5¬óâk-İ´…~¹\ş•Wî—Oâ$·†8!Hb@ˆƒ
+>Š+2{â†G‹|5&ŒnşÉ¾D3fìm9Æ2+Ì¿áB/ı§ÿ û*ô¿ˆ×>"´ğÄ“xZ6¤%@ª#òçæàñ^]ı½ñÇşRÿ àuäãc†u?{MÉÛ¥ÿ Ìôp®º‡¹4—™7ü(Eÿ ¡”ÿ à/ÿ eGü(Eÿ ¡”ÿ à/ÿ ePÿ o|qÿ  T¿øÛßè/şÇ\|˜/ùó/¹ÿ ™ÓÍŠÿ Ÿ±û×ù—ğËÂ#ÁzúX¾7mÓ\oòöc*‹Œdÿ wõ®¦¹O…×~*½ğüòø¾İ ¿L±©‰S1lLrÕÕ×¹‡QT£È¬»3Ê­Íí3»"$‘´r(ea‚B)¾•ák&F-öbO&6ÎáŒT•[OãÅœw²;¿ï±ëZí$Ì÷MQ]&!EPEPEPEPEPEPEPEPEPEPEPEPX:‡Ä½‡Â÷1[êÌ @òÈÏ^Æy­º(Å´ï€ğß±½ñ‡‰µ-JşN\Äø únpIı*µğOUğóÿ l|>ñìw°Â	œ+?°q€~Œ0}kİèªæbåGšüø'‰ÌÚˆ!^#²ÊË.Ï8/…ìÃºş#•^9ñÿ Â×6R[|Eğà0jºc«]ë#>¸è}TŸJôxŠ×Å~±×-0Â~ñ3Ìrúb†º ]º(¢¤aEPEPEPEPEPEPEPEPEPEPEPEPEPEP^7ûGø/Ä,ŸFmNû`¶YD¿½DÛ¸®>ñ†µÿ i–eøUrUŠŸµCÈ?íWÊtßóÖOûèÕÁu"O¡İÿ Â›øÿ Bñÿ À¨¿øªõÙ×À)ğ§‰5+½{L6ÍgåÆŞr>[zœ|¤öó§7üõ“şú4yÓÏY?ï£VÓd¦‘÷åä?²{3ü:¿,Åö¼œ“ŸùczõdÕ™¢w
+(¢ÂŠ( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š+œø7Š ğÄ’x>çÕ|Ô¹ù¾ñ¥ y¯Å¿ˆ¾0ğ'Äù,.´{‹Oô[RpIîì~ğ!¿=òG]x÷Ä×>7ÇMú"²À|6•Û¡=óIñFãÅ7^3VñÌ^EğŠ5e@ ,]¶í$zş5õ¶™cááá8mm`²:)¶W Äb+Ôö#Mi¤QAğÓâwŒüsñ
+ÂÒŞ=>ÒÂr×Ğv‘xã?6ì‘€:wÍ{Å|cá	u‹O‰ì| }ÒÜ\-Š¶x°İwcg<×Ô®<es Nş7¶ŠßQL"XÂ€aØ˜?)#ïo¥$8³«¢Š*
+
 (¢€
 (¢€
 (¢€
@@ -28080,6 +28139,13 @@ s“Ş»KhÖ–Ş µo´\Á¯\ÉqyÎã¸ éœŸzç¬şøjÙ-ûG]›ìw1Ü[y×aÄ[B(+€¤õÀÏšQjêş_€ä¯{yş
 (¢€
 (¢€
 (¢€
+(¢€<ËâOƒuèüQüñjİZ¹ÂŞ ÁÎq‚GA‚®.çâ¿Sâ­»ø[Rˆ‹2¯¢„É–O›÷ ìİ·§·Êkèç®|!¦ÏãÛo¼÷cP¶µ6©uòJÜ‘·9ùÏJ¤û‰®ÇàO	ø—XñŠøóÇ‹q!];NB
+Û)Ï'¨Î	÷ÉÉÁ½NŠ)7pJÁERQE QE QE QE QE QE QE QE QE QE QE QE V'Š£h…®¦ŠHµr%Ç_-¸'ğàÖİ#ªºu¬0AèELãÌ¬T]Ìuee¤# ôµF{KÍÛÈŠK½8’B§2CíëKoªéÓ’î {«¤~¹ù­£ÑšòõEø’×ÂšëM<I"¡H±»,qÜŠà?á{øwş€ú¯åÿ ^—©E¤jV¦×P[;¨	Ç)VRGCƒYğŒx+ş€º/ıùJä¯D¥zSIzeEG÷‘mœGü/ÿ ĞUü£ÿ â«Õl§[«8.PY£Y =@#5ƒÿ Ç‚¿è¢ÿ ß”­¸ç³59àTPT8ÀµV5âßµ’~„Öt¥og‹T?jµÿ Ÿ˜ï±PÜjš|™/!úÉ?€®§$º˜Y²áàdÔ>Ssyyªû·Ä0U\äı	?¥UŠİhìÉi§Ÿ¾î1$£ĞÀú×KQÃ
+EG@)Ás;ôB“åVê>Š(®ƒ ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¬¯x‡IğÆÚ®µrmíÕˆÙùcÂ‚kVªêºu†«hlõ+8/-Éb™)#¡Á ş_ÃúIÿ €SñÂëøqÿ AÉ?ğ
+oş"º/øA¼ÿ B¾‘ÿ €‰şÂàßúôüOğª÷E©Ì]|cøeuk-­Æ°ÒÃ2äF±˜†R0Aù=+ øa}áïøBc‰4È'h˜$ï©9Ü'¼œş•?ü Şÿ ¡_Hÿ ÀDÿ 
+ÖÑô­3G¶km*ÂÚÊs#Ga± g¾ ü©;tråQHaEPEPEPEPEPEPEPEPEPEPEPEPEPEP#ñsÂ·2ğdº%Äó<ÑÈlíÂœ€šóêÿ 	şxX¸“H¿¼f·6äÂeTıàVÈp:†¯}¬øvËÅ~¹Ğun"¶¹Û½ `®6°a‚A@íTŸA4|µÿ Äÿ óã àµ+½³ğş¯ñwám…ÒÂşJO2E·ò•. ùç&ºøgŸÿ ĞOÄ÷şş5^ƒà/
+iŞĞ‹¥Íu5¸•¥İrÊÏ–ÆyUzU9.„¤ú˜¿|ào\é:ÕµÌ³_=Èx7m
+R5Ç s”5ÜÑEfİË
 (¢€
 (¢€
 (¢€
@@ -28094,6 +28160,8 @@ s“Ş»KhÖ–Ş µo´\Á¯\ÉqyÎã¸ éœŸzç¬şøjÙ-ûG]›ìw1Ü[y×aÄ[B(+€¤õÀÏšQjêş_€ä¯{yş
 (¢€
 (¢€
 (¢€
+(¢€<ãGücãŸˆ‰oi¦Z[Ø[Yşâù›åuÚíŒîİuï^Q7‡<wiâğ	kµº›•±[Ñä¸ ¶ï½³ó_g×)uà-ãâ7{›á¨À éä¯#nî„ÿ Z‰q<›áWÃÿ xâE„²é–w–·VÌ·7
+ù[u8Üc!ÁÇç'Ü¡(¢¥»+QHaEPEPEPEPEPEPEPEPEPEPEPEPEPEÃx¯[×o¼qkàÏŞÃ§MöC{{|ğ‰Z(÷mUD<O­ w4W+áïøJtY5/øJµk=GK‚!47â£ —WEp ÎGÿ ©šÄ-WÕíô´R³íKÙµå“Â—@“aÏÓ·a\ëh®3Pø“ YŞjVŸfÕîfÓf1]k&—Ë d¹+Üâ³> üF]/HĞ5«è5;¨±<6†HÚ"Hd´‡²õàúP“cnÇ£QX6¾*ÓçÖ´í ½·½Ô,äQOÂˆ:‡å[Ú«ÜxãD‚Ë_»µyz¾Uæ#İ€~^yëíJÀtÔW-4Ñnõ©¾İi§[?i¹´xÒmıY¼ç—=EIáèúş¢úl1ßÙ_¬~p¶¿µh$xÿ ¾¡º¥;1\éh¢ŠC
 (¢€
 (¢€
 (¢€
@@ -28105,71 +28173,14 @@ s“Ş»KhÖ–Ş µo´\Á¯\ÉqyÎã¸ éœŸzç¬şøjÙ-ûG]›ìw1Ü[y×aÄ[B(+€¤õÀÏšQjêş_€ä¯{yş
 (¢€
 (¢€
 (¢€
-(¢€
-(¢€
-(¢€
-(¢€
-(¢€
-(¢€
-(¢€
-(¢€
-(¢€
-(¢€
-(¢€
-(¢€
-(¢€
-(¢€
-(¢€
-(¢€
-(¢€
-(¢€
-(¢€
-(¢€
-(¢€
-(¢€
-(¢€
-­«È*ïş¸?ş‚jÍVÕ¿äwÿ \ÿ A40(ZÇ¬_î/ò©j+Oøõ‹ıÅşU-AAEPdzŠ2=EMı¦Ïœ­ØúgüùÇúÓ³Ê·d}–^GÜ?Ê¯iL?²í9ê¿û"£şÇÓ?çÎ?Öì}3ş|ãıhI .î_QùÑ¹}GçT¿±ôÏùóõ£ûLÿ Ÿ8ÿ Zzˆ»¹}GçFåõRşÇÓ?çÎ?Öì}3ş|ãıhÔ»—Ô~tn_QùÕ/ì}3ş|ãıhşÇÓ?çÎ?Ö@»¹}GçFåõRşÇÓ?çÎ?Öì}3ş|ãıhÔ»—Ô~tn_QùÕ/ì}3ş|ãıhşÇÓ?çÎ?Ö@»¹}GçFåõRşÇÓ?çÎ?Öì}3ş|ãıhÔ»—Ô~tn_QùÕ/ì}3ş|ãıhşÇÓ?çÎ?Ö@»¹}GçFåõRşÇÓ?çÎ?Öì}3ş|ãıhÔ»—Ô~tn_QùÕ/ì}3ş|ãıhşÇÓ?çÎ?Ö@»¹}GçFåõRşÇÓ?çÎ?Öì}3ş|ãıhÔ»—Ô~tn_QùÕ/ì}3ş|ãıhşÇÓ?çÎ?Ö@»¹}GçFåõRşÇÓ?çÎ?Öì}3ş|ãıhÔ»—Ô~tn_QùÕ/ì}3ş|ãıhşÇÓ?çÎ?Ö@»¹}GçFåõRşÇÓ?çÎ?Öì}3ş|ãıhÔ»—Ô~tn_QùÕ/ì}3ş|ãıhşÇÓ?çÎ?Ö@»¹}GçFåõRşÇÓ?çÎ?Öì}3ş|ãıhÔ»—Ô~tn_QùÕ/ì}3ş|ãıhşÇÓ?çÎ?Ö@»¹}GçFåõRşÇÓ?çÎ?Öì}3ş|ãıhÔ»—Ô~tn_QùÕ/ì}3ş|ãıhşÇÓ?çÎ?Ö@»¹}GçFåõRşÇÓ?çÎ?Öì}3ş|ãıhÔ»—Ô~tn_QùÕ/ì}3ş|ãıhşÇÓ?çÎ?Ö@»¹}GçFåõRşÇÓ?çÎ?Öì}3ş|ãıhÔ»—Ô~tn_QùÕ/ì}3ş|ãıhşÇÓ?çÎ?Ö@»¹}GçFåõRşÇÓ?çÎ?Öì}3ş|ãıhÔ»—Ô~tn_QùÕ/ì}3ş|ãıhşÇÓ?çÎ?Ö@»¹}GçFåõRşÇÓ?çÎ?Öì}3ş|ãıhÔ»—Ô~tn_QùÕ/ì}3ş|ãıhşÇÓ?çÎ?Ö@»¹}GçFåõRşÇÓ?çÎ?Öì}3ş|ãıhÔ»—Ô~tn_QùÕ/ì}3ş|ãıhşÇÓ?çÎ?Ö@»¹}GçFåõRşÇÓ?çÎ?Öì}3ş|ãıhÔ»—Ô~tn_QùÕ/ì}3ş|ãıhşÇÓ?çÎ?Ö@»¹}GçFåõRşÇÓ?çÎ?Öì}3ş|ãıhÔ»—Ô~tn_QùÕ/ì}3ş|ãıhşÇÓ?çÎ?Ö@»¹}GçFåõRşÇÓ?çÎ?Öì}3ş|ãıhÔ»—Ô~tn_QùÕ/ì}3ş|ãıhşÇÓ?çÎ?Ö@»¹}GçFåõRşÇÓ?çÎ?Öì}3ş|ãıhÔ»—Ô~tn_QùÕ/ì}3ş|ãıhşÇÓ?çÎ?Ö@»¹}GçFåõRşÇÓ?çÎ?Öì}3ş|ãıhÔ»—Ô~tn_QùÕ/ì}3ş|ãıhşÇÓ?çÎ?Ö@»¹}GçFåõRşÇÓ?çÎ?Öì}3ş|ãıhÔ»—Ô~tn_QùÕ/ì}3ş|ãıhşÇÓ?çÎ?Ö@»¹}GçFåõRşÇÓ?çÎ?Öì}3ş|ãıhÔ»—Ô~tn_QùÕ/ì}3ş|ãıhşÇÓ?çÎ?Ö@»¹}GçFåõRşÇÓ?çÎ?Öì}3ş|ãıhÔ»—Ô~tn_QùÕ/ì}3ş|ãıhşÇÓ?çÎ?Ö@»¹}GçFåõRşÇÓ?çÎ?Öì}3ş|ãıhÔ»—Ô~tn_QùÕ/ì}3ş|ãıhşÇÓ?çÎ?Ö@»¹}GçFåõRşÇÓ?çÎ?Öì}3ş|ãıhÔ»—Ô~tn_QùÕ/ì}3ş|ãıhşÇÓ?çÎ?Ö@»¹}GçFåõRşÇÓ?çÎ?Öì}3ş|ãıhÔ»—Ô~tn_QùÕ/ì}3ş|ãıhşÇÓ?çÎ?Ö@»¹}GçFåõRşÇÓ?çÎ?Öì}3ş|ãıhÔ»—Ô~tn_QùÕ/ì}3ş|ãıhşÇÓ?çÎ?Ö@»¹}GçFåõRşÇÓ?çÎ?Öì}3ş|ãıhÔ»—Ô~tn_QùÕ/ì}3ş|ãıhşÇÓ?çÎ?Ö@»¹}GçFåõRşÇÓ?çÎ?Öì}3ş|ãıhÔ»—Ô~tn_QùÕ/ì}3ş|ãıhşÇÓ?çÎ?Ö@»¹}GçFåõRşÇÓ?çÎ?Öì}3ş|ãıhÔ»—Ô~tn_QùÕ/ì}3ş|ãıhşÇÓ?çÎ?Ö@»¹}GçFåõRşÇÓ?çÎ?Öì}3ş|ãıhÔ»—Ô~tn_QùÕ/ì}3ş|ãıhşÇÓ?çÎ?Ö@»¹}GçFåõRşÇÓ?çÎ?Öì}3ş|ãıhÔ»—Ô~tn_QùÕ/ì}3ş|ãıhşÇÓ?çÎ?Ö@»¹}GçFåõRşÇÓ?çÎ?Öì}3ş|ãıhÔ»—Ô~tn_QùÕ/ì}3ş|ãıhşÇÓ?çÎ?Ö@»¹}GçFåõRşÇÓ?çÎ?Öì}3ş|ãıhÔ»—Ô~tn_QùÕ/ì}3ş|ãıhşÇÓ?çÎ?Ö@»¹}GçFåõRşÇÓ?çÎ?Öì}3ş|ãıhÔ»—Ô~tn_QùÕ/ì}3ş|ãıhşÇÓ?çÎ?Ö@»¹}GçFåõRşÇÓ?çÎ?Öì}3ş|ãıhÔ»—Ô~tn_QùÕ/ì}3ş|ãıhşÇÓ?çÎ?Ö@»¹}GçFåõRşÇÓ?çÎ?Öì}3ş|ãıhÔ»—Ô~tn_QùÕ/ì}3ş|ãıhşÇÓ?çÎ?Ö@»¹}GçFåõRşÇÓ?çÎ?Öì}3ş|ãıhÔ»—Ô~tn_QùÕ/ì}3ş|ãıhşÇÓ?çÎ?Ö@»¹}GçFåõRşÇÓ?çÎ?Öì}3ş|ãıhÔ»—Ô~tn_QùÕ/ì}3ş|ãıhşÇÓ?çÎ?Ö@»¹}GçFåõRşÇÓ?çÎ?Öì}3ş|ãıhÔ»—Ô~tn_QùÕ/ì}3ş|ãıhşÇÓ?çÎ?Ö@»¹}GçFåõRşÇÓ?çÎ?Öì}3ş|ãıhÔ»—Ô~tn_QùÕ/ì}3ş|ãıhşÇÓ?çÎ?Ö@»¹}GçFåõRşÇÓ?çÎ?Öì}3ş|ãıhÔ»—Ô~tn_QùÕ/ì}3ş|ãıhşÇÓ?çÎ?Ö@»¹}GçUµVÙw|õßı“Qÿ céŸóçëGö>™ÿ >qş´j[B>Ë#îåRdzŠ›ûLÿ Ÿ8ÿ Z?±ôÏùóõ¥f;äzŠ*oì}3ş|ãıh¢Ì.^¢Š*„QE QE QE QE QE QE QE QX“ø£I‡Æ6ş’IF©=±¹DgiA»ø½~S@tQE QE QE QE QE QE QE QE QE QE QE QE QE QE QE W?wª]_ÊöúK¡C¶K¦ÉîwúÕs¤[KÍÜ—nz´²“út¬]_åW4PîuW'&‹¢Æ»¤´…Õ˜üê?ìÏÏ;_ûûÿ ×¥íeÙ}ÿ ğÉÿ ‡ü°¢¸ÿ ìÏÏ;_ûûÿ ×£û3ÃßóÎ×şşÿ õé{iv_ü ök¿áÿ ì(®N=E•wGkŒã*Äÿ Zhö‘ólgµaÑ¡•”ÖŸµ—oÇş rG¹ÔQ\í¾¥y¥º¦§'Úm	À¹†ıñéî+¡RC)A¤&¤D¢â-QVHQE QE QE QE QE QE QE QE QE QE QE QE QE QU¯õß}}mj¿ŞšUAúš,5B?2ÂúÚí?½ªãó€,ÑE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QE QErş:ñç‡¼ö©®Í<fè1‹Ê„¾vã9ÇN¢€:Š+Ìáz|?ÿ Ÿ»ïüjè<ñÃ>2¿ËCâI ‹Íq$%ÜÔûšvbº:ê(¢ÂŠ( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š+œ¸ñ®…¡ğ|’Ì5Y: ˆìÆÒß{§@h£¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢ŠÄñ´¾%‡Ay<'mgsªy‹¶;£ˆÊçæî9Ç½ rŸ<uªØë–Şğuœw¾"»]Ì_”µCüMÛ8ç çœŠóë¯|Q‰–wrø‚WÔ‰oíu·ıÄ'çıÏLcğş.”Ÿ.<pÿ 5©n¬4³¨<‘®¯½¹†Œù?7#½Ú¾ˆ«o”•©æ¼o®Çâ–ğ?í¢ƒZ^Öê wŠ9ã8ñ„`^™_?|tŸÆ	ñ/ÃÏoe§êÕ¿{)ù2$ù¾îî:	¯`ğş.ŸG•üggak¨†¥™Ê¶®	ù›Û»öšê4úQR0¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¬o\H-àÓàb’Ş9BÃª cùqøÖÍ`k<øšËwAm!_®W?¥gUû¥Óø‰-áR" ÂO¢ŠÌ£ø‡á‘âßI£¿²o‘ÌÙ»NqŒŠó/øP‹ÿ C)ÿ À_şÊ½/â5Ïˆ­<1$Ş„Í©	P*ˆÃü¹ù¸<W—o|qÿ  T¿øy8ØáOŞÓrvéó=+®¡îM%æMÿ 
-èe?øÿ ÙQÿ 
-èe?øÿ ÙT?Ûßè/şÇGö÷ÇúKÿ €q×&ş|Ëîætób¿çì~õşG¥ü2ğˆğ^ƒ>–/ç›t×ü½˜Ê¢ã?İık©®SáußŠ¯|?<¾/·h/ÅÓ,jbTÌ[ÜµuuîaÔU(ò+.Ìò«s{GÌîÆÈ‰$mŠX`ƒĞŠo…¥xZçI‘‹}˜†„“É³øc%VÓøñgìïûìcúÖ»I3=ÓGCEWIˆQE QE QE QE QE QE QE QE QE QE QE QE V'¡ñÇ…¯ağ½ÌVú³(<€`r3×€qknŠ ñm;à<7ìo|aâmKR¿“—1> >›œJ£­|Õ|<ÿ Û¼C{ì#p‚g
-Ïì`£Z÷z*¹˜¹Qæ¿>#Éâs6âE—ˆì²²ÄË³ÎÁ!{0î¿ˆã§¥W|ğµÍ”–ß|8®˜ê×EúÈÇÏ®:U'Ò½#À"µñ_…luËLpŸ¼Lóƒ†_Àş˜¡®¨cnŠ(©QE QE QE QE QE QE QE QE QE QE QE QE QE QE WşÑşñ'‹'Ñ›@Ó¾Ø-–Q/ïQ6î+¼G¡­Úe™~\•b§íPòûUò‡7üõ“şú5p]H“èwğ¦ş#Ğ¼ğ*/ş*½Cöuğ'Š|)âMJï^Ó¤3Yùq·œ–Ş§)=…|éçMÿ =dÿ ¾tßóÖOûèÕ´Ù)¤}ùEyìÌÿ ¯Ë1cı¯'$çşXÃ^½Y5fhÂŠ(¤0¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Šç>#Mâˆ<1$‚9õ_5#…#n~o¼@é@kñoâ/Œ<	ñ~K­âÓıÔœ{»¼oÀ|‘ã×^=ñ5ÏãñÓG ¾‡¬°$¥vãèO|Ò|Q¸ñM×ŒÕ¼s‘|"YP(m»I¿}m¦XøxxN[X,Šm†ÕÀ1Šõ=ˆÇSZiFç|4øã?üB°´·O´°‚Üµô¤^8ÏÍ»$`ó^ñ_øB]bÓâ{ 'Ÿt·b­‚,7]ÇÙÏ5õÂë\è¿í¢·ÔEÓ–0 v&ÊHûÛéI,êè¢Š‚‚Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( 2ø“àİz?Aã¿¼cZ…wV®p·ˆ0sœ``‘Ğ`‚+‹¹ø¯ã”øknşÔ¢"Ì«è¡2e“æıè;7méíòšú¹ëŸi³øöÛÆo=ØÔ-­MªF|’‡w$mÎ~sßÒ©>âk±ÆøÂ~%Ö<b¾<ñâÇÜHWNÓ‚¶ÊsÉê3‚}òrp@¯S¢ŠMÜ°QE†QE QE QE QE QE QE QE QE QE QE QE QE ‰â¨Ú!k©¢’-\‰q×Ën	ü85·Hê®…C+zS8ó+gsYYC)HÈ#½-QÒóEvò"’ïN$©ÌûcºÒÛêºtãä»ˆêÇi®~khôf¼½QGÆş$µğ¦‚úÅäOH¨R,nËw"¸ø^şÿ  >«ùGÿ ÅW¥êQi•©µÔÎêA1ÊU”‘ĞàÖ_ü#
-ÿ  .‹ÿ ~R¹+Ç)^”Ò^‡EQQıä[gÿ ßÃ¿ôÕ(ÿ øªõ[)ÖêÎ”VhÖ@PÍ`ÿ Â1à¯úè¿÷å+n9ìãcxU0 íU‡x·ídŸ¡5)[ÙÅ¢ÅÚ­çæûìT7¦ŸæKÈ~²Oà+©É.¦l¸x5†TÜŞ^j„~íñÕW9?BOéUb‚÷Z;rZiçï»ŒI(ô°>µÒÃpÂ‘D#A…QĞ
-p\Îı¤ùUº¢Š+ È(¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š ++Å^!Ò|1¤6«­\›{DuBâ6~Xàp šÕªº®aªÚ=JÎËrC¦@ÊHèph…ÿ …×ğãşƒ’àßüEğºşĞrOü›ÿ ˆ®‹şoÿ Ğ¯¤à"…ğƒx7ş…}#ÿ ü*½Ñjs_ş]ZËkq¬4°Ì†9¬f!”Œ~OJè>_xBûÃGş˜âM2	Ú&	GûÀªNw IÃ/'?¥Oÿ 7ƒèWÒ?ğ?Âµ´}+LÑíšÛJ°¶²œÈÑÁE,@Àï€?*Nİ\¹ERQE QE QE QE QE QE QE QE QE QE QE QE QE QEÈü\ğ­çŒ¼.‰cq¼Ï4r›;p§' &¼ÂßÁú¿Â‡^#Ö.$Ò/ï­Í¹0™U?x²¡«ßkÆ~²ñ_‡.tF[ˆ­®vïh+¬`GP;U'ĞM-Âßñ?üøèø-Jïlü?«ü]ø[at‡G°¿‡R“Ì‘mü¥d€>@yÉ®ƒşçÁôñıÿ ‡ÿ W øÂšwƒ4¢és]Mn%iw\²³å±U@Ç•NK¡)>¦/Á__øÂ×:N£ums,×ÏrÛB”qÈåw4QY·rÂŠ( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( øÑàøçâ"[Úi––öÖ¸¾fùdv»c;·dÇ{×”MáÏÚx|Zín¦ålVôy.-»ïlÆ<×ÙõÊ]xG¸ø…Şæøj0 Eˆ:y$+ÈÛ»¡?ÅV§b\O&øUğÿ ÆŞø‘a,ºeå­Õ³-ÍÂ¾VİN7 ØÈpqÆ9É÷#èJ(©nãJÁERQE QE QE QE QE QE QE QE QE QE QE QE QE QEpŞ+ÖõÛïZø3Ãw°éÓ}ŞŞß<"VŠ=ÛUQ“ë@ÍÊø{şMKş­ZÏQÒàˆMø„C(À%ÕÑFÜ 3‘ÿ êf…ñ@Õõ{}-#Ô¬ç»Römydğ¥Ğ$ÆXsÇ4íØW:Ú+ŒÔ>$èwš•§Ùµ{™´ÙŒWBÚÉ¥òÀ.Jä÷8¬Ïˆ?—KÒ4C@†êúNê,O¡’6ˆ’í!ì½x>”$ØÛ±èÔV¯Š´ùõ­;Gh/mïu#ySÁ°¢¡Á9Vöª÷8Ñ ²×îßí^^ƒ/•yˆÆw`—zûR°5ËAãÍô[½jo·ZiÖÁÚnm4›AGï9ãåÏQRxcÆº>¿¨¾›wöWëœ-¯íZ	?ï¨n£éNÌW:Z(¢ÂŠ( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š+™ø©â;Ÿ|:×<Kgh.î4ûFš8pÍĞgàg'ØMÙ\i]Øéª½Å•ÉÍÅ¤ŸWŒğß…š¯Åo¶‰â‰Ş×¬¯|¹µ!-#V´‰†YU£ù÷¯L69ë]¿¾2xÁZéÑ5[«ÛB8Ä·ØÚ<æİF¯Ç8ëqÍ9.ŒQwÕ§ö.ÿ @»?ûò¿áGö.ÿ @»?ûò¿á\·ˆ¾+ø#Cğv›â¹õSs§jŒÀZDÒËrÄµPs‘ƒœãƒÍA¦|_ğ=÷‚55õÕ›¦È"»V’G,ra6‘ó1Ü0=jy"¯¡\òîvØº?ıìÿ ïÊÿ …Øº?ıìÿ ïÊÿ …q~ø­áoØëú4ú½Õ•›Ï(¸°h¥<H›SÓ€On•á/‰>Ğ>
-é>,×|S©jVWÑCy}lîéüÆQç'‚;“G${<»‹ı‹£ÿ Ğ.Ïşü¯øTÖö6ä4vñĞ¤`ã<ñkÁ¾-Óuk½*êéeÒaiïlîmÚ+ˆĞ);¶7P@êaé´'Ãkû½"İ/¯á«*C,¶Œ"ØáQÜd+LœdgÔôBsvÕ±Eyïş1ø+ÁZÿ ö«6¡q¨,K4ğØÙ¼æŞ3Ñ¤#îŒsëÕÛhz–µ£ÚjÚt¦[;È–h¡BÈÃ á€#ñ¦µWÎÅÊ(¢€
-(¢€
-(¢€
-(¢€
-(¢€
-(¢€
-(¢€
-(¢€
-(¢€
-(¢€
-(¢€
-(¢€
-+â¡w¥xZÔ¬%òn­¬ä–6†ÚÁIó+ßø¿Iğv•âh¼y±up-™´†±·S.İÈ¥ |Çò¦•Áè{UÍø“ÆZfƒsÍ®§wy$>y·±³yİ#Î76Ñ€2ü+ø‰âÕºøqgâêr,wöè³G•m¦M¬¤GpE	]‰»EqPjzƒ|jºÒÜ¿`]gX3ò‰¸İ\UoxÇHÓ|­}¬êzªMy%¼/5°7I¼¢uèqE´ş½wÔW©øşÓşí_XÓôí`\Ø#+ÛË§ºË•%YÔº:“ØV4~2}[áŞ«ß]k:$ò^ÛC,ÑÙûC°ƒgïJoúî&ÏN¢¹ŸøãFĞµ/ìÉbÔ/¯V/:X,-wŠ?ï¾ßº>µÿ ÄÛiúmå¼—z‰ÔÑÎgšiU~ñØF;æ•†utVw‡5›-{K]FÀN"fd+<-«)ÁXkF€
-(¢€
-(¢€
-(¢€
-(¢€
-(¢€
-(¢€
-(¢€
-(¢€
-(¢€
-(¢€
-(¢€
-(¢€
-++ÄÖ¶¡gZ>½&‹2É¹¦KXç.¸?.9ÁÏµyÿ Ã[¯jé¨êº·eû“ªÍk4Ù¶áf-¤’ÁA\‚zt¦•Á«Er7Ä_jšµ®œ‰©Zµî~Å5İ“ÃÖvÌ9â¦›Çz:xšëÃ±[j—:…¬ÑE*[Ù´|ÀrW¢ FIÅbº:š+ÏüOñOGÓa½u¥íóÚËöv¹û;‹$—p^`Ï8µuiú)³²Ô`º¹Õæ¶Yå³Ó {¦Œcæo”}Às‚qš-ÔgWEy×ÄˆĞØ|;_øhMxnX$3-±xá`À0—¦ÃÉ õµ}ã½&ÇLÓî®¬uˆîuu¶ÓşÀæíöıãåu uÉìEas«¢³<5­ÙxƒMû}ŠÜ¤aÚ7Kˆ'G^
-•`EiÒ ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Šó+í{_Ö¾ k>´ñU§†#ÓDBŞÚ9e»,¹-ûÏá>_QBÕØM¢¹¿í™¼1á%¿ñ®¡hg‰¶<¶±0’pS©b;
-‹GñŞªè¡µÕb¾²ƒíióÙ<w/fHÏ-œzZv©¢¼£Ã¿ï¯<®j×:6®÷6opa’=9¼  €™^ú sVÆRjßtífúëYĞçk‹hå¸ŠÈ/œíõaø1±?xQÊÿ /ÄW_×‘éôW+®xóEÒuË[}NæşŞœÃihÓ3#wyã¹8Ö¦_xlø=|WöãıšÇh>Yß¿;vlë»<b—˜Î’Šá´_ˆ«ø©ô¸4Ù¬-m¬ÍÕÛjhöÓ¢s†XÈåzdç½\Ğ> hZŞ¥ogio«"İnû-ÌÖ$F õÅ;1]mQHaEPEPEPEPEPEPEPEPEPEPEPEP^uâ˜¯<7ñ>®›y¦]iÆÂïì‘$·`û•öJœÇJôZ(Z;ÂKâïjú>½uáÿ ŞG­¦l&½ŒÆ÷3s"#$OSÅpÏu©_ë×&ÿ „¦ù,o”_›½=cHĞŒ"ª#<Èó^éERvwWV<{Ã~$‡Ãş'ñëO¥jw¢]S÷d¶3o/î}Üú*Æ¬hßü(—vO5–µõÔFd’‹»}ÑÏ†@õ¯Uğï‡-tMOY¿·i$Õ®¾Ó2ÉŒ#c\ŸZÚ¡;[åøW¿Ïñ<ËÅWÒY|CğÏŒÆ™©\é2é²@í«¼‘3á—z¸g8éÅsrÛê7¾ø¡7öN¡ß]‰-á–$pUqßğ¯q¢•ô·õ½ÇÖÿ ×cÍ¾$èš§ğËC|2O§Oiw,æ²"á‚†nÈ*/Ág­øâËYVñÔº}´Š·:œÁ
-o1#VcÉ<p1^E>m[´H(¢Š‘…Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@dxÎîúÇÂÚÖ¢vê8Ç§‡TûAşæ[ŸZ×¢“WCZ!êºF›âŸx}¾|&ñ7ƒ|S©×·Ò[k[h†L€ÛXÀW=;â´¼q ê¾øËâİSVƒâAÓ5öŠk+¯	:âBiŠ`Aèxôìs_UQOúûÿ á„|Ëâoi:7Á?@¾ø‡nlïd¼…ìeŠmCJgÉ%‚…	Ç ;x0è6+ñÁÏÙøÏGñŸˆ´whâxR]”^M¤œí ÙÁO¨(¡ëëúØ;4|ŸÇW:§ˆí–ßxGûUWñ5 Šån°B¤x$°ÛŸğgIğ×‰lş
-ü'ñ$^Ôoÿ áÔåºÔ4´„‹ƒLß:ÆÜ’1Óß=+ë
-)ß¯§áó¿_ÆÇÎZTZÏ~"ø¿â-·†uG—K‚=BßÊòb²g8éß·Ğ`ëšªß±ïƒ4øô[Ó¨Cª[ÈöëjŞl¾“,W¾õõ]-6òü¨=ÊÇÌŸle°ø™}¬èšwÄ'Yº²Š4Ôt{[çUùU×p+·
-§'·NçÜ¾?‰äøq¡¿ŒG¯aöÅÚ†ÉÆà8·¾k©¢’ÑXÖáEP0¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š(œø¡·õø`‰å•ì%TDRÌÇiàÖ¼~êMğşÇOğ÷„5(|^-íÒ+˜t© t¸w¹— c†ÉÏ5ôÓ°3ËüG«ø’ÏÅÖÚn¥&»m§gEå\höK3Ü\ÿ fd`£Ğ`zæ¹(ôİV/ƒZLš^£öİ;^O·%ÊyÛ·.cœ¯ï´SR¶¿Ö÷]?­¬y½½ÃvÚ±²¾Z¦„‘[ÌmŸh}ûö¿!Àèq\Æ‡¥Ä¿ôèõ#ÄàÕæ™%Ó£+sfw¾%
-y#Àõ¯o¢•ÿ ¯Çı~<£ÃMâ}SÂŞ1²–]WQÓ^ÉãÒ¦Ôm¼«™¢`ËŒFp"³5ŸSø;á‹;m?P~§cÄRZº2²cqÁ*3÷ºWµQO›_»ğ¿_Äó'»›Á¿¼GªjZV§ye¬Enö³ÙÛ4øhÔ©Œ…åO<gŠƒÆ¯o¨A kZ–‰â­
-ñaÇs¥¨’K@Oú¹A8aÎ1ÇOZõJ)_aœ‡ÂkÜøfY<Bn]ÅÜ‚ÒK¨DSÉoÆÆuó]}PİÄ•‚Š(¤0¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¯0øuµ¦x+ÆsYiòGûbúk8fŒ4í]„Œ‚Gã^ŸEÀğk«½WQÿ „OYº*½m;R†]I.4å+v*AòÕP1 ñÔ€1µŞøÖâ/Š:¸–ŞXâš[CŒ„+iïƒé]å=W7õ÷¬|ñæY5¶³¤_ëŞ™áÙµ9¥¸±‹Gk…Ú$É"åF’¹èqÓ'­tZšÿ gøöãÄğ]kë¡ku¿Øï4ku›€G#×Ÿn¢?†±Afúm—‹<Gi¥6áö(îb«J†+¸O~õÙhÚu¦‘¥ZévyV¶±,Q&s…ô]$Ôò_ørEø¬Å¤iºá–ö÷íÍo|ª×÷‰¹‚ .í¸ÈÉ­Üi:Í¶…®5—Ší¶y¦ßQÓmÙfµ' «ÆFì6?»ÛŞ½6ŠWoÂKŸÜèO¯=Ü¨/l&¼„E<¶ümgQĞç5ÙQEÜ°QE†QE QE QE QE QE QE QE QE QE QE QE æş8¿ğíÎ±saâïjIÒö+#p'R?…“æCœŒïÅzEáá¯†Z4ÒÛjŸñ-×>İš÷qYçå 0 ºõ ƒÖºŸÛYjş7]z6ñmÌ¶–M
-İêÇD3ÆF¬Ç¾zW¥QUÍı~·õøGàH®ÇÃ¿xYôûèµ5ûy	%»*Éæo	µˆÃgÚ¨êm>§ğ;C±¶ÓõµX]ØÁ<RZº8d+¸€FJ^•íTRNß‡à_ñüNGµ¹_:íÛ[Ê-ßH·D”¡ØÄ7 „ûW	%“ÛüÔ"½³½†oøIíÙ#"H‰˜m•PŒÈ'hëíÖ½Ş±|]á»OYÛÃqswi5¬ëqmqk&É"‘Ğ¢„íoë­ÇoëåcÎ|%y£Şxšîç[Ö5=k\¼Ód³··¸ÒZÀKù4Vá˜ã®j·‚ßU±ñ‰§x]üVºzÊWPÓõ{oÜÚCƒ²9 æ»Í#Àñ[k–ºÎ§¯kÕÕ˜²ı²UÙ	a†!U@Î8É®¶Ò&×
-(¢¤ ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š( ¢Š(ÿÙ
+(®gâ§ˆî|!ğë\ñ- »¸Óíhâ9Ã7AœsœŸ`i7eq¥wc¦ª÷Vw'7J}^0kÃ~j¿¼FÚ'ˆ-ş'xC^²½òæÔ4„´ZÒ&eVçŞ½0Øç­vş>øÉàk§DÕn¯n5ãÜCchó›t=B¼/ã®9Ç4äº1EßTvŸØº?ıìÿ ïÊÿ …Øº?ıìÿ ïÊÿ …rŞ"ø¯àÁÚoŠçÕMÎª0[iK-ËNÕAÎFsŒ5™ñÀ÷ŞÔ|`××Vzn› Šì]ZI±Èq„ÚGÌÇpÀ\õ©äŠ¾…sË¹Øbèÿ ô³ÿ ¿+şbèÿ ô³ÿ ¿+şÅøOâ·…¼oc¬[èÓêö7VVo<¢âÁ¢–8ğq"nON=ºVw„¾$øc@ø+¤ø³]ñN¥©Y\3Eåõ°[»§óGœì2M‘ìòîz/ö.ÿ @»?ûò¿áS[ØXÛĞYÛÄGB‘€kŒğgÅ¯ø·MÕ®ô««¥—I…§½³¹·h®#@¤îØİA¨5‡¥şĞŸ¯îô‹t¾¿„j¬©²Ú0Š7c…Gq¬}2q‘œSPWÑ	ÍÛVzÅç¾?øÇà¯kÿ ØZ¬Ú…Æ ±,ÓÃcfó›xÏFº1Ï®;Wm¡êvZÖi«iÒ™lï"Y r…#ƒ† ÆšÕ\[;(¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¬/ˆ:…Ş•à}kR°—Éº¶³’XdÚk$AükÌ¯|Câı'ÁÚW‰¢ñäÅÕÀ¶fÒÆÜL»w"”ò7ÊšW¡íTW7âOišÌ6w6ºİäùæŞÆÍçt8ÜÛF È#ğ®wâ'‹VëáÅŸˆ</©È±Ü_Û¢ÍU¶™6²yÁ%v&ìz5ÅA©êñªëH7rıt5`ÏÊ$2ãv=qU¼5ã#Mğ,:µö³©ê©5ä–ğ¼ÖÀÜM&òj‰×¡ÅÓúôßQ\V§ãûOøCµ}cOÓµs`Œ¯o.ë,NT•gR>èêOaXÑøÉõo‡z>¯}u¬è“É{m³GdíÀ nMŸ¼=(I¿ë¸›=:Šæ|KãBÔ¿³%‹P¾½X¼é`°´yŞ(ÿ ¾û~èúÔWÿ <;m§é·–ò]ê'SF{8,mi¥UûÇ`ïšVÕÑYŞÖlµí-u8‰™¬ğ´N¬§`A­ (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¢Š (¬¯XjÚ…œqhúôš,Ë&æ™-cœºàü¸p@ç>Õçÿ n¼a«¦£ªêŞ9—ìzN«5¬ĞfÛ…š8¶’Kr	éÒšWz­Èhß|=ªjÖºr&¥j×¹û×vOWXıÛ0çŠšoèéâk¯Åmª\ê³E©ofÒó !É^ˆ'YŠèêh¯?ñ?Å=M†ôiÖ—·Ïk/ÙÚçìî,’]Ày€ c<àÕÕüq§è¦ÎËQ‚êçWšÙg–ÏLîš1™¾Q÷Î	Æh·Q]ç_~#Cağí|Gá¡5á¹`Ì¶Åã…ƒ Â^›$ {ÖÕ÷ô›3Oºº±Ö#¹ÔÖÛOû›·Û÷•Ô×'±Y…Î®ŠÌğÖ·eâ7íö+r‘‡hİ. hx*U€9§HŠ( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š+Ì¯µíZø¬øzÓÅVM#{hå–ì²ä·ï?„tù}EW`=6Šæÿ ¶fğÇ„–ÿ Æº…¡&ØòÚÄÀJIÂN¥ˆì*-Çz>¨/¢†×UŠúÊ´I§ÏdñÜ¼}™#<¶zqê=iØ¦ŠòüO¾¼ğ>¹«\èÚ»ÜÙ½Á†Hôæò‚‚Bzex/èÍX_I«|1Óµ›ë­gC®-£–â+ ¾s¶?Õ‡àÆÄıáG+ü¿]^G§Ñ\®¹ãÍI×.tYmõ;›ûxs¥£LÌÜçäàZ™|qá³àõñ_Ûök ùg~üíÙ³®ìñŠ^c:J+†Ñ~ .¯â§ÒàÓf°µ¶³7Wm©£ÛN‰Îc#•é“õs@ø¡kz•½¥¾¬‹u»ì·3XH\`v9<×ìÅtu´QE!…Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@Q@y×Šb¼ğßÄø<fºmåş™u§¿²Dd’İƒîWØ9*p+Ñh¡hî	/‹¼A«èúõ×‡ü3yv¶™°šö3ÜÍÎ@ˆŒ9=OÃ=Ö¥¬x;\›ş›ä±¾Q~nôõ wB0Š¨ŒğO sÍ{¥IÙÜM]Xñïø’øŸÇ­>•©Ş‰uOİı’ØÌ¼¿¸q÷sêxª7±£|ğ¢]Ø]<ÖZÔW×PE’Hb.í÷G<Ö½WÃ¾µÑ5=fşŞy¤“VºûLË&0Œap:}kj„ío—à^ÿ ?Äó/_IeñÃ>3f¥s¤Ë¦É´®òDÏ†]èáœã§ÍËo¨Şø;â„ßÙ:„}v$·†X‘ÁUÆÂ½ÆŠWÒßÖ÷[ÿ ]6ø“¢jzŸÃ-iğ\É>=¥Ü°@šÈ‹†
+¸g zt¨¼·ã‹-e[Æ7RéöÒ*ÜêpG)¼`Æ@Y$ñÀÅzuùµlVÑ ¢Š*FQE QE QE QE QE QE QE QE QE QE QE ‘ã;»ëj7ZvˆuÛ¨àcSíû™n:}k^ŠM]h|‡ªéoŠ|Iáöømğ›ÄŞñL¤S^ßIlm­m¢2Cmaÿ \ôïŠÒñÆƒªø[ã/‹uMZ‰L×Ú)¬®¼$ë‰]¦)¡àsÓ±Í}UE?ëïÿ †ó/‰¼¤èßü!øWâ¹³½’ò±–)µ)Ÿ$–
+0' îAàÃ Úx¯Ä?<_gã=Æ~"ĞMÜ£‰áH5vPAy6’s´€Fwg}> ¢‡­ÿ ¯ë`ì|Ñğb\ê#¶Yüg}áì9U_ÄÖ‚+•ºÁ
+‘à’ÃnÀqœm'Ã^%³ø+ğŸÄ‘x{Q¿ÿ „_S–ëPÒÒ.m3|ërHÇO|ô¯¬(§~¾Ÿ…ÿ ÌVı9iQk>9ø‹âÿ ˆ¶ŞÖ4MxN].õ*{ÉˆfÈAœã§~ßAƒ®h«~Ç¾ÓãÑoN¡©o#Û­«y±şúL±\dpzû×ÕtP´ÛËğmş õü+2|}±–Ãâeö³¢iß4fêÊ(ÓQĞ`YíoWåW]À®Ü*œİ;ŸrøLş'“áÆ†ş2A¼m‡ÛhR'€à6Üdù®¦ŠKE`k[…Q@ÂŠ( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( sâ„2Ü|;×á‚'–W°•QK3§€Zñû¨|97Ãû?ÃŞÔ¡ñx··H®aÒ¤ÒàmŞæ\'<×ĞtSNÀÏ/ñ¯âK?[iº”ší¶ı•q£Ù,Ïqsüa™‘‚Aëšä£ÓuX¾]i2izÛtíxM<FÜ—)çnÜ¸qr¼W¾ÑMJÚÿ [ÜMtş¶±æö÷>5ÛjÆÊøYjšEo1¶}¡÷ïÚü|‡¡Ås—ü#Ó£ÖtoƒWšd—NŒ­Í™Şø”)ä{Ö½¾ŠWş¾wõøXò7‰õOxÆÊYu]GM{'J›Q¶ò®fv‰ƒ.0	ÀŠÌÔ}Oàï†,í´ı@\iúŒIjèÊÉÇd¨ÏŞé^ÕE>m~ïÀVıÌîoüJñ©©iZå–±»ÚÏglÓá£R¦2•<ñ*½¾¡­jZ'Š´+Å†CÎ–¢I-?êäUá‡8Ç=kÕ(¥}†r	®<Csá™dñ	¹wrI.¡O%¿ÔtcÍuôQCwV
+(¢ÂŠ( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( ¼ÃáÔzÖ™à¯Íe§Èuí‹é¬áš2<Óµv2	z}wÁ®®õ]Gş=fèxªõ´íJu$¸Ó–8­Ø©ËU@ÄÇR Æz×{àk[ˆ¾(xêâ[ycŠimR2® §¾¥w” ô5\ß×İşB±óÇ™dÖÚÎ‘¬kzg‡fÔæ–âÆ-®h“$‹•
+Jç¡ÇLµÑjkıŸãÛÁu¯®…¬iÖÿ c¼Ñ­ÖllP68dr^}ºˆşÅ›é¶^,ñ¦”Û‡Ø£¸MŠ¬I*®à9=û×e£iÖšF•k¥ØEåZÚÄ±D™Î{Ñt[SÉ|CáÉàn³‘¦ë†[Ûß·5½ò«\Ş&æ
+€`»¶ã#&¶<q¤ë6Ú¸Ö^+¶Ùæ›}GM·ešÔœ¯°ØşïozôÚ)\,q¿	.|Cs ]>¼÷r ¼u°šòòÛñµGCœ×eE7pJÁERQE QE QE QE QE QE QE QE QE QE QE W›øâÿ Ã·:ÅÍ‡‹¼	¨]$@KØ¬ÀHşO™r0O¿éP†?†¼P>hÓKmªÄ·\ûtVhCİÅgŸ” À‚ëÔZê|me«øİuèÛÅ·2ÚY4+wªCÌ3Q³ùè1^•EW7õø
+ß×ây"»ü]ágÓï¢Ô×íä$–ì«'™¼&Ö#Ÿj£©´úŸÀíÆÛOÔ>ÕawcñIjèá®â*=zWµQI;~€5Çñ8=Öå~8ë·mo(·}"İR‡cÜ€zí\$–OoğPŠöÎö¿á&w·dŒ‰"&a¶UB3 £¯·Z÷zÅñw†í<IgoÅÍİ¤Ö³­ÅµÅ¬›$Š@GBzŠµ¿®·¿¯•9ğ•æyâk»oXÔõ­róM’ÎŞŞãIk,#æxÑ[†c¹ªŞ}VÇÄZ&áwñZéë)]COÕí¿siBÈ@ä€šï4Åm®Zë:½¬kWVaşËöÉWd%†…U8ã&ºÚwH›\(¢Š’‚Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( Š( ÿÙ
 endstream
 endobj
 143 0 obj
@@ -28374,19 +28385,19 @@ endobj
 << /Title (Send to GroupLab and Send diagnostics, on the phone) /Parent 207 0 R /Prev 208 0 R /Next 210 0 R /Dest [76 0 R /XYZ 0 246.047244 null] >>
 endobj
 210 0 obj
-<< /Title (Sending in targets) /Parent 207 0 R /Prev 209 0 R /Dest [76 0 R /XYZ 0 114.094488 null] >>
+<< /Title (Sending in targets) /Parent 207 0 R /Prev 209 0 R /Dest [76 0 R /XYZ 0 101.622047 null] >>
 endobj
 211 0 obj
-<< /Title (12. Settings) /Parent 143 0 R /Prev 207 0 R /Next 216 0 R /First 212 0 R /Last 215 0 R /Count -4 /Dest [78 0 R /XYZ 0 700.15748 null] >>
+<< /Title (12. Settings) /Parent 143 0 R /Prev 207 0 R /Next 216 0 R /First 212 0 R /Last 215 0 R /Count -4 /Dest [78 0 R /XYZ 0 687.685039 null] >>
 endobj
 212 0 obj
-<< /Title (Daily copies of your records) /Parent 211 0 R /Next 213 0 R /Dest [80 0 R /XYZ 0 86.031496 null] >>
+<< /Title (Daily copies of your records) /Parent 211 0 R /Next 213 0 R /Dest [82 0 R /XYZ 0 730.062992 null] >>
 endobj
 213 0 obj
-<< /Title (Sync between devices) /Parent 211 0 R /Prev 212 0 R /Next 214 0 R /Dest [82 0 R /XYZ 0 281.480315 null] >>
+<< /Title (Sync between devices) /Parent 211 0 R /Prev 212 0 R /Next 214 0 R /Dest [82 0 R /XYZ 0 241.795276 null] >>
 endobj
 214 0 obj
-<< /Title (When a session was changed on two devices) /Parent 211 0 R /Prev 213 0 R /Next 215 0 R /Dest [86 0 R /XYZ 0 730.062992 null] >>
+<< /Title (When a session was changed on two devices) /Parent 211 0 R /Prev 213 0 R /Next 215 0 R /Dest [86 0 R /XYZ 0 386.220472 null] >>
 endobj
 215 0 obj
 << /Title (Walk me through a demo) /Parent 211 0 R /Prev 214 0 R /Dest [90 0 R /XYZ 0 386.220472 null] >>
@@ -28507,158 +28518,158 @@ xref
 0000150130 00000 n 
 0000154109 00000 n 
 0000154237 00000 n 
-0000161390 00000 n 
-0000161518 00000 n 
-0000168450 00000 n 
-0000168606 00000 n 
-0000172286 00000 n 
-0000172442 00000 n 
-0000176135 00000 n 
-0000176291 00000 n 
-0000179909 00000 n 
-0000180037 00000 n 
-0000184090 00000 n 
-0000184246 00000 n 
-0000184607 00000 n 
-0000184763 00000 n 
-0000185229 00000 n 
-0000185385 00000 n 
-0000186880 00000 n 
-0000187036 00000 n 
-0000190795 00000 n 
-0000190951 00000 n 
-0000194100 00000 n 
-0000194256 00000 n 
-0000197443 00000 n 
-0000197573 00000 n 
-0000204333 00000 n 
-0000204491 00000 n 
-0000209781 00000 n 
-0000209939 00000 n 
-0000212423 00000 n 
-0000212581 00000 n 
-0000216027 00000 n 
-0000318475 00000 n 
-0000420942 00000 n 
-0000541891 00000 n 
-0000808696 00000 n 
-0001078676 00000 n 
-0001222412 00000 n 
-0001430083 00000 n 
-0001581895 00000 n 
-0001787752 00000 n 
-0001998812 00000 n 
-0002198658 00000 n 
-0002323426 00000 n 
-0002544677 00000 n 
-0002814579 00000 n 
-0003059807 00000 n 
-0003334332 00000 n 
-0003427292 00000 n 
-0003573616 00000 n 
-0003786349 00000 n 
-0003988238 00000 n 
-0004245631 00000 n 
-0004481228 00000 n 
-0004756842 00000 n 
-0004872838 00000 n 
-0005008149 00000 n 
-0005147506 00000 n 
-0005258155 00000 n 
-0005358758 00000 n 
-0005455940 00000 n 
-0005717460 00000 n 
-0005801320 00000 n 
-0005863252 00000 n 
-0005940936 00000 n 
-0006007166 00000 n 
-0006061451 00000 n 
-0006061529 00000 n 
-0006061677 00000 n 
-0006061801 00000 n 
-0006061943 00000 n 
-0006062072 00000 n 
-0006062189 00000 n 
-0006062360 00000 n 
-0006062502 00000 n 
-0006062642 00000 n 
-0006062802 00000 n 
-0006062962 00000 n 
-0006063121 00000 n 
-0006063255 00000 n 
-0006063390 00000 n 
-0006063525 00000 n 
-0006063653 00000 n 
-0006063793 00000 n 
-0006063935 00000 n 
-0006064063 00000 n 
-0006064209 00000 n 
-0006064338 00000 n 
-0006064455 00000 n 
-0006064581 00000 n 
-0006064758 00000 n 
-0006064911 00000 n 
-0006065071 00000 n 
-0006065201 00000 n 
-0006065393 00000 n 
-0006065515 00000 n 
-0006065659 00000 n 
-0006065790 00000 n 
-0006065929 00000 n 
-0006066073 00000 n 
-0006066248 00000 n 
-0006066377 00000 n 
-0006066509 00000 n 
-0006066647 00000 n 
-0006066787 00000 n 
-0006066926 00000 n 
-0006067066 00000 n 
-0006067200 00000 n 
-0006067328 00000 n 
-0006067479 00000 n 
-0006067634 00000 n 
-0006067765 00000 n 
-0006067886 00000 n 
-0006068066 00000 n 
-0006068168 00000 n 
-0006068340 00000 n 
-0006068490 00000 n 
-0006068625 00000 n 
-0006068770 00000 n 
-0006068986 00000 n 
-0006069107 00000 n 
-0006069248 00000 n 
-0006069377 00000 n 
-0006069511 00000 n 
-0006069641 00000 n 
+0000161412 00000 n 
+0000161540 00000 n 
+0000168477 00000 n 
+0000168633 00000 n 
+0000172182 00000 n 
+0000172338 00000 n 
+0000175892 00000 n 
+0000176020 00000 n 
+0000179832 00000 n 
+0000179988 00000 n 
+0000184001 00000 n 
+0000184157 00000 n 
+0000184788 00000 n 
+0000184944 00000 n 
+0000185410 00000 n 
+0000185566 00000 n 
+0000187061 00000 n 
+0000187217 00000 n 
+0000190976 00000 n 
+0000191132 00000 n 
+0000194281 00000 n 
+0000194437 00000 n 
+0000197624 00000 n 
+0000197754 00000 n 
+0000204514 00000 n 
+0000204672 00000 n 
+0000209962 00000 n 
+0000210120 00000 n 
+0000212604 00000 n 
+0000212762 00000 n 
+0000216208 00000 n 
+0000318656 00000 n 
+0000421123 00000 n 
+0000542072 00000 n 
+0000808877 00000 n 
+0001078857 00000 n 
+0001222593 00000 n 
+0001430264 00000 n 
+0001582076 00000 n 
+0001787933 00000 n 
+0001998993 00000 n 
+0002198839 00000 n 
+0002323607 00000 n 
+0002544858 00000 n 
+0002814760 00000 n 
+0003059988 00000 n 
+0003334513 00000 n 
+0003427473 00000 n 
+0003573797 00000 n 
+0003786530 00000 n 
+0003988419 00000 n 
+0004245812 00000 n 
+0004481409 00000 n 
+0004757023 00000 n 
+0004873019 00000 n 
+0005008330 00000 n 
+0005147687 00000 n 
+0005258336 00000 n 
+0005358939 00000 n 
+0005456121 00000 n 
+0005717641 00000 n 
+0005801501 00000 n 
+0005863433 00000 n 
+0005941117 00000 n 
+0006007347 00000 n 
+0006060688 00000 n 
+0006060766 00000 n 
+0006060914 00000 n 
+0006061038 00000 n 
+0006061180 00000 n 
+0006061309 00000 n 
+0006061426 00000 n 
+0006061597 00000 n 
+0006061739 00000 n 
+0006061879 00000 n 
+0006062039 00000 n 
+0006062199 00000 n 
+0006062358 00000 n 
+0006062492 00000 n 
+0006062627 00000 n 
+0006062762 00000 n 
+0006062890 00000 n 
+0006063030 00000 n 
+0006063172 00000 n 
+0006063300 00000 n 
+0006063446 00000 n 
+0006063575 00000 n 
+0006063692 00000 n 
+0006063818 00000 n 
+0006063995 00000 n 
+0006064148 00000 n 
+0006064308 00000 n 
+0006064438 00000 n 
+0006064630 00000 n 
+0006064752 00000 n 
+0006064896 00000 n 
+0006065027 00000 n 
+0006065166 00000 n 
+0006065310 00000 n 
+0006065485 00000 n 
+0006065614 00000 n 
+0006065746 00000 n 
+0006065884 00000 n 
+0006066024 00000 n 
+0006066163 00000 n 
+0006066303 00000 n 
+0006066437 00000 n 
+0006066565 00000 n 
+0006066716 00000 n 
+0006066871 00000 n 
+0006067002 00000 n 
+0006067123 00000 n 
+0006067303 00000 n 
+0006067405 00000 n 
+0006067577 00000 n 
+0006067727 00000 n 
+0006067862 00000 n 
+0006068007 00000 n 
+0006068223 00000 n 
+0006068344 00000 n 
+0006068485 00000 n 
+0006068614 00000 n 
+0006068748 00000 n 
+0006068878 00000 n 
+0006068996 00000 n 
+0006069180 00000 n 
+0006069301 00000 n 
+0006069491 00000 n 
+0006069631 00000 n 
 0006069759 00000 n 
-0006069943 00000 n 
-0006070064 00000 n 
-0006070254 00000 n 
-0006070394 00000 n 
-0006070522 00000 n 
-0006070703 00000 n 
-0006070820 00000 n 
-0006070986 00000 n 
-0006071105 00000 n 
-0006071270 00000 n 
-0006071398 00000 n 
-0006071533 00000 n 
-0006071689 00000 n 
-0006071812 00000 n 
-0006071969 00000 n 
-0006072093 00000 n 
-0006072215 00000 n 
-0006072359 00000 n 
-0006072506 00000 n 
-0006072640 00000 n 
-0006072799 00000 n 
-0006072932 00000 n 
-0006073058 00000 n 
-0006073202 00000 n 
-0006073350 00000 n 
+0006069940 00000 n 
+0006070057 00000 n 
+0006070223 00000 n 
+0006070342 00000 n 
+0006070508 00000 n 
+0006070637 00000 n 
+0006070772 00000 n 
+0006070928 00000 n 
+0006071051 00000 n 
+0006071208 00000 n 
+0006071332 00000 n 
+0006071454 00000 n 
+0006071598 00000 n 
+0006071745 00000 n 
+0006071879 00000 n 
+0006072038 00000 n 
+0006072171 00000 n 
+0006072297 00000 n 
+0006072441 00000 n 
+0006072589 00000 n 
 trailer
 << /Size 228 /Root 1 0 R >>
 startxref
-6073483
+6072722
 %%EOF

@@ -720,6 +720,9 @@ public sealed class SettingsView : UserControl
         column.Children.Add(said);
     }
 
+    /// <summary>Error report 70: what Copy in About puts on the clipboard, "GroupLab 1.0, build 255 1.0.0-nightly.255+4fd1bd5".</summary>
+    internal static string VersionWords => $"GroupLab {AppInfo.Words} {AppInfo.ShortVersion}";
+
     private void BuildAbout((StackPanel Body, SettingsPages.Page Page) aboutPage)
     {
         var column = Group(aboutPage, "About", "version build update train nightly check");
@@ -727,6 +730,8 @@ public sealed class SettingsView : UserControl
         var about = (StackPanel)aboutCard.Child!;
         // Entry 488: the exact version for a report, and that GroupLab is still in active development.
         about.Children.Add(Screens.Quiet(AppInfo.ShortVersion));
+        // Error report 70: a phone cannot select the version, so it has a Copy, the words a report needs.
+        about.Children.Add(Screens.Copy(() => VersionWords).Id("settings-copy-version"));
         about.Children.Add(Screens.Quiet(ActiveDevelopment.Sentence));
         // Entry 505 section 1: a device below iOS 26 is told, every time, that it runs GroupLab without support.
         if (Phone.Platform.IosVersion is { } ios && UnsupportedIos.Below(ios))
@@ -789,15 +794,22 @@ public sealed class SettingsView : UserControl
         {
             var note = new TextBox { MinHeight = Screens.Touch, PlaceholderText = "What happened (optional)", AcceptsReturn = true, TextWrapping = Avalonia.Media.TextWrapping.Wrap, MaxLength = ErrorReports.MostNote }.Id("settings-diagnostics-note");
             var straightSaid = Screens.Dim("The two newest logs and any crash record, with your note, sent to GroupLab's maker. No picture, no file names and nothing about where you are; names you typed are left out.");
+            // Error report 70: the reference it gives, to quote, cannot be selected on a phone, so it has a Copy once there is one.
+            var copyReference = Screens.Copy(() => ErrorReports.ReferenceIn(straightSaid.Text)).Id("settings-copy-reference");
+            copyReference.IsVisible = false;
             async Task Straight()
             {
+                copyReference.IsVisible = false;
                 straightSaid.Text = "Sending…";
                 straightSaid.Text = await ErrorReports.SendDiagnosticsAsync(GroupLab.Core.Updates.TheOutsideWorld.Current, ReceiverTerms.Current.CrashReceiver, ReceiverTerms.Current.ErrorReceiver, note.Text, CancellationToken.None);
+                ((TextBlock)copyReference.Content!).Text = Screens.CopyWords;
+                copyReference.IsVisible = ErrorReports.ReferenceIn(straightSaid.Text) is not null;
             }
 
             help.Children.Add(note);
             help.Children.Add(Screens.Choice("Send to GroupLab", () => _ = Straight()).Id("settings-send-to-grouplab"));
             help.Children.Add(straightSaid);
+            help.Children.Add(copyReference);
         }
 
         // Entry 311 section 3 item 1: the logs, the crash records and the kept pictures in one file, through the share sheet.

@@ -11,6 +11,26 @@ iPhone, iPad or Mac is read for anything it could cause (a crash inside compiled
 the computer's on the same picture, a start-up failure), and if one could, `GroupLabAppleLlvm` goes to false at once (docs/RESTORE.md)
 before anything else. The Mac's copy carries no LLVM, so a Mac report that looks like it points at something else.
 
+## Issue 70, 2026-12-05, nightly 255 on Android (Discord bug-reports forum, with a screenshot): the version and a report's reference cannot be copied
+
+- **Said:** on the phone, the version in About and the reference shown after Send to GroupLab ("quote the reference if you write about
+  it") cannot be selected, long-pressed or copied, so the tester retyped them from a screenshot on a second device.
+- **Cause:** both are plain lines of text (`Screens.Quiet`, `Screens.Dim`), which a phone cannot select; nothing offered a way to copy.
+- **Fixed:** a Copy button under each (`Screens.Copy`): About copies "GroupLab 1.0, build 255 1.0.0-nightly.255+..."
+  (`SettingsView.VersionWords`), and Help and problems shows one under Send to GroupLab once a send has given a reference (`ErrorReports.ReferenceIn`). It writes
+  through the outside world like the clipboard's reading (`IOutsideWorld.WriteClipboardTextAsync`), so a test never touches the real
+  clipboard; the phone installs the writer (`Screens.WriteClipboard`). `Report70PhoneCopyTests`. On the iPhone and iPad too; the
+  computer's About line was already selectable. Reply 70-1 says what was found; 70-2 waits for nightly 256.
+
+## Issue 69, 2026-12-05, nightly 255 on Android (diagnostics with a note, the same tester as issue 70): the result page leads with the figures
+
+- **Said** (the note, untrusted): the phone's result page shows the figures first and the picture with the detected holes, where they
+  are checked and fixed, at the very bottom; it suggests three steps with tabs: taking the picture, the holes and the range details, then
+  the results.
+- **Cause:** none; no exception, and the log's last actions are an ordinary read, check and save. It is how the page is laid out since
+  entry 243 (the numbers, then the sheet, then what to do next, one under the other on a phone). It is a suggestion: suggestions.md,
+  "Issue 69", for Alan's yes or no. Closed here as assessed.
+
 ## Issue 68, 2026-12-05 (4 December here), nightly 254 on a Mac (Discord bug-reports forum, with two screenshots): a pool of copies of one sheet has no target drawn
 
 - **Said:** following issue 66, two copies of sheet 3 of the 3x3 2 MOA E bull set, pooled with Pool the chosen, open as "2 pictures

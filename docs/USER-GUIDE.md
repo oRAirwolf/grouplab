@@ -789,7 +789,8 @@ GroupLab can also send error reports by itself, once you say so: the first time 
 
 With "Ask me each time", when an error is waiting, a note along the top of the phone offers **Send the error report**; it carries the error and what was done just before, never a picture. Settings, Help and problems, **Send to GroupLab** sends the two newest logs and any crash
 record straight to GroupLab's maker by the same route as an error report, with a note if you write one, and says the reference it was
-given; nothing about where you are, no picture, no file names, and no name you typed goes with it. **Send diagnostics** puts GroupLab's newest logs, any crash records and the pictures
+given, with **Copy** under it to put the reference on the clipboard, as **Copy** under the version in Settings, Updates and about does the version;
+nothing about where you are, no picture, no file names, and no name you typed goes with it. **Send diagnostics** puts GroupLab's newest logs, any crash records and the pictures
 kept of a sitting into one file and opens the share sheet, so you choose where it goes: AirDrop, Files, OneDrive, email or a message.
 GroupLab sends nothing itself. The logs hold no location and no file names, and a kept picture has had its metadata taken out.
 

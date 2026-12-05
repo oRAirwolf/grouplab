@@ -205,6 +205,8 @@ public class LabelPrinterTests
         }
 
         public Task<global::GroupLab.Core.Updates.ClipboardContents> ReadClipboardAsync(CancellationToken token) => throw new NotSupportedException();
+
+        public Task<bool> WriteClipboardTextAsync(string text, CancellationToken token) => throw new NotSupportedException();
     }
 }
 

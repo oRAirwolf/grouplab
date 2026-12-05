@@ -98,6 +98,8 @@ public sealed class Shell : UserControl
     public Shell()
     {
         Current = this;
+        // Error report 70: a phone cannot select a line of text, so what a person may need to quote has a Copy beside it, which writes here.
+        GroupLab.Core.Updates.TheOutsideWorld.WritesTheClipboard ??= Screens.WriteClipboard;
         Keyboard = KeyboardRoom.For(this);
         foreach (var place in Enum.GetValues<Place>())
         {
@@ -668,6 +670,38 @@ internal static class Screens
     }
 
     public static Button Choice(string words, Action chosen) => Pill(words, chosen, primary: false);
+
+    internal static async Task<bool> WriteClipboard(string text, CancellationToken token)
+    {
+        if (Shell.Current is not { } shell || TopLevel.GetTopLevel(shell)?.Clipboard is not { } board)
+        {
+            return false;
+        }
+
+        await Avalonia.Input.Platform.ClipboardExtensions.SetTextAsync(board, text).ConfigureAwait(true);
+        return true;
+    }
+
+    /// <summary>
+    /// Error report 70: a Copy button for text a person may need to quote, such as the version or a report's reference, which a phone cannot
+    /// select; it says Copied once the text is on the clipboard, and does nothing while there is nothing to copy.
+    /// </summary>
+    public static Button Copy(Func<string?> text)
+    {
+        var button = Choice(CopyWords, () => { });
+        button.Click += async (_, _) =>
+        {
+            if (text() is { Length: > 0 } words && await GroupLab.Core.Updates.TheOutsideWorld.Current.WriteClipboardTextAsync(words, CancellationToken.None).ConfigureAwait(true))
+            {
+                ((TextBlock)button.Content!).Text = CopiedWords;
+            }
+        };
+        return button;
+    }
+
+    public const string CopyWords = "Copy";
+
+    public const string CopiedWords = "Copied";
 
     /// <summary>The one thing a screen is for, in amber, as the desktop's primary action is.</summary>
     public static Button Primary(string words, Action chosen) => Pill(words, chosen, primary: true);

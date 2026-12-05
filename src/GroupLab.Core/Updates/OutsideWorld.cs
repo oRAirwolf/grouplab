@@ -125,6 +125,12 @@ public interface IOutsideWorld
     /// </para>
     /// </summary>
     Task<ClipboardContents> ReadClipboardAsync(CancellationToken token);
+
+    /// <summary>
+    /// Error report 70: puts text on the clipboard, only from an explicit Copy, such as the version in About or the reference of a report
+    /// sent, which a phone cannot select. False where there is no clipboard to write to.
+    /// </summary>
+    Task<bool> WriteClipboardTextAsync(string text, CancellationToken token);
 }
 
 /// <summary>The real one, used by the running application and by nothing else.</summary>
@@ -333,6 +339,12 @@ public sealed class TheOutsideWorld : IOutsideWorld
     public async Task<ClipboardContents> ReadClipboardAsync(CancellationToken token) =>
         ReadsTheClipboard is { } read ? await read(token).ConfigureAwait(false) : ClipboardContents.Nothing;
 
+    /// <summary>Error report 70: how text is put on the clipboard, installed by the application as the reader is; with none, nothing is copied.</summary>
+    public static Func<string, CancellationToken, Task<bool>>? WritesTheClipboard { get; set; }
+
+    public async Task<bool> WriteClipboardTextAsync(string text, CancellationToken token) =>
+        WritesTheClipboard is { } write && await write(text, token).ConfigureAwait(false);
+
     public void StartInstaller(string path, string arguments)
     {
         using var started = Process.Start(new ProcessStartInfo(path, arguments) { UseShellExecute = false });
@@ -451,6 +463,12 @@ public sealed class RecordedOutsideWorld : IOutsideWorld
     {
         _asked.Add(("clipboard", Clipboard.Empty ? "empty" : Clipboard.Files.Count > 0 ? "files" : "data"));
         return Task.FromResult(Clipboard);
+    }
+
+    public Task<bool> WriteClipboardTextAsync(string text, CancellationToken token)
+    {
+        _asked.Add(("copy", text));
+        return Task.FromResult(true);
     }
 
     public Task<string?> GetTextAsync(string address, CancellationToken token)

@@ -309,6 +309,10 @@ internal static class ErrorReports
     /// </summary>
     /// <param name="about">Entry 457 section 2: the error record a report from the report window is about, with the logs of its run; null
     /// takes the newest waiting record and this run's logs, as Send to GroupLab does.</param>
+    /// <summary>Error report 70: the reference in what <see cref="SendDiagnosticsAsync"/> said, for a Copy beside it; null where it gave none.</summary>
+    public static string? ReferenceIn(string? said) =>
+        said is not null && System.Text.RegularExpressions.Regex.Match(said, @"\breference ([0-9A-Za-z][0-9A-Za-z_-]*[0-9A-Za-z])") is { Success: true } m ? m.Groups[1].Value : null;
+
     public static async Task<string> SendDiagnosticsAsync(IOutsideWorld outside, string packageAddress, string reportAddress, string? note, CancellationToken token, string? about = null)
     {
         ArgumentNullException.ThrowIfNull(outside);
