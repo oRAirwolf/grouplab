@@ -6,8 +6,9 @@ NOTES-FROM-PLANNING.md entries 198 and 199, 2026-09-25. This is the plan and wha
 nightly. The phone does what `docs/PHONE-PARITY.md` lists, including Ballistics, the Targets screen and printing, through Android's
 dialog and straight to the Phomemo M834 and M220. Google approved Google Play's closed test on 2026-11-15 and it is open: anyone can join by joining the GroupLab
 testers group, https://groups.google.com/g/grouplab-testers, then opting in at https://play.google.com/apps/testing/org.grouplab.app, and installing from
-https://play.google.com/store/apps/details?id=org.grouplab.app; https://grouplab.org/android-test/ has the three steps. The public Play listing follows once 12 testers have stayed in the test for 14
-days and Google approves production access (entry 487).
+https://play.google.com/store/apps/details?id=org.grouplab.app; https://grouplab.org/android-test/ has the three steps. Production access was applied for on 2026-12-03
+(request 119); Google declined it on 2026-12-04 and asked for 14 more days of closed testing with testers who use the app, so GroupLab
+applies again no earlier than 2026-12-18, with at least 12 testers opted in throughout (request 125). No date for a public listing is promised.
 The sections below are the plan and what each stage found, in order; the first stage proved the desktop's engine runs on the phone
 before any screen was designed.
 

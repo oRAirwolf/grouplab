@@ -327,6 +327,26 @@ CONSENTED = ("Quack", "Jylee", "Unholy", "Fenix", "Justin")
 CLOSES_REPORT = re.compile(r"\b(?:crash reports?|error reports?|grouplab-crash-reports#)\s*#?(\d+)", re.IGNORECASE)
 # Entry 520 finding 1: a note ending "(Suggestion N)" is a change somebody asked for, so it says where it was asked, like a report does.
 NAMES_SUGGESTION = re.compile(r"\(Suggestions?\s+\d+", re.IGNORECASE)
+# Entry 522 finding 2: a fixed note naming its own error report, "(Error report 65)".
+NAMES_ERROR_REPORT = re.compile(r"\(Error report (\d+)\)", re.IGNORECASE)
+
+
+def split_reports(read_notes, reported):
+    """Entry 522 finding 2: nightly 253 shipped two fixes, error reports 65 and 66, from one commit with "Reported-via: Discord x2", and
+    the notes counted one fix and hung both posts on the first note. Where a commit's fixed notes name two or more different error reports
+    and its Reported-via gives one source with exactly that many, each note is a fix of its own with one report of that source: the
+    result is each note's own [(source, 1)], or None for a note that names none. Where the counts do not match it is a problem, said
+    plainly, and the commit counts as one fix as before. Returns (per-note sources or None, problem or None)."""
+    named = [NAMES_ERROR_REPORT.search(note) if kind == "fixed" else None for note, kind in read_notes]
+    numbers = [m.group(1) for m in named if m]
+    if len(numbers) < 2 or not reported:
+        return None, None
+    total = sum(c for _, c in reported)
+    if len(set(numbers)) != len(numbers) or len(reported) != 1 or total != len(numbers):
+        return None, (f"its notes name {len(numbers)} error reports but its Reported-via gives {total} from {len(reported)} "
+                      f"source{'s' if len(reported) > 1 else ''}; give each fix its own commit, or one source with x{len(numbers)} "
+                      "(entry 522 finding 2)")
+    return [[(reported[0][0], 1)] if m else None for m in named], None
 # Entry 520 finding 2: one label for a report in a note, "(Error report N)", never "(Report N)".
 BARE_REPORT = re.compile(r"\((?:Reports?)\s+\d+", re.IGNORECASE)
 
@@ -571,8 +591,11 @@ def build_notes(version, head, previous, heading=True, new=True):
         if new and read_notes and (twice := names_source(read_notes[0][0], reported)):
             wrong.append(f"{sha}: its note names {', '.join(twice)} in its own words and its Reported-via trailer gives it too, so the "
                          "notes would say it twice; say it in one place (entry 497 section 4)")
+        each, split_wrong = split_reports(read_notes, reported) if fix else (None, None)
+        if new and split_wrong:
+            wrong.append(f"{sha}: {split_wrong}")
         if reported:
-            counted["fixes" if fix else "suggested"] += 1
+            counted["fixes" if fix else "suggested"] += sum(1 for e in each if e) if each else 1
             counted["reports" if fix else "asked"] += sum(c for _, c in reported)
             if not fix:
                 for words, c in reported:
@@ -583,7 +606,11 @@ def build_notes(version, head, previous, heading=True, new=True):
         for i, (note, kind) in enumerate(read_notes):
             wrong += problems(sha, note, new=new)
             # The source goes on the commit's first note, which is the one that says what it fixed or changed.
-            notes[kind].append(with_source(reader_text(note), reported, submitted, fix) if i == 0 else reader_text(note))
+            if each:
+                # Entry 522 finding 2: each fix names its own report, so each says where its own came from.
+                notes[kind].append(with_source(reader_text(note), each[i] or [], submitted if i == 0 else [], fix))
+            else:
+                notes[kind].append(with_source(reader_text(note), reported, submitted, fix) if i == 0 else reader_text(note))
 
     if wrong:
         return "", wrong
@@ -757,6 +784,13 @@ def self_test():
     check("a change made with targets says how many",
           with_source("Hole finding finds more holes.", [], submitted) == "Hole finding finds more holes (made with 48 targets people sent).")
     check("one report of each kind reads as one", found_from([("email", 1)]) == "found from an email")
+    two = [("Holes are found again. (Error report 65)", "fixed"), ("Pool the chosen pools both. (Error report 66)", "fixed")]
+    each, said = split_reports(two, [("discord", 2)])
+    check("two fixes naming two reports from one commit count as two, each with its own post (entry 522 finding 2)",
+          said is None and each == [[("discord", 1)], [("discord", 1)]]
+          and with_source(reader_text(two[1][0]), each[1], []) == "Pool the chosen pools both. (Error report 66) (found from a Discord post).")
+    check("two reports named with one in Reported-via is refused", split_reports(two, [("discord", 1)])[1] is not None)
+    check("one report named keeps the commit's sources", split_reports(two[:1], [("discord", 2)]) == (None, None))
     check("the build's total line", total_line(2, 4, 1, 48) ==
           "From your reports and targets in this build: 2 fixes from 4 error reports, 1 detection update from 48 targets people sent.")
     check("a note that names its report is not given it twice (entry 483 section 4)",

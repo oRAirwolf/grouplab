@@ -5,9 +5,25 @@
   "A rule is not a reading, and docs/CLAIMS.md counts the two apart."
  ],
  "backed": {
-  "The same picture ticked twice counts once; two different pictures of one sheet of the set, such as two printed copies of sheet 3 relabeled for another load, pool as separate sheets, and GroupLab says why.": {
+  "Android Join the Android test GroupLab is not yet listed publicly on Google Play: Google has asked for 14 more days of closed testing with testers who use the app, so the test runs until at least 18 December 2026.": {
+   "kind": "decided",
+   "where": "Google's answer of 2026-12-04 to the production application of 2026-12-03 (request 119), copied by Alan into the session; docs/notes/for-alan.md request 125 and docs/notes/external-status.md; reapply no earlier than 2026-12-18 (4 December plus Google's 14 days)."
+  },
+  "GroupLab is not yet on Google Play for everyone: Google has asked for 14 more days of closed testing with testers who use the app, so GroupLab applies again no earlier than 18 December 2026, and no date is promised.": {
+   "kind": "decided",
+   "where": "Google's answer of 2026-12-04 to the production application of 2026-12-03 (request 119), copied by Alan into the session; docs/notes/for-alan.md request 125 and docs/notes/external-status.md; reapply no earlier than 2026-12-18 (4 December plus Google's 14 days)."
+  },
+  "Google declined production access on 4 December 2026 and asked for 14 more days of closed testing with testers who use the app, so GroupLab applies again no earlier than 18 December 2026; until Google approves it, GroupLab is on Google Play only through the closed test, and no date for a public listing is promised.": {
+   "kind": "decided",
+   "where": "Google's answer of 2026-12-04 to the production application of 2026-12-03 (request 119), copied by Alan into the session; docs/notes/for-alan.md request 125 and docs/notes/external-status.md; reapply no earlier than 2026-12-18 (4 December plus Google's 14 days)."
+  },
+  "The same picture ticked twice counts once; two different pictures of one sheet of the set, such as two printed copies of sheet 3 relabeled for another load, pool as separate sheets, and GroupLab says why; the pooled tab still shows that sheet's picture and draws its rings.": {
    "kind": "code",
-   "where": "src/GroupLab.Core/Records/ChosenPools.cs Plan and PoolRefusal.SameSheetTwice; ChosenPoolsTests.TwoPicturesOfOneSheetOfASetPoolAsSeparateSheets (error report 66)"
+   "where": "src/GroupLab.Core/Records/ChosenPools.cs Plan and PoolRefusal.SameSheetTwice (error report 66); src/GroupLab.Core/Records/SessionPools.cs PicturesDesign and SetPool.SameBulls (error report 68); ChosenPoolsTests.TwoPicturesOfOneSheetOfASetPoolAsSeparateSheets and SheetsWithTheSameBullsPooledAsSeparateSheetsKeepTheirDesign; Report57PoolRefusalTests (the sheet's picture on the pooled tab)"
+  },
+  "Production access was applied for on 2026-12-03 (request 119); Google declined it on 2026-12-04 and asked for 14 more days of closed testing with testers who use the app, so GroupLab applies again no earlier than 2026-12-18, with at least 12 testers opted in throughout (request 125).": {
+   "kind": "decided",
+   "where": "Google's answer of 2026-12-04 to the production application of 2026-12-03 (request 119), copied by Alan into the session; docs/notes/for-alan.md request 125 and docs/notes/external-status.md; reapply no earlier than 2026-12-18 (4 December plus Google's 14 days)."
   },
   "What is supported and tested What is supported, and what is not Windows is where GroupLab is developed and tested by hand.": {
    "kind": "decided",
@@ -29,17 +45,17 @@
    "kind": "code",
    "where": "docs/notes/error-reports.md report 60 (Discord issue 60, the poster's scans); the fix b734fb41, in nightly 244 (docs/RELEASE-NOTES.md), held by DotPatternScanTests; the poster is named with consent (samples/PROVENANCE.md and the thanks list); entry 516 section 8."
   },
-  "**Run on two real Macs**, by two testers, the second steadily through nightly 247; the Intel build has not been.": {
+  "**Run on two real Macs**, by two testers, the second steadily since nightly 236; the Intel build has not been.": {
    "kind": "decided",
-   "where": "docs/notes/error-reports.md: reports 54, 55, 57 and 60 (nightlies 236, 239, 240 and 243) and Discord issue 62 (nightly 247) were sent from the second tester's Mac with Apple silicon; entry 516 section 3. The AI replies: entries 511, 512 and 515 (discord-replies/, each ending with that line), entry 516 section 5."
+   "where": "docs/notes/error-reports.md: reports 54, 55, 57 and 60 (nightlies 236, 239, 240 and 243) and Discord issue 62 (nightly 247) were sent from the second tester's Mac with Apple silicon; entry 516 section 3. Since then, from the same tester's Mac, on Discord: suggestion 63 (nightly 250), error reports 65 and 66 and suggestion 67 (nightly 252), error report 68 (nightly 254); entry 522 finding 3. The AI replies: entries 511, 512 and 515 (discord-replies/, each ending with that line), entry 516 section 5."
   },
-  "Since then the second tester has used it steadily, sending reports from nightlies 236 to 247.": {
+  "Since then the second tester has used it steadily, sending reports every few builds since nightly 236.": {
    "kind": "decided",
-   "where": "docs/notes/error-reports.md: reports 54, 55, 57 and 60 (nightlies 236, 239, 240 and 243) and Discord issue 62 (nightly 247) were sent from the second tester's Mac with Apple silicon; entry 516 section 3. The AI replies: entries 511, 512 and 515 (discord-replies/, each ending with that line), entry 516 section 5."
+   "where": "docs/notes/error-reports.md: reports 54, 55, 57 and 60 (nightlies 236, 239, 240 and 243) and Discord issue 62 (nightly 247) were sent from the second tester's Mac with Apple silicon; entry 516 section 3. Since then, from the same tester's Mac, on Discord: suggestion 63 (nightly 250), error reports 65 and 66 and suggestion 67 (nightly 252), error report 68 (nightly 254); entry 522 finding 3. The AI replies: entries 511, 512 and 515 (discord-replies/, each ending with that line), entry 516 section 5."
   },
-  "Two testers, nightlies 93 and 190, and reports from nightlies 236 to 247 Signed, notarized and stapled: opens like any other Mac application Any Mac with Apple silicon (M-series).": {
+  "Two testers, nightlies 93 and 190, and reports every few builds since nightly 236 Signed, notarized and stapled: opens like any other Mac application Any Mac with Apple silicon (M-series).": {
    "kind": "decided",
-   "where": "docs/notes/error-reports.md: reports 54, 55, 57 and 60 (nightlies 236, 239, 240 and 243) and Discord issue 62 (nightly 247) were sent from the second tester's Mac with Apple silicon; entry 516 section 3. The AI replies: entries 511, 512 and 515 (discord-replies/, each ending with that line), entry 516 section 5."
+   "where": "docs/notes/error-reports.md: reports 54, 55, 57 and 60 (nightlies 236, 239, 240 and 243) and Discord issue 62 (nightly 247) were sent from the second tester's Mac with Apple silicon; entry 516 section 3. Since then, from the same tester's Mac, on Discord: suggestion 63 (nightly 250), error reports 65 and 66 and suggestion 67 (nightly 252), error report 68 (nightly 254); entry 522 finding 3. The AI replies: entries 511, 512 and 515 (discord-replies/, each ending with that line), entry 516 section 5."
   },
   "- **The iPhone and iPad build** is on the App Store: version 1.0 was released on 17 November 2026, and each nightly that passes its checks follows it there once Apple approves it.": {
    "kind": "decided",

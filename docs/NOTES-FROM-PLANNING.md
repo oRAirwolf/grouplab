@@ -26,6 +26,94 @@ only written record of why much of this project is the way it is.
 
 ---
 
+## 2026-12-04, entry 522: consistency audit, 2026-12-04
+
+**Status: actioned 2026-12-04. Every section done except section 1's "Better still", with its reason.** 1: overtaken the same evening by Google's refusal of production (Alan, 2026-12-04, request 125): the Play card on /download/, /android-test/'s lead and What helps, PLATFORM-SUPPORT.md (so the README and the download page) and ANDROID.md now say Google asked for 14 more days of closed testing with testers who use the app and that GroupLab applies again no earlier than 18 December, no date promised; "Leaving and joining again starts the count over" kept, as it is true of the new period; the README's "until GroupLab is on the Play Store" is still true. "Better still" not done: external-status.md's play block reads "Precondition check failed" alike before an application, while one is pending and after a refusal, so the wording cannot follow it until the first accepted production upload; STATE.md says to change the wording that day. 2: nightly 253 counted through release-note-corrections.json (1.0.0-nightly.253, one more fix; the total is now 19 fixes from 26 error reports), and release-notes.py counts a commit whose fixed notes name N different error reports with Reported-via of one source xN as N fixes, each note with its own post, and fails it when the counts do not match (`split_reports`, self-tested). 3: the same tester (checked), so "reports every few builds since nightly 236" in PLATFORM-SUPPORT.md, the download card and the README, backing extended. 4: both PHONE-PARITY.md rows, plus error report 68 on pool-set.
+
+
+From the planning session's scheduled consistency audit (entry 267 section 2b), run 2026-12-04 about 16:50 UTC. Read only: README.md,
+docs/RELEASE-NOTES.md, website/features.json and docs/notes/external-status.md from GitHub's main (raw.githubusercontent.com; the local
+clone at 99637346 is 2 bot status commits behind main 410ea4c1); the live grouplab.org pages (home, /download/, /features/, /tour/,
+/shoot-a-target/, /guides/, /releases/, /support/ and /android-test/); and from the local clone docs/notes/STATE.md, for-alan.md,
+PLATFORM-SUPPORT.md, PHONE-PARITY.md, ANDROID.md, TESTING-GUIDE.md, USER-GUIDE.md, error-reports.md, suggestions.md, website/build.py
+and the commits since entry 520. There is no open GitHub issue labelled `consistency` (checked through the GitHub API), so nothing here
+repeats one. Four findings, all small. Nothing here needs Alan.
+
+Checked and in agreement, so not findings: entry 520's three fixes are live (9, now 10, changes people suggested; the macOS item of
+Trying GroupLab names the Mac App Store); the README, download page and releases page all name nightly 254; the App Store card (1.0.253
+on the App Store, released 17 November), the Mac App Store card (1.0.248 in review) and the Microsoft Store card (1.0.254) match
+external-status.md; entry 521's tick order is in the Features sentence, the user guide (USER-GUIDE.md line 554) and the release notes;
+report 66's two copies of one set sheet are in the user guide (line 754); no page says a lawyer is reviewing anything; "What GroupLab is
+not" is gone; Justin is named nowhere public; Thanks names only Unholy, Jylee, Fenix and Quack. The tour's line "these are from nightly
+253" is one build behind the phone screenshots of commit 276ac09c (after nightly 254); it should catch up at the next site build, so it
+is not a finding unless it does not.
+
+### 1. The Play wording still waits on the 14 days, but production access has been applied for
+
+- **What is true:** request 119 is done. Play production access was applied for on 2026-12-03 at 10:04 UTC, after the closed test had its
+  12 testers for 14 days, and Google's review is under way (STATE.md, "In flight" and "Blocked, and on what"; external-status.md, "Google
+  Play production", still "Precondition check failed" until Google approves).
+- **Where it still reads as if the count were running:**
+  - https://grouplab.org/android-test/, the lead (website/build.py line 3582): "GroupLab can be listed publicly on Google Play once 12
+    people have been in its test for 14 days in a row."
+  - https://grouplab.org/download/, the Google Play closed test card (website/build.py line 991): "The public Play listing follows once
+    12 testers have stayed in the test for 14 days and Google approves production access".
+  - docs/PLATFORM-SUPPORT.md line 56, published in the README (line 225) and on the download page under What is supported: the same
+    sentence.
+  - docs/ANDROID.md lines 9 and 10: the same sentence.
+- **What it should say:** that the closed test has had its 12 testers for 14 days, production access was applied for on 3 December 2026,
+  and the public listing follows once Google approves it; testers are still welcome. Keep /android-test/'s steps and "What helps" (more
+  testers still give a margin, request 118), but drop or reword "Leaving and joining again starts the count over" if it no longer
+  applies.
+- **Better still:** make the Play card and the /android-test/ lead follow external-status.md's "Google Play production" block, the way
+  `mac_store_card()` (website/build.py line 113, entry 519) follows the App Store block, so the wording turns to "on Google Play" by
+  itself the night the first production upload is accepted, and the README's Android row and the "until GroupLab is on the Play Store"
+  wording for GroupLab Dev (README "Before you install") are checked in the same change.
+
+### 2. Nightly 253 counts one fix where it shipped two
+
+- **Where:** docs/RELEASE-NOTES.md, 1.0.0-nightly.253 (about line 30), https://grouplab.org/releases/ (build 253), and the running total
+  "Since nightly 206: 18 fixes from 26 error reports and 10 changes people suggested." at the top of the releases page and in README.md
+  (after the whats-new block).
+- **What it says:** two "What you will notice" notes, (Error report 65) and (Error report 66), then "From your reports and targets in
+  this build: 1 fix from 2 error reports." Only the first note says where it came from ("found from 2 Discord posts"); the second says
+  nothing.
+- **What is true:** two fixes, each from its own Discord post: issue 65 from the help forum and issue 66 from the bug-reports forum
+  (docs/notes/error-reports.md lines 14 and 25). Both were built in one commit, 32f20aa7, which carries one trailer, "Reported-via:
+  Discord x2", so the script counted the commit once and hung both posts on the first note.
+- **What it should say:** each note "(found from a Discord post)", and "2 fixes from 2 error reports", so the running total becomes 19
+  fixes (check the figure the script gives). Through docs/release-note-corrections.json as in entry 520 finding 1, since the build is
+  published.
+- **Make the check catch it next time:** a commit whose two "fixed" notes name two different error reports should count as two fixes,
+  or release-notes.py should fail it until each report has its own Reported-via (whichever fits the script better; say which in the
+  report).
+
+### 3. The Mac tester's reports are said to stop at nightly 247
+
+- **Where:**
+  - docs/PLATFORM-SUPPORT.md line 27, published in the README (line 196) and on the download page: "Since then the second tester has
+    used it steadily, sending reports from nightlies 236 to 247."
+  - website/build.py line 956, the download page's Apple silicon card: "Run on two real Macs. Two testers, nightlies 93 and 190, and
+    reports from nightlies 236 to 247".
+  - README.md line 117, Before you install: "Run on two real Macs, by two testers, the second steadily through nightly 247".
+- **What is true:** reports from a Mac have kept coming since 247: suggestion 63 on nightly 250 (docs/notes/suggestions.md line 38),
+  error reports 65 and 66 on nightly 252 (error-reports.md lines 14 and 25), and suggestion 67 on nightly 252 (suggestions.md line 17).
+- **What it should say:** the range brought up to date, in words that do not go stale with each build, for example "and reports from
+  every few builds since nightly 236" or "reports since nightly 236, the newest on nightly 252", generated if possible. Code knows whether
+  these came from the same tester; if not, say "Mac testers" instead.
+
+### 4. PHONE-PARITY.md misses the last two Compare loads and pooling changes
+
+- **Where:** docs/PHONE-PARITY.md line 47 (`compare`) and line 75 (`pool-set`). The download page and README point to this file as the
+  list of what the phone does.
+- **What it says:** the compare row ends at suggestion 63 (nightly 251); the pool-set row ends at report 57 and Delete this session.
+- **What is true:** entry 521 (suggestion 67, nightly 254) letters the loads in the order ticked on the phone too
+  (`Entry521PhoneTickOrderTests`), and Pool the chosen takes its sheets in that order; error report 66 (nightly 253) pools two different
+  pictures of one set sheet as separate sheets in the shared planner (`ChosenPools.Plan`, computer and phone).
+- **What it should say:** one clause on each row: "suggestion 67: the loads lettered in the order ticked (nightly 254)" on compare, and
+  "error report 66: two pictures of one sheet of a set pool as separate sheets (nightly 253); entry 521: in the order ticked" on
+  pool-set.
+
 ## 2026-12-03, entry 521: suggestion 67 approved, Compare loads letters the loads in the order they were ticked
 
 **Status: actioned 2026-12-03. Every section done; nothing waits.** 1: the ticks are a list in the order ticked on both screens (`SessionPools.Tick`; unticked and ticked again goes to the end), `SessionPools.Chosen` returns them so, and the letters, colors, chart, table, range charts and export follow; one line on Compare loads (`SessionPools.TickOrderWords`) on both screens, and the phone's choosing page asks for them in that order. No comparison is saved or shared except its export, which follows the order. 2: Pool the chosen now takes its sheets in the order ticked on both screens, so "in the order ticked" is true; a mixed pool saves its sheets in that order. 3: `Entry521TickOrderTests` (computer) and `Entry521PhoneTickOrderTests` (phone): C, A, B ticked are lettered so on screen and in the export, a load reticked goes to the end, and a saved pool lists its sheets as ticked; `ChosenPoolsTests.TickedRowsKeepTheOrderTheyWereTickedIn`. 4: the user guide and the Features sentence say it; suggestion 67 answered; replies 67-2 and 67-3.

@@ -9,8 +9,8 @@ him is mirrored in `docs/notes/panel.md` (local, not committed), and what needs 
 
 If something here disagrees with the logs, the logs are right and this file is out of date. Say so.
 
-**Last rewritten:** 2026-12-04, after the stopped nightly backup of 3 December (run again by hand; request 124 done); before it 2026-12-03, entry 521 (Compare loads lettered in the order ticked, suggestion 67); before it the same day,
-error reports 65 and 66, entry 520 and request 119 (Play production applied for); the inbox is empty.
+**Last rewritten:** 2026-12-04 evening, after Alan's request (error report 68 fixed, Google's refusal of Play production recorded as
+request 125) and entry 522 (the consistency audit of 4 December); before it the same day, the stopped backup of 3 December; the inbox is empty.
 
 ---
 
@@ -18,17 +18,15 @@ error reports 65 and 66, entry 520 and request 119 (Play production applied for)
 
 - **Question 120 (b): LLVM on for the iPhone and iPad** (`GroupLabAppleLlvm`; RESTORE.md has the undo): nightly 247 says `llvm: ran`.
   Apple error reports are read for an LLVM cause (switch off at once if one could be); the device comparison at request 50's sitting.
+- **Google declined Play production on 2026-12-04** (applied 3 December): "more testing required", 14 more days of closed testing with
+  real testers. Request 125: reapply no earlier than **2026-12-18** with 12 or more testers opted in throughout; answers drafted there,
+  and request 118's Discord post rewritten (more testers, two weeks of use). Add each Android-relevant fix to 125's last list as it ships.
+  The opted-in count is only in Play Console. Site, README, ANDROID.md say Google asked for more testing; change them the day it approves.
+- **Error report 68, fixed 2026-12-04** (Discord, Mac): a pool of sheets with the same bulls keeps the first sheet's design
+  (`SessionPools.PicturesDesign`, `SetPool.SameBulls` `anyInk`); reply 68-2 waits for nightly 255. Its request B is suggestion 68 (Alan).
 - **Nightly 254, published 2026-12-03,** carries entry 521 (suggestion 67); nightly 253 (the same day) error reports 65 and 66.
-- **Error reports 65 and 66, fixed 2026-12-03** (Discord): holes over a dark backer on a dotted print (`DarkPrint`), and two pictures
-  of one set sheet pool apart (`SameSheetTwice`). In nightly 253; replies 65-2 and 66-2 follow it.
-- **Entry 521, done 2026-12-03** (suggestion 67, Alan's yes): Compare loads and Pool the chosen take the sessions in the order ticked,
-  on both screens (`SessionPools.Tick`, `TickOrderWords`); reply 67-3 follows it. Dragging only if Alan asks.
-- **Entry 520, done 2026-12-03:** suggestions 61 to 63 counted; release-notes.py fails a suggestion note with no Reported-via and
-  refuses "(Report N)"; TESTING-GUIDE on the Mac App Store. Section 4 (phone Compare pictures) not done: needs new scenario steps.
-- **Play production: applied for 2026-12-03 10:04 UTC** (request 119, done). Google says 7 days or less. Watch external-status.md's
-  Google Play production section each run: it says "refused (Precondition check failed)" until approved, then the first accepted upload.
-- **3 December's backup stopped 90 seconds in** (its terminal window closed, 0xC000013A); rerun 2026-12-04, ok. Both tasks now
-  run windowless (`conhost.exe --headless`, request 124 done 2026-12-04); `stopped_run` flags a backup that never ends.
+- **Entry 522, done 2026-12-04:** release-notes.py counts one fix a named error report (`split_reports`); nightly 253 attributed one more
+  fix (total 19); the Mac tester's range and PHONE-PARITY.md brought up to date.
 - **Entry507SplashTests fail here** (6, thread ownership; pass in CI). closed-replies.py stays (entry 510).
 
 ## The next three
@@ -48,20 +46,20 @@ error reports 65 and 66, entry 520 and request 119 (Play production applied for)
 - **Deferred on purpose**: the designer's canvas and automatic detection on a bought target; nine are recognized by fingerprint.
 - **A numbered release** (made by release.yml from a tag): only when Alan asks, after the eight checks in `docs/RELEASE-PLAN.md`.
 
-1. Google's answer on Play production (about 10 December), and Apple's on Mac 1.0.248 (later builds wait behind it).
+1. Nightly 255 with error report 68; then Play production applied for again on or after 18 December (request 125), and Apple's on Mac 1.0.248.
 2. Report 60's .338 fix is in nightly 250 (reply 60-5 follows it); what it still misses is in error-reports.md.
 3. Request 83, the M834 printing from the computer; request 50's sitting, when Alan has it.
 
 ## Blocked, and on what
 
 - **The Mac App Store**: 1.0.248 waits for App Review (247 withdrawn). Request 111 needs build 248 or later.
-- **Google Play production**: Google's review of the application of 3 December (7 days or less).
+- **Google Play production**: declined 2026-12-04; 14 more days of engaged testers, then Alan reapplies, no earlier than 2026-12-18 (125).
 - **The iPhone Duo's inner screen**: the Duo leg on Xcode 27.2 (simulator starts folded; IOS-PLAN.md); nothing needed from Alan.
 - **Entry 380 section 3**: measuring the M220 labels waits on request 77's photos in `m220-labels`.
 - **The iOS GroupLab Dev upload**: request 61 (its App ID, profiles and record).
 - **The phones**: not reachable over adb since 2026-09-30. **Entry 170 section 4.4.** Request 9. **Entry 166 section 3.2.** Request 16.
 
-Open requests in `docs/notes/for-alan.md`: **27**; waiting on him: 118 (a Discord post for Android testers), 111 (the Mac TestFlight build on a real Mac), 105 (a screen reader sitting, later), 83, 70, 72, 74 to 77, 104 (104 the point blank card on the M220; 86 aim points through the other optics, for later; 83 the M834 from the computer; 77 M220 labels; 76 scale markers on real paper; 75 two reference files and a tape measure; 74 a kitchen table photo; 70 Fenix's report package; 67 TestFlight team distribution off; 59 TestFlight groups; 62 Firebase Test Lab; 56 printer scale; 50 the device sitting,
+Open requests in `docs/notes/for-alan.md`: **28**; waiting on him: 125 (Play: keep 12+ testers, reapply on or after 18 December), 118 (the rewritten Discord post for Android testers), 111 (the Mac TestFlight build on a real Mac), 105 (a screen reader sitting, later), 83, 70, 72, 74 to 77, 104 (104 the point blank card on the M220; 86 aim points through the other optics, for later; 83 the M834 from the computer; 77 M220 labels; 76 scale markers on real paper; 75 two reference files and a tape measure; 74 a kitchen table photo; 70 Fenix's report package; 67 TestFlight team distribution off; 59 TestFlight groups; 62 Firebase Test Lab; 56 printer scale; 50 the device sitting,
 now with a look at the velocity card; 54, 57, 58 at the range; 46 backups on 4 October; 61 GroupLab Dev's Apple
 steps; then 33, 9, 16 and 20).
 

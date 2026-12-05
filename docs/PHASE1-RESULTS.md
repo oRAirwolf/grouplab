@@ -782,6 +782,34 @@ Two problems a user told Alan about directly; both are in docs/notes/error-repor
 - **Tests:** `Entry521TickOrderTests`, `Entry521PhoneTickOrderTests`, `ChosenPoolsTests.TickedRowsKeepTheOrderTheyWereTickedIn`;
   `PoolRecordTests` now expects the order given.
 
+## Alan's request of 4 December: the evening's Discord posts, and Google's refusal of Play production (2026-12-04)
+
+- **Discord:** two threads had new posts. Error report 68 (bug-reports, nightly 254 on a Mac): two copies of one sheet of a set, pooled as
+  separate sheets since error report 66, opened as "Marked by hand" with no sheet picture and no rings. Cause: a pool of separate sheets
+  was opened with no design on the computer when pooled and on both platforms when reopened. Fixed: where every sheet prints the same bulls
+  ring for ring in any ink (`SetPool.SameBulls`, `anyInk`), the pool keeps the first sheet's design (`SessionPools.PicturesDesign`);
+  `ChosenPoolsTests.SheetsWithTheSameBullsPooledAsSeparateSheetsKeepTheirDesign`, `Report57PoolRefusalTests`. The post's request B (bulls
+  in the same places but another shape) is suggestion 68, waiting for Alan. Issue 67: the poster confirmed entry 521 works; thanked, closed.
+  Replies 68-1, 68-2 (`post-after: nightly 255`) and 67-4 written.
+- **Google Play production:** applied for 2026-12-03, declined 2026-12-04 ("more testing required"; 14 more days of closed testing with
+  real testers). Request 125 opened (reapply no earlier than 2026-12-18, 12 or more testers opted in throughout, the reapplication answers
+  drafted from the Android error reports 45, 51 to 53 and 64, the two problems told to Alan on 28 November, the suggestions built, and
+  nightlies 237, 240, 241, 242, 251, 252 and 254); request 118's Discord post rewritten to ask for more testers and two weeks of use.
+  Every page saying production follows now says Google asked for more testing (see entry 522 section 1). **The opted-in count:** not
+  readable by Code; the publishing interface's testers resource lists only the Google Group on the track, so it is in Play Console.
+
+## Entry 522: the consistency audit of 4 December (2026-12-04)
+
+- **1, Play wording:** overtaken by Google's refusal the same evening; the download card, /android-test/, PLATFORM-SUPPORT.md (README,
+  download page) and ANDROID.md say Google asked for 14 more days and GroupLab applies again no earlier than 18 December. Making the
+  card follow external-status.md is not done: the play block cannot tell a pending application from a refusal.
+- **2, nightly 253's count:** an attribution of one more fix (`docs/release-note-corrections.json`); running total 19 fixes from 26 error
+  reports. `release-notes.py` now counts each fixed note naming its own error report as a fix with its own post when Reported-via gives one
+  source with that many, and fails the commit when the counts differ (`split_reports`, three self-test checks).
+- **3, the Mac tester's range:** the same tester sent every Mac post since nightly 236 (checked on the issues, no name written); the
+  three places now say "every few builds since nightly 236", with the backing extended.
+- **4, PHONE-PARITY.md:** suggestion 67 on `compare`; error report 66, entry 521 and error report 68 on `pool-set`.
+
 ## Decision log
 
 One line per method choice where there was a real alternative: what was rejected, and why.

@@ -953,7 +953,7 @@ def page_download() -> str:
     mac = section("mac", "Mac", newest(
         "macOS, Apple silicon", "grouplab-macos-arm64.tar.gz",
         "For any Mac with Apple silicon. Self-contained, built on macOS, and tested by the suite on every change.",
-        ["<strong>Run on two real Macs.</strong> Two testers, nightlies 93 and 190, and reports from nightlies 236 to 247",
+        ["<strong>Run on two real Macs.</strong> Two testers, nightlies 93 and 190, and reports every few builds since nightly 236",
          "Signed, notarized and stapled: opens like any other Mac application",
          "Any Mac with Apple silicon (M-series). Not an Intel Mac"],
         "Download for Apple silicon") + f"""<div class="panel pad dl-none">
@@ -988,7 +988,7 @@ def page_download() -> str:
         "Download GroupLab Dev", honest=False) + steady(
         "Google Play, closed test",
         btn("Join the Android test", ANDROID_TEST_PATH),
-        f'GroupLab\'s closed test on Google Play is open, and anyone can join: join <a href="https://groups.google.com/g/grouplab-testers">the GroupLab testers group</a>, then <a href="{PLAY_TEST_LINK}">opt in to the test</a> with the same Google account, and Google Play brings you every nightly and updates your copy as it does any app. The public Play listing follows once 12 testers have stayed in the test for 14 days and Google approves production access; every nightly that passes its checks then goes to production too. The internal test stays open by invitation: ask on the <a href="{DISCORD}">Discord</a>.',
+        f'GroupLab\'s closed test on Google Play is open, and anyone can join: join <a href="https://groups.google.com/g/grouplab-testers">the GroupLab testers group</a>, then <a href="{PLAY_TEST_LINK}">opt in to the test</a> with the same Google account, and Google Play brings you every nightly and updates your copy as it does any app. GroupLab is not yet on Google Play for everyone: Google has asked for 14 more days of closed testing with testers who use the app, so GroupLab applies again no earlier than 18 December 2026, and no date is promised. Once Google approves, every nightly that passes its checks goes to the public listing too. The internal test stays open by invitation: ask on the <a href="{DISCORD}">Discord</a>.',
         ["Each nightly reaches Play by itself", "Three steps, on the Join the Android test page",
          "Signed with a different key from the plain APK"]),
         "Take GroupLab Dev: it keeps itself on the newest build and installs beside the Play copy. The Play copy gets every nightly through Google Play, the plain APK keeps itself current as GroupLab Dev does, and GroupLab Dev installs beside either with no uninstall.",
@@ -3579,7 +3579,7 @@ def page_android_test() -> str:
 <section class="wrap page-head stack">
 <p class="eyebrow">Android</p>
 <h1>Join the Android test</h1>
-<p class="lead">GroupLab can be listed publicly on Google Play once 12 people have been in its test for 14 days in a row. Joining takes a couple of minutes, and you get GroupLab from Google Play, kept up to date like any other app.</p>
+<p class="lead">GroupLab is not yet listed publicly on Google Play: Google has asked for 14 more days of closed testing with testers who use the app, so the test runs until at least 18 December 2026. More testers, and testers who open GroupLab a few times a week, are what it needs. Joining takes a couple of minutes, and you get GroupLab from Google Play, kept up to date like any other app.</p>
 </section>
 
 <section class="wrap stack">
@@ -3593,9 +3593,9 @@ def page_android_test() -> str:
 <section class="wrap stack">
 <h2>What helps</h2>
 <ul>
-<li>Staying opted in for the whole 14 days. Leaving and joining again starts the count over.</li>
-<li>Using it: photograph and analyze a target or two along the way. Google looks at whether testers actually use the app.</li>
-<li>Saying what went wrong or what you would change, with Settings, Help and problems, Report a problem, or on the <a href="{DISCORD}">Discord</a>.</li>
+<li>Staying opted in: Google counts the testers who stay in without a break. Leaving and joining again starts the count over.</li>
+<li>Using it: open GroupLab a few times a week over the next two weeks, and photograph and analyze a target or two. Google looks at whether testers actually use the app.</li>
+<li>Saying what went wrong or what you would change: the private feedback box on GroupLab's Google Play page, Settings, Help and problems, Report a problem, or the <a href="{DISCORD}">Discord</a>. Each nightly that fixes something reaches you through Google Play.</li>
 </ul>
 <p>It needs Android 10 or later on a 64-bit phone. If you want the newest build the same day it is made, take <a href="/download/#android">GroupLab Dev</a> instead, from the download page; it installs beside the Play copy.</p>
 </section>

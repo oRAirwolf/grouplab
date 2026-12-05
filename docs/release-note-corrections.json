@@ -38,6 +38,12 @@
       "asked": 1,
       "via": "Discord",
       "why": "Entry 520 finding 1: b56f84e4 (Suggestion 63) was asked in the Discord feature-requests forum but its commit has no Reported-via trailer, so nightly 251's notes did not count it. Its published notes are not edited; the running total counts it from here."
+    },
+    {
+      "build": "1.0.0-nightly.253",
+      "fixes": 1,
+      "via": "Discord",
+      "why": "Entry 522 finding 2: 32f20aa7 fixed error reports 65 and 66, each from its own Discord post, in one commit with one Reported-via trailer (Discord x2), so nightly 253's notes counted one fix from 2 error reports and hung both posts on the first note. Its published notes are not edited; the running total counts the second fix from here, and release-notes.py now counts such a commit as one fix a report (split_reports)."
     }
   ],
   "corrections": {

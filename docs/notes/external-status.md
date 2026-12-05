@@ -52,3 +52,12 @@ Written by scripts/status-note.py from the testflight and store status workflows
 - }
 - ). It goes by itself the first night Google allows it.
 <!-- /status:play -->
+
+## Google Play production application, written by hand (request 125, not a status block)
+
+- Applied for in Play Console on 2026-12-03 at 10:04 UTC (request 119).
+- Declined by Google on 2026-12-04: "More testing required to access Google Play production. Testers were not engaged with your app
+  during your closed test, or you did not follow testing best practices, which may include gathering and acting on user feedback
+  through updates. Before applying again, test your app using closed testing for an additional 14 days with real testers."
+- Apply again no earlier than 2026-12-18, with at least 12 testers opted in throughout (request 125). The block above keeps saying
+  "Precondition check failed" after each nightly until Google approves; that is expected.
