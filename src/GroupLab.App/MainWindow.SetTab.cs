@@ -241,6 +241,7 @@ public sealed partial class MainWindow
         poolSources = new PoolSources([.. saved.Select(x => x.CurrentSession!.Value)],
             set.Definition is null ? SessionPools.Choices(pictures: true) : SessionPools.Choices(pictures: false, [.. saved.Select(x => x.m.Sheet)]), set.PoolId);
         poolWords = said;
+        SavePoolOnShowing();
         DiagnosticLog.Info("set.pool", ("members", set.Members.Count), ("read", read.Count), ("shots", pooled.Shots.Count), ("contested", set.Contested.Count));
         status.Text = said + " Each shot is named sheet.bull. Tap a sheet in the plot's key to show it alone; " + SetTabWords.CheckOneSheet + " opens one to check or fix.";
         Refresh();

@@ -189,7 +189,9 @@ public class Entry423Tests
             Assert.Empty(pool.Missing);
             Assert.Equal([0, 1, 2], window.Plot.PooledSheets);
             Assert.True(pool.Shots > 0);
-            Assert.Equal(SetTabWords.PoolSaved, window.SavedText);
+            // Suggestion "46 again" (Alan's yes, 2026-12-05): the set's pool is saved as a pool record as soon as it shows, as on the phone.
+            Assert.Equal(SetTabWords.PoolRecordSaved, window.SavedText);
+            Assert.Equal(3, Assert.Single(window.Sessions!.Pools()).Sheets.Count);
             var records = window.Sessions!.List();
             Assert.Equal(3, records.Count);
             double? cep = window.Plot.Cep50Inches;

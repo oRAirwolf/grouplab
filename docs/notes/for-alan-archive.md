@@ -3,6 +3,33 @@
 NOTES-FROM-PLANNING.md entry 317 section 4: answered requests and old summaries moved here whole from
 `for-alan.md` on 2026-09-30, so the file read every day holds only what is open. Nothing here needs anything from Alan.
 
+## 118. A Discord post asking for more Android testers, and for every tester to use it for two weeks, one paste, now (entry 514 section 1; rewritten 2026-12-04 for request 125)
+
+**Answered 2026-12-05** (in the session): you posted the rewritten Discord message on 5 December. Request 125 carries on: keep 12 or more testers opted in, and apply again on or after 18 December.
+
+**Rewritten 2026-12-04** after Google declined production (request 125). The first version, posted for the first 14 days, asked only for
+two or three spare testers. Here is the new one in your voice for the Discord (announcements or general, whichever you use); the bot does
+not post it. Change anything you like.
+
+> Hey all, quick update on GroupLab for Android. Google looked at the Play Store test and wants two more weeks of testing before it
+> lets GroupLab go public, with testers who actually use the app and send feedback. So two asks:
+>
+> If you're already testing on Android: please stay opted in, open GroupLab a few times a week over the next two weeks, and photograph
+> or scan a target and let it analyze it now and then. Tell me what's wrong or what you'd change, either in the private feedback box on
+> GroupLab's Google Play page or here on the Discord (Settings, Help and problems, Report a problem in the app works too). Fixes go out
+> through Google Play as updates.
+>
+> If you've got an Android phone (Android 10 or later) and aren't testing yet, I'd love a few more of you. It takes a couple of minutes:
+>
+> 1. Join the GroupLab testers group on Google Groups with the Google account your Play Store uses. If the group page then says you
+>    don't have permission to see it, that's normal, joining is all it's for.
+> 2. Open the test's opt-in page on Google Play with the same account and press Become a tester.
+> 3. Install GroupLab from Google Play.
+>
+> The links for all three are on https://grouplab.org/android-test/ . Thanks, it really helps.
+
+**A good answer:** none needed; post it when it suits (sooner is better, as the two weeks are already running), or say if you want it changed.
+
 ## 124. One paste so the nightly backup runs with no window, about a minute, whenever suits (the stopped backup of 3 December)
 
 **Answered 2026-12-04** (in the session): you pasted it and both tasks printed `conhost.exe --headless powershell.exe ...`, Nightly and Weekly; Code checked the times are unchanged (02:30 nightly, 03:30 Sunday). Tonight's 02:30 backup is the first with no window. **Opened 2026-12-04.** **Why:** on 3 December the nightly backup stopped 90 seconds after it started at 02:30, part way through

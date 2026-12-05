@@ -452,7 +452,8 @@ public sealed class ResultView : UserControl, IOpenTarget
         // Entry 243 section 3.3: three parts, the numbers, the sheet and what to do next, which a phone shows one under the other in the
         // order it always had, and a big screen in landscape, at least ExpandedWidth wide, side by side: the sheet on the left, the numbers
         // and what to do next beside it. Entry 246 found the tablet in portrait, 924 wide, going side by side too, which the entry did not
-        // ask for, and the phone's order changed; both are as they were now.
+        // ask for, and the phone's order changed; both are as they were now. Suggestion 69 (Alan's yes, 2026-12-05): on a phone the sheet
+        // with its holes and Fix holes comes first, so what was found is checked before the figures are read; the figures come under it.
         var numbers = new StackPanel { Spacing = 12 };
         var picture = new StackPanel { Spacing = 12 };
         var actions = new StackPanel { Spacing = 12 };
@@ -782,8 +783,8 @@ public sealed class ResultView : UserControl, IOpenTarget
             {
                 // Entry 376 item B2: the whole width, as every page now is.
                 host.MaxWidth = double.PositiveInfinity;
-                column.Children.Add(numbers);
                 column.Children.Add(picture);
+                column.Children.Add(numbers);
                 column.Children.Add(actions);
                 host.Children.Add(column);
             }
@@ -1214,7 +1215,7 @@ public sealed class ResultView : UserControl, IOpenTarget
     {
         if (figures is null || figures.Shots == 0)
         {
-            return "No holes were found on this sheet. Add them with Fix holes below, or take the picture again closer.";
+            return "No holes were found on this sheet. Add them with Fix holes, or take the picture again closer.";
         }
 
         string Size(double inches) => units.Angle(inches, distanceInches) is { } angle

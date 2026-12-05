@@ -412,6 +412,10 @@
     "caption": "A result on a phone-sized screen, from a sheet of 25 shots.",
     "parts": [
      [
+      "The sheet and Fix holes",
+      "On a phone, at the top: the picture with every hole GroupLab found, and Fix holes to add, move or remove one before you read the figures under it."
+     ],
+     [
       "Mean radius",
       "The lead figure, in amber: the average distance of the shots from the group's center."
      ],
@@ -433,7 +437,8 @@
      ]
     ],
     "steps": [
-     "Read the mean radius first; enter the distance on Capture to see the angles too.",
+     "Check the holes on the sheet first, and tap Fix holes if one is wrong.",
+     "Read the mean radius; enter the distance on Capture to see the angles too.",
      "Tap Key to see what each line on the plot is.",
      "Tap Share this session to open it on a computer, or Another target for the next."
     ]

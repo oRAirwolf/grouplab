@@ -1,4 +1,4 @@
-**Open: 28.** Most urgent: **125**, Google declined Play production on 4 December and wants 14 more days of engaged testers: post the rewritten Discord message in **118** now, keep 12 or more testers opted in, and apply again on or after 18 December with the answers drafted in 125. Then **111**, open GroupLab for Mac from TestFlight on a Mac (ten minutes, whenever you have one to hand; from entry 504 your friend's MacBook can do it through the Mac testers group, whose link you copy from App Store Connect once Apple approves it). Most urgent today: **104**, the point blank card on your M220 (five minutes; nightly 206 or later has it). Then **83**, the M834 printing from the computer (twenty minutes), **56**, your printer's scale from one scan (ten minutes), and turn off the photo correction meanwhile, then **50**, the camera test of 33 inside it. **46**, one look at the Oracle backups, one minute whenever suits. **54** the store-bought target and **74**, a photo of a target on your kitchen table, whenever suits. **75**, redo two reference files and measure two sheets, fifteen minutes. **76**, scale markers on real paper, half an hour. **61**, the Apple steps for GroupLab Dev, whenever suits. **62**, Firebase Test Lab, ten minutes whenever you choose. **57** and **58**, red bulls and store-bought targets, at the range. Then **33**, ten minutes with the Fold 7. Then 9, 16 and 20 (rewritten: eight sheets, and a page to print).
+**Open: 27.** Most urgent: **125**, Google declined Play production on 4 December and wants 14 more days of engaged testers: you posted the Discord message on 5 December (118, answered); keep 12 or more testers opted in, and apply again on or after 18 December with the answers drafted in 125. Then **111**, open GroupLab for Mac from TestFlight on a Mac (ten minutes, whenever you have one to hand; from entry 504 your friend's MacBook can do it through the Mac testers group, whose link you copy from App Store Connect once Apple approves it). Most urgent today: **104**, the point blank card on your M220 (five minutes; nightly 206 or later has it). Then **83**, the M834 printing from the computer (twenty minutes), **56**, your printer's scale from one scan (ten minutes), and turn off the photo correction meanwhile, then **50**, the camera test of 33 inside it. **46**, one look at the Oracle backups, one minute whenever suits. **54** the store-bought target and **74**, a photo of a target on your kitchen table, whenever suits. **75**, redo two reference files and measure two sheets, fifteen minutes. **76**, scale markers on real paper, half an hour. **61**, the Apple steps for GroupLab Dev, whenever suits. **62**, Firebase Test Lab, ten minutes whenever you choose. **57** and **58**, red bulls and store-bought targets, at the range. Then **33**, ten minutes with the Fold 7. Then 9, 16 and 20 (rewritten: eight sheets, and a page to print).
 **The nightly backup of 3 December stopped, and has been run again** (not a request; request 124, the fix, is done: you pasted it on 4 December and both tasks now run with no window): it started at 02:30 and was ended from outside 90 seconds later, part way through packing this computer's files (Windows says 0xC000013A: its window was closed). No restart, sleep or sign out happened then; it runs in a Windows Terminal window that the hide setting does not hide, and a Claude Code session started here three minutes later. Code ran it by hand on 4 December at 05:10 UTC: backup-2026-12-03, 3889 MB, uploaded at 05:22, "result: backup ok", 13 kept. From now on a backup that starts and never finishes gets its own line here the same morning, instead of after 26 hours.
 **For the user who told you about the scale and the small window** (not a request, entry 517): once nightly 251 is out on Android, you could tell them: "Both are fixed in the newest nightly. On Which target is this?, the first choice, Mark it by hand, was not showing its name; it does now, and it is where you set the scale: put the two ends on a length you know, such as the target's printed size, and type it in. The question now fills the screen, and Back comes back to it."
 **What happened since this morning** (not a request, entry 514): entries 513 and 515 are done (every store follows the nightlies; the bot's replies end "This is an AI generated response."), and the overnight queue: requests 118 and 119 below (a Discord post asking for Android testers, and Google's production answers for 2 December); the iPhone's Next bar above the keyboard no longer disappears while you type (proved by three green runs in a row); every screen checked by machine for names, reading order and contrast in every theme, nothing found; damaged files of every kind refused plainly; and the phone's photograph timed on Android, stage by stage (finding the holes is about half of it); nothing in the app changed for it.
@@ -105,7 +105,7 @@ Working from the terminal, 18 October: entries 441, 442 and 443 taken; nothing i
 **Corner brackets** (entry 375, not a request): a 2 mm gap at the corners made the target read 2 to 3 percent large, 10 mm up to 12; now the printed codes alone give the scale, 0.03 to 0.13 percent at any gap or however roughly they are cut, and the corners come from the paper's own edges.
 
 <!-- automation-week: written by scripts/automation-report.py each week; not a request -->
-**This week, by itself** (not a request): **no backup line on 3 December**: the nightly backup did not finish that night; backed up on 4 December (3892 MB, backup-2026-12-04); the restore test passed on 29 November; 0 archived submissions copied here; cleanup freed 0 MB; on the server, workers deleted or archived: archive 5; the server's own backup is from 2026-11-28; the Oracle boot volume backups are not seen by this report: Alan can check them in the Oracle console, under Boot Volume Backups, whenever he wants.
+**This week, by itself** (not a request): **no backup line on 3 December**: the nightly backup did not finish that night; backed up on 5 December (3904 MB, backup-2026-12-05); the restore test passed on 29 November; 0 archived submissions copied here; cleanup freed 0 MB; on the server, workers deleted or archived: archive 5; the server's own backup is from 2026-11-28; the Oracle boot volume backups are not seen by this report: Alan can check them in the Oracle console, under Boot Volume Backups, whenever he wants.
 <!-- /automation-week -->
 **About that restore test** (Code, 11 October): the bundle's head ac0c1ff was entry 409's commit as first made on this computer; it was rebased onto the screenshot job's commit before it was pushed, and is on GitHub as e740a25a. Nothing is missing; the next weekly run tests a pushed head.
 
@@ -360,8 +360,8 @@ applies again no earlier than 18 December, with no date promised.
 
 **Needed, in order:**
 
-1. **Now:** post the rewritten Discord message in request 118 below (more Android testers, and every tester opening GroupLab a few
-   times a week for the next two weeks and sending feedback).
+1. **Done 2026-12-05:** you posted the rewritten Discord message of request 118 (now in for-alan-archive.md): more Android testers,
+   and every tester opening GroupLab a few times a week for the next two weeks and sending feedback.
 2. **Through 18 December:** keep at least 12 testers opted in the whole time, ideally 15 or more for a margin. Code cannot see the count:
    Google's publishing interface lists only the testers group attached to the test, not who has opted in. It is in Play Console, Test and
    release, Testing, Closed testing, on the test's page (the testers count, and on the Dashboard the 12-testers-for-14-days panel).
@@ -426,32 +426,8 @@ again, its words come back here the same day.
 one sheet now shows the sheet and its rings (error report 68, on every platform, in the nightly after 254); sheets whose bulls are in the
 same places with another shape, such as a C bull and an E bull sheet, now pool drawn as the first sheet ticked, and say so (a tester's
 suggestion, on every platform, in the nightly after 255); the version in About and a sent report's reference can now be copied on
-the phone (error report 70, in the nightly after 255).
-
-## 118. A Discord post asking for more Android testers, and for every tester to use it for two weeks, one paste, now (entry 514 section 1; rewritten 2026-12-04 for request 125)
-
-**Rewritten 2026-12-04** after Google declined production (request 125). The first version, posted for the first 14 days, asked only for
-two or three spare testers. Here is the new one in your voice for the Discord (announcements or general, whichever you use); the bot does
-not post it. Change anything you like.
-
-> Hey all, quick update on GroupLab for Android. Google looked at the Play Store test and wants two more weeks of testing before it
-> lets GroupLab go public, with testers who actually use the app and send feedback. So two asks:
->
-> If you're already testing on Android: please stay opted in, open GroupLab a few times a week over the next two weeks, and photograph
-> or scan a target and let it analyze it now and then. Tell me what's wrong or what you'd change, either in the private feedback box on
-> GroupLab's Google Play page or here on the Discord (Settings, Help and problems, Report a problem in the app works too). Fixes go out
-> through Google Play as updates.
->
-> If you've got an Android phone (Android 10 or later) and aren't testing yet, I'd love a few more of you. It takes a couple of minutes:
->
-> 1. Join the GroupLab testers group on Google Groups with the Google account your Play Store uses. If the group page then says you
->    don't have permission to see it, that's normal, joining is all it's for.
-> 2. Open the test's opt-in page on Google Play with the same account and press Become a tester.
-> 3. Install GroupLab from Google Play.
->
-> The links for all three are on https://grouplab.org/android-test/ . Thanks, it really helps.
-
-**A good answer:** none needed; post it when it suits (sooner is better, as the two weeks are already running), or say if you want it changed.
+the phone (error report 70, in the nightly after 255); on a phone the result now shows the sheet with its holes and Fix holes first, with the figures under it, so the holes
+are checked before the numbers are read (a tester's suggestion from the app's own feedback, in the nightly after 256).
 
 ## 111. Open GroupLab for Mac from TestFlight on a Mac, about ten minutes, whenever you have a Mac to hand (entry 501 section 3.3; a check only since entry 513)
 

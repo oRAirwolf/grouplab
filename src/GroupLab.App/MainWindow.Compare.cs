@@ -118,6 +118,7 @@ public sealed partial class MainWindow
         }
 
         poolSources = new PoolSources([.. plan.Records.Select(r => r.Id)], SessionPools.Choices(pictures: true), null);
+        SavePoolOnShowing();
     }
 
     /// <summary>
@@ -196,8 +197,10 @@ public sealed partial class MainWindow
         if (pooled.Shots > 0)
         {
             OpenPooled(definition, SetPool.Composite(definition, states), [.. states.Select(s => s.Scale)]);
-            // Entry 495: the pool is saved with these sheets when it is accepted, saved or closed; entry 512, with a stand-in's place.
+            // Entry 495: the pool is saved with these sheets as soon as it shows (suggestion "46 again"), and again when it is accepted,
+            // saved or closed; entry 512, with a stand-in's place.
             poolSources = numbers is null ? PooledSessions(records) : new PoolSources([.. records.Select(r => r.Id)], SessionPools.Choices(pictures: false, numbers), null);
+            SavePoolOnShowing();
         }
     }
 

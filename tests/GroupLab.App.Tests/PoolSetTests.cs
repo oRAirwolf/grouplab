@@ -97,8 +97,13 @@ public class PoolSetTests
 
             // Error report 46: Back, then Accept and analyze, saved the pool as a session of one sheet holding every sheet's shots. Entry 495
             // (question 113, Alan's (b)): it is saved as a pool record of its own instead, naming its three sheets; no session is added.
+            // Suggestion "46 again" (Alan's yes, 2026-12-05): it is saved as soon as it shows, so Session records lists it before Accept,
+            // and Accept updates that same record rather than adding a second.
             Assert.True(window.ShowingPool);
-            Assert.Equal(SetTabWords.PoolNotSavedYet, window.SavedText);
+            Assert.Equal(SetTabWords.PoolRecordSaved, window.SavedText);
+            long shownAs = Assert.IsType<long>(window.CurrentPool);
+            Assert.Equal(shownAs, Assert.Single(window.Sessions.Pools()).Id);
+            Assert.Single(SessionPools.Rows(window.Sessions, UnitSettings.Imperial));
             window.BackToEditor();
             window.Analyse();
             Dispatcher.UIThread.RunJobs();
@@ -107,6 +112,7 @@ public class PoolSetTests
             long poolId = Assert.IsType<long>(window.CurrentPool);
             var pool = Assert.Single(window.Sessions.Pools());
             Assert.Equal(poolId, pool.Id);
+            Assert.Equal(shownAs, poolId);
             Assert.Equal(saved.Select(id => DataExport.Identity(window.Sessions.Get(id)!)).Order(), pool.Sheets.Order());
             window.Session.SetExclusion(window.Session.State.Shots[0].Id, ExclusionReason.ByShooter);
             Assert.False(window.HasUnsavedWork);

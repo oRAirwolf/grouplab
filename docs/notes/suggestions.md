@@ -23,6 +23,10 @@ before ending a turn, and at least hourly while waiting on CI) and writes each n
 - **Fits:** yes; it makes the two platforms behave alike, and nothing else in Session records needs a button to appear.
 - **Recommendation:** save on showing, like the phone, rather than a new button. Needs Alan's yes, because it changes what entry 495
   decided for the computer.
+- **Answered yes, as recommended** (Alan, 2026-12-05), and built the same day: `SavePoolOnShowing` saves the pool wherever the computer
+  first shows one (Pool the chosen, a set of sheets pooled in its tab), as the phone's result does; Accept and analyze, Save and closing
+  the tab update the same record. Tests: `PoolSetTests.TheChosenSheetsOfASetPoolIntoOneGroup`, `Entry423Tests`. Reply 46-4 waits for
+  the nightly after 256 (`post-after`).
 
 ## Issue 69, 2026-12-05: on the phone, check the holes before the figures (from a diagnostics note, nightly 255 on Android)
 
@@ -37,6 +41,10 @@ before ending a turn, and at least hourly while waiting on CI) and writes each n
 - **Fits:** yes; checking what was found before trusting the numbers is what GroupLab asks of people elsewhere.
 - **Recommendation:** the small one first: on a phone, the sheet with its holes and Fix holes at the top, the figures under it; tabs only
   if that is not enough. Needs Alan's yes, because it changes a screen's layout.
+- **Answered yes, as recommended** (Alan, 2026-12-05: no tabs for now), and built the same day: on a phone the result shows the sheet with
+  its holes and Fix holes first and the figures under it; a big screen on its side keeps them side by side. "Add them with Fix holes
+  below" lost its "below". Test: `Suggestion69PhoneOrderTests`. In request 125's second-period list; reply 70-3, in report 70's thread (the same tester), waits for
+  the nightly after 256 (`post-after`).
 
 ## Issue 68 (its request B), 2026-12-05 (4 December here): pool sheets with the same bull centers but different bull shapes, drawn as one
 

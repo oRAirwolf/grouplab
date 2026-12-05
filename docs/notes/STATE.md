@@ -9,8 +9,8 @@ him is mirrored in `docs/notes/panel.md` (local, not committed), and what needs 
 
 If something here disagrees with the logs, the logs are right and this file is out of date. Say so.
 
-**Last rewritten:** 2026-12-05, after Alan's yes to suggestion 68 (built); before it, error report 68 fixed, Google's refusal of Play
-production recorded as request 125, and entry 522 (the consistency audit of 4 December); the inbox is empty.
+**Last rewritten:** 2026-12-05, after Alan's yes to suggestions "46 again" and 69 (both built, for nightly 257) and request 118 closed
+(he posted the Discord message on 5 December); before it, suggestion 68 and error reports 68 and 70; the inbox is empty.
 
 ---
 
@@ -19,15 +19,16 @@ production recorded as request 125, and entry 522 (the consistency audit of 4 De
 - **Question 120 (b): LLVM on for the iPhone and iPad** (`GroupLabAppleLlvm`; RESTORE.md has the undo): nightly 247 says `llvm: ran`.
   Apple error reports are read for an LLVM cause (switch off at once if one could be); the device comparison at request 50's sitting.
 - **Google declined Play production on 2026-12-04** (applied 3 December): "more testing required", 14 more days of closed testing with
-  real testers. Request 125: reapply no earlier than **2026-12-18** with 12 or more testers opted in throughout; answers drafted there,
-  and request 118's Discord post rewritten (more testers, two weeks of use). Add each Android-relevant fix to 125's last list as it ships.
+  real testers. Request 125: reapply no earlier than **2026-12-18** with 12 or more testers opted in throughout; answers drafted there;
+  Alan posted request 118's Discord message on 5 December (118 closed). Add each Android-relevant fix to 125's last list as it ships.
   The opted-in count is only in Play Console. Site, README, ANDROID.md say Google asked for more testing; change them the day it approves.
 - **In nightly 256 (published 2026-12-05):** suggestion 68 (Alan's yes 2026-12-05): bulls in the same places with another shape (`SetPool.SameBullPlaces`)
   pool drawn as the first sheet ticked, saying so (`SessionPools.PicturesDrawing`); error report 70 (Android): Copy under About's version
   and a sent report's reference (`Screens.Copy`, `IOutsideWorld.WriteClipboardTextAsync`). Replies 68-3 and 70-2 follow it; both are
-  in request 125's second-period list. Suggestions 69 and "46 again" (save a pool on the computer on showing) wait for Alan.
-- **Entry 522, done 2026-12-04:** release-notes.py counts one fix a named error report (`split_reports`); nightly 253 attributed one more
-  fix (total 19); the Mac tester's range and PHONE-PARITY.md brought up to date.
+  in request 125's second-period list.
+- **For nightly 257 (Alan's yes, 2026-12-05):** suggestion "46 again": the computer saves a pool as soon as it shows (`SavePoolOnShowing`,
+  Pool the chosen and a set's pool), like the phone; suggestion 69: on a phone the result shows the sheet, its holes and Fix holes above
+  the figures (no tabs). Replies 46-4 and 70-3 wait in discord-replies with `post-after: nightly 257`; 69 is in request 125's list.
 - **Entry507SplashTests fail here** (6, thread ownership; pass in CI). closed-replies.py stays (entry 510).
 
 ## The next three
@@ -60,7 +61,7 @@ production recorded as request 125, and entry 522 (the consistency audit of 4 De
 - **The iOS GroupLab Dev upload**: request 61 (its App ID, profiles and record).
 - **The phones**: not reachable over adb since 2026-09-30. **Entry 170 section 4.4.** Request 9. **Entry 166 section 3.2.** Request 16.
 
-Open requests in `docs/notes/for-alan.md`: **28**; waiting on him: 125 (Play: keep 12+ testers, reapply on or after 18 December), 118 (the rewritten Discord post for Android testers), 111 (the Mac TestFlight build on a real Mac), 105 (a screen reader sitting, later), 83, 70, 72, 74 to 77, 104 (104 the point blank card on the M220; 86 aim points through the other optics, for later; 83 the M834 from the computer; 77 M220 labels; 76 scale markers on real paper; 75 two reference files and a tape measure; 74 a kitchen table photo; 70 Fenix's report package; 67 TestFlight team distribution off; 59 TestFlight groups; 62 Firebase Test Lab; 56 printer scale; 50 the device sitting,
+Open requests in `docs/notes/for-alan.md`: **27**; waiting on him: 125 (Play: keep 12+ testers, reapply on or after 18 December), 111 (the Mac TestFlight build on a real Mac), 105 (a screen reader sitting, later), 83, 70, 72, 74 to 77, 104 (104 the point blank card on the M220; 86 aim points through the other optics, for later; 83 the M834 from the computer; 77 M220 labels; 76 scale markers on real paper; 75 two reference files and a tape measure; 74 a kitchen table photo; 70 Fenix's report package; 67 TestFlight team distribution off; 59 TestFlight groups; 62 Firebase Test Lab; 56 printer scale; 50 the device sitting,
 now with a look at the velocity card; 54, 57, 58 at the range; 46 backups on 4 October; 61 GroupLab Dev's Apple
 steps; then 33, 9, 16 and 20).
 

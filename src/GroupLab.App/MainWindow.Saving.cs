@@ -153,7 +153,7 @@ public sealed partial class MainWindow
         }
 
         // Entry 423: a set's pool is never a session of its own; its sheets are, each saved as it was read or left. Entry 495: any pool is
-        // saved as a pool record of its own once it is accepted, saved or closed.
+        // saved as a pool record of its own as soon as it shows, and again when it is accepted, saved or closed.
         if (showingPool)
         {
             savedWords.Text = poolSources?.PoolId is not null ? SetTabWords.PoolRecordSaved

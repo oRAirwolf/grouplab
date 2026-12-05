@@ -25,7 +25,7 @@ public class Entry480FoldTests
     /// <summary>Outer, inner upright, inner on its side, and folded again.</summary>
     internal static readonly (double Width, double Height)[] Duo = [(466, 678), (626, 890), (890, 626), (466, 678)];
 
-    private static Window Started()
+    internal static Window Started()
     {
         if (Phone.Platform is null)
         {
@@ -37,7 +37,7 @@ public class Entry480FoldTests
         return window;
     }
 
-    private static void Fold(Window window, (double Width, double Height) size)
+    internal static void Fold(Window window, (double Width, double Height) size)
     {
         window.Width = size.Width;
         window.Height = size.Height;
@@ -58,7 +58,7 @@ public class Entry480FoldTests
     private static long SessionId(ResultView view) =>
         (long)typeof(ResultView).GetField("sessionId", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!.GetValue(view)!;
 
-    private static PhoneResult Sample()
+    internal static PhoneResult Sample()
     {
         using var sheet = Cv2.ImRead(Repo.PathTo("samples", "gl-cf25-ltr-d-25-shots-600-dpi.png"), ImreadModes.Color);
         using var half = new Mat();

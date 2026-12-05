@@ -58,6 +58,12 @@ public sealed partial class MainWindow
         return pool;
     }
 
+    /// <summary>
+    /// Suggestion "issue 46 again" (Alan's yes, 2026-12-05): a pool is saved as soon as it shows, as the phone's result saves one, so the
+    /// pooled row is in Session records at once; Accept and analyze, Save and closing the tab then update the same record.
+    /// </summary>
+    private void SavePoolOnShowing() => SavePoolHere(quietly: true);
+
     private PoolRecord SavePool(PoolSources sources)
     {
         var pool = SessionPools.Save(sessions!, sources.PoolId, sources.SessionIds, sources.Choices, DateTime.UtcNow);
