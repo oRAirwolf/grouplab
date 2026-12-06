@@ -94,8 +94,11 @@ public class TestFlightTests
         string named = workflow[workflow.LastIndexOf("- name:", withdraw, StringComparison.Ordinal)..withdraw];
         Assert.Contains("if: github.event_name == 'workflow_dispatch' && inputs.withdraw != ''", named, StringComparison.Ordinal);
         Assert.DoesNotContain("continue-on-error", named, StringComparison.Ordinal);
-        // Two cancels and no more: a submission Apple already answered (entry 516) and the one Alan names (request 122).
-        Assert.Equal(2, script.Split("\"canceled\": True").Length - 1);
+        // One cancel and no more: the one Alan names (request 122). The second, giving up a submission Apple had answered (entry 516),
+        // went on 2026-12-06 after the Mac 1.0.248 submission was removed with no word from Apple or Alan; and the half-hourly step
+        // changes nothing while any review submission is Apple's (WITH_APPLE).
+        Assert.Equal(1, script.Split("\"canceled\": True").Length - 1);
+        Assert.Contains("WITH_APPLE = {\"WAITING_FOR_REVIEW\", \"IN_REVIEW\"", script, StringComparison.Ordinal);
     }
 
     [Fact]

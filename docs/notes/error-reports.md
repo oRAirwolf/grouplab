@@ -11,6 +11,14 @@ iPhone, iPad or Mac is read for anything it could cause (a crash inside compiled
 the computer's on the same picture, a start-up failure), and if one could, `GroupLabAppleLlvm` goes to false at once (docs/RESTORE.md)
 before anything else. The Mac's copy carries no LLVM, so a Mac report that looks like it points at something else.
 
+## 71, 2026-12-05, nightly 257 on an iPhone (iOS 27.2.1, sent by a person, with their diagnostics, no note)
+
+- **Doing:** a first start of build 257 of about a minute at 15:23 UTC: the first-run error report question answered Always, then the
+  places and Settings in turn with the keyboard opened and closed a few times, and Send to GroupLab.
+- **Cause:** not a fault; the session's log has no warning and no error, and the package carries no crash and no picture. Nothing in it
+  points at compiled code (question 120 (b)), so LLVM stays on. The time fits App Review looking at iPhone 1.0.257, approved that day.
+- **Status:** nothing to fix. Closed with this note; with no note and no contact there is nothing to answer.
+
 ## Issue 46 again, 2026-12-05, nightly 255 on the computer (a new message in the old Discord thread): a pool still not in Session records at once
 
 - **Said:** the issue appears still present: after Pool the chosen, going back to Session records shows no pooled row. Suggested: an

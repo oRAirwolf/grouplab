@@ -9,8 +9,8 @@ him is mirrored in `docs/notes/panel.md` (local, not committed), and what needs 
 
 If something here disagrees with the logs, the logs are right and this file is out of date. Say so.
 
-**Last rewritten:** 2026-12-05, after Alan's yes to suggestions "46 again" and 69 (both built, for nightly 257) and request 118 closed
-(he posted the Discord message on 5 December); before it, suggestion 68 and error reports 68 and 70; the inbox is empty.
+**Last rewritten:** 2026-12-06, after the Mac 1.0.248 correction: Apple never turned it down; the App Store step removed its submission
+(fixed: nothing changes while a review is Apple's); before it, suggestions "46 again" and 69 (nightly 257); the inbox is empty.
 
 ---
 
@@ -48,13 +48,13 @@ If something here disagrees with the logs, the logs are right and this file is o
 - **Deferred on purpose**: the designer's canvas and automatic detection on a bought target; nine are recognized by fingerprint.
 - **A numbered release** (made by release.yml from a tag): only when Alan asks, after the eight checks in `docs/RELEASE-PLAN.md`.
 
-1. Play production applied for again on or after 18 December (request 125), and Apple's on Mac 1.0.248.
+1. Play production applied for again on or after 18 December (request 125), and Apple's on Mac 1.0.252.
 2. Report 60's .338 fix is in nightly 250 (reply 60-5 follows it); what it still misses is in error-reports.md.
 3. Request 83, the M834 printing from the computer; request 50's sitting, when Alan has it.
 
 ## Blocked, and on what
 
-- **The Mac App Store**: 1.0.248 waits for App Review (247 withdrawn). Request 111 needs build 248 or later.
+- **The Mac App Store**: 1.0.252 in App Review since 5 December (248's removed by our own step, not Apple). Request 111: build 248+.
 - **Google Play production**: declined 2026-12-04; 14 more days of engaged testers, then Alan reapplies, no earlier than 2026-12-18 (125).
 - **The iPhone Duo's inner screen**: the Duo leg on Xcode 27.2 (simulator starts folded; IOS-PLAN.md); nothing needed from Alan.
 - **Entry 380 section 3**: measuring the M220 labels waits on request 77's photos in `m220-labels`.
@@ -73,7 +73,7 @@ Two, in `docs/QUESTIONS-FOR-PLANNING.md` (120 answered (b), 2026-11-25; 118 answ
 
 ## Builds and the site
 
-- **Last nightly:** 1.0.0-nightly.257 (2026-12-05), suggestions "46 again" and 69; Mac 1.0.248 is in App Review.
+- **Last nightly:** 1.0.0-nightly.257 (2026-12-05), suggestions "46 again" and 69; Mac 1.0.252 is in App Review.
 - **The site** follows main by itself (website.yml), and now also after the Store's version and either screenshot job (entry 476).
 
 ## The inbox

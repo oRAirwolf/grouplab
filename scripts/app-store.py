@@ -7,8 +7,9 @@ run of the testflight workflow (after every nightly and every half hour) moves e
 can be run again at any time without doing anything twice:
 
 1. A version Apple approved and holds for release (PENDING_DEVELOPER_RELEASE) is released.
-2. While a version is waiting for review, in review or being released, nothing is submitted on that platform: the newer build waits, and
-   the newest waiting build goes in once the review ends. A review in progress is never cancelled by a step; only --withdraw, run by
+2. While a version is waiting for review, in review or being released, or any review submission on the platform is with Apple (whatever
+   the version's own state reads, 2026-12-06), nothing is changed or submitted on that platform: the newer build waits, and the newest
+   waiting build goes in once the review ends. A version counts as turned down only when its review submission shows it rejected. A review in progress is never cancelled by a step; only --withdraw, run by
    hand on Alan's word for one version he names (request 122), takes one out.
 3. Otherwise the newest build Apple has processed, from a nightly whose release notes are published (a nightly whose checks fail never
    publishes them), newer than the one live and than any turned down, is put on an App Store version, released automatically once
@@ -63,6 +64,9 @@ TURNED_DOWN = {"REJECTED", "METADATA_REJECTED", "INVALID_BINARY"}
 # The one version a platform may have that can still be changed and submitted.
 EDITABLE = {"PREPARE_FOR_SUBMISSION", "READY_FOR_REVIEW", "DEVELOPER_REJECTED"} | TURNED_DOWN
 RELEASED = {"READY_FOR_SALE", "READY_FOR_DISTRIBUTION"}
+# A review submission Apple holds: while one exists on a platform, nothing there is changed or submitted, whatever a version's own
+# state says (2026-12-06, Mac 1.0.248; requests 121 and 122).
+WITH_APPLE = {"WAITING_FOR_REVIEW", "IN_REVIEW", "CANCELING", "COMPLETING"}
 # The screenshot sets App Review needs on each platform, and the committed pictures that fill an empty one.
 SETS = {"IOS": {"APP_IPHONE_67": "iphone", "APP_IPAD_PRO_3GEN_129": "ipad"}, "MAC_OS": {"APP_DESKTOP": "mac"}}
 NEEDED = ("description", "keywords", "supportUrl")
@@ -93,6 +97,14 @@ class Version:
     copyright: str = ""
 
 
+@dataclass
+class ReviewItem:
+    """One version in a review submission that is not complete: the submission's state, the item's, and the version's id."""
+    submission: str          # WAITING_FOR_REVIEW, IN_REVIEW, UNRESOLVED_ISSUES, READY_FOR_REVIEW, CANCELING, COMPLETING
+    item: str                # READY_FOR_REVIEW, ACCEPTED, APPROVED, REJECTED, REMOVED, or "" for a submission with no items yet
+    version: str             # the App Store version's id, or "" for an item that is not a version
+
+
 class Connect:
     """What a step needs from App Store Connect. The real one talks to Apple; the self-test's keeps everything in memory."""
 
@@ -110,6 +122,7 @@ class Connect:
     def no_encryption(self, build: str) -> None: raise NotImplementedError
     def submit(self, app: str, platform: str, version: str) -> None: raise NotImplementedError
     def submissions(self, app: str, platform: str) -> list[str]: return []
+    def review_items(self, app: str, platform: str) -> list[ReviewItem]: raise NotImplementedError
     def cancel_review(self, app: str, platform: str, version: str) -> bool: raise NotImplementedError
     def release(self, version: str) -> None: raise NotImplementedError
 
@@ -152,16 +165,37 @@ def step(store: Connect, platform: str, notes: str, dry_run: bool = False) -> tu
     if busy:
         waiting = f"; build {candidate.number} waits until the review ends" if candidate and candidate.number != busy.build else ""
         return [f"{name}: version {busy.number} (build {busy.build}) is {VERSION_WORDS.get(busy.state, busy.state.lower())}{waiting}."], None
+    # 2026-12-06, Alan: Mac 1.0.248 was never turned down. At 15:20 UTC on 5 December this step read its version in a turned-down state
+    # while its 26 November submission was still Apple's, moved the version to build 252, submitted it, and the 248 submission shows
+    # "Removed" with no message from Apple. So a version's state alone decides nothing: while a review submission on the platform is
+    # with Apple, nothing is changed or submitted, and a rejection counts only when a submission Apple answered shows its item
+    # REJECTED. A submission in review is removed or replaced only on Alan's word (requests 121 and 122: --withdraw).
+    items = store.review_items(app, platform)
+    named = {v.id: v for v in versions}
+    pending = next((i for i in items if i.submission in WITH_APPLE and i.item != "REMOVED"), None)
+    if pending:
+        v = named.get(pending.version)
+        held_by = f"version {v.number} (build {v.build})" if v else "a review submission"
+        read = f"; App Store Connect reads the version itself as {v.state}" if v and v.state not in BUSY else ""
+        waiting = f"; build {candidate.number} waits until the review ends" if candidate and (not v or candidate.number != v.build) else ""
+        return [f"{name}: {held_by} is with App Review (its submission is {pending.submission.replace('_', ' ').lower()}){read}{waiting}; "
+                "nothing is changed or submitted while it is."], None
     live = newest(versions, RELEASED)
     editable = newest(versions, EDITABLE)
     down = editable if editable and editable.state in TURNED_DOWN else None
+    if down and not any(i.version == down.id and i.item == "REJECTED" and i.submission == "UNRESOLVED_ISSUES" for i in items):
+        alan = (f"App Store Connect reads GroupLab for {PLATFORMS[platform]} {down.number} (build {down.build}) as {down.state}, but no "
+                "review submission shows App Review turned it down, so nothing was changed or submitted; it waits for Alan's word "
+                "(requests 121 and 122).")
+        return [f"{name}: {alan}"], alan
     # Request 121: a submission taken back from review (DEVELOPER_REJECTED) was taken back for a reason, as Mac 1.0.247 was for crashing
     # inside the sandbox, so its build is not sent again either; the next newer build goes in its place.
     withdrawn = editable if editable and editable.state == "DEVELOPER_REJECTED" else None
     floor = max((live.build or 0) if live else 0, (down.build or 0) if down else 0, (withdrawn.build or 0) if withdrawn else 0)
     # Entry 516 section 2: a rejection is said for Alan whether or not a newer build is ready to go in its place; before, a newer build
     # went straight in and the rejection was said nowhere.
-    turned = (f"Apple's App Review turned down GroupLab for {PLATFORMS[platform]} {down.number} (build {down.build}). Apple's words "
+    turned = (f"Apple's App Review turned down GroupLab for {PLATFORMS[platform]} {down.number} (build {down.build}); its review "
+              f"submission shows it rejected ({down.state}). Apple's words "
               "are under App Review in App Store Connect; ") if down else None
     if candidate is None or candidate.number <= floor:
         lines = [f"{name}: nothing newer to submit; on the App Store: {'version ' + live.number if live else 'nothing yet'}."]
@@ -391,6 +425,20 @@ class Apple(testflight.Apple, Connect):
             said.append(f"{a.get('state', '?')} {(a.get('submittedDate') or '')[:10] or 'not submitted'}: {', '.join(items) or 'no items'}")
         return said
 
+    def review_items(self, app, platform):
+        """Every review submission on the platform that is not complete, one line per version in it (an empty one as one line)."""
+        found = []
+        for s in self.call("GET", f"/v1/reviewSubmissions?filter[app]={app}&filter[platform]={platform}&filter[state]="
+                                  "READY_FOR_REVIEW,WAITING_FOR_REVIEW,IN_REVIEW,UNRESOLVED_ISSUES,CANCELING,COMPLETING&limit=20").get("data", []):
+            state = (s.get("attributes") or {}).get("state", "")
+            items = self.call("GET", f"/v1/reviewSubmissions/{s['id']}/items?include=appStoreVersion&limit=50").get("data", [])
+            for i in items:
+                linked = (((i.get("relationships") or {}).get("appStoreVersion") or {}).get("data") or {}).get("id") or ""
+                found.append(ReviewItem(state, (i.get("attributes") or {}).get("state", ""), linked))
+            if not items:
+                found.append(ReviewItem(state, "", ""))
+        return found
+
     def cancel_review(self, app, platform, version):
         """Request 122: the review submission holding this version, while Apple has it, is cancelled. Nothing else is touched."""
         for s in self.call("GET", f"/v1/reviewSubmissions?filter[app]={app}&filter[platform]={platform}"
@@ -411,21 +459,14 @@ class Apple(testflight.Apple, Connect):
             held = {((i.get("relationships") or {}).get("appStoreVersion") or {}).get("data", {}).get("id") for i in items}
             # Entry 516 section 2: after a rejection the submission waits with "unresolved issues" and its item for the version stays
             # REJECTED, and Apple refuses to take that submission for review again ("409 This resource cannot be reviewed") until the
-            # item is marked resolved, which is what "Resubmit to App Review" does in App Store Connect. The Mac's sat there for a day.
-            # If Apple will not take the item as resolved, that submission is given up (it is not in review: Apple has already
-            # answered it) and a new one made, so a review in progress is still never cancelled.
+            # item is marked resolved, which is what "Resubmit to App Review" does in App Store Connect. If Apple will not take it as
+            # resolved, the refusal goes up and the submission is left as it is: since 2026-12-06 (Mac 1.0.248) nothing here cancels
+            # or replaces a submission; only --withdraw does, on Alan's word (requests 121 and 122).
             for i in items:
                 linked = (((i.get("relationships") or {}).get("appStoreVersion") or {}).get("data") or {}).get("id")
                 if linked == version and (i.get("attributes") or {}).get("state") == "REJECTED":
-                    try:
-                        self.call("PATCH", f"/v1/reviewSubmissionItems/{i['id']}",
-                                  {"data": {"type": "reviewSubmissionItems", "id": i["id"], "attributes": {"resolved": True}}})
-                    except Refused:
-                        if (open_[0].get("attributes") or {}).get("state") != "UNRESOLVED_ISSUES":
-                            raise
-                        self.call("PATCH", f"/v1/reviewSubmissions/{submission}",
-                                  {"data": {"type": "reviewSubmissions", "id": submission, "attributes": {"canceled": True}}})
-                        open_ = []
+                    self.call("PATCH", f"/v1/reviewSubmissionItems/{i['id']}",
+                              {"data": {"type": "reviewSubmissionItems", "id": i["id"], "attributes": {"resolved": True}}})
                     break
         if not open_:
             submission = self.call("POST", "/v1/reviewSubmissions", {"data": {"type": "reviewSubmissions", "attributes": {"platform": platform},
@@ -451,6 +492,23 @@ class Pretend(Connect):
     released: list[str] = field(default_factory=list)
     uploaded: list[tuple[str, int]] = field(default_factory=list)
     writes: int = 0
+    review_: dict[str, tuple[str, str]] = field(default_factory=dict)   # a version's submission and item states, set by a case
+
+    def review_items(self, app, platform):
+        found = []
+        for v in self.versions_.get(platform, []):
+            if v.id in self.review_:
+                submission, item = self.review_[v.id]
+            elif v.id in self.submitted:
+                submission, item = {"WAITING_FOR_REVIEW": ("WAITING_FOR_REVIEW", "READY_FOR_REVIEW"),
+                                    "IN_REVIEW": ("IN_REVIEW", "READY_FOR_REVIEW"),
+                                    "REJECTED": ("UNRESOLVED_ISSUES", "REJECTED"),
+                                    "METADATA_REJECTED": ("UNRESOLVED_ISSUES", "REJECTED")}.get(v.state, ("COMPLETE", "APPROVED"))
+            else:
+                continue
+            if submission != "COMPLETE":
+                found.append(ReviewItem(submission, item, v.id))
+        return found
 
     def app(self, bundle): return "app" if bundle == BUNDLE_ID else None
     def builds(self, app, platform): return list(self.builds_.get(platform, []))
@@ -497,6 +555,7 @@ class Pretend(Connect):
 
     def submit(self, app, platform, version):
         self.writes += 1
+        self.review_.pop(version, None)
         self.find(version).state = "WAITING_FOR_REVIEW"
         self.submitted.append(version)
 
@@ -616,6 +675,33 @@ def self_test() -> int:
         expect("its screenshots are uploaded to the desktop set", p.uploaded == [("APP_DESKTOP", len(list((STORE_FILES / "mac").glob("[0-9][0-9]-*.png"))))],
                p.uploaded)
         expect("it takes the iPhone version's review contact", p.details.get(mac.id) == contact)
+    # 2026-12-06, Mac 1.0.248: the version read as turned down while its submission was still Apple's, with a newer build ready. Nothing
+    # may change: not the version's build, not its number, no new submission (requests 121 and 122).
+    p = world()
+    step(p, "MAC_OS", notes)
+    mac = p.versions_["MAC_OS"][-1]
+    p.builds_["MAC_OS"].insert(0, Build("m243", 243, "1.0.243", "VALID"))
+    mac.state = "REJECTED"
+    p.review_[mac.id] = ("WAITING_FOR_REVIEW", "READY_FOR_REVIEW")
+    before = p.writes
+    lines, alan = step(p, "MAC_OS", notes)
+    expect("a submission still with Apple is never replaced, whatever the version's state", p.writes == before and mac.build == 242
+           and mac.number == "1.0.242" and p.submitted == [mac.id] and alan is None and "is with App Review" in lines[0]
+           and "REJECTED" in lines[0] and "build 243 waits" in lines[0], (lines, alan))
+    p.review_[mac.id] = ("IN_REVIEW", "READY_FOR_REVIEW")
+    lines, alan = step(p, "MAC_OS", notes)
+    expect("nor while it is in review", p.writes == before and mac.build == 242, lines)
+    # A turned-down state that no answered submission backs (the submission removed, or an old rejection on the same version) is said
+    # for Alan, never called a rejection, and changes nothing.
+    p.review_[mac.id] = ("COMPLETE", "REMOVED")
+    lines, alan = step(p, "MAC_OS", notes)
+    expect("an unbacked turned-down state changes nothing and is not called a rejection", p.writes == before and mac.build == 242
+           and alan and "turned it down" in alan and "turned down GroupLab" not in alan, (lines, alan))
+    # A rejection Apple answered (the submission has unresolved issues, the item rejected): the newer build goes in, as before.
+    p.review_[mac.id] = ("UNRESOLVED_ISSUES", "REJECTED")
+    lines, alan = step(p, "MAC_OS", notes)
+    expect("a rejection the submission shows is said and the newer build goes in", alan and "turned down GroupLab for Mac 1.0.242" in alan
+           and mac.build == 243 and mac.state == "WAITING_FOR_REVIEW", (lines, alan))
     # Missing pieces are named and nothing is submitted.
     p = world()
     p.details = {}
