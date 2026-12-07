@@ -537,7 +537,7 @@ internal static class Scenario
             case "type":
                 return await OnUi(() => Type(step.Text("name"), step.Text("text") ?? ""));
             case "choose":
-                return await OnUi(() => Choose(step.Text("name"), step.Text("item"), step.Fields["on"]?.GetValueKind() != JsonValueKind.False));
+                return await OnUi(() => Choose(WithLoads(step.Text("name")), step.Text("item"), step.Fields["on"]?.GetValueKind() != JsonValueKind.False));
             case "scroll":
                 return await OnUi(() => Scroll(step.Text("name"), step.Text("to"), step.Number("by", 0)));
             case "setting":
@@ -565,6 +565,8 @@ internal static class Scenario
                 return await Close(TimeSpan.FromSeconds(Math.Clamp(step.Number("seconds", 15), 1, 120)));
             case "demo":
                 return await Demo(TimeSpan.FromSeconds(Math.Clamp(step.Number("seconds", 20), 1, 600)), (int)step.Number("screenshotAt", 0), Name(step.Text("name"), "demo"));
+            case "second-load":
+                return await OnUi(SecondLoad);
             case "sync-sample":
                 return await SyncSample(step.Text("text") != "off");
             case "zoom":
@@ -582,6 +584,41 @@ internal static class Scenario
     /// Entry 473 section 2: the Sync page as a person sees it with a folder chosen and another device in it, for the walk's picture, in a
     /// folder in GroupLab's own storage (<see cref="PhoneSync.Sample"/>), its setup kept in memory so the phone's settings never change. "off" puts it away.
     /// </summary>
+    /// <summary>The two sessions <see cref="SecondLoad"/> made into two loads, the first and the second.</summary>
+    private static readonly List<long> loads = [];
+
+    /// <summary>
+    /// NOTES-FROM-PLANNING.md entry 523 section 2: Compare loads pictured on the phone the way the desktop's picture is made
+    /// (Entry109Tests): the newest session, of GroupLab's own generated sample sheet, becomes the first load, and a copy of it a week
+    /// before becomes the second, so two loads stand in Sessions. A later step's name may say <c>{first}</c> or <c>{second}</c> for
+    /// their ids, as in <c>sessions-choose-{first}</c>.
+    /// </summary>
+    private static (bool, string) SecondLoad()
+    {
+        var store = PhoneAnalysis.Store();
+        var newest = store.List().Where(s => s.Id > 0).OrderByDescending(s => s.CreatedUtc, StringComparer.Ordinal).FirstOrDefault();
+        if (newest is null || store.Get(newest.Id) is not { } record)
+        {
+            return (false, "no session to make a second load from");
+        }
+
+        store.Save(record with { Load = "First load" });
+        var weekBefore = DateTime.UtcNow.Date.AddDays(-7);
+        long copy = store.Save(record with
+        {
+            Id = 0, CreatedUtc = weekBefore.ToString("yyyy-MM-dd'T'HH:mm:ss'Z'", CultureInfo.InvariantCulture),
+            ShotDate = weekBefore.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture), Load = "Second load",
+        });
+        loads.Clear();
+        loads.AddRange([newest.Id, copy]);
+        return (true, $"session {newest.Id} is the first load and session {copy}, a week before, the second");
+    }
+
+    /// <summary>A step's name with <c>{first}</c> and <c>{second}</c> standing for <see cref="SecondLoad"/>'s two sessions.</summary>
+    internal static string? WithLoads(string? name) => name is null || loads.Count < 2 ? name
+        : name.Replace("{first}", loads[0].ToString(CultureInfo.InvariantCulture), StringComparison.Ordinal)
+            .Replace("{second}", loads[1].ToString(CultureInfo.InvariantCulture), StringComparison.Ordinal);
+
     private static async Task<(bool, string)> SyncSample(bool on)
     {
         if (!on)
