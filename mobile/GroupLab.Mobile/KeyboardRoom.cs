@@ -60,6 +60,9 @@ internal sealed class KeyboardRoom
     /// <summary>The field a press is putting the focus into, whose hold is off until that press is released (entry 447 section 3).</summary>
     private TextBox? holdOff;
 
+    /// <summary>The box and every part inside it whose hold <see cref="HoldOffForAFocusingPress"/> turned off (entry 523 section 1).</summary>
+    private readonly List<InputElement> heldOff = [];
+
     /// <summary>
     /// Asks the system itself to put the keyboard away, where taking the focus alone may not: the iOS head sets it to end editing in every
     /// window (entry 350). Null elsewhere.
@@ -69,6 +72,7 @@ internal sealed class KeyboardRoom
     private KeyboardRoom(Shell shell)
     {
         this.shell = shell;
+        TrackPopups();
         next.Classes.Add(PhoneStyles.Primary);
         next.Click += (_, _) => Advance();
         bar = new Border
@@ -79,16 +83,76 @@ internal sealed class KeyboardRoom
             Classes = { PhoneStyles.Card },
             CornerRadius = new CornerRadius(0),
         }.Id("keyboard-bar");
-        shell.AddHandler(InputElement.GotFocusEvent, (_, _) =>
+        shell.AddHandler(InputElement.GotFocusEvent, (_, e) =>
         {
             // Entry 514 section 2: while a field has the focus the watch runs, so a bar taken away while it still has it comes back.
             watch.IsEnabled = true;
+            if ((e.Source as Visual)?.GetSelfAndVisualAncestors().OfType<TextBox>().FirstOrDefault() is { } box)
+            {
+                MenuLetsThePressThrough(box);
+            }
+
             Dispatcher.UIThread.Post(Follow, DispatcherPriority.Background);
         }, RoutingStrategies.Bubble, handledEventsToo: true);
         shell.AddHandler(InputElement.LostFocusEvent, (_, _) => Dispatcher.UIThread.Post(Check, DispatcherPriority.Background), RoutingStrategies.Bubble, handledEventsToo: true);
         watch.Tick += (_, _) => Check();
         shell.AttachedToVisualTree += (_, _) => Listen();
         shell.DetachedFromVisualTree += (_, _) => Forget();
+    }
+
+    /// <summary>
+    /// NOTES-FROM-PLANNING.md entry 523 section 1, the iOS real-tap flake on Targets' keyboard Next (ios app run 44906341195, first
+    /// attempt): a press on the distance box that lasted long enough to count as holding it opened the box's own Cut, Copy and Paste menu,
+    /// whose layer lies over the whole window and takes the next press only to close the menu. Next, on the keyboard's bar, was under that
+    /// layer: a press on it closed the menu and did nothing else, and the focus stayed where it was. A person holding a field to paste and
+    /// then pressing Next met the same. The system's own menu on an iPhone or an Android phone closes on a press elsewhere and lets that
+    /// press do its job, so this one does too: the press that closes the menu goes on to whatever lies under it. Each menu is changed once,
+    /// and says in the log when it opens and on which field.
+    /// </summary>
+    internal static void MenuLetsThePressThrough(TextBox box)
+    {
+        if (box.ContextFlyout is PopupFlyoutBase menu && !menu.OverlayDismissEventPassThrough)
+        {
+            menu.OverlayDismissEventPassThrough = true;
+            menu.Opened += (_, _) => DiagnosticLog.Info("keyboard.menu", ("opened", "on a field"),
+                ("field", (menu.Target is { } on ? Avalonia.Automation.AutomationProperties.GetAutomationId(on) : null) ?? "unnamed"));
+        }
+    }
+
+    /// <summary>
+    /// Whether a press on the window's light dismiss layer goes on to what lies under it: every pop-up open over the window lets the press
+    /// that closes it through (<see cref="MenuLetsThePressThrough"/>), and at least one is open. False where it cannot be told.
+    /// </summary>
+    internal static bool PressGoesThroughTheMenus(TopLevel top)
+    {
+        var mine = OpenPopups.Where(p => p.IsOpen && (p.PlacementTarget ?? p.Parent as Visual) is { } at && TopLevel.GetTopLevel(at) == top).ToList();
+        return mine.Count > 0 && mine.All(p => !p.IsLightDismissEnabled || p.OverlayDismissEventPassThrough);
+    }
+
+    /// <summary>Every pop-up open now, in any window; kept from the first keyboard room made (entry 523 section 1).</summary>
+    private static readonly HashSet<Popup> OpenPopups = [];
+
+    private static bool trackingPopups;
+
+    private static void TrackPopups()
+    {
+        if (trackingPopups)
+        {
+            return;
+        }
+
+        trackingPopups = true;
+        Popup.IsOpenProperty.Changed.AddClassHandler<Popup>((popup, e) =>
+        {
+            if (popup.IsOpen)
+            {
+                OpenPopups.Add(popup);
+            }
+            else
+            {
+                OpenPopups.Remove(popup);
+            }
+        });
     }
 
     /// <summary>The keyboard handling for a Shell, made once.</summary>
@@ -383,6 +447,11 @@ internal sealed class KeyboardRoom
     /// menu, which closes at the next tap anywhere and takes that tap with it, and the next tap was Next. The press that first puts the focus
     /// in a field is a tap to place the caret and bring up the keyboard, so the field's hold is off while that press is down and comes back
     /// once its release has been handled; a long press on a field that already has the focus opens its menu as before.
+    /// <para>
+    /// Entry 523 section 1: that was not enough, and the menu still opened over Next in ios app run 44906341195. Whether a held finger is a
+    /// hold is asked of the part that has the finger, the box's text presenter that the box hands the press to, never of the box, and the
+    /// setting is not passed down from the box to its parts. So it is turned off on the box and on every part inside it.
+    /// </para>
     /// </summary>
     private void HoldOffForAFocusingPress(PointerPressedEventArgs e)
     {
@@ -390,18 +459,28 @@ internal sealed class KeyboardRoom
         if (e.Source is Visual source && (source as TextBox ?? source.GetVisualAncestors().OfType<TextBox>().FirstOrDefault()) is { IsFocused: false } field
             && field.GetValue(InputElement.IsHoldingEnabledProperty))
         {
-            field.SetValue(InputElement.IsHoldingEnabledProperty, false);
+            foreach (var part in new[] { (InputElement)field }.Concat(field.GetVisualDescendants().OfType<InputElement>()))
+            {
+                if (part.GetValue(InputElement.IsHoldingEnabledProperty))
+                {
+                    part.SetValue(InputElement.IsHoldingEnabledProperty, false);
+                    heldOff.Add(part);
+                }
+            }
+
             holdOff = field;
         }
     }
 
     private void HoldBackOn()
     {
-        if (holdOff is { } field)
+        foreach (var part in heldOff)
         {
-            field.ClearValue(InputElement.IsHoldingEnabledProperty);
-            holdOff = null;
+            part.ClearValue(InputElement.IsHoldingEnabledProperty);
         }
+
+        heldOff.Clear();
+        holdOff = null;
     }
 
     private void OutsideReleased(object? sender, PointerReleasedEventArgs e)

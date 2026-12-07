@@ -85,11 +85,16 @@ public class Entry447HoldTests
         }
     }
 
-    /// <summary>While a menu is open the scripted taps' check says so, rather than that the tap will reach its control.</summary>
+    /// <summary>
+    /// While a menu is open the scripted taps' check says so, rather than that the tap will reach its control. Entry 523 section 1: a
+    /// field's own menu now lets the press that closes it through, and that case is in Entry523KeyboardTests; this one is a menu that
+    /// takes the press, set here, so the answer does not depend on which test touched the field's shared menu first.
+    /// </summary>
     [AvaloniaFact]
     public void TheTapCheckSeesAnOpenMenu()
     {
         var (window, box) = Shown();
+        box.ContextFlyout = new MenuFlyout { Items = { new MenuItem { Header = "Paste" } } };
         try
         {
             Assert.True(Scenario.HoldFor("targets-magnification")["reached"]!.GetValue<bool>());

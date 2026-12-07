@@ -1402,6 +1402,70 @@ internal static class Scenario
             return (false, "hold needs a \"tap\", the automation id of the control to tap");
         }
 
+        int mark = LogLines(null)?.Split('\n').Length ?? 0;
+        string? field = await OnUi(FocusedField);
+        var (ok, detail) = await HoldOnce(tap, name, most);
+        if (!OnTheKeyboardBar(tap) || field is null || !KeyboardWentByItself((LogLines(null) ?? "").Split('\n').Skip(mark)))
+        {
+            return (ok, detail);
+        }
+
+        // Entry 523 section 1, ios app run 45549873792: the simulator's screen thread stood still for six seconds after the first keyboard
+        // on Targets, and then the system put the keyboard away by itself with the distance field still focused, before the press on Next;
+        // the press found no bar and landed on the page. GroupLab did not close it and cannot keep it up. A person whose keyboard went would
+        // tap the field again, so the scenario does that, with a real press, waits for the keyboard, and presses the bar again; a field that
+        // does not bring its keyboard back is a failure like any other.
+        DiagnosticLog.Info("scenario.keyboard-gone", ("tap", tap), ("field", field));
+        var (again, why) = await HoldOnce(field, name + "-field-again", most);
+        if (!again)
+        {
+            return (false, $"{tap}: the system put the keyboard away by itself before the press, and tapping {field} again failed: {why}");
+        }
+
+        var clock = Stopwatch.StartNew();
+        while (await OnUi(() => Shell.Current?.Keyboard.KeyboardTop) is null && clock.Elapsed < TimeSpan.FromSeconds(10))
+        {
+            await Task.Delay(200);
+        }
+
+        var (pressed, said) = await HoldOnce(tap, name + "-again", most);
+        return (pressed, $"{said} (the system put the keyboard away by itself before the first press; {field} was tapped again)");
+    }
+
+    /// <summary>The automation id of the field with the focus, or null where none has it or it has no id.</summary>
+    private static string? FocusedField() =>
+        Shell.Current is { } shell && TopLevel.GetTopLevel(shell)?.FocusManager?.GetFocusedElement() is Visual focused
+        && focused.GetSelfAndVisualAncestors().OfType<TextBox>().FirstOrDefault() is { } box
+            ? AutomationProperties.GetAutomationId(box) is { Length: > 0 } id ? id : null
+            : null;
+
+    private static bool OnTheKeyboardBar(string tap) => tap.StartsWith("keyboard-", StringComparison.Ordinal);
+
+    /// <summary>
+    /// Entry 523 section 1: the log since a hold began says the system closed the keyboard while a field kept the focus, before any press
+    /// reached the keyboard's bar. A press on Next closes and opens the keyboard too, but only after the bar has said it was pressed.
+    /// </summary>
+    internal static bool KeyboardWentByItself(IEnumerable<string> since)
+    {
+        foreach (string line in since)
+        {
+            if (line.Contains("keyboard.bar", StringComparison.Ordinal) && line.Contains("pointer=pressed", StringComparison.Ordinal))
+            {
+                return false;
+            }
+
+            if (line.Contains("keyboard.closed", StringComparison.Ordinal) && line.Contains("the system said it closed", StringComparison.Ordinal)
+                && line.Contains("focused=True", StringComparison.Ordinal))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private static async Task<(bool, string)> HoldOnce(string tap, string name, TimeSpan most)
+    {
         string hold = Path.Combine(Results, HoldFile);
         string tapped = Path.Combine(Results, TappedFile);
         File.Delete(tapped);
@@ -1619,8 +1683,10 @@ internal static class Scenario
                 : top.InputHitTest(middle) as Visual;
             bool reached = under is not null && (under == target || target.IsVisualAncestorOf(under));
             // Entry 447 section 3: an open menu lays a layer over the whole window that takes the next tap to close it; a tap is not said to
-            // reach its control while one is up, whatever lies under it.
-            if (reached && top.InputHitTest(middle) is Visual first && first.GetType().Name == "LightDismissOverlayLayer")
+            // reach its control while one is up, whatever lies under it. Entry 523 section 1: unless every menu open lets the press that
+            // closes it go on to what lies under it, as a field's Cut, Copy and Paste menu does; then the press reaches the control.
+            if (reached && top.InputHitTest(middle) is Visual first && first.GetType().Name == "LightDismissOverlayLayer"
+                && !KeyboardRoom.PressGoesThroughTheMenus(top))
             {
                 reached = false;
                 under = first;
