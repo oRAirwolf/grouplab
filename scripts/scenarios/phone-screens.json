@@ -1,4 +1,4 @@
-{ "name": "the phone's published screenshots: before you start, capture, targets, scale markers, a store-bought target, settings, a result, pairing readings, the open targets, sessions, the figures, Compare loads with two loads and Ballistics", "stopOnFailure": false, "caliber": "6.5 Creedmoor", "distanceInches": 3600,
+{ "name": "the phone's published screenshots: before you start, capture, targets, scale markers, a store-bought target, settings, a result, pairing readings, the open targets, sessions, the figures and Compare loads with two loads", "stopOnFailure": false, "caliber": "6.5 Creedmoor", "distanceInches": 3600,
   "steps": [
     { "do": "reset", "firstRun": "ask" },
     { "do": "sleep", "seconds": 2 },
@@ -93,10 +93,4 @@
     { "do": "press", "name": "sessions-compare-chosen" },
     { "do": "sleep", "seconds": 3 },
     { "do": "screenshot", "name": "compare" },
-    { "do": "open", "place": "capture" },
-    { "do": "sleep", "seconds": 2 },
-    { "do": "scroll", "name": "result-ballistics" },
-    { "do": "press", "name": "result-ballistics" },
-    { "do": "sleep", "seconds": 3 },
-    { "do": "screenshot", "name": "ballistics" },
     { "do": "demo", "screenshotAt": 2, "name": "demo" } ] }

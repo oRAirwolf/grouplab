@@ -45,8 +45,10 @@ internal sealed class StartupSplash : Window
     private const double GroupTop = 30;
     private const double ShotRadius = 4 * Scale;
 
-    private static readonly IBrush Ink = new SolidColorBrush(Tokens.Dark.Text);
-    private static readonly IBrush Faint = new SolidColorBrush(Tokens.Dark.Faint);
+    // NOTES-FROM-PLANNING.md entry 523 section 3: immutable, so they belong to no thread. A changeable brush is an object of the screen's
+    // thread made wherever the class is first touched, and a test that only asks for the version line from another thread made them there.
+    private static readonly IBrush Ink = new Avalonia.Media.Immutable.ImmutableSolidColorBrush(Tokens.Dark.Text);
+    private static readonly IBrush Faint = new Avalonia.Media.Immutable.ImmutableSolidColorBrush(Tokens.Dark.Faint);
 
     private readonly Ellipse[] shots;
     private readonly Control spread;

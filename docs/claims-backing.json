@@ -5,6 +5,22 @@
   "A rule is not a reading, and docs/CLAIMS.md counts the two apart."
  ],
  "backed": {
+  "The result of a 25 shot sheet on a phone-sized screen, scrolled down to its figures.": {
+   "kind": "measured",
+   "where": "docs/figures/screens/phone/fold-figures-light.png and -dark (entry 523 section 2), taken by scripts/android-screens.sh from scripts/scenarios/phone-screens.json: the sample sheet's result scrolled to result-figures"
+  },
+  "The first figure, outlined in amber, with the other three beside it: Extreme spread, CEP 50 and Center from aim, each with its number in inches.": {
+   "kind": "measured",
+   "where": "docs/figures/screens/phone/fold-figures-light.png and -dark (entry 523 section 2), taken by scripts/android-screens.sh from scripts/scenarios/phone-screens.json: the sample sheet's result scrolled to result-figures"
+  },
+  "A small table of Shots, Mean radius, Extreme spread and CEP 90 for each load, side by side.": {
+   "kind": "measured",
+   "where": "docs/figures/screens/phone/fold-compare-light.png and -dark (entry 523 section 2): the second load is a copy of the first session (Scenario.SecondLoad), so the table's numbers are equal and the verdict reads not distinguishable, with about 434 shots each to tell a 10 percent difference"
+  },
+  "Here the two groups are the same shots, so GroupLab says it cannot tell them apart and how many shots each would need to tell a 10 percent difference.": {
+   "kind": "measured",
+   "where": "docs/figures/screens/phone/fold-compare-light.png and -dark (entry 523 section 2): the second load is a copy of the first session (Scenario.SecondLoad), so the table's numbers are equal and the verdict reads not distinguishable, with about 434 shots each to tell a 10 percent difference"
+  },
   "Where the bulls are in the same places but have another shape, such as a C bull sheet and an E bull sheet of the 3x3 2 MOA layout, it is drawn as the first sheet ticked and says so: \"Drawn as GroupLab 3x3 2 MOA, C Bull, Letter; the other sheets' bulls have another shape.\" Where the bulls are in other places, no bull is drawn.": {
    "kind": "code",
    "where": "src/GroupLab.Core/Marking/SetPool.cs SameBullPlaces and src/GroupLab.Core/Records/SessionPools.cs PicturesDrawing and DrawnAsWords (suggestion 68, Alan's yes of 2026-12-05); ChosenPoolsTests.BullsInTheSamePlacesWithAnotherShapeAreDrawnAsTheFirstSheetTickedAndSaySo, Suggestion68PoolTests, Suggestion68PhonePoolTests"

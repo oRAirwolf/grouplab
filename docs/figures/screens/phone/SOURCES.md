@@ -25,6 +25,8 @@ the lower figures are partly out of view.
 | `fold-fingerprint-light.png`, `-dark` | Galaxy Z Fold 7, cover screen | Add a store-bought target at its second step, How big is this target?, with a 12 by 18 in poster GroupLab draws (`scripts/scenarios/stand-in-poster.jpg`) and its size typed (entry 388) |
 | `fold-pairing-light.png`, `-dark` | Galaxy Z Fold 7, cover screen | Readings and shots: 25 typed readings, a row per reading, each proposed with the shot fired in its place (entry 388) |
 | `fold-open-targets-light.png`, `-dark` | Galaxy Z Fold 7, cover screen | The Open targets sheet over a result, with two targets open and Open another target (entry 388) |
+| `fold-figures-light.png`, `-dark` | Galaxy Z Fold 7, cover screen | The result of the sample sheet scrolled to its figures: Mean radius, Extreme spread, CEP 50 and Center from aim, and the group's picture (entry 523) |
+| `fold-compare-light.png`, `-dark` | Galaxy Z Fold 7, cover screen | Compare loads with two loads ticked: the newest session of the sample sheet as First load and a copy of the same session dated a week before as Second load, so both groups are identical, as the desktop's Compare loads picture is made (entry 523) |
 | `fold-result-landscape-light.png`, `-dark` | Galaxy Z Fold 7, cover screen, held sideways | The result held sideways: Fix holes and the start of the sheet on the left, the figures on the right |
 | `fold-sessions-landscape-light.png`, `-dark` | Galaxy Z Fold 7, cover screen, held sideways | Sessions, held sideways, with the one session just analyzed |
 | `tab-result-landscape-light.png`, `-dark` | Galaxy Tab S8 Ultra, landscape | The result, the sheet beside its numbers, with Fix holes |

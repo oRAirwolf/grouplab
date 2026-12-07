@@ -26,6 +26,34 @@ only written record of why much of this project is the way it is.
 
 ---
 
+## 2026-12-07, entry 523: a queue for the rest of this week, three jobs that need nobody
+
+**Status: actioned 2026-12-07. Sections 1 and 3 done; section 2 done for Compare loads and Showing the work, not for Ballistics, its reason below.** 1: two causes. A focusing tap held a moment too long opened the box's Cut, Copy and Paste menu, whose layer took every press on Next (run 44906341195): entry 447's hold-off was set on the box, but Avalonia asks the part that has the pointer and the setting is not inherited, so holding is now off on every part of the box, and the menu lets its closing press through, so Next works in one press with it open. In run 45549873792 the system closed the keyboard by itself after the simulator's screen thread stood still for 6.3 s; the scenario then taps the field again for real and presses Next again. `Entry523KeyboardTests`; green iOS app runs 47783512101, 47791096367 and 47797307215, three in a row. 2: Compare loads with two loads and the figures (Showing the work) pictured on the cover screen and their tour pages updated; Ballistics opened with no rifle or load ("The solver needs a rifle and a load"), which does not show what the page describes, so it stays "not yet pictured" until the walk can enter a rifle and a load. 3: the splash's two static brushes belonged to whichever thread first touched the class; immutable now, `Entry523SplashThreadTests`.
+
+From the planning session, 2026-12-07 about 08:30 UTC. Alan chose these three from the "needs nobody" list. Work them in this order.
+Usual guard: stop at 85% of the week (88% to finish a block); the week resets 2026-12-10 02:00 UTC. Error reports and suggestions
+still come first, as always (entries 457 and 492). Note: entry 522 is already the 2026-12-04 consistency audit, so this is 523.
+
+### 1. The flaky iPhone real-tap step on Targets' keyboard Next
+
+STATE ("Needs nobody, after entry 508"): the iOS real-tap step that presses Next on the keyboard bar on Targets fails now and then
+(ios app runs 44891904639 and 44906341195: the button covered by a light-dismiss overlay, or not showing; passed in 44903839710).
+Find what opens the overlay and fix the cause, not the test's timing alone. Done when the iOS app run is green several times in a row
+(as entry 447 part 3 and entry 514 proved theirs), with the run numbers in the log.
+
+### 2. Phone tour pictures of Compare loads (entry 520 section 4)
+
+Add Compare loads with two loads from the generated sample sessions to the emulator's screenshot run (scripts/android-screens.sh), and
+Ballistics and Showing the work if they are cheap, then drop "not yet pictured there" on grouplab.org/tour/ for each one pictured. Only
+material nobody owns (SOURCES.md). Update the README or site text in the same change if it refers to these pictures (entry 267).
+
+### 3. Entry507SplashTests failing locally
+
+The six Entry507SplashTests fail on Alan's PC (thread ownership) and pass in CI. Make them pass in both places without weakening what
+they check, so a local test run comes out clean. Say in the log what differed between local and CI.
+
+When done: STATE, the log entry, and one plain line in for-alan.md saying what was done. Nothing here needs Alan.
+
 ## 2026-12-04, entry 522: consistency audit, 2026-12-04
 
 **Status: actioned 2026-12-04. Every section done except section 1's "Better still", with its reason.** 1: overtaken the same evening by Google's refusal of production (Alan, 2026-12-04, request 125): the Play card on /download/, /android-test/'s lead and What helps, PLATFORM-SUPPORT.md (so the README and the download page) and ANDROID.md now say Google asked for 14 more days of closed testing with testers who use the app and that GroupLab applies again no earlier than 18 December, no date promised; "Leaving and joining again starts the count over" kept, as it is true of the new period; the README's "until GroupLab is on the Play Store" is still true. "Better still" not done: external-status.md's play block reads "Precondition check failed" alike before an application, while one is pending and after a refusal, so the wording cannot follow it until the first accepted production upload; STATE.md says to change the wording that day. 2: nightly 253 counted through release-note-corrections.json (1.0.0-nightly.253, one more fix; the total is now 19 fixes from 26 error reports), and release-notes.py counts a commit whose fixed notes name N different error reports with Reported-via of one source xN as N fixes, each note with its own post, and fails it when the counts do not match (`split_reports`, self-tested). 3: the same tester (checked), so "reports every few builds since nightly 236" in PLATFORM-SUPPORT.md, the download card and the README, backing extended. 4: both PHONE-PARITY.md rows, plus error report 68 on pool-set.

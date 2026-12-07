@@ -810,6 +810,37 @@ Two problems a user told Alan about directly; both are in docs/notes/error-repor
   three places now say "every few builds since nightly 236", with the backing extended.
 - **4, PHONE-PARITY.md:** suggestion 67 on `compare`; error report 66, entry 521 and error report 68 on `pool-set`.
 
+## Entry 523: three jobs that need nobody (2026-12-07)
+
+- **1, the iOS real-tap flake on Targets' keyboard Next.** Two causes, from the runs' own logs. **Run 44906341195, first attempt:** the
+  window found `LightDismissOverlayLayer` over Next for the whole Targets part: the tap that focused the distance box lasted long enough
+  to count as holding it and opened the box's Cut, Copy and Paste menu, whose layer takes the next press only to close itself. Entry 447
+  had turned holding off for that press on the box, but Avalonia's hold gesture asks the element that has the pointer captured or under
+  it (its `Gestures.cs`), here the box's text presenter, and `IsHoldingEnabled` is not inherited (checked headless: `inherits=False`, the
+  inner parts still `True`), so the hold-off never took effect. Now holding is off on the box and every part inside it until the release
+  (`KeyboardRoom.HoldOffForAFocusingPress`), and the box's menu lets its closing press go on to what lies under it, as the system's own
+  edit menus do (`KeyboardRoom.MenuLetsThePressThrough`, logged as `keyboard.menu`), so with the menu open Next works in one press;
+  the tap check counts such a menu as no cover (`PressGoesThroughTheMenus`). **Run 45549873792:** the simulator's screen thread stood
+  still for 6.3 s after the first keyboard, the system then closed the keyboard by itself with the box still focused, before the press,
+  and the press landed on the page. GroupLab cannot keep a keyboard the system takes away, so a hold on the bar that finds this taps the
+  field again with a real press, waits for the keyboard and presses the bar again (`Scenario.KeyboardWentByItself`,
+  `scenario.keyboard-gone` in the log). `Entry523KeyboardTests` (four; three fail without the fixes); the phone suite passes (317, 6
+  skipped). Proved by three green iOS app runs in a row, 47783512101, 47791096367 and 47797307215, every real-tap step passing.
+- **2, phone tour pictures.** The emulator's walk (`phone-screens.json`) now scrolls a result to its figures, makes a second load with the
+  new `second-load` step (the newest session of the sample sheet as First load and a copy a week before as Second load, as the desktop's
+  Compare loads picture is made), ticks both and compares them. Emulator run 47784301615 took `fold-figures` and `fold-compare`, light
+  and dark; the tour's Showing the work and Compare loads pages show them, with their parts and steps, and no longer say "not yet
+  pictured". **Ballistics not done:** opened from the result it shows "Rifle: none, Load: none" and "The solver needs a rifle and a
+  load", not the dope or the hit chance its page describes, so it is out of the walk, its two pictures removed, and it stays "not yet
+  pictured" until the walk can enter a rifle and a load. Nothing else in the README or on the site referred to these pictures.
+- **3, Entry507SplashTests on this computer.** The splash kept two `SolidColorBrush` objects in static fields; a changeable brush
+  belongs to the thread that made it, which is whichever thread first touches the class. Two of its tests (the version line and the
+  shot counts) run on ordinary test threads; where one ran first, the brushes were made there, and the six that draw the splash on the
+  screen's thread failed with "The calling thread cannot access this object because a different thread owns it". Reproduced on the old
+  code by touching the class from a plain thread first; the order is the runner's choice, which is why CI never met it (a whole App run
+  here on 2026-12-07 passed even before the fix: 701 passed, 43 skipped). The brushes are immutable now, which belong to no thread;
+  `Entry523SplashThreadTests` fails on any static field of the splash that belongs to a thread.
+
 ## Decision log
 
 One line per method choice where there was a real alternative: what was rejected, and why.

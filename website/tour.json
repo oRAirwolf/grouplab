@@ -487,8 +487,31 @@
     ]
    ],
    "mobile": {
-    "pending": true,
-    "words": "On the phone since nightly 119: every figure the desktop shows, each with a tap on its name to say what it means and what your number of shots can tell. The phone's pictures now come from the Android emulator, and this screen is not yet among the ones it takes."
+    "shot": "fold-figures",
+    "caption": "The result of a 25 shot sheet on a phone-sized screen, scrolled down to its figures.",
+    "parts": [
+     [
+      "Capture and Result",
+      "Two buttons at the top; Result, in amber, is the one you are on."
+     ],
+     [
+      "Mean radius",
+      "The first figure, outlined in amber, with the other three beside it: Extreme spread, CEP 50 and Center from aim, each with its number in inches."
+     ],
+     [
+      "Enter the distance on Capture to see the angles.",
+      "The line GroupLab shows until it has a distance, since angles cannot be worked out without one."
+     ],
+     [
+      "The group's picture",
+      "Every hole drawn as a dot inside its own circle, with the group's circle in green and the sheet's rings in gray behind."
+     ]
+    ],
+    "steps": [
+     "Scroll the result down past the sheet to the four figure tiles.",
+     "Read Mean radius first; the others sit beside it.",
+     "Enter the distance on Capture if you want the angles too."
+    ]
    }
   },
   "sessions": {
@@ -627,8 +650,31 @@
     ]
    ],
    "mobile": {
-    "pending": true,
-    "words": "On the phone since nightly 119: in Sessions, tick two or more and compare them one figure at a time, with the range each could really be. The phone's pictures now come from the Android emulator, and this screen is not yet among the ones it takes."
+    "shot": "fold-compare",
+    "caption": "Compare loads on a phone-sized screen with two loads ticked. Both are the same session, the second a copy dated a week earlier, so the groups are identical.",
+    "parts": [
+     [
+      "Back to Sessions",
+      "At the top, to return to the list."
+     ],
+     [
+      "Each load's group",
+      "One square for each load, labeled A First load and B Second load, with the shots drawn as dots and rings and the shot count and mean radius under each."
+     ],
+     [
+      "What the difference means",
+      "A small table of Shots, Mean radius, Extreme spread and CEP 90 for each load, side by side."
+     ],
+     [
+      "These two loads are not distinguishable on this evidence.",
+      "The verdict, in amber. Here the two groups are the same shots, so GroupLab says it cannot tell them apart and how many shots each would need to tell a 10 percent difference."
+     ]
+    ],
+    "steps": [
+     "In Sessions, choose Compare loads, tick two or more, and choose Compare.",
+     "Look at each load's group side by side, then at the table under them.",
+     "Read the verdict in amber before you trust any difference in the numbers."
+    ]
    }
   },
   "equipment": {

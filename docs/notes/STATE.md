@@ -9,8 +9,7 @@ him is mirrored in `docs/notes/panel.md` (local, not committed), and what needs 
 
 If something here disagrees with the logs, the logs are right and this file is out of date. Say so.
 
-**Last rewritten:** 2026-12-06, after the Mac 1.0.248 correction: Apple never turned it down; the App Store step removed its submission
-(fixed: nothing changes while a review is Apple's); before it, suggestions "46 again" and 69 (nightly 257); the inbox is empty.
+**Last rewritten:** 2026-12-07, after entry 523 (the iPhone Next flake, Compare loads pictured on the phone); the inbox is empty.
 
 ---
 
@@ -29,7 +28,7 @@ If something here disagrees with the logs, the logs are right and this file is o
 - **In nightly 257 (published 2026-12-05; Alan's yes the same day):** suggestion "46 again": the computer saves a pool as soon as it shows (`SavePoolOnShowing`,
   Pool the chosen and a set's pool), like the phone; suggestion 69: on a phone the result shows the sheet, its holes and Fix holes above
   the figures (no tabs). Replies 46-4 and 70-3 posted (links in for-alan.md); 69 is in request 125's list.
-- **Entry507SplashTests fail here** (6, thread ownership; pass in CI). closed-replies.py stays (entry 510).
+- **closed-replies.py stays** (entry 510). Nothing from entry 523 is waiting on anybody.
 
 ## The next three
 
@@ -98,9 +97,8 @@ Inbox files are never committed, so CI sees an empty inbox and this line says no
   Entry 512: every new message labels its issue `new-reply` (Alan's `alan-replied`); Code removes both once it has answered.
 - **The iPhone's launch screen is generated** (entry 508): edit `scripts/ios-launch.py`, never the storyboard; ibtool refuses runtime
   attributes in a launch screen, so rounded corners there are stretchable images. It follows the system's light or dark appearance.
-- **Needs nobody, after entry 508:** the iOS real-tap step on Targets' keyboard Next fails now and then (ios app runs 44891904639 and
-  44906341195: the button covered by a light-dismiss overlay, or not showing; passed in 44903839710), from before entry 508; find what
-  opens the overlay. Everything else waits on Alan's requests, a tester's photograph (report 52), or a sitting.
+- **Entry 523:** a box's copy and paste menu lets its closing press through; the real-tap walk re-taps a field whose keyboard the
+  system dropped. Ballistics is the one phone tour page not pictured (the walk enters no rifle or load). The rest waits on Alan.
 - **GroupLab installs on iOS 18 to 25 without support** (entry 505): a new screen comes before the first run's questions there, and a
   scripted run accepts it (`Scenario.AnswerFirstRun`). Reports from below 26 are headed "unsupported iOS" in error-reports.md.
 - **A pooled set changed on two devices waits like a session** (entries 498, 504): the banner counts it, its row is tagged, and it opens
