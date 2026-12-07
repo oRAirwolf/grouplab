@@ -29,10 +29,10 @@ Written by scripts/status-note.py from the testflight and store status workflows
 <!-- /status:store -->
 
 <!-- status:store-submission -->
-## store-submission, 2026-12-05 15:30 UTC
+## store-submission, 2026-12-07 12:12 UTC
 
-- The Store submission of grouplab-win-x64.msix, 93632894 bytes
-- Submission 1152921505702607177: Certification.
+- The Store submission of grouplab-win-x64.msix, 93632968 bytes
+- Submission 1152921505702624415: PreProcessing.
 <!-- /status:store-submission -->
 
 <!-- status:store-search -->
