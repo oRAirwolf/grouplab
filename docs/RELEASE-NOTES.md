@@ -12,6 +12,23 @@ GroupLab 1.0 is ready to use and still in active development, so a new build arr
 
 ---
 
+## 1.0.0-nightly.258
+
+**2026-12-07**, commit `5130310`. Nightly.
+
+**What you will notice**
+
+- On the phone, a first tap into a box while the phone is busy no longer opens the Cut, Copy and Paste menu by mistake, and with that menu open, Next above the keyboard now works in one press.
+
+**Under the hood**
+
+- The start-up picture's two colors are now made so that any part of the program can use them, which kept its own checks from failing now and then on one computer.
+- The test build's picture-taking run on the phone now also reaches Compare loads with two loads, Ballistics and the figures, so grouplab.org can show them.
+
+[Downloads for this build](https://github.com/oRAirwolf/grouplab/releases/tag/v1.0.0-nightly.258)
+
+---
+
 ## 1.0.0-nightly.257
 
 **2026-12-05**, commit `3441cb7`. Nightly.
