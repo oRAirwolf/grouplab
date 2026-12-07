@@ -1,6 +1,6 @@
 {
   "about": "Written by scripts/screens-stamp.py when these pictures were rendered: the newest nightly then, and each screen's source files' hash.",
-  "afterNightly": 257,
+  "afterNightly": 258,
   "screens": {
     "analysis": "8fa8e25b7a709b7366b9fc64bc517fd71772cbfb14e8e0f77e2c72ed1522962e",
     "analysis-open": "ec0404acf34b9c7b9724c1b50f17c531cbf48df99fc4bae39f48e39feab9b165",
