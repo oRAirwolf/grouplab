@@ -444,7 +444,7 @@ From your reports and targets in this build: 1 fix from 1 error report.
 
 From your reports and targets in this build: 1 change suggested in 2 Discord posts.
 
-[Downloads for this build](https://github.com/oRAirwolf/grouplab/releases/tag/v1.0.0-nightly.229)
+**This build's release no longer exists on GitHub**, so there is nothing to download from it. The entry stays as the record of what the build was.
 
 ---
 
