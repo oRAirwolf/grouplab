@@ -257,6 +257,15 @@
           "kind": "internal"
         }
       ]
+    },
+    "0b9a29e72e35bed785682081433c3b386e5cc0be": {
+      "why": "Entry 524 section 6: the run reaches Ballistics but takes no picture of it, because it enters no rifle or load, so the note said more than was true; nightly 258's published notes are left as they are.",
+      "notes": [
+        {
+          "note": "The test build's picture-taking run on the phone now also reaches Compare loads with two loads and the figures, so grouplab.org can show them; Ballistics is reached but not pictured yet, because the run enters no rifle or load. (Entry 523, 2)",
+          "kind": "internal"
+        }
+      ]
     }
   }
 }

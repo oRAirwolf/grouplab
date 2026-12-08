@@ -211,7 +211,7 @@ public partial class MacBuildsTests
         "Windows is where GroupLab is developed and tested by hand.",
         "the Apple silicon build has been run on two Macs.",
         "The Intel build has never been run on a Mac.",
-        "The updater does not install them, and the developer still does not own a Mac.",
+        "GroupLab's own updater does not install a Mac download, and the developer still does not own a Mac.",
         // Request 120: replaced "These builds are an experiment rather than a release."
         "The Mac build is signed and notarized, and is sent to the Mac App Store.",
         // Entry 278 section 6: Alan's decision that iOS is being built replaced entry 147's "the machine to build it does not".

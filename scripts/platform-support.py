@@ -63,15 +63,34 @@ def for_release() -> str:
     same long section on every release, and a published release body is frozen, so every copy went stale the day
     the statement changed. Nightly 94's copy was already false when it was published. So a release carries the
     statement's own lead sentences, one for each platform, and the address where the whole of it is always current.
+
+    Entry 524 section 2: the first paragraph is given whole, since only its later sentences name the iPhone, the iPad and Android, and
+    the line no longer calls the macOS build unsigned, which it has not been since nightly 135.
     """
-    leads = []
-    for block in statement().split("\n\n"):
+    blocks = statement().split("\n\n")
+    parts = [blocks[0].replace("**", "").strip()]
+    for block in blocks[1:]:
         if block.startswith("## "):
             break
         if block.startswith("**") and "**" in block[2:]:
-            leads.append(block[2:block.index("**", 2)].strip())
-    return (" ".join(leads) + " How to open the unsigned macOS build, and the whole statement, always current: "
-            + DOWNLOAD)
+            parts.append(block[2:block.index("**", 2)].strip())
+    line = " ".join(parts) + " What each device needs, and the whole statement, always current: " + DOWNLOAD
+    problems = release_line_problems(line)
+    if problems:
+        raise SystemExit("The release line " + "; ".join(problems) + ": " + line)
+    return line
+
+
+# Entry 524 section 2: what the download page offers, each named in every release's line.
+PLATFORMS = ("Windows", "iPhone", "iPad", "Android", "Mac", "Linux")
+
+
+def release_line_problems(line: str) -> list[str]:
+    """What is wrong with a release's line: a platform the download page offers and the line leaves out, or the word unsigned."""
+    problems = [f"leaves out {name}" for name in PLATFORMS if name not in line]
+    if "unsigned" in line.lower():
+        problems.append("calls a build unsigned")
+    return problems
 
 
 def write_readme(check_only: bool) -> int:
@@ -108,6 +127,7 @@ def main() -> int:
         print(for_release())
         return 0
     if args.check:
+        for_release()
         return write_readme(check_only=True)
     if args.readme:
         return write_readme(check_only=False)

@@ -9,12 +9,15 @@ him is mirrored in `docs/notes/panel.md` (local, not committed), and what needs 
 
 If something here disagrees with the logs, the logs are right and this file is out of date. Say so.
 
-**Last rewritten:** 2026-12-07, after entry 523 (the iPhone Next flake, Compare loads pictured on the phone); the inbox is empty.
+**Last rewritten:** 2026-12-08, after Apple's rejection of 1.0.258 (request 126) and entry 524 (the 7 December audit); the inbox is empty.
 
 ---
 
 ## In flight
 
+- **Apple turned down iPhone and iPad 1.0.258 and TestFlight 258 on 7 December** (2.1(a), closes on launch; request 126 has
+  Apple's words). The one new launch code, entry 523's pop-up tracker, now starts only in a scripted run (`Request126LaunchTests`);
+  a device runs AOT, the simulator the interpreter, so the self-test cannot see it. Unproven without a crash log (the iPad, 126).
 - **Question 120 (b): LLVM on for the iPhone and iPad** (`GroupLabAppleLlvm`; RESTORE.md has the undo): nightly 247 says `llvm: ran`.
   Apple error reports are read for an LLVM cause (switch off at once if one could be); the device comparison at request 50's sitting.
 - **Google declined Play production on 2026-12-04** (applied 3 December): "more testing required", 14 more days of closed testing with
@@ -28,7 +31,6 @@ If something here disagrees with the logs, the logs are right and this file is o
 - **In nightly 257 (published 2026-12-05; Alan's yes the same day):** suggestion "46 again": the computer saves a pool as soon as it shows (`SavePoolOnShowing`,
   Pool the chosen and a set's pool), like the phone; suggestion 69: on a phone the result shows the sheet, its holes and Fix holes above
   the figures (no tabs). Replies 46-4 and 70-3 posted (links in for-alan.md); 69 is in request 125's list.
-- **closed-replies.py stays** (entry 510). Nothing from entry 523 is waiting on anybody.
 
 ## The next three
 
@@ -47,7 +49,7 @@ If something here disagrees with the logs, the logs are right and this file is o
 - **Deferred on purpose**: the designer's canvas and automatic detection on a bought target; nine are recognized by fingerprint.
 - **A numbered release** (made by release.yml from a tag): only when Alan asks, after the eight checks in `docs/RELEASE-PLAN.md`.
 
-1. Play production applied for again on or after 18 December (request 125), and Apple's on Mac 1.0.252.
+1. Apple's answer on the nightly after 258 (request 126), Play production on or after 18 December (125), and Mac 1.0.252.
 2. Report 60's .338 fix is in nightly 250 (reply 60-5 follows it); what it still misses is in error-reports.md.
 3. Request 83, the M834 printing from the computer; request 50's sitting, when Alan has it.
 
@@ -60,7 +62,7 @@ If something here disagrees with the logs, the logs are right and this file is o
 - **The iOS GroupLab Dev upload**: request 61 (its App ID, profiles and record).
 - **The phones**: not reachable over adb since 2026-09-30. **Entry 170 section 4.4.** Request 9. **Entry 166 section 3.2.** Request 16.
 
-Open requests in `docs/notes/for-alan.md`: **27**; waiting on him: 125 (Play: keep 12+ testers, reapply on or after 18 December), 111 (the Mac TestFlight build on a real Mac), 105 (a screen reader sitting, later), 83, 70, 72, 74 to 77, 104 (104 the point blank card on the M220; 86 aim points through the other optics, for later; 83 the M834 from the computer; 77 M220 labels; 76 scale markers on real paper; 75 two reference files and a tape measure; 74 a kitchen table photo; 70 Fenix's report package; 67 TestFlight team distribution off; 59 TestFlight groups; 62 Firebase Test Lab; 56 printer scale; 50 the device sitting,
+Open requests in `docs/notes/for-alan.md`: **28**; waiting on him: 126 (optional: build 258 and the next on his iPad), 125 (Play: keep 12+ testers, reapply on or after 18 December), 111 (the Mac TestFlight build on a real Mac), 105 (a screen reader sitting, later), 83, 70, 72, 74 to 77, 104 (104 the point blank card on the M220; 86 aim points through the other optics, for later; 83 the M834 from the computer; 77 M220 labels; 76 scale markers on real paper; 75 two reference files and a tape measure; 74 a kitchen table photo; 70 Fenix's report package; 67 TestFlight team distribution off; 59 TestFlight groups; 62 Firebase Test Lab; 56 printer scale; 50 the device sitting,
 now with a look at the velocity card; 54, 57, 58 at the range; 46 backups on 4 October; 61 GroupLab Dev's Apple
 steps; then 33, 9, 16 and 20).
 
@@ -72,7 +74,7 @@ Two, in `docs/QUESTIONS-FOR-PLANNING.md` (120 answered (b), 2026-11-25; 118 answ
 
 ## Builds and the site
 
-- **Last nightly:** 1.0.0-nightly.257 (2026-12-05), suggestions "46 again" and 69; Mac 1.0.252 is in App Review.
+- **Last nightly:** 1.0.0-nightly.258 (2026-12-07), turned down by Apple (126); the App Store keeps 1.0.257; Mac 1.0.252 in review.
 - **The site** follows main by itself (website.yml), and now also after the Store's version and either screenshot job (entry 476).
 
 ## The inbox
@@ -97,8 +99,7 @@ Inbox files are never committed, so CI sees an empty inbox and this line says no
   Entry 512: every new message labels its issue `new-reply` (Alan's `alan-replied`); Code removes both once it has answered.
 - **The iPhone's launch screen is generated** (entry 508): edit `scripts/ios-launch.py`, never the storyboard; ibtool refuses runtime
   attributes in a launch screen, so rounded corners there are stretchable images. It follows the system's light or dark appearance.
-- **Entry 523:** a box's copy and paste menu lets its closing press through; the real-tap walk re-taps a field whose keyboard the
-  system dropped. Ballistics is the one phone tour page not pictured (the walk enters no rifle or load). The rest waits on Alan.
+- **Entry 523:** a box's copy and paste menu lets its closing press through; phone Ballistics is not pictured (no rifle or load).
 - **GroupLab installs on iOS 18 to 25 without support** (entry 505): a new screen comes before the first run's questions there, and a
   scripted run accepts it (`Scenario.AnswerFirstRun`). Reports from below 26 are headed "unsupported iOS" in error-reports.md.
 - **A pooled set changed on two devices waits like a session** (entries 498, 504): the banner counts it, its row is tagged, and it opens

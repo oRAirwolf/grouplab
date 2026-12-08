@@ -781,7 +781,7 @@
       "guide": "the-full-cep-table-and-the-fitted-ellipse",
       "article": "cep-explained",
       "mobile": {
-        "noPicture": "the phone's full figures are photographed at the next sitting with the phone"
+        "shot": "fold-figures"
       }
     },
     {
@@ -825,7 +825,7 @@
       "guide": "7-comparing-loads",
       "article": "pooling-groups",
       "mobile": {
-        "noPicture": "the phone's Compare loads is photographed at the next sitting with the phone"
+        "shot": "fold-compare"
       }
     },
     {
@@ -1552,7 +1552,10 @@
         "iPhone and iPad"
       ],
       "since": "1.0.0-nightly.226",
-      "note": "GroupLab is now version 1.0"
+      "note": "GroupLab is now version 1.0",
+      "mobile": {
+        "words": "GroupLab from Apple's App Store; on Android the same job is Google Play's closed test."
+      }
     },
     {
       "key": "play-closed-test",
@@ -1672,11 +1675,12 @@
       "key": "any-photo-app",
       "group": "Photos and the phone",
       "name": "Pictures from any photo app",
-      "sentence": "Choose a photograph from Android's photo picker, cloud-only photos included, with no permission to your storage, or from any app that offers pictures, listed by name: Google Photos, Samsung Gallery, the maker's own gallery on Xiaomi, OPPO, vivo, Honor and other phones, Drive, OneDrive, Dropbox and Files. Or share one or several into GroupLab from any of them; the pickers take several at once too, and the sheets of one set chosen together open as the set's checklist with the pooled group showing. A cloud photo downloads with its progress shown, and a smaller copy is said to be one. On iPhone and iPad, still being built, Photos and Files open from GroupLab, and a Google Photos picture is shared into GroupLab, because iOS lets no app open another app's library.",
+      "sentence": "Choose a photograph from Android's photo picker, cloud-only photos included, with no permission to your storage, or from any app that offers pictures, listed by name: Google Photos, Samsung Gallery, the maker's own gallery on Xiaomi, OPPO, vivo, Honor and other phones, Drive, OneDrive, Dropbox and Files. Or share one or several into GroupLab from any of them; the pickers take several at once too, and the sheets of one set chosen together open as the set's checklist with the pooled group showing. A cloud photo downloads with its progress shown, and a smaller copy is said to be one. On iPhone and iPad, Photos and Files open from GroupLab and a Google Photos picture is shared into it, because iOS lets no app open another app's library; this is built and not yet checked on a real iPhone or iPad.",
       "shot": null,
       "platforms": [
         "Android"
       ],
+      "reworded": "1.0.0-nightly.258",
       "since": "next",
       "guide": "a-photograph-from-any-photo-app",
       "note": [

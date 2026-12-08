@@ -2851,7 +2851,7 @@ def page_releases() -> str:
 <p class="eyebrow">Release notes</p>
 <h1>Release notes</h1>
 <p class="lead">Every build of GroupLab anyone could download, newest first. GroupLab 1.0 is ready to use and still in active development, so a new build arrives often; the builds before 1.0 were pre-releases.</p>
-<p class="small faint">Nightly builds are produced on the nights the application changed, so a gap in the numbers means nothing shipped that night. Work on the website, the documentation or these notes does not make a new build. Numbers below 92 were the run that built them rather than the build itself, and a run that was canceled or skipped still took its number, which is why the older gaps are wider.</p>
+<p class="small faint">A new build is made after each change to the application that passes the tests, sometimes several in a day. Since nightly 92 each build takes the next number, so a gap means a number was never used. Work on the website, the documentation or these notes does not make a new build. Numbers below 92 were the run that built them rather than the build itself, and a run that was canceled or skipped still took its number, which is why the older gaps are wider.</p>
 </section>
 <section class="wrap stack" id="from-you">
 <div class="panel pad stack tight"><h2 class="h3">What your reports and targets changed</h2><p>{esc(from_you_sentence())}</p>
@@ -3021,7 +3021,7 @@ def page_tour_index() -> str:
 <p class="lead">Every screen, what it is for, and what you would do on it. {count_words('tour-screens', capital=True)} pages, one per screen, so you can see what using GroupLab is like before you download it.</p>
 <div class="note note-teal note-figure"><span class="mono">Your own targets</span><p>GroupLab works on any target you already shoot: photograph or scan it, set the scale once, and mark the holes by hand on the computer's <a href="/tour/marking/">marking screen</a>, as in this sample, or on the phone under a crosshair. A GroupLab sheet is the fast lane, where the scale and every hole are found by themselves; it is not a requirement.</p>{screen_link("marking-other", "A plain sample target marked by hand on the marking screen")}</div>
 {platform_switch()}
-{shown("desktop", '<p class="small faint">The pictures are regenerated every week from the newest build, so what you see here is the version you would install. Every sheet and every result in them is generated: no real target and nobody\'s photographs.</p>')}
+{shown("desktop", '<p class="small faint">The pictures are regenerated from the newest build whenever the screens change, and at least once a week, so what you see here is the version you would install. Every sheet and every result in them is generated: no real target and nobody\'s photographs.</p>')}
 {shown("mobile", f'<p class="small faint">The pictures are taken on the Android emulator, sized as a Galaxy Z Fold 7 and a Galaxy Tab S8 Ultra, after each nightly (these are from nightly {phone_nightly()}); the result in them is Alan\'s own 600 dpi scan of a 25 shot group, published with his consent.</p>')}
 <div class="research-grid">{"".join(cards)}</div>
 <div class="panel pad hiw-tour-card"><div><p class="eyebrow">Behind the curtain</p><h2 class="h3">How GroupLab works</h2>
@@ -3053,7 +3053,7 @@ def page_tour_screen(key: str) -> str:
         desktop_picture, desktop_words = only_note(item["desktopWords"]), ""
     else:
         desktop_picture = (tour_shot(key, item["name"] + " in GroupLab: " + item["blurb"], eager=True)
-                           + '<p class="small faint">From the newest build of GroupLab, regenerated every week. Tap the picture for it full size.</p>'
+                           + '<p class="small faint">From the newest build of GroupLab, regenerated whenever its screens change and at least once a week. Tap the picture for it full size.</p>'
                            + "".join(f'{tour_shot(shot, alt)}<p class="small faint">{esc(caption)}</p>' for shot, alt, caption in item.get("moreShots", [])))
         desktop_words = parts_and_steps(item["parts"], item["steps"])
     if mobile.get("shot"):
@@ -3270,8 +3270,8 @@ def feature_problems() -> list[str]:
         if mobile.get("shot") and not phone_themes(mobile["shot"]):
             found.append(f"{where}: there is no phone screenshot {mobile['shot']!r} in docs/figures/screens/phone")
         # Entry 479 finding 5: a feature the phone leaves out may say why on the Mobile side in words, and nothing else.
-        if set(mobile) - {"words"} and "Android" not in f.get("platforms", []):
-            found.append(f"{where} has a Mobile side and Android is not one of its platforms")
+        if set(mobile) - {"words"} and not set(f.get("platforms", [])) & PHONES:
+            found.append(f"{where} has a Mobile side and no phone is one of its platforms")
         if mobile.get("words") and "Android" in f.get("platforms", []):
             found.append(f"{where}: the phone has it, so its Mobile side shows the phone, not words saying it is left out")
         if f.get("tour") and f["tour"] not in tours:
@@ -3426,9 +3426,11 @@ def feature_card(f: dict, compact: bool = False) -> str:
         desktop = (f'<a class="plain" href="/assets/screens/{f["shot"]}-dark-1400x900.webp">{screen(f["shot"], f["name"] + " in GroupLab")}</a>'
                    if f.get("shot") else "" if on_desktop else only_note("On the phone only."))
         phone = (f'<a class="plain" href="/assets/screens/phone/{phone_themes(mobile["shot"])[0]}.webp">{phone_screen(mobile["shot"], f["name"] + " in GroupLab on a phone")}</a>'
-                 if mobile.get("shot") else "" if "Android" in f["platforms"]
+                 if mobile.get("shot") else only_note(mobile["words"]) if mobile.get("words")
+                 # Entry 524 finding 3: any phone platform is the phone, not only Android; an iPhone and iPad feature is no desktop one.
+                 else "" if set(f["platforms"]) & PHONES
                  # Entry 479 finding 5: "for now" promises it is coming, so a feature left out on purpose says why, in its own words.
-                 else only_note(mobile.get("words", "On the desktop only, for now.")))
+                 else only_note("On the desktop only, for now."))
         picture = sheet_pictures(f) + shown("desktop", desktop) + shown("mobile", phone)
     platforms = " · ".join(f["platforms"])
     return (f'<article class="panel pad stack tight feature" id="{f["key"]}">{picture}<h3 class="h4">{esc(f["name"])}</h3>'
@@ -3492,7 +3494,7 @@ def page_features() -> str:
 </section>
 {spotlight_section("Newest")}
 {"".join(groups)}
-<section class="wrap stack last">{shown("desktop", '<p class="small faint">The pictures are the desktop application\'s, from the newest build, regenerated every week.</p>')}{shown("mobile", f'<p class="small faint">The pictures are taken on the Android emulator, sized as a Galaxy Z Fold 7 and a Galaxy Tab S8 Ultra, after each nightly (these are from nightly {phone_nightly()}); the result in them is Alan\'s own 600 dpi scan of a 25 shot group, published with his consent.</p>')}</section>
+<section class="wrap stack last">{shown("desktop", '<p class="small faint">The pictures are the desktop application\'s, from the newest build, regenerated whenever the screens change and at least once a week.</p>')}{shown("mobile", f'<p class="small faint">The pictures are taken on the Android emulator, sized as a Galaxy Z Fold 7 and a Galaxy Tab S8 Ultra, after each nightly (these are from nightly {phone_nightly()}); the result in them is Alan\'s own 600 dpi scan of a 25 shot group, published with his consent.</p>')}</section>
 """
     return shell(FEATURES_PATH, "Features", "Every feature GroupLab has, grouped, each with the build it arrived in and where it is explained.", body, "Features")
 

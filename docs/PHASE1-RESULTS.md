@@ -841,6 +841,10 @@ Two problems a user told Alan about directly; both are in docs/notes/error-repor
   here on 2026-12-07 passed even before the fix: 701 passed, 43 skipped). The brushes are immutable now, which belong to no thread;
   `Entry523SplashThreadTests` fails on any static field of the splash that belongs to a thread.
 
+## Entry 524: the consistency audit of 7 December (2026-12-08)
+
+Nine small findings, all fixed in one commit. The release line every nightly appends now names every platform and never says unsigned, and `scripts/platform-support.py --check` fails if it does either; the Features page counts an iPhone and iPad feature as a phone feature; the phone's Compare loads and figures pictures are on the Features page; the README's Mac App Store line names no version; the releases page, the tour and the README say how often builds and pictures really follow the application; nightly 258's internal note about Ballistics is corrected for later builds; the platform statement's "them" is repaired. Site build, its four test files, claims, README and platform checks pass.
+
 ## Decision log
 
 One line per method choice where there was a real alternative: what was rejected, and why.

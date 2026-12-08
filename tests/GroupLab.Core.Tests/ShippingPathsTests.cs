@@ -197,11 +197,12 @@ public class ShippingPathsTests
     /// <summary>
     /// Entry 150 section 4: the releases page says plainly that a gap in the numbers means nothing shipped that night, so a night with no
     /// build does not look like a page nobody updated. Same principle as entry 145: say what happened, including when it was nothing.
+    /// Entry 524 section 7: since nightly 92 a quiet night leaves no gap, so the page says what a gap means now.
     /// </summary>
     [Fact]
     public void TheReleasesPageSaysWhyTheNumbersSkip()
     {
         string build = File.ReadAllText(Path.Combine(Repo.PathTo("website"), "build.py"));
-        Assert.Contains("a gap in the numbers means nothing shipped that night", build, StringComparison.Ordinal);
+        Assert.Contains("Since nightly 92 each build takes the next number, so a gap means a number was never used.", build, StringComparison.Ordinal);
     }
 }

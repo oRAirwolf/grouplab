@@ -26,6 +26,140 @@ only written record of why much of this project is the way it is.
 
 ---
 
+## 2026-12-07, entry 524: consistency audit of 7 December
+
+**Status: actioned 2026-12-08. Every section done; nothing waits.** 1: README's Status line now says a Mac version is waiting for Apple's review and that the download page says which, so it cannot go stale. 2: `for_release()` gives the statement's first paragraph whole (it names iPhone, iPad and Android) and then the other leads, ending "What each device needs, and the whole statement, always current"; `release_line_problems` fails `--release` and `--check` on a platform left out or the word unsigned. Published release bodies stay frozen; the newest thirty were not edited, since each links to the download page, which is current. 3: the Features page treats any phone platform as the phone (`set(platforms) & PHONES`), in the card and in the check; `app-store` has its own Mobile words; it was the only iPhone-only feature. 4: `any-photo-app` reworded as asked, `reworded` naming nightly 258; PHONE-PARITY.md says a sitting with an iPhone or iPad. 5: `compare` takes `fold-compare` and `cep` takes `fold-figures`, which shows CEP 50 and its circle; `shots-to-zero` and `why` keep their reasons, because that picture shows neither. The other `noPicture` reasons need steps the emulator walk does not have yet (a rifle and load, the camera, Android's own pickers), so they stay. 6: release-note-corrections.json replaces 0b9a29e7's note (internal) with "reaches Compare loads with two loads and the figures; Ballistics is reached but not pictured yet"; nightly 258's published notes stay as they are. 7: the releases page says a build follows each change that passes the tests and that since nightly 92 a gap means a number never used. 8: the tour, each tour page, the Features page and the README say the pictures follow the screens' changes and at least once a week. 9: "GroupLab's own updater does not install a Mac download" in PLATFORM-SUPPORT.md, the README regenerated, MacBuildsTests' held sentence with it.
+
+From the planning session's scheduled consistency audit (entry 267 section 2b), run 2026-12-07 about 16:50 UTC. Read only: README.md
+from GitHub's main (raw.githubusercontent.com; the local clone at 51303108 is the bot commits for nightly 258 behind main 296fc4f5, and
+differs only in the newest-build lines); the GitHub releases v1.0.0-nightly.258 and nightly (GitHub API); the live grouplab.org pages
+(home, /download/, /features/, /tour/, /shoot-a-target/, /guides/, /releases/, /support/ and /android-test/); and from the local clone
+website/features.json, website/build.py, scripts/platform-support.py, docs/RELEASE-NOTES.md, docs/notes/STATE.md, for-alan.md,
+external-status.md, docs/PLATFORM-SUPPORT.md, PHONE-PARITY.md, ANDROID.md, TESTING-GUIDE.md, NOTES-FROM-PLANNING.md (entries 520 to
+523) and the commits since entry 522. There is no open GitHub issue labelled `consistency` (checked through the GitHub API), so nothing
+here repeats one. Nine findings, all small; 1 to 4 matter most. Nothing here needs Alan.
+
+Checked and in agreement, so not findings: the README, download page, releases page and tour all name nightly 258; the App Store card
+(1.0.257, released 17 November), the Mac App Store card (1.0.252 in review) and the Microsoft Store card (1.0.257) match
+external-status.md; the Play wording (declined 4 December, applies again no earlier than 18 December, no date promised) agrees across
+/download/, /android-test/, PLATFORM-SUPPORT.md, the README and ANDROID.md; the running total "21 fixes from 28 error reports and 12
+changes people suggested" is the same on the releases page and in the README; entry 522's four fixes are live (the Mac tester's "every
+few builds since nightly 236" on the download card and in the README); the phone tour shows Compare loads and the figures from entry 523
+and still says Ballistics is "not yet pictured there"; no page says a lawyer is reviewing anything; "What GroupLab is not" is gone;
+Justin is named nowhere public; Thanks names Unholy, Jylee, Fenix and Quack.
+
+### 1. The README names the wrong Mac App Store version
+
+- **Where:** README.md line 360 (Status, "What is not finished yet"), hand-written.
+- **What it says:** "the Mac copy in the Mac App Store (not there yet; version 1.0.248 is waiting for Apple's review)".
+- **What is true:** version 1.0.252 (build 252) is waiting for review (docs/notes/external-status.md, "App Store, Mac"; STATE.md,
+  "Blocked, and on what"; the download page's Mac card, which `mac_store_card()` generates, already says 1.0.252).
+- **What it should say:** 1.0.252, and better, a sentence that cannot go stale: either generated from the same external-status.md block
+  as the download card (a readme.py marker), or worded without a version, for example "the Mac copy in the Mac App Store (not there
+  yet; a version is waiting for Apple's review, and the download page says which)". This is the second time this line has lagged
+  (entry 519 set it to 1.0.248).
+
+### 2. Every GitHub release calls the macOS build unsigned and leaves out the phones
+
+- **Where:** scripts/platform-support.py, `for_release()`, line 73, appended to each release by nightly.yml. Seen on
+  https://github.com/oRAirwolf/grouplab/releases/tag/v1.0.0-nightly.258 and nightly 257.
+- **What it says:** "Windows is where GroupLab is developed and tested by hand. Linux builds are published and are worth trying. macOS
+  builds are published, and the Apple silicon build has been run on two Macs. How to open the unsigned macOS build, and the whole
+  statement, always current: https://grouplab.org/download/"
+- **What is true:** the macOS build has been signed, notarized and stapled since nightly 135 (PLATFORM-SUPPORT.md, "Running the macOS
+  build"). And the statement's first paragraph says iPhone and iPad are supported through the App Store and Android through the APK and
+  Google Play's test, but `for_release()` keeps only the bold text of each lead paragraph before the first "## ", so that sentence (not
+  bold) is dropped, and Android's lead sits under "## What happens once the application settles", so it is dropped too.
+- **What it should say:** the whole first paragraph of the statement (or the bold leads plus the phones' sentence), then "What each
+  device needs, and the whole statement, always current: https://grouplab.org/download/". No "unsigned". A test in the script's
+  self-test that the line names every platform the download page offers and never says "unsigned macOS" would keep it there.
+  Published release bodies are frozen by design (entry 168 section 5), so the fix is for new releases only; Code decides whether the
+  newest thirty are worth editing.
+
+### 3. The App Store card on the Features page says "On the desktop only, for now" in the phone view
+
+- **Where:** https://grouplab.org/features/#app-store with the Mobile switch on. website/build.py lines 3428 to 3431; website/features.json
+  line 1544 (`app-store`, platforms "iPhone and iPad", no `mobile` entry).
+- **What it says:** "On the desktop only, for now." above "On iPhone and iPad, from the App Store".
+- **What is true:** it is an iPhone and iPad feature. The cause is the test `"Android" in f["platforms"]`, which treats a feature that
+  lists only iPhone and iPad as missing from the phone.
+- **What it should say:** nothing about the desktop. Test for any phone platform (`set(f["platforms"]) & PHONES`), and give `app-store`
+  either a phone picture or its own words, for example "GroupLab from Apple's App Store; on Android the same job is Google Play's closed
+  test." Check that no other iPhone-only feature gets the same note.
+
+### 4. "Pictures from any photo app" says the iPhone part is still being built
+
+- **Where:** website/features.json line 1674 (`any-photo-app`), on https://grouplab.org/features/ (Photos and the phone).
+- **What it says:** "On iPhone and iPad, still being built, Photos and Files open from GroupLab, and a Google Photos picture is shared
+  into GroupLab".
+- **What is true:** GroupLab is released on the App Store for iPhone and iPad, and docs/PHONE-PARITY.md line 39 marks this "on a device":
+  built, the simulator proves the pickers open and a shared or opened picture is read, and only choosing, iCloud and the share sheet
+  wait for a real iPhone or iPad. The same row says they "wait for the TestFlight sitting", which also dates from before the App Store.
+- **What it should say:** "On iPhone and iPad, Photos and Files open from GroupLab and a Google Photos picture is shared into it, because
+  iOS lets no app open another app's library; this is built and not yet checked on a real iPhone or iPad." The Features check needs
+  `"reworded"` naming nightly 258 (entry 421). In PHONE-PARITY.md, "the TestFlight sitting" becomes "a sitting with an iPhone or iPad".
+
+### 5. The phone's new pictures of Compare loads and the figures are not on the Features page
+
+- **Where:** website/features.json, `compare` (line 809), `shots-to-zero` (677), `cep` (765) and `why` (787): each `mobile.noPicture`
+  says the phone's screen "is photographed at the next sitting with the phone". https://grouplab.org/features/ with the Mobile switch
+  on shows no phone picture for any of them.
+- **What is true:** entry 523 added fold-compare and fold-figures to the emulator run, and both are live
+  (https://grouplab.org/assets/screens/phone/fold-compare-dark.webp and fold-figures-dark.webp answer 200; the tour uses them).
+- **What it should say:** `compare` takes `"shot": "fold-compare"`, and the figures' features take `"shot": "fold-figures"` where that
+  picture shows them. While there, the other `noPicture` reasons that say "at the next sitting with the phone" for a screen the emulator
+  could now take are worth one look; leave the ones that truly need a real phone (the camera, Android's own pickers).
+
+### 6. Nightly 258's note says the phone's pictures reach Ballistics, but Ballistics is not pictured
+
+- **Where:** docs/RELEASE-NOTES.md and the v1.0.0-nightly.258 release, Under the hood: "The test build's picture-taking run on the phone
+  now also reaches Compare loads with two loads, Ballistics and the figures, so grouplab.org can show them."
+- **What is true:** the tour still says Ballistics is "On the phone; not yet pictured there", there is no phone Ballistics picture on the
+  site (assets/screens/phone/fold-ballistics-dark.webp answers 404), and STATE.md says "Ballistics is the one phone tour page not pictured
+  (the walk enters no rifle or load)".
+- **What it should say:** "reaches Compare loads with two loads and the figures, so grouplab.org can show them; Ballistics is reached but
+  not pictured yet, because the walk enters no rifle or load". Through docs/release-note-corrections.json if it can amend an Under the
+  hood note; if it cannot, say so in the log and leave it.
+
+### 7. The releases page says nightlies come on the nights the application changed, with gaps
+
+- **Where:** https://grouplab.org/releases/, the line under the lead; website/build.py line 2854.
+- **What it says:** "Nightly builds are produced on the nights the application changed, so a gap in the numbers means nothing shipped that
+  night."
+- **What is true:** a build is made after each change that passes the tests, often several a day (nightlies 255, 256 and 257 were all on
+  2026-12-05; the download page says "Rebuilt after every change that passes its tests"), and since nightly 92 each build takes the last
+  published number plus one, so a quiet night leaves no gap (docs/RELEASE-NOTES.md, "Why the nightly numbers skip").
+- **What it should say:** for example "A new build is made after each change to the application that passes the tests, sometimes several
+  in a day. Since nightly 92 each build takes the next number, so a gap means a number was never used." Keep the sentences about website
+  work and the numbers below 92.
+
+### 8. "Regenerated every week" understates how often the desktop pictures follow the application
+
+- **Where:** website/build.py line 3024 (the tour: "The pictures are regenerated every week from the newest build"), line 3056 (each tour
+  page: "regenerated every week") and line 3495 (the Features page: "from the newest build, regenerated every week"); README.md line 54
+  ("in both themes at every size, every week").
+- **What is true:** .github/workflows/screenshots.yml runs every Monday and also on every push to main that changes the application's
+  screens (its `push: paths:`, entry 253 section 5), so the pictures follow each change that touches a screen.
+- **What it should say:** "regenerated whenever the application's screens change, and at least once a week", or words to that effect, in
+  all four places.
+
+### 9. A sentence in the platform statement lost what "them" refers to
+
+- **Where:** docs/PLATFORM-SUPPORT.md line 27, published in the README (What is supported) and on the download page.
+- **What it says:** "The tests run on macOS on every build. The Mac build is signed and notarized, and is sent to the Mac App Store. The
+  updater does not install them, and the developer still does not own a Mac."
+- **What is true:** "them" once meant "These builds" in the sentence that requests 120 and 121 replaced (commit 6f29644d); it now reads as
+  if the updater does not install the Mac App Store copies. What is meant is that GroupLab's own updater does not install a Mac
+  download; it says a newer build exists and the download is left to the person.
+- **What it should say:** for example "GroupLab's own updater does not install a Mac download, and the developer still does not own a
+  Mac." The file asks not to be reworded; this repairs only the sentence the requests already changed, as entry 166 did for the macOS
+  paragraph. Regenerate the README with scripts/platform-support.py in the same change.
+
+When done: the README, the site and the Features check pass, STATE and the log updated, and one plain line in for-alan.md saying what
+was done. Nothing here needs Alan.
+
+---
+
 ## 2026-12-07, entry 523: a queue for the rest of this week, three jobs that need nobody
 
 **Status: actioned 2026-12-07. Sections 1 and 3 done; section 2 done for Compare loads and Showing the work, not for Ballistics, its reason below.** 1: two causes. A focusing tap held a moment too long opened the box's Cut, Copy and Paste menu, whose layer took every press on Next (run 44906341195): entry 447's hold-off was set on the box, but Avalonia asks the part that has the pointer and the setting is not inherited, so holding is now off on every part of the box, and the menu lets its closing press through, so Next works in one press with it open. In run 45549873792 the system closed the keyboard by itself after the simulator's screen thread stood still for 6.3 s; the scenario then taps the field again for real and presses Next again. `Entry523KeyboardTests`; green iOS app runs 47783512101, 47791096367 and 47797307215, three in a row. 2: Compare loads with two loads and the figures (Showing the work) pictured on the cover screen and their tour pages updated; Ballistics opened with no rifle or load ("The solver needs a rifle and a load"), which does not show what the page describes, so it stays "not yet pictured" until the walk can enter a rifle and a load. 3: the splash's two static brushes belonged to whichever thread first touched the class; immutable now, `Entry523SplashThreadTests`.
