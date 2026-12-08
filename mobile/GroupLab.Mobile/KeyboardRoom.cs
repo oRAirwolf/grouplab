@@ -72,7 +72,6 @@ internal sealed class KeyboardRoom
     private KeyboardRoom(Shell shell)
     {
         this.shell = shell;
-        TrackPopups();
         next.Classes.Add(PhoneStyles.Primary);
         next.Click += (_, _) => Advance();
         bar = new Border
@@ -129,12 +128,19 @@ internal sealed class KeyboardRoom
         return mine.Count > 0 && mine.All(p => !p.IsLightDismissEnabled || p.OverlayDismissEventPassThrough);
     }
 
-    /// <summary>Every pop-up open now, in any window; kept from the first keyboard room made (entry 523 section 1).</summary>
+    /// <summary>Every pop-up open now, in any window, once <see cref="TrackPopups"/> has run (entry 523 section 1).</summary>
     private static readonly HashSet<Popup> OpenPopups = [];
 
     private static bool trackingPopups;
 
-    private static void TrackPopups()
+    /// <summary>
+    /// Starts keeping <see cref="OpenPopups"/>, for the scripted taps' check only (<see cref="PressGoesThroughTheMenus"/>): a scripted run
+    /// starts it, never the application. Apple's review of build 258 (1.0.258, 7 December, Guideline 2.1(a)) found GroupLab closing at once
+    /// on launch on a real iPhone or iPad, while the simulator's self-test passed; the one change made to every launch in that build was
+    /// this class handler on every pop-up's IsOpen, started from the keyboard room's constructor. A real device runs code compiled ahead
+    /// of time and the simulator runs the interpreter, so the self-test could not see it. Nothing a person does needs the list.
+    /// </summary>
+    internal static void TrackPopups()
     {
         if (trackingPopups)
         {

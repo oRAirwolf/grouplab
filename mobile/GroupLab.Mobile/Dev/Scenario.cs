@@ -277,6 +277,8 @@ internal static class Scenario
     /// <summary>Runs a scenario's steps and writes what each did. Returns the results' JSON.</summary>
     internal static async Task<JsonObject> Run(string json)
     {
+        // Request 126: the open pop-ups the tap check asks about are kept only in a scripted run, never from the application's launch.
+        KeyboardRoom.TrackPopups();
         Directory.CreateDirectory(Folder);
         if (Directory.Exists(Results))
         {

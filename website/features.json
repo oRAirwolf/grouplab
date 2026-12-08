@@ -40,6 +40,7 @@
     "The notes for this build could not be written in time",
     "tapping into a box while the keyboard first comes up",
     "On the phone, a first tap into a box while the phone is busy",
+    "On iPhone and iPad, GroupLab no longer closes the moment it opens",
     "A screen reader now names each button down the left side of the window",
     "Accepting a sheet a second time no longer loses the chronograph readings",
     "Switching from a thermal printer back to your sheet printer no longer leaves a red warning",

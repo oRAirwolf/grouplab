@@ -121,6 +121,7 @@ public class Entry523KeyboardTests
     [AvaloniaFact]
     public void TheTapCheckKnowsWhichMenusLetThePressThrough()
     {
+        KeyboardRoom.TrackPopups();
         var (shell, window, box) = OnTargets();
         var top = TopLevel.GetTopLevel(shell)!;
         try
