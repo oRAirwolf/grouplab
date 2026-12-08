@@ -74,7 +74,7 @@ Two, in `docs/QUESTIONS-FOR-PLANNING.md` (120 answered (b), 2026-11-25; 118 answ
 
 ## Builds and the site
 
-- **Last nightly:** 1.0.0-nightly.258 (2026-12-07), turned down by Apple (126); the App Store keeps 1.0.257; Mac 1.0.252 in review.
+- **Last nightly:** 1.0.0-nightly.259 (2026-12-08), request 126's fix, in App Review and beta review; App Store keeps 1.0.257.
 - **The site** follows main by itself (website.yml), and now also after the Store's version and either screenshot job (entry 476).
 
 ## The inbox

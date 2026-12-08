@@ -371,7 +371,7 @@ TestFlight's beta review, in Apple's words (an automated message):
 the scripted tests read but which the app started as it opened. A real iPhone or iPad runs code compiled ahead of time, while the
 simulator that the self-test uses runs an interpreter, so the self-test passed and could not have caught it. With no crash log this is the only candidate found, not a proof. The fix: only a scripted
 test run starts that list, never the app, and a test now holds it there. The fix for the copy and paste menu itself is kept. The next
-nightly carries the fix and goes to App Review and TestFlight in 258's place by itself. 1.0.257 stays on the App Store meanwhile.
+nightly, 259, carries the fix; on 8 December about 14:30 UTC it went to App Review as 1.0.259 and to TestFlight's beta review in 258's place. 1.0.257 stays on the App Store meanwhile.
 
 **What is needed, only if you want proof before Apple looks again** (Code is not waiting for it): on your iPad, open TestFlight, choose
 GroupLab, then Previous Builds, and install build **258** (GroupLab Team has it). Open GroupLab. If it closes at once, open Settings,
