@@ -3,23 +3,24 @@
 Written by scripts/status-note.py from the testflight and store status workflows (entries 335 and 336), only when a state changes. Both sessions read it at the start of a run; anything here that needs Alan goes into for-alan.md the same day.
 
 <!-- status:testflight -->
-## TestFlight, 2026-12-08 01:06 UTC
+## TestFlight, 2026-12-08 14:28 UTC
 
-- Apple's beta review turned down build 258. Both TestFlight groups stay where they were; App Store Connect, TestFlight, build 258 says why.
+- Build 259 added to Public Beta, with its release notes as What to Test.
+- Build 259 submitted for Beta App Review.
+- Build 259 for Public Beta: waiting for beta review, review waiting for review.
 - Both groups have build 257.
 - GroupLab Team also has build 258, newer than Public Beta's; it was added by hand and is left there.
 - Apple approved Mac build 252 for Mac testers, who can install it; Alan copies the public link from App Store Connect (Apps, GroupLab, TestFlight, Mac testers, Public Link). The link is never written here.
 <!-- /status:testflight -->
 
 <!-- status:app-store -->
-## The App Store version, 2026-12-08 07:44 UTC
+## The App Store version, 2026-12-08 14:28 UTC
 
-- App Store version 1.0.258 (build 258): rejected by App Review.
+- App Store version 1.0.259 (build 259): waiting for review.
 - The App Store page: https://apps.apple.com/app/id6817635137
 - On the App Store now: version 1.0.257; TestFlight stays the way in.
-- Apple's App Review turned down GroupLab 1.0.258 (build 258). Apple's own words are under App Review in App Store Connect, which this check cannot read; the planning session copies them into for-alan.md. TestFlight goes on as before.
-- App Store, iPhone and iPad: nothing newer to submit; on the App Store: version 1.0.257.
-- Apple's App Review turned down GroupLab for iPhone and iPad 1.0.258 (build 258); its review submission shows it rejected (REJECTED). Apple's words are under App Review in App Store Connect; the next nightly's build is submitted in its place.
+- App Store, iPhone and iPad: build 259 submitted for App Review as version 1.0.259, released by itself once approved.
+- Apple's App Review turned down GroupLab for iPhone and iPad 1.0.258 (build 258); its review submission shows it rejected (REJECTED). Apple's words are under App Review in App Store Connect; build 259 was submitted in its place.
 - App Store, Mac: version 1.0.252 (build 252) is waiting for review.
 <!-- /status:app-store -->
 
