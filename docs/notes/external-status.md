@@ -12,12 +12,14 @@ Written by scripts/status-note.py from the testflight and store status workflows
 <!-- /status:testflight -->
 
 <!-- status:app-store -->
-## The App Store version, 2026-12-08 01:06 UTC
+## The App Store version, 2026-12-08 07:44 UTC
 
-- App Store version 1.0.258 (build 258): waiting for review.
+- App Store version 1.0.258 (build 258): rejected by App Review.
 - The App Store page: https://apps.apple.com/app/id6817635137
 - On the App Store now: version 1.0.257; TestFlight stays the way in.
-- App Store, iPhone and iPad: version 1.0.258 (build 258) is waiting for review.
+- Apple's App Review turned down GroupLab 1.0.258 (build 258). Apple's own words are under App Review in App Store Connect, which this check cannot read; the planning session copies them into for-alan.md. TestFlight goes on as before.
+- App Store, iPhone and iPad: nothing newer to submit; on the App Store: version 1.0.257.
+- Apple's App Review turned down GroupLab for iPhone and iPad 1.0.258 (build 258); its review submission shows it rejected (REJECTED). Apple's words are under App Review in App Store Connect; the next nightly's build is submitted in its place.
 - App Store, Mac: version 1.0.252 (build 252) is waiting for review.
 <!-- /status:app-store -->
 
