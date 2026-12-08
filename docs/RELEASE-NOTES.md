@@ -12,6 +12,18 @@ GroupLab 1.0 is ready to use and still in active development, so a new build arr
 
 ---
 
+## 1.0.0-nightly.259
+
+**2026-12-08**, commit `2978119`. Nightly.
+
+**What you will notice**
+
+- On iPhone and iPad, GroupLab no longer closes the moment it opens, which Apple found in the previous build before it reached the App Store.
+
+[Downloads for this build](https://github.com/oRAirwolf/grouplab/releases/tag/v1.0.0-nightly.259)
+
+---
+
 ## 1.0.0-nightly.258
 
 **2026-12-07**, commit `5130310`. Nightly.
