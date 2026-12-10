@@ -1,6 +1,6 @@
 {
   "about": "Written by scripts/screens-stamp.py when these pictures were rendered: the newest nightly then, and each screen's source files' hash.",
-  "afterNightly": 260,
+  "afterNightly": 261,
   "screens": {
     "analysis": "d1d7f357f10ae87fafac16530d276730ef7d72bc9a2abe6fa241d0eb550efa0d",
     "analysis-open": "1eb5270c5a564045ab9a23ead96367954f9f67ac3e56d6fc01a3124f0afc0081",
@@ -10,7 +10,7 @@
     "bull-lines": "010138d396588c39fd750ec5c228f3226dd104874d8c529d8d61b6fe7d3938dc",
     "compare": "0b7e21b1715ca6663b07a0ee4a6a767defa44f24e5d9bd282e3424886525d5df",
     "conditions": "b02233ebb0e49038305ac5bfd8ee079bdb364864d2e48450460ef2116b7890d7",
-    "demo-tour": "2b83ddd1d14247242cb849c354d0c96bd717ec4ea42b29bd85f4c83095e555de",
+    "demo-tour": "e1ed266664b6cc5d08b83882ddb8fb9c82d5e6659f53b41578a8882d7c41318e",
     "equipment": "fb2db8d387d4201121f2dd14112e388a8c8c6eeeea0be891f514e804f1fe6d7f",
     "equipment-scope": "67c5cdcd0fde57fed03115f8a7cbefb712135a28dfc9a47207f00beaca987a13",
     "fingerprint": "116e205d910db0bfde595a192aa2d0617609a300c32a0a9667c2b3956aa2f9ac",
