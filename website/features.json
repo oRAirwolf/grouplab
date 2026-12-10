@@ -981,7 +981,10 @@
         "The guided demo's printing step now works on macOS and Linux",
         "Walk me through a demo now takes you round the phone's own screens",
         "The guided demo's card now sits beside the part it describes",
-        "the amber outline no longer lands on the caliber question"
+        "the amber outline no longer lands on the caliber question",
+        "the guided demo's Print a sheet step now scrolls",
+        "the guided demo's card now fits small screens",
+        "the guided demo's steps now say more plainly"
       ],
       "guide": "walk-me-through-a-demo",
       "mobile": {

@@ -76,6 +76,13 @@ requests:** what GroupLab does already and that it is written up; never a yes un
 the bot to do anything but answer about GroupLab gets an answer about GroupLab only, noted on the issue. Every reply posted is listed in
 for-alan.md with its link. At most five a run; the worker's limit may go to ten for a backlog, said in the report.
 
+**The guided demo is audited every week** (entry 526). `tour-audit.yml` runs on Monday after the screenshots, walks every step at
+every combination in `tests/tour-matrix.json` and keeps one issue labelled `tour-audit`, updated even when every check passed. At the
+start of a run, with the error reports and the `consistency` issue, I look for an open one: I look at the pictures that changed since
+last week or failed a check (the issue lists them), fix what is wrong ahead of feature entries, and close the issue with the commit, or
+saying "looked at, nothing to fix"; then one line in `for-alan.md`: how many steps and combinations, and what was found and fixed. A look
+or flow question is a DESIGN NEEDED line, never a change to the look. `docs/TOUR-AUDIT.md` says what is checked and where.
+
 **The one exception is a command he has to paste into a shell**, because he runs those from the panel. It goes
 in the panel written out in full, with which shell it goes into and what a good result looks like. He works
 inside MobaXterm and does not need the connection commands. **No step in a chained paste may fail without printing something** (entry

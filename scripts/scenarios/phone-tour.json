@@ -1,0 +1,8 @@
+{ "name": "the guided demo, every step pictured, for the weekly tour audit (entry 526)", "stopOnFailure": false,
+  "steps": [
+    { "do": "reset" },
+    { "do": "sleep", "seconds": 2 },
+    { "do": "open", "place": "capture" },
+    { "do": "sleep", "seconds": 1 },
+    { "do": "demo", "screenshotEach": true, "name": "tour", "seconds": 30 },
+    { "do": "log", "lines": 120 } ] }

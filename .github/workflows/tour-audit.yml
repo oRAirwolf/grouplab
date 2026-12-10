@@ -1,0 +1,201 @@
+name: tour audit
+
+# NOTES-FROM-PLANNING.md entry 526 section 2.2: the guided demo checked every week at every combination in tests/tour-matrix.json, with a
+# picture of every step. The computer's tour runs on Windows, macOS and Linux (each drawing with its own fonts), the phone's headless on
+# Linux, and the phone's on a real Android renderer, the emulator, at six sizes, text sizes and looks (scripts/android-tour.sh). The
+# pictures and one contact sheet per platform are the run's artifact; one issue labelled tour-audit is opened or updated every week, even
+# when every check passed, so there is something to look at (CLAUDE.md, the weekly tour audit). It runs after the Monday screenshots.
+
+on:
+  schedule:
+    - cron: "30 7 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: tour-audit
+  cancel-in-progress: true
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+  DOTNET_NOLOGO: '1'
+  GROUPLAB_TOUR_AUDIT: full
+
+jobs:
+  computer:
+    name: the computer's tour on ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+      - name: Every step at every combination
+        shell: bash
+        run: |
+          export GROUPLAB_TOUR_PICTURES="$RUNNER_TEMP/tour"
+          mkdir -p "$GROUPLAB_TOUR_PICTURES"
+          dotnet test tests/GroupLab.App.Tests --filter "FullyQualifiedName~Entry526ComputerTour" > test.log 2>&1 && echo ok > "$GROUPLAB_TOUR_PICTURES/passed" \
+            || grep -E "Failed!|Passed!" test.log | tail -3
+          # The pictures are named for the platform; the operating system goes in front, so three runs sit side by side.
+          cd "$GROUPLAB_TOUR_PICTURES" && for f in computer--*.png; do [ -f "$f" ] && mv "$f" "computer-${{ runner.os }}--${f#computer--}"; done
+          [ -f findings-computer.tsv ] && mv findings-computer.tsv "findings-computer-${{ runner.os }}.tsv"
+          true
+      - uses: actions/upload-artifact@v6
+        with:
+          name: tour-computer-${{ runner.os }}
+          path: ${{ runner.temp }}/tour
+          retention-days: 30
+
+  phone:
+    name: the phone's tour, headless
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+      - name: Every step at every combination
+        run: |
+          export GROUPLAB_TOUR_PICTURES="$RUNNER_TEMP/tour"
+          mkdir -p "$GROUPLAB_TOUR_PICTURES"
+          dotnet test tests/GroupLab.Mobile.Tests --filter "FullyQualifiedName~Entry526PhoneTour" > test.log 2>&1 && echo ok > "$GROUPLAB_TOUR_PICTURES/passed" \
+            || grep -E "Failed!|Passed!" test.log | tail -3
+          true
+      - uses: actions/upload-artifact@v6
+        with:
+          name: tour-phone
+          path: ${{ runner.temp }}/tour
+          retention-days: 30
+
+  android:
+    name: the phone's tour on the Android emulator
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v5
+      # As android-emulator.yml builds GroupLab Dev for x86_64, sharing its native library cache.
+      - name: The build script for x86_64
+        run: |
+          grep -q '^ABI=arm64-v8a$' android/opencv/build-extern.sh || { echo "::error::build-extern.sh no longer sets ABI=arm64-v8a on its own line"; exit 1; }
+          sed 's/^ABI=arm64-v8a$/ABI=x86_64/' android/opencv/build-extern.sh > "$RUNNER_TEMP/build-extern-x86_64.sh"
+      - name: Native library cache
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/android-native-x86_64
+          key: android-native-x86_64-${{ hashFiles('android/opencv/build-extern.sh') }}
+      - name: Build OpenCV and OpenCvSharp's native half for x86_64
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          bash "$RUNNER_TEMP/build-extern-x86_64.sh" "$RUNNER_TEMP/android-native-work" "$RUNNER_TEMP/android-native-x86_64" > "$RUNNER_TEMP/native.log" 2>&1 || { tail -60 "$RUNNER_TEMP/native.log"; exit 1; }
+          rm -rf "$RUNNER_TEMP/android-native-work"
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+      - name: GroupLab Dev for x86_64
+        run: |
+          set -e
+          dotnet workload install android --skip-sign-check > /dev/null
+          mkdir -p android/native/x86_64
+          cp "$RUNNER_TEMP/android-native-x86_64/x86_64/libOpenCvSharpExtern.so" android/native/x86_64/
+          dotnet build android/GroupLab.Android --configuration Release -p:GroupLabDev=true -p:GroupLabEmulator=true \
+            -p:AndroidSdkDirectory="$ANDROID_HOME" -p:JavaSdkDirectory="$JAVA_HOME_17_X64" > build.log 2>&1 || { grep -E 'error|Error' build.log | head -40; exit 1; }
+          apk=$(find android/GroupLab.Android/bin/Release -name 'org.grouplab.app.dev-Signed.apk' | head -1)
+          test -n "$apk"
+          mkdir -p apk && cp "$apk" apk/grouplab-dev-x86_64.apk
+      - name: KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules > /dev/null
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: The tour at six sizes, text sizes and looks
+        uses: reactivecircus/android-emulator-runner@v2
+        timeout-minutes: 90
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          ram-size: 4096M
+          disk-size: 6000M
+          force-avd-creation: false
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          disable-animations: true
+          script: bash scripts/android-tour.sh apk/grouplab-dev-x86_64.apk android-tour
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: tour-android
+          path: android-tour/pictures
+          retention-days: 30
+          if-no-files-found: warn
+
+  report:
+    name: contact sheets and the week's issue
+    needs: [computer, phone, android]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --quiet Pillow
+      - uses: actions/download-artifact@v6
+        with:
+          pattern: tour-*
+          path: all
+          merge-multiple: true
+      # Last week's accepted set: the manifest from the newest earlier run that has one, so only what changed is looked at.
+      - name: Last week's pictures
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p last
+          run=$(gh run list -R "$GITHUB_REPOSITORY" -w tour-audit.yml --status completed --json databaseId -q ".[] | select(.databaseId != ${{ github.run_id }}) | .databaseId" | head -1)
+          [ -n "$run" ] && gh run download "$run" -R "$GITHUB_REPOSITORY" -n tour-manifest -D last 2> /dev/null || echo "no earlier manifest"
+      - name: Contact sheets and what changed
+        run: |
+          python scripts/tour-audit.py --self-test
+          python scripts/tour-audit.py contact all sheets
+          python scripts/tour-audit.py compare all last/manifest.json sheets/manifest.json sheets/changed.txt
+      - uses: actions/upload-artifact@v6
+        with:
+          name: tour-contact-sheets
+          path: sheets
+          retention-days: 60
+      - uses: actions/upload-artifact@v6
+        with:
+          name: tour-manifest
+          path: sheets/manifest.json
+          retention-days: 90
+      - name: The week's tour-audit issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          python scripts/tour-audit.py report all sheets/changed.txt "$url" > body.md
+          for job in "${{ needs.computer.result }}" "${{ needs.phone.result }}" "${{ needs.android.result }}"; do
+            [ "$job" = "success" ] || { printf '\nA job did not finish (%s); its pictures may be missing.\n' "$job" >> body.md; break; }
+          done
+          gh label create tour-audit -R "$GITHUB_REPOSITORY" --color C5A35A --description "The guided demo's weekly audit (entry 526)" 2> /dev/null || true
+          title="Tour audit, week of $(date -u +%Y-%m-%d)"
+          open=$(gh issue list -R "$GITHUB_REPOSITORY" --label tour-audit --state open --json number -q '.[0].number')
+          if [ -n "$open" ]; then
+            gh issue edit "$open" -R "$GITHUB_REPOSITORY" --title "$title" --body-file body.md
+            gh issue comment "$open" -R "$GITHUB_REPOSITORY" --body "This week's run: $url"
+          else
+            gh issue create -R "$GITHUB_REPOSITORY" --label tour-audit --title "$title" --body-file body.md
+          fi
+          cat body.md >> "$GITHUB_STEP_SUMMARY"

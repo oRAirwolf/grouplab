@@ -65,7 +65,9 @@ public class Entry465PhoneDemoTests
                 pointed++;
                 var layer = shell.Demo.Layer;
                 var box = new Rect(Canvas.GetLeft(card), Canvas.GetTop(card), card.Bounds.Width, card.Bounds.Height);
-                var ring = new Rect(part.TranslatePoint(default, layer) ?? default, part.Bounds.Size).Inflate(4);
+                // The outline as drawn: entry 526 cuts it where the card begins, round a control too large for the card to sit beside.
+                var outline = shell.Demo.Outline;
+                var ring = new Rect(Canvas.GetLeft(outline), Canvas.GetTop(outline), outline.Bounds.Width, outline.Bounds.Height);
                 var tip = new Point(Canvas.GetLeft(pointer) + pointer.Width / 2, Canvas.GetTop(pointer) + pointer.Height / 2);
                 bool onTop = Math.Abs(tip.Y - box.Y) < 1, onBottom = Math.Abs(tip.Y - box.Bottom) < 1;
                 if (!onTop && !onBottom || tip.X < box.X || tip.X > box.Right)

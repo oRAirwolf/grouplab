@@ -566,7 +566,8 @@ internal static class Scenario
             case "close":
                 return await Close(TimeSpan.FromSeconds(Math.Clamp(step.Number("seconds", 15), 1, 120)));
             case "demo":
-                return await Demo(TimeSpan.FromSeconds(Math.Clamp(step.Number("seconds", 20), 1, 600)), (int)step.Number("screenshotAt", 0), Name(step.Text("name"), "demo"));
+                return await Demo(TimeSpan.FromSeconds(Math.Clamp(step.Number("seconds", 20), 1, 600)), (int)step.Number("screenshotAt", 0), Name(step.Text("name"), "demo"),
+                    step.Text("screenshotEach") is "true" || step.Number("screenshotEach", 0) > 0);
             case "second-load":
                 return await OnUi(SecondLoad);
             case "sync-sample":
@@ -665,9 +666,10 @@ internal static class Scenario
     /// <summary>
     /// NOTES-FROM-PLANNING.md entry 446 section 4: the guided demo walked from its first step to its end by Next, failing on a step whose
     /// control is not on its screen within <paramref name="most"/>, and on anything the demo leaves behind: a session, its target or the sample.
-    /// Where <paramref name="shotAt"/> names a step, the screen is pictured there, card and all, as <paramref name="shotName"/>.
+    /// Where <paramref name="shotAt"/> names a step, the screen is pictured there, card and all, as <paramref name="shotName"/>; with
+    /// <paramref name="every"/>, every step is, as <paramref name="shotName"/>-01 onwards, for the weekly tour audit (entry 526).
     /// </summary>
-    private static async Task<(bool, string)> Demo(TimeSpan most, int shotAt, string shotName)
+    private static async Task<(bool, string)> Demo(TimeSpan most, int shotAt, string shotName, bool every = false)
     {
         if (Shell.Current is not { } shell)
         {
@@ -692,10 +694,10 @@ internal static class Scenario
                 missing.Add($"{i + 1} {PhoneDemo.Steps[i].Control}" + (await OnUi(() => shell.Demo.CoveredBy) is { } over ? $" (covered by {over})" : ""));
             }
 
-            if (i + 1 == shotAt)
+            if (i + 1 == shotAt || every)
             {
                 await Task.Delay(500);
-                await OnUi(() => Screenshot(shotName));
+                await OnUi(() => Screenshot(every ? $"{shotName}-{i + 1:00}" : shotName));
             }
 
             DiagnosticLog.Info("scenario.demo", ("step", i + 1), ("found", found));

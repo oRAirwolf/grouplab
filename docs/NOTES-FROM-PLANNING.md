@@ -26,6 +26,101 @@ only written record of why much of this project is the way it is.
 
 ---
 
+## 2026-12-10, entry 526: the guided demo, checked step by step on every platform, size and scale, now and every week (Alan, 2026-12-10)
+
+**Status: actioned 2026-12-10. Done except one part of 2.2: the iPhone and iPad simulator does not yet run the tour weekly** (only `ios-app.yml` builds the simulator's app; joining it to `tour-audit.yml` is the next piece). 1.1 and 1.2: `tests/tour-matrix.json`, 21 computer and 20 phone combinations. 1.3: `tests/Shared/TourAudit.cs`, checks a to i, walked by `Entry526ComputerTourTests` and `Entry526PhoneTourTests`; a test holds every capitalized name in the words to a declared list. 1.4: `scripts/tour-audit.py` contact sheets; chores-haiku looked at both, the main model at the smallest, a common and the largest per platform and at every flag. 1.5: wording through docs-sonnet, five steps changed; three look and flow questions are a DESIGN NEEDED line in `for-alan.md`. 1.6: the fixes in `MainWindow.Demo.cs`, `DemoCardPlacement.cs` and `PhoneDemo.cs`, and `docs/TOUR-AUDIT.md`; the site's tour page and the guides quote no step's words, so they are unchanged. 2.1: the `ci` combinations run in the App and Mobile suites. 2.2: `tour-audit.yml`, Monday 07:30 UTC and by hand: the computer on Windows, macOS and Linux, the phone headless and on the Android emulator (`scripts/android-tour.sh`). 2.3 and 2.4: the rule in `CLAUDE.md`; nothing it writes needs a backup (its pictures are a run's artifact, made again each week), so `docs/RESTORE.md` is unchanged. 3: three release notes.
+
+Alan, 2026-12-10: "Please make code go through each step of the tour for all operating systems at different resolutions and dpi's and
+make sure it is displaying correctly. This is one of the most important parts of grouplab and sets the tone for a user if it is not useful
+or confusing." And straight after: "This should be part of a weekly audit."
+
+Take entry 525 (the outline landing on the caliber question) first; this entry builds on its hit-test check. Nothing here should need
+Alan; if something does, prepare it up front in `for-alan.md` as usual.
+
+## 1. The full audit, now
+
+### 1.1 Where
+
+Every place the guided demo runs: the computer on Windows, macOS and Linux (the Mac App Store copy shares the Mac's screens), Android, and
+iPhone and iPad. Both the desktop tour (`MainWindow.Demo.cs`, `DemoSteps`) and the phone tour (`PhoneDemo.Steps`).
+
+### 1.2 At which sizes and scales
+
+Cover the extremes and the common cases, not every combination. Write the chosen list into the audit's own document (1.6) so the weekly
+run uses the same one. At least:
+
+- **Computer:** the smallest window GroupLab allows; 1280x720; 1366x768; 1920x1080; 2560x1440; 3840x2160. Display scales 100, 125, 150,
+  175, 200 and 250 percent on Windows, Retina 2x on the Mac, and 1x and 2x on Linux. The largest text size GroupLab offers (entry 468) at
+  the most cramped of these. A window resized, or moved to a screen with another scale, in the middle of the tour.
+- **Phones:** a small Android phone (about 360x640 dp) and a common one (about 412x915 dp) at their real densities; the Fold 7's outer and
+  inner screens, and folding or unfolding mid-tour; an Android tablet in portrait and landscape; the smallest supported iPhone, a 402x874
+  iPhone and the largest iPhone; an iPad mini and the largest iPad in both orientations; turning the device mid-tour; the phone's largest
+  text size (`TextSize.Of`, Dynamic Type on Apple).
+- **Both:** the tour started from the beginning, and resumed from a saved step (`Start(from)`); the light and dark looks where both exist.
+
+Headless layout is fine for the geometry checks. For the real rendering, use the real renderers already in CI where they exist (the
+Android emulator, the iOS simulator through `apple-screens.py`, the Windows, Mac and Linux runners). Say in the report which combinations
+were drawn by a real renderer and which only headless.
+
+### 1.3 The checks on every step, at every combination
+
+Machine checks, failing a test with the step, platform, size and scale named:
+
+a. The step's control is found, on the screen, and not cut off by an edge.
+b. Nothing covers it (the hit-test from entry 525).
+c. The outline goes round that control and only it, within a few pixels.
+d. The card is wholly on the screen, never over the outline, never over a sheet's or dialog's buttons, and its Next and End can be pressed
+   without scrolling anything but the card itself (and the card scrolls only at the largest text sizes).
+e. The badge is wholly visible, not over the card's words, and its number is not cut off.
+f. The pointer is on the card's edge facing the outline.
+g. No word in the card is clipped or cut short.
+h. "N of M" is right, and Next lands on the screen the next step expects with its control found.
+i. Every button, tab or name a step's words mention exists on that screen, spelled as the screen shows it.
+
+### 1.4 Looking at it, not only measuring it
+
+A picture of every step at every combination, put together as one contact sheet per platform. The checks above cannot judge whether a
+step is clear, so the pictures are looked at too: `chores-haiku` makes them and lists anything that looks wrong. Then, because Alan calls
+this one of the most important parts of GroupLab, the main model looks at every step at the smallest, a common and the largest combination
+on each platform, plus everything `chores-haiku` flagged.
+
+### 1.5 Useful and not confusing
+
+Read the tour as a new user would, on each platform. For each step ask three things. Does it say something worth knowing? Does it match
+what is on the screen at that moment? Would a shooter who has never seen GroupLab understand it? Wording fixes go through `docs-sonnet`.
+Anything that is really a question of how the tour should look or flow (for example, a step that should be dropped, merged or moved, or the
+card's look) is a DESIGN NEEDED line for Alan, with the safe parts built and the rest carried on. Never change the look without him.
+
+### 1.6 Fixes and the record
+
+Fix what the checks and the looking find, ahead of other queued work, each fix with its own plain release note. Write the matrix, the
+checks and what was found into a short `docs/TOUR-AUDIT.md`, and its backing into the claims register if it says anything checkable. The
+site's tour page and the guides change in the same commit wherever a step's words change.
+
+## 2. The weekly audit
+
+2.1 **In ordinary CI on every push:** the machine checks (1.3) at a handful of combinations (the smallest, a common and the largest on
+each platform, headless), so a change that breaks the tour fails before it ships.
+
+2.2 **A weekly workflow, `tour-audit.yml`:** the whole matrix from 1.2 with real renderers where CI has them, the checks, and the contact
+sheets kept as the run's artifact. Schedule it after the Monday screenshots run, plus `workflow_dispatch`. Each week it opens or updates one
+GitHub issue labelled `tour-audit` with the results and a link to the contact sheets, **even when every check passed**, so there is
+something to look at each week.
+
+2.3 **Code's part each week:** at the start of a run, alongside the error reports and the `consistency` issue, look for an open
+`tour-audit` issue. Look at the pictures as in 1.4, but only those that changed since the last week's accepted set or failed a check (a
+pixel compare is enough), so a quiet week costs little. Fix what is wrong, then close the issue with the commit, or close it saying "looked
+at, nothing to fix". One line in `for-alan.md` each week: how many steps and combinations, and what was found and fixed.
+
+2.4 Add the weekly audit to the standing rules in `CLAUDE.md` (the error report paragraph is the model) and to `docs/RESTORE.md` if the
+workflow writes anything that needs a backup.
+
+## 3. Release notes
+
+Fixes to the app carry their own notes. The workflow, tests and audit document ship nothing, so they are not in an application's notes.
+
+---
+
 ## 2026-12-10, entry 525: on the phone, the guided demo's outline lands on the caliber question instead of Choose a photo (Alan, 2026-12-10)
 
 **Status: actioned 2026-12-10. Every section done; nothing waits.** 1.1: Next, Start and End put an open caliber question away as Cancel does (`CapturePage.PutQuestionAway`). 1.2: the outline is drawn only round a control nothing lies over, worked out from the laid-out tree (`PhoneDemo.Over`), not the renderer, whose hit test is a frame behind when the layout is settling. 1.3: while covered, the outline, badge, pointer and card all step aside and come back on Cancel; Continue ends the demo, keeping nothing it made. 1.4: the computer has no such fault, since its in-window dialogs are lifted into the window's overlay above the demo's layer and its other questions are their own windows. 2: `Entry525PhoneDemoTests`, and the headless walk fails a covered step, naming what covers it. 4: the tour page and guides describe the steps, not this case; unchanged.

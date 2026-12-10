@@ -46,7 +46,7 @@ internal sealed class PhoneDemo
     internal static IReadOnlyList<PhoneDemoStep> Steps { get; } =
     [
         new(Shell.Place.Capture, "capture-choose-photo", "A sample sheet",
-            "On the range you photograph your sheet, or choose a picture you already have here. For this tour GroupLab has made a sample sheet with 25 shots, so it is nobody's target. Next opens it.",
+            "Choose a photo reads a sheet you have photographed. Next opens a sample GroupLab made for this tour, so it is nobody's target.",
             DemoAct.OpenSample),
         new(Shell.Place.Capture, "result-plot", "GroupLab reads it by itself",
             "The codes in the corners say which sheet it is and how big. GroupLab found every hole, gave each one to its bull, and drew every shot on one bull from its own aim point."),
@@ -65,13 +65,13 @@ internal sealed class PhoneDemo
         new(Shell.Place.Capture, "share-picture", "Your picture, your choice",
             "Drag the box anywhere and tap it to choose its lines. Nothing leaves the phone until you press Save to gallery or Share. Next goes back.", DemoAct.Back),
         new(Shell.Place.Sessions, "sessions-list", "Sessions",
-            "Every target you analyze is kept here by its load, date and time, saved as you go, to open again or compare loads."),
+            "Every target you analyze is saved here by load, date and time, to reopen or compare loads."),
         new(Shell.Place.Ballistics, "ballistics-tabs", "Ballistics",
-            "The dope table, the trajectory, and the chance of a hit on a plate or a ring at your distance, from your own group and rifle."),
+            "Dope table, trajectory, and your chance of a hit on a plate or ring, from your own group."),
         new(Shell.Place.Targets, "targets-optic", "Targets",
             "Every sheet GroupLab prints, and one made for your optic: say how far and the magnification, and its bulls are sized to center on. The tour stops here: printing is always your own press."),
         new(Shell.Place.Settings, "settings-demo", "Where to get help",
-            "The user guide and glossary are on grouplab.org, and Settings sends GroupLab's maker what went wrong. You can take this tour again here."),
+            "The user guide and glossary are on grouplab.org, and Settings is where you report a problem. You can take this tour again here."),
     ];
 
     private readonly Shell shell;
@@ -106,6 +106,10 @@ internal sealed class PhoneDemo
     private string? calibreBefore;
     // Whether a tour is under way; the card's own visibility is not, since the card steps aside while a sheet covers its step (entry 525).
     private bool going;
+    // The layer's size the card was last placed for, so a new size brings the step's control into view again (entry 526).
+    private Size placedFor;
+    // The step, size and card height the page was last asked to make room for, so it is asked once (entry 526).
+    private (int Step, Size Size, double Want) roomAsked = (-1, default, 0);
 
     internal PhoneDemo(Shell shell)
     {
@@ -198,9 +202,26 @@ internal sealed class PhoneDemo
                 End(keep: false);
                 return;
             }
+
+            // Entry 526: a step's action that opens a screen is waited for before the next is done, or Back ran before the list it was to
+            // leave had opened, and a tour taken up again at step 7 stayed on the list.
+            if (i + 1 < Steps.Count && Steps[i + 1].Place == Steps[i].Place)
+            {
+                await Ready(i + 1).ConfigureAwait(true);
+            }
         }
 
         Show(Math.Clamp(from, 0, Steps.Count - 1));
+    }
+
+    /// <summary>Until step <paramref name="index"/>'s control is on the screen, for at most ten seconds.</summary>
+    private async Task Ready(int index)
+    {
+        var clock = System.Diagnostics.Stopwatch.StartNew();
+        while (clock.Elapsed < TimeSpan.FromSeconds(10) && Running && Find(Steps[index].Control) is null)
+        {
+            await Task.Delay(100).ConfigureAwait(true);
+        }
     }
 
     /// <summary>Next: the step's own action, for whoever has not done it, then the next step; on the last, the end.</summary>
@@ -311,7 +332,8 @@ internal sealed class PhoneDemo
             return;
         }
 
-        double margin = Tokens.Space12, cardWidth = Math.Min(width - 2 * margin, 440);
+        // Entry 526: on a short screen (a phone turned on its side) the card may be wider, so its words take fewer lines.
+        double margin = Tokens.Space12, cardWidth = Math.Min(width - 2 * margin, height < 480 ? 640 : 440);
         if (OfferShown)
         {
             Set(pointer, Visual.IsVisibleProperty, false);
@@ -332,6 +354,14 @@ internal sealed class PhoneDemo
             Spotlit = found;
             found.BringIntoView();
         }
+        else if (Spotlit is { } shown && new Size(width, height) != placedFor)
+        {
+            // Entry 526: a phone turned, a Fold opened or closed, or a window resized moves the page under the step's control, which
+            // went off the screen; it is brought back into view once for each new size.
+            shown.BringIntoView();
+        }
+
+        placedFor = new Size(width, height);
 
         var target = Spotlit is { } c && c.IsEffectivelyVisible && c.Bounds.Width > 1 && c.TranslatePoint(default, Layer) is { } point
             ? new Rect(point, c.Bounds.Size).Intersect(new Rect(0, 0, width, height)) : (Rect?)null;
@@ -360,41 +390,90 @@ internal sealed class PhoneDemo
         // words again on every pass, against the scroll's own measuring, laid the whole screen out again for ever.
         var frame = card.Padding + card.BorderThickness;
         double want = cardScroll.Extent.Height + frame.Top + frame.Bottom;
+        // Entry 526: where the card cannot show whole on this screen at all (the largest text on a small phone), it takes half the
+        // screen and scrolls there, and the step's control keeps the other half, rather than a sliver of card lying over it.
+        want = Math.Min(want, Math.Max(want <= height - 2 * margin ? want : (height - 2 * margin) / 2, 3 * Screens.Touch));
         double x = (width - cardWidth) / 2, room = height - 2 * margin, y = height - margin - Math.Min(want, room);
+        var side = DemoCardSide.Bottom;
         if (target is { } r)
         {
-            var ring = r.Inflate(4);
-            outlined = ring;
-            Set(spot, Canvas.LeftProperty, ring.X);
-            Set(spot, Canvas.TopProperty, ring.Y);
-            Set(spot, Layoutable.WidthProperty, ring.Width);
-            Set(spot, Layoutable.HeightProperty, ring.Height);
-            double below = height - margin - (ring.Bottom + margin), above = ring.Y - 2 * margin;
+            // Entry 526: kept on the screen, so a control that ends at the screen's edge is not outlined by an edge drawn past it.
+            var ring = r.Inflate(4).Intersect(new Rect(0, 0, width, height));
+            double below = height - margin - (ring.Bottom + margin), above = ring.Y - 2 * margin, whole = height - 2 * margin;
+            double left = ring.X - 2 * margin, right = width - margin - (ring.Right + margin);
             if (want <= below)
             {
                 y = ring.Bottom + margin;
                 room = below;
+                side = DemoCardSide.Below;
             }
             else if (want <= above)
             {
                 y = ring.Y - margin - want;
                 room = above;
+                side = DemoCardSide.Above;
+            }
+            else if (want <= whole && Math.Max(left, right) >= cardWidth)
+            {
+                // Entry 526: on a tablet or a phone turned on its side, beside the control, where there is room across and none above or below.
+                side = right >= left ? DemoCardSide.Right : DemoCardSide.Left;
+                x = side == DemoCardSide.Right ? ring.Right + margin : ring.X - margin - cardWidth;
+                y = Math.Clamp(ring.Center.Y - want / 2, margin, height - margin - want);
+                room = want;
+            }
+            else if (want <= whole && InView(ring, want, margin, height) is { } shown)
+            {
+                // Entry 526: a control too large to leave the card room anywhere (the plot, the list of shots, the picture to share): the card
+                // whole on the side with more room, and the outline round the part of the control it leaves in view, so it is never over
+                // the outline and never has to scroll its words at the ordinary text size.
+                (ring, side) = shown;
+                y = side == DemoCardSide.Below ? ring.Bottom + margin : margin;
+                room = want;
+            }
+            else if (want <= whole && Spotlit is { } small && roomAsked != (at, placedFor, Math.Round(want)))
+            {
+                // Entry 526: a small control in the middle of a short screen, with no room for the whole card above or below it, as Choose a
+                // photo on the smallest phones: the page is asked once to scroll the control up far enough for the card to fit under it.
+                // Until it has, the card waits where it would otherwise go.
+                roomAsked = (at, placedFor, Math.Round(want));
+                small.BringIntoView(new Rect(-4, -4, small.Bounds.Width + 8, small.Bounds.Height + 8 + margin + want));
+                y = ring.Bottom + margin;
+                room = Math.Max(below, 3 * Screens.Touch);
+                side = DemoCardSide.Below;
+            }
+            else if (Math.Min(want, whole - margin - Math.Min(ring.Height, 3 * Screens.Touch)) is var fit && fit >= 3 * Screens.Touch
+                && InView(ring, fit, margin, height) is { } kept)
+            {
+                // Entry 526: the card fits the screen but leaves the control no room (the largest text): it gives up enough height to leave
+                // the control three touch heights, or all of a smaller one, and scrolls its words there instead of lying over it.
+                (ring, side) = kept;
+                y = side == DemoCardSide.Below ? ring.Bottom + margin : margin;
+                room = fit;
             }
             else if (below >= above)
             {
                 y = ring.Bottom + margin;
                 room = Math.Max(below, 3 * Screens.Touch);
+                side = DemoCardSide.Below;
             }
             else
             {
                 room = Math.Max(above, 3 * Screens.Touch);
                 y = Math.Max(margin, ring.Y - margin - Math.Min(want, room));
+                side = DemoCardSide.Above;
             }
+
+            outlined = ring;
+            Set(spot, Canvas.LeftProperty, ring.X);
+            Set(spot, Canvas.TopProperty, ring.Y);
+            Set(spot, Layoutable.WidthProperty, ring.Width);
+            Set(spot, Layoutable.HeightProperty, ring.Height);
         }
 
         double tall = Math.Max(3 * Screens.Touch, room);
         double top = Math.Clamp(y, margin, Math.Max(margin, height - margin - Math.Min(want, tall)));
-        Set(card, Layoutable.MaxHeightProperty, tall);
+        // Never taller than it was placed for, so a card given less than its words need scrolls rather than running over the outline.
+        Set(card, Layoutable.MaxHeightProperty, Math.Min(tall, want + 1));
         Set(card, Canvas.LeftProperty, x);
         Set(card, Canvas.TopProperty, top);
 
@@ -416,15 +495,28 @@ internal sealed class PhoneDemo
         // The pointer, on the card's edge toward the outline: the top where the card is below it, the bottom where it is above, and none
         // where the card, scrolling at the largest text, has had to sit over part of it.
         var placed = new Rect(x, top, cardWidth, Math.Min(want, tall));
-        var tip = outlined is { } part
-            ? DemoCardPlacement.PointerFor(placed, part, placed.Y >= part.Bottom ? DemoCardSide.Below : DemoCardSide.Above)
-            : null;
+        var tip = outlined is { } part && side != DemoCardSide.Bottom ? DemoCardPlacement.PointerFor(placed, part, side) : null;
         Set(pointer, Visual.IsVisibleProperty, tip is not null);
         if (tip is { } tipAt)
         {
             Set(pointer, Canvas.LeftProperty, tipAt.X - pointer.Width / 2);
             Set(pointer, Canvas.TopProperty, tipAt.Y - pointer.Height / 2);
         }
+    }
+
+    /// <summary>
+    /// Entry 526: the part of an outline left in view by a card <paramref name="want"/> tall, whole at the bottom of the screen (the card below
+    /// what is outlined) or at its top (above it), whichever leaves more of it; none where that is less than three touch heights of it, or
+    /// for a control smaller than that, less than the whole of it, so a small control is never outlined in part.
+    /// </summary>
+    private static (Rect Ring, DemoCardSide Side)? InView(Rect ring, double want, double margin, double height)
+    {
+        double cardTop = height - margin - want, cardBottom = margin + want;
+        var above = new Rect(ring.X, ring.Y, ring.Width, Math.Max(0, Math.Min(ring.Bottom, cardTop - margin) - ring.Y));
+        double fromY = Math.Max(ring.Y, cardBottom + margin);
+        var below = new Rect(ring.X, fromY, ring.Width, Math.Max(0, ring.Bottom - fromY));
+        var (best, side) = above.Height >= below.Height ? (above, DemoCardSide.Below) : (below, DemoCardSide.Above);
+        return best.Height >= Math.Min(ring.Height, 3 * Screens.Touch) ? (best, side) : null;
     }
 
     /// <summary>The card's pointer, for the headless walk.</summary>
@@ -435,6 +527,13 @@ internal sealed class PhoneDemo
 
     internal Border Badge => badge;
 
+    /// <summary>Entry 526: the badge's number, the card's "N of M", and whether the card's words scroll, for the tour audit.</summary>
+    internal TextBlock BadgeNumber => badgeText;
+
+    internal string CountShown => count.Text ?? "";
+
+    internal bool CardScrolls => cardScroll.Extent.Height > cardScroll.Viewport.Height + 0.5;
+
     /// <summary>
     /// Entry 525: whether something drawn after the step's own control paints over a point of its outline (a point in the layer), the demo's
     /// own layer left out, and names it. Worked out from the tree as it is laid out now, not asked of the renderer, whose picture of the
@@ -443,8 +542,9 @@ internal sealed class PhoneDemo
     private bool Covered(Point inLayer)
     {
         var over = Spotlit is { } control && TopLevel.GetTopLevel(shell) is { } top && Layer.TranslatePoint(inLayer, top) is { } point
-            ? Over(top, control, point, Layer) : null;
-        CoveredBy = over is null ? null : over.GetType().Name + (AutomationProperties.GetAutomationId(over) is { Length: > 0 } id ? " " + id : "");
+            ? Over(top, control, point, [Layer, shell.ToastCard]) : null;
+        CoveredBy = over is null ? null : string.Join(" in ", new[] { over }.Concat(over.GetVisualAncestors()).Take(4)
+            .Select(v => v.GetType().Name + (AutomationProperties.GetAutomationId(v) is { Length: > 0 } id ? " " + id : "")));
         return over is not null;
     }
 
@@ -455,14 +555,14 @@ internal sealed class PhoneDemo
     /// The first thing, drawn after <paramref name="control"/>, that takes a tap and paints a background at <paramref name="point"/> (in
     /// <paramref name="root"/>): for each of the control's ancestors, the siblings drawn after it, by z-index and then order, are searched.
     /// </summary>
-    internal static Visual? Over(Visual root, Visual control, Point point, Visual? leaveOut)
+    internal static Visual? Over(Visual root, Visual control, Point point, IReadOnlyCollection<Visual> leaveOut)
     {
         for (Visual at = control; at != root && at.GetVisualParent() is { } parent; at = parent)
         {
             var siblings = parent.GetVisualChildren().Select((v, i) => (v, i)).OrderBy(p => p.v.ZIndex).ThenBy(p => p.i).Select(p => p.v).ToList();
             foreach (var later in siblings.Skip(siblings.IndexOf(at) + 1))
             {
-                if (later != leaveOut && Painted(root, later, point, leaveOut) is { } found)
+                if (!leaveOut.Contains(later) && Painted(root, later, point, leaveOut) is { } found)
                 {
                     return found;
                 }
@@ -472,7 +572,7 @@ internal sealed class PhoneDemo
         return null;
     }
 
-    private static Visual? Painted(Visual root, Visual visual, Point point, Visual? leaveOut)
+    private static Visual? Painted(Visual root, Visual visual, Point point, IReadOnlyCollection<Visual> leaveOut)
     {
         if (!visual.IsVisible || visual.Opacity <= 0 || visual is Avalonia.Input.InputElement { IsHitTestVisible: false }
             || root.TranslatePoint(point, visual) is not { } local)
@@ -489,7 +589,7 @@ internal sealed class PhoneDemo
         // Topmost first: the last drawn of the children.
         foreach (var child in visual.GetVisualChildren().Select((v, i) => (v, i)).OrderByDescending(p => p.v.ZIndex).ThenByDescending(p => p.i))
         {
-            if (child.v != leaveOut && Painted(root, child.v, point, leaveOut) is { } found)
+            if (!leaveOut.Contains(child.v) && Painted(root, child.v, point, leaveOut) is { } found)
             {
                 return found;
             }

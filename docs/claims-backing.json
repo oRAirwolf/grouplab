@@ -8962,6 +8962,7 @@
    "match": "installs on iOS 18 to 25|Requires iOS 26 or later|The supported floor is an iPhone 11|warning screen comes first|first shows one screen saying so|Software Update installs iOS 26 for free|Entry 206 section 4 had worked the floor out",
    "kind": "decided",
    "where": "entry 505 section 1 (Alan, 2026-11-20) and the code it describes: ios/GroupLab.iOS/GroupLab.iOS.csproj, ios/GroupLab.Share/GroupLab.Share.csproj and ios/opencv/build-extern.sh (SupportedOSPlatformVersion and IOS_MIN 18.0); mobile/GroupLab.Mobile/UnsupportedIosView.cs (UnsupportedIos, UnsupportedIosView), Shell.Begin, SettingsView.BuildAbout; held by Mobile Entry505UnsupportedIosTests; entry 502's build and self-test measurement on iOS 18.6"
-  }
+  },
+  {"surface": "^docs/TOUR-AUDIT\\.md$", "kind": "code", "where": "entry 526 (2026-12-10) and the code it describes: tests/tour-matrix.json (the combinations), tests/Shared/TourAudit.cs (the checks), Entry526ComputerTourTests and Entry526PhoneTourTests (the walks, every combination passing on 2026-12-10), .github/workflows/tour-audit.yml, scripts/android-tour.sh and scripts/tour-audit.py; the fixes in src/GroupLab.App/MainWindow.Demo.cs, DemoCardPlacement.cs and mobile/GroupLab.Mobile/PhoneDemo.cs; the DESIGN NEEDED line in docs/notes/for-alan.md"}
  ]
 }

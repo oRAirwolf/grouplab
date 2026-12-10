@@ -16,13 +16,19 @@ namespace GroupLab.Tests.Support;
 /// </summary>
 internal static class LayoutAudit
 {
-    public static List<string> Findings(TopLevel top)
+    /// <summary>What is wrong with the window, or with only what lies inside <paramref name="within"/> (entry 526: the tour's card).</summary>
+    public static List<string> Findings(TopLevel top, Visual? within = null)
     {
         var findings = new List<string>();
         var size = top.ClientSize;
         var texts = new List<(TextBlock Text, Rect Box)>();
         foreach (var c in top.GetVisualDescendants().OfType<Control>())
         {
+            if (within is not null && c != within && !within.IsVisualAncestorOf(c))
+            {
+                continue;
+            }
+
             if (!c.IsEffectivelyVisible || c.Bounds.Width <= 0 || c.Bounds.Height <= 0 || Hidden(c) || c.TransformToVisual(top) is not { } toTop)
             {
                 continue;

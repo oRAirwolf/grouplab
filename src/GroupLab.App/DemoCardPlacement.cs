@@ -105,7 +105,10 @@ internal static class DemoCardPlacement
             DemoCardSide.Left when part.X >= card.Right => new Point(card.Right, AlongY()),
             DemoCardSide.Below when part.Bottom <= card.Y => new Point(AlongX(), card.Y),
             DemoCardSide.Above when part.Y >= card.Bottom => new Point(AlongX(), card.Bottom),
-            // At the bottom the card points up at a part whose middle is above it, and at none whose middle it would hide.
+            // At the bottom the card points at a part wholly beside it from that side (entry 526: it pointed up at nothing), up at a part
+            // whose middle is above it and lies over it, and at none whose middle it would hide.
+            DemoCardSide.Bottom when part.Right <= card.X => new Point(card.X, AlongY()),
+            DemoCardSide.Bottom when part.X >= card.Right => new Point(card.Right, AlongY()),
             DemoCardSide.Bottom when part.Center.Y < card.Y => new Point(AlongX(), card.Y),
             _ => null,
         };

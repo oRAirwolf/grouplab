@@ -54,6 +54,10 @@ public sealed class Shell : UserControl
 
     private readonly Border toast;
 
+    /// <summary>The passing note at the bottom, which the guided demo does not count as covering its step (entry 526).</summary>
+    internal Control ToastCard => toast;
+
+
     /// <summary>A note that stays until it is closed, along the top: an update downloaded, or the one just installed (entry 288).</summary>
     private readonly Border notice = new() { IsVisible = false, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(16, 12, 16, 0), Classes = { PhoneStyles.Card } };
 

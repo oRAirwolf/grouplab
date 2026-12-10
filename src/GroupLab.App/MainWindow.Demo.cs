@@ -57,7 +57,7 @@ public sealed partial class MainWindow
             w => { w.ShowLibrary(); w.ChooseLibrarySheet(w.TargetsPanel.Sheets.First(s => s.File == DemoSheetFile).Definition.Name); return Task.CompletedTask; }),
         // "Open to print" is the print button on every platform; on Windows "Print..." sits beside it. Neither is ever pressed by the tour.
         new(Destination.Library, "Open to print", "Print a sheet",
-            "Targets holds every sheet. Check your printer once, then print at actual size. The tour stops here: printing is always your own press."),
+            "Targets holds every sheet. Open to print opens one; check your printer once, then print at actual size. The tour stops here: printing is always your own press."),
         new(Destination.Ballistics, "BallisticViewHit", "Ballistics",
             "The dope table, and the chance of a hit on a plate or a ring at your distance, worked out from your own group and rifle."),
         new(Destination.Settings, "Report a problem…", "Where to get help",
@@ -68,7 +68,8 @@ public sealed partial class MainWindow
 
     private readonly Canvas demoLayer = new() { IsVisible = false };
     private readonly Border demoSpot = new() { IsHitTestVisible = false, Classes = { AppStyles.DemoHalo } };
-    private readonly Border demoBadge = new() { IsHitTestVisible = false, Width = 22, Height = 22, Classes = { AppStyles.DemoBadge } };
+    // Entry 526: the badge grows with its number at the larger text sizes, as the phone's does, so the number is never cut.
+    private readonly Border demoBadge = new() { IsHitTestVisible = false, MinWidth = 22, MinHeight = 22, Padding = new Thickness(5, 0), Classes = { AppStyles.DemoBadge } };
     private readonly TextBlock demoBadgeText = new() { HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, Classes = { AppStyles.DemoBadgeText } };
     private readonly Border demoCard = new() { Width = 360, Classes = { AppStyles.ProblemCard } };
     // Entry 465 item 6A: the card's pointer, a small diamond in the card's own colours half behind its edge, toward the outlined part.
@@ -314,22 +315,65 @@ public sealed partial class MainWindow
             ? new Rect(at, c.Bounds.Size) : (Rect?)null;
         demoSpot.IsVisible = demoBadge.IsVisible = target is not null;
         Rect? outlined = null;
+        // Entry 526: a control in a panel that scrolls, not yet in that panel's view (laid out only after the step's screen was shown, as
+        // Open to print under the sheet a step has just chosen), is brought into view, once for each step and window size.
+        if (DemoSpotlit is { } inView && target is { } seen && demoBroughtFor != (demoAt, new Size(width, height))
+            && !(InScrollerView(inView) ?? new Rect(0, 0, width, height)).Contains(seen.Deflate(1)))
+        {
+            demoBroughtFor = (demoAt, new Size(width, height));
+            inView.BringIntoView();
+        }
+
         if (target is { } r)
         {
-            var ring = r.Inflate(4);
+            // Kept inside the window, so an edge is never drawn past it.
+            var ring = r.Inflate(4).Intersect(new Rect(0, 0, width, height));
             outlined = ring;
             Avalonia.Controls.Canvas.SetLeft(demoSpot, ring.X);
             Avalonia.Controls.Canvas.SetTop(demoSpot, ring.Y);
             demoSpot.Width = ring.Width;
             demoSpot.Height = ring.Height;
-            Avalonia.Controls.Canvas.SetLeft(demoBadge, Math.Clamp(ring.X - 11, 0, Math.Max(0, width - 22)));
-            Avalonia.Controls.Canvas.SetTop(demoBadge, Math.Clamp(ring.Y - 11, 0, Math.Max(0, height - 22)));
         }
 
         var place = DemoCardPlacement.Place(new Size(width, height), outlined, card, Tokens.Space12);
+        if (place.Side == DemoCardSide.Bottom && outlined is not null && demoCard.Width > NarrowCard + 0.5)
+        {
+            // Entry 526: in a cramped window a narrower card fits beside a part the full one could only sit at the bottom over.
+            demoCard.Width = NarrowCard;
+            demoCard.Measure(Size.Infinity);
+            var narrow = DemoCardPlacement.Place(new Size(width, height), outlined, demoCard.DesiredSize, Tokens.Space12);
+            if (narrow.Side != DemoCardSide.Bottom)
+            {
+                place = narrow;
+            }
+            else
+            {
+                demoCard.Width = WideCard;
+            }
+        }
+        else if (place.Side != DemoCardSide.Bottom && demoCard.Width < WideCard && outlined is { } wanted
+            && DemoCardPlacement.Place(new Size(width, height), wanted, new Size(WideCard, card.Height), Tokens.Space12).Side != DemoCardSide.Bottom)
+        {
+            // The window grew again: the full width, on the next pass.
+            demoCard.Width = WideCard;
+        }
+
         DemoCardSideShown = place.Side;
         Avalonia.Controls.Canvas.SetLeft(demoCard, place.At.X);
         Avalonia.Controls.Canvas.SetTop(demoCard, place.At.Y);
+        // The step's number on a corner of the outline the card leaves clear, and not shown where it leaves none, as on the phone.
+        if (outlined is { } around)
+        {
+            double bw = Math.Max(22, demoBadge.Bounds.Width), bh = Math.Max(22, demoBadge.Bounds.Height);
+            var over = new Rect(place.At, demoCard.DesiredSize);
+            var corners = new[] { around.TopLeft, around.TopRight, around.BottomLeft, around.BottomRight }
+                .Select(c => new Rect(Math.Clamp(c.X - bw / 2, 0, Math.Max(0, width - bw)), Math.Clamp(c.Y - bh / 2, 0, Math.Max(0, height - bh)), bw, bh));
+            var clear = corners.FirstOrDefault(c => !c.Intersects(over));
+            demoBadge.Opacity = clear != default ? 1 : 0;
+            Avalonia.Controls.Canvas.SetLeft(demoBadge, (clear != default ? clear : corners.First()).X);
+            Avalonia.Controls.Canvas.SetTop(demoBadge, (clear != default ? clear : corners.First()).Y);
+        }
+
         demoPointer.IsVisible = place.Pointer is not null;
         if (place.Pointer is { } tip)
         {
@@ -338,6 +382,20 @@ public sealed partial class MainWindow
         }
     }
 
+    // The card's width, and the narrower one a cramped window uses where that puts it beside its part (entry 526); the narrower grows
+    // with the text size chosen, so its buttons always fit, and at the largest it is never narrower at all.
+    private const double WideCard = 360;
+
+    private static double NarrowCard => Math.Min(WideCard, Math.Round(300 * TextSize.Of(Tokens.LabelSize) / Tokens.LabelSize));
+
+    // The step and window size the step's control was last brought into view for (entry 526).
+    private (int Step, Size Size) demoBroughtFor = (-1, default);
+
+    /// <summary>The view, in the demo's layer, of the panel that scrolls <paramref name="control"/>, or null where nothing scrolls it.</summary>
+    private Rect? InScrollerView(Control control) =>
+        Avalonia.VisualTree.VisualExtensions.GetVisualAncestors(control).OfType<ScrollViewer>().FirstOrDefault() is { } scroller
+        && scroller.TranslatePoint(default, demoLayer) is { } at ? new Rect(at, scroller.Viewport) : null;
+
     /// <summary>Which side of the outlined part the card is on as the step shows, for the headless walk.</summary>
     internal DemoCardSide DemoCardSideShown { get; private set; } = DemoCardSide.Bottom;
 
@@ -345,6 +403,17 @@ public sealed partial class MainWindow
     internal Control DemoCard => demoCard;
 
     internal Control DemoPointer => demoPointer;
+
+    /// <summary>Entry 526: the layer, the outline, the badge and its number, and the card's "N of M", for the tour audit.</summary>
+    internal Control DemoLayer => demoLayer;
+
+    internal Control DemoOutline => demoSpot;
+
+    internal Control DemoBadge => demoBadge;
+
+    internal TextBlock DemoBadgeNumber => demoBadgeText;
+
+    internal string DemoCountShown => demoCount.Text ?? "";
 
     /// <summary>
     /// Entry 439 section 3.2: nothing the demo made is kept unless the person chose to keep it: its tab closes with nothing asked, the
