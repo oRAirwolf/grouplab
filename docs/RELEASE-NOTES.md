@@ -12,6 +12,22 @@ GroupLab 1.0 is ready to use and still in active development, so a new build arr
 
 ---
 
+## 1.0.0-nightly.260
+
+**2026-12-10**, commit `930d8f9`. Nightly.
+
+**What you will notice**
+
+- On the computer, a hole can be clicked and dragged again after Tap the bulls you fired at was left on for an earlier sheet: that tapping, and a bull chosen to give holes to, now end when you open or switch to another target. (Error report 77) (found from a Discord post).
+- On the computer, a sheet's codes are now read one reading at a time, so pressing Detect again while a sheet is still being read no longer makes the reading fail with no code read. (Error report 75) (found from a Discord post).
+- In Session records on the computer, a pooled set's row now has Rename in its menu and on F2, as a session's row has, and its name leads the row there and on the phone. (Error report 76) (found from a Discord post).
+
+From your reports and targets in this build: 3 fixes from 3 error reports.
+
+[Downloads for this build](https://github.com/oRAirwolf/grouplab/releases/tag/v1.0.0-nightly.260)
+
+---
+
 ## 1.0.0-nightly.259
 
 **2026-12-08**, commit `2978119`. Nightly.
