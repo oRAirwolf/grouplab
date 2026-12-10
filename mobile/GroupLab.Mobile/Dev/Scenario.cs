@@ -237,6 +237,14 @@ internal static class Scenario
 
         public double Number(string name, double otherwise) =>
             Fields[name]?.GetValueKind() == JsonValueKind.Number ? Fields[name]!.GetValue<double>() : otherwise;
+
+        /// <summary>A yes or no field, written as true or false; anything else is <paramref name="otherwise"/>.</summary>
+        public bool Flag(string name, bool otherwise = false) => Fields[name]?.GetValueKind() switch
+        {
+            JsonValueKind.True => true,
+            JsonValueKind.False => false,
+            _ => otherwise,
+        };
     }
 
     /// <summary>A scenario's name and steps, from its JSON; a sentence where it cannot be read.</summary>
@@ -567,7 +575,7 @@ internal static class Scenario
                 return await Close(TimeSpan.FromSeconds(Math.Clamp(step.Number("seconds", 15), 1, 120)));
             case "demo":
                 return await Demo(TimeSpan.FromSeconds(Math.Clamp(step.Number("seconds", 20), 1, 600)), (int)step.Number("screenshotAt", 0), Name(step.Text("name"), "demo"),
-                    step.Text("screenshotEach") is "true" || step.Number("screenshotEach", 0) > 0);
+                    step.Flag("screenshotEach"));
             case "second-load":
                 return await OnUi(SecondLoad);
             case "sync-sample":

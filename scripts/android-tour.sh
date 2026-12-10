@@ -40,42 +40,44 @@ put() {
 }
 
 failed=0
-# name, pixels across, pixels down, density (160 is one point a pixel), text scale, night.
-while read -r pass width height density text night; do
+# name, pixels across, pixels down, density (160 is one point a pixel), text scale, night. The passes come in on descriptor 3 and every
+# adb call reads nothing, because adb shell reads standard input and took the other five passes in the first run (run 48600875956).
+while read -r pass width height density text night <&3; do
   [ -n "$pass" ] || continue
-  adb shell wm size "${width}x${height}"
-  adb shell wm density "$density"
-  adb shell settings put system font_scale "$text"
-  adb shell cmd uimode night "$night" > /dev/null
-  adb shell am force-stop "$PKG"
-  adb shell run-as "$PKG" sh -c "'rm -rf files/scenario/results files/scenario/$NAME.ran; mkdir -p files/scenario'"
-  put "$HERE/scripts/scenarios/phone-tour.json" "$NAME"
-  adb shell am start -W -n "$COMPONENT" --es "$EXTRA" "$NAME" > /dev/null
+  adb shell wm size "${width}x${height}" < /dev/null
+  adb shell wm density "$density" < /dev/null
+  adb shell settings put system font_scale "$text" < /dev/null
+  adb shell cmd uimode night "$night" < /dev/null > /dev/null
+  adb shell am force-stop "$PKG" < /dev/null
+  adb shell run-as "$PKG" sh -c "'rm -rf files/scenario/results files/scenario/$NAME.ran; mkdir -p files/scenario'" < /dev/null
+  put "$HERE/scripts/scenarios/phone-tour.json" "$NAME" < /dev/null
+  adb shell am start -W -n "$COMPONENT" --es "$EXTRA" "$NAME" < /dev/null > /dev/null
   start=$(date +%s)
   status=""
   while [ $(( $(date +%s) - start )) -lt 600 ]; do
-    status=$(adb exec-out "run-as $PKG cat files/scenario/results/status 2>/dev/null" | tr -d '\r' || true)
+    status=$(adb exec-out "run-as $PKG cat files/scenario/results/status 2>/dev/null" < /dev/null | tr -d '\r' || true)
     [ "$status" = "done" ] && break
     sleep 3
   done
   echo "$pass: status after $(( $(date +%s) - start )) s: ${status:-none}"
   [ "$status" = "done" ] || { echo "::error::the tour did not finish in the $pass pass"; failed=1; }
   mkdir -p "$OUT/raw/$pass"
-  adb exec-out "run-as $PKG find files/scenario/results -type f 2>/dev/null" | tr -d '\r' | while read -r file; do
+  adb exec-out "run-as $PKG find files/scenario/results -type f 2>/dev/null" < /dev/null | tr -d '\r' | while read -r file; do
     [ -n "$file" ] || continue
-    adb exec-out "run-as $PKG cat '$file'" > "$OUT/raw/$pass/$(basename "$file")" < /dev/null
+    adb exec-out "run-as $PKG cat '$file'" < /dev/null > "$OUT/raw/$pass/$(basename "$file")"
   done
   for shot in "$OUT/raw/$pass"/tour-*.png; do
     [ -f "$shot" ] || continue
     step=$(basename "$shot" .png); step=${step#tour-}
     cp "$shot" "$OUT/pictures/phone-android--$pass--$step.png"
   done
+  echo "$pass: $(ls "$OUT/raw/$pass" | grep -c '^tour-') pictures"
   if grep -q "not found:" "$OUT/raw/$pass"/results.json 2> /dev/null; then
     echo "::error::the $pass pass: $(grep -o 'not found:[^"]*' "$OUT/raw/$pass/results.json" | head -1)"
     failed=1
   fi
-  adb shell am force-stop "$PKG"
-done <<'PASSES'
+  adb shell am force-stop "$PKG" < /dev/null
+done 3<<'PASSES'
 small-android-360x640 720 1280 320 1.0 no
 small-android-largest-text 720 1280 320 2.0 no
 common-android-412x915 1080 2400 420 1.0 no
