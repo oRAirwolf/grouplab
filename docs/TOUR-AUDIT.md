@@ -57,8 +57,8 @@ that is Alan's to answer (below).
 
 Every combination is drawn by Skia headless, with GroupLab's own fonts, on the machine running the tests. The weekly workflow also draws
 the computer's tour on Windows, macOS and Linux runners, and the phone's on the Android emulator at six sizes, text sizes and looks
-(`scripts/android-tour.sh`, `scripts/scenarios/phone-tour.json`). The iPhone simulator does not run the tour yet: only `ios-app.yml` builds
-the simulator's app, and joining it to the weekly run is carried as the next piece of this work.
+(`scripts/android-tour.sh`, `scripts/scenarios/phone-tour.json`). The iPhone simulator draws the same scenario in `ios-app.yml`, which
+every nightly starts, as the iPhone is set and at the largest text size, and the weekly run collects the newest of those pictures.
 
 ## Each week
 

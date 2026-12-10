@@ -27,7 +27,7 @@ If something here disagrees with the logs, the logs are right and this file is o
 - **In nightlies 260 and 261 (2026-12-10, replies posted):** error reports 77 (`StopTappingBulls`), 75 (readings take turns, trigger
   unproven), 76 (a pooled set's Rename, `SessionPools.NameOf`) in 260; 78 (the result's plot pinches back out) in 261. Entry 525 (the
   phone's demo steps aside, `PhoneDemo.Over`) and 526 (tour placement) are for nightly 262. **Weekly tour audit** (`tour-audit.yml`,
-  Mondays from 2026-12-14, a `tour-audit` issue; CLAUDE.md): first run unproven, no iPhone simulator yet; DESIGN NEEDED, three questions.
+  Mondays from 2026-12-14, a `tour-audit` issue; CLAUDE.md): first run unproven (and the simulator's tour step until a nightly runs it); DESIGN NEEDED, three questions.
   Suggestions 73 (phone Choose a photo: picker first), 74 (HEIC on the computer), 79 (Fix holes' Done pinned) and 80 (delete from
   the phone's list) wait for Alan's yes.
 - **In nightlies 256 and 257 (2026-12-05, replies posted):** suggestions 68, "46 again", 69 and error report 70; in request 125's list.

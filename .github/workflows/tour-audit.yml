@@ -2,7 +2,8 @@ name: tour audit
 
 # NOTES-FROM-PLANNING.md entry 526 section 2.2: the guided demo checked every week at every combination in tests/tour-matrix.json, with a
 # picture of every step. The computer's tour runs on Windows, macOS and Linux (each drawing with its own fonts), the phone's headless on
-# Linux, and the phone's on a real Android renderer, the emulator, at six sizes, text sizes and looks (scripts/android-tour.sh). The
+# Linux, and the phone's on a real Android renderer, the emulator, at six sizes, text sizes and looks (scripts/android-tour.sh), with the
+# iPhone simulator's pictures from the newest ios-app.yml run, which every nightly starts. The
 # pictures and one contact sheet per platform are the run's artifact; one issue labelled tour-audit is opened or updated every week, even
 # when every check passed, so there is something to look at (CLAUDE.md, the weekly tour audit). It runs after the Monday screenshots.
 
@@ -157,6 +158,15 @@ jobs:
           pattern: tour-*
           path: all
           merge-multiple: true
+      # The iPhone's pictures: the simulator draws the tour in ios-app.yml, which every nightly starts; the newest run that kept them.
+      - name: The iPhone simulator's pictures
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for run in $(gh run list -R "$GITHUB_REPOSITORY" -w ios-app.yml --status completed -L 10 --json databaseId -q '.[].databaseId'); do
+            gh run download "$run" -R "$GITHUB_REPOSITORY" -n tour-iphone -D all 2> /dev/null && { echo "from run $run"; break; }
+          done
+          ls all | grep -c '^phone-ios-simulator--' || echo "::warning::no iPhone simulator pictures this week"
       # Last week's accepted set: the manifest from the newest earlier run that has one, so only what changed is looked at.
       - name: Last week's pictures
         env:
