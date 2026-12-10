@@ -104,6 +104,8 @@ internal sealed class PhoneDemo
     private string? sample;
     private HashSet<ResultView> before = [];
     private string? calibreBefore;
+    // Whether a tour is under way; the card's own visibility is not, since the card steps aside while a sheet covers its step (entry 525).
+    private bool going;
 
     internal PhoneDemo(Shell shell)
     {
@@ -143,7 +145,13 @@ internal sealed class PhoneDemo
     /// <summary>The layer over the page area: the outline, the badge and the card. It takes no taps but the card's own.</summary>
     internal Canvas Layer { get; } = new() { IsVisible = false };
 
-    internal bool Running => Layer.IsVisible && card.IsVisible;
+    internal bool Running => Layer.IsVisible && going;
+
+    /// <summary>
+    /// Entry 525: the step's control is covered by something the person has to deal with first, such as the caliber question, so the
+    /// outline, its number, the pointer and the card are all put away until it is gone.
+    /// </summary>
+    internal bool Aside { get; private set; }
 
     internal bool OfferShown => Layer.IsVisible && offer.IsVisible;
 
@@ -176,6 +184,8 @@ internal sealed class PhoneDemo
         shell.AnotherTarget();
         offer.IsVisible = false;
         keep.IsChecked = false;
+        CapturePage.Latest?.PutQuestionAway();
+        going = true;
         card.IsVisible = true;
         Layer.IsVisible = true;
         at = 0;
@@ -207,6 +217,9 @@ internal sealed class PhoneDemo
             return;
         }
 
+        // Entry 525 section 1.1: a question the person opened is closed first, with what it was going to do dropped, so it does not
+        // outlive the step or hold the caliber's field in its sheet.
+        CapturePage.Latest?.PutQuestionAway();
         next.IsEnabled = false;
         bool done = await Do(at).ConfigureAwait(true);
         next.IsEnabled = true;
@@ -327,6 +340,18 @@ internal sealed class PhoneDemo
             target = null;
         }
 
+        // Entry 525 section 1.2: an outline only round a control the person can see. Where a sheet lies over it, the demo steps aside
+        // whole, so the sheet's own fields and buttons are never under the card, and comes back on the same step when the sheet goes.
+        Aside = target is { } seen && Covered(seen.Center);
+        Set(card, Visual.IsVisibleProperty, !Aside);
+        if (Aside)
+        {
+            Set(spot, Visual.IsVisibleProperty, false);
+            Set(badge, Visual.IsVisibleProperty, false);
+            Set(pointer, Visual.IsVisibleProperty, false);
+            return;
+        }
+
         Set(spot, Visual.IsVisibleProperty, target is not null);
         Set(badge, Visual.IsVisibleProperty, target is not null);
         Rect? outlined = null;
@@ -404,6 +429,92 @@ internal sealed class PhoneDemo
 
     /// <summary>The card's pointer, for the headless walk.</summary>
     internal Border Pointer => pointer;
+
+    /// <summary>The outline and its numbered badge, for the tests.</summary>
+    internal Control Outline => spot;
+
+    internal Border Badge => badge;
+
+    /// <summary>
+    /// Entry 525: whether something drawn after the step's own control paints over a point of its outline (a point in the layer), the demo's
+    /// own layer left out, and names it. Worked out from the tree as it is laid out now, not asked of the renderer, whose picture of the
+    /// screen is a frame behind while the layout is still settling, which is exactly when this is asked.
+    /// </summary>
+    private bool Covered(Point inLayer)
+    {
+        var over = Spotlit is { } control && TopLevel.GetTopLevel(shell) is { } top && Layer.TranslatePoint(inLayer, top) is { } point
+            ? Over(top, control, point, Layer) : null;
+        CoveredBy = over is null ? null : over.GetType().Name + (AutomationProperties.GetAutomationId(over) is { Length: > 0 } id ? " " + id : "");
+        return over is not null;
+    }
+
+    /// <summary>What lies over the step's control while the demo is aside, for the walk's report.</summary>
+    internal string? CoveredBy { get; private set; }
+
+    /// <summary>
+    /// The first thing, drawn after <paramref name="control"/>, that takes a tap and paints a background at <paramref name="point"/> (in
+    /// <paramref name="root"/>): for each of the control's ancestors, the siblings drawn after it, by z-index and then order, are searched.
+    /// </summary>
+    internal static Visual? Over(Visual root, Visual control, Point point, Visual? leaveOut)
+    {
+        for (Visual at = control; at != root && at.GetVisualParent() is { } parent; at = parent)
+        {
+            var siblings = parent.GetVisualChildren().Select((v, i) => (v, i)).OrderBy(p => p.v.ZIndex).ThenBy(p => p.i).Select(p => p.v).ToList();
+            foreach (var later in siblings.Skip(siblings.IndexOf(at) + 1))
+            {
+                if (later != leaveOut && Painted(root, later, point, leaveOut) is { } found)
+                {
+                    return found;
+                }
+            }
+        }
+
+        return null;
+    }
+
+    private static Visual? Painted(Visual root, Visual visual, Point point, Visual? leaveOut)
+    {
+        if (!visual.IsVisible || visual.Opacity <= 0 || visual is Avalonia.Input.InputElement { IsHitTestVisible: false }
+            || root.TranslatePoint(point, visual) is not { } local)
+        {
+            return null;
+        }
+
+        bool inside = new Rect(visual.Bounds.Size).Contains(local);
+        if (visual.ClipToBounds && !inside)
+        {
+            return null;
+        }
+
+        // Topmost first: the last drawn of the children.
+        foreach (var child in visual.GetVisualChildren().Select((v, i) => (v, i)).OrderByDescending(p => p.v.ZIndex).ThenByDescending(p => p.i))
+        {
+            if (child.v != leaveOut && Painted(root, child.v, point, leaveOut) is { } found)
+            {
+                return found;
+            }
+        }
+
+        bool paints = visual switch
+        {
+            Border b => b.Background is not null,
+            Panel p => p.Background is not null,
+            Avalonia.Controls.Presenters.ContentPresenter c => c.Background is not null,
+            Avalonia.Controls.Primitives.TemplatedControl t => t.Background is not null,
+            _ => false,
+        };
+        return inside && paints ? visual : null;
+    }
+
+    /// <summary>The person answered a question the demo did not ask, to read their own picture: the demo ends, keeping nothing it made.</summary>
+    internal void QuestionAnswered()
+    {
+        if (Running)
+        {
+            DiagnosticLog.Info("demo.answered", ("step", at + 1));
+            End(keep: false);
+        }
+    }
 
     /// <summary>A value set only where it changes, so placing the card never asks for another layout of its own accord.</summary>
     private static void Set(AvaloniaObject on, AvaloniaProperty property, object value)
@@ -501,8 +612,11 @@ internal sealed class PhoneDemo
         }
 
         Layer.IsVisible = false;
+        going = false;
         card.IsVisible = false;
+        Aside = false;
         Spotlit = null;
+        CapturePage.Latest?.PutQuestionAway();
         RestoreCalibre();
         Phone.Settings.SaveDemoStep(finished ? 0 : at);
         DiagnosticLog.Info("demo.end", ("step", at + 1), ("kept", keep));
@@ -572,7 +686,7 @@ internal sealed class PhoneDemo
     private void CloseOffer()
     {
         offer.IsVisible = false;
-        if (!card.IsVisible)
+        if (!going)
         {
             Layer.IsVisible = false;
         }

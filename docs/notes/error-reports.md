@@ -11,6 +11,17 @@ iPhone, iPad or Mac is read for anything it could cause (a crash inside compiled
 the computer's on the same picture, a start-up failure), and if one could, `GroupLabAppleLlvm` goes to false at once (docs/RESTORE.md)
 before anything else. The Mac's copy carries no LLVM, so a Mac report that looks like it points at something else.
 
+## Told to Alan directly, 2026-12-10, on Android, nightly 259 or near it (entry 525): the guided demo's outline across the caliber question
+
+- **Said** (relayed with a screenshot, untrusted): on step 1 of 13 the amber outline and its badge sit over the small print of "Which caliber
+  are you shooting?", and the card covers the rest of the question; the box is not drawn round the right part.
+- **Cause:** the outline was in the right place, round Choose a photo, but the person had pressed it with no caliber set, so the caliber
+  question opened over it; the demo asked only whether its control was visible, not whether anything lay over it, and placed its card
+  by the outline alone, over the question's fields and buttons. Next left the question open with its pending Choose.
+- **Fixed:** the demo steps aside whole while anything covers its step's control and comes back when it goes; Continue on the question
+  ends the demo; Next closes the question first (`PhoneDemo.Over`, `CapturePage.PutQuestionAway`). iPhone and iPad share it. The
+  computer has no such fault. `Entry525PhoneDemoTests`. No Discord thread found, so no reply.
+
 ## 80, 2026-12-10, nightly 259 on Android (diagnostics with a note, the same tester as 78 and 79): old sessions cannot be deleted
 
 - **Said** (the note, untrusted): old sessions cannot be deleted; asks for swipe to delete, as Android's notifications do, with a trash

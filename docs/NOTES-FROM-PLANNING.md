@@ -26,6 +26,77 @@ only written record of why much of this project is the way it is.
 
 ---
 
+## 2026-12-10, entry 525: on the phone, the guided demo's outline lands on the caliber question instead of Choose a photo (Alan, 2026-12-10)
+
+**Status: actioned 2026-12-10. Every section done; nothing waits.** 1.1: Next, Start and End put an open caliber question away as Cancel does (`CapturePage.PutQuestionAway`). 1.2: the outline is drawn only round a control nothing lies over, worked out from the laid-out tree (`PhoneDemo.Over`), not the renderer, whose hit test is a frame behind when the layout is settling. 1.3: while covered, the outline, badge, pointer and card all step aside and come back on Cancel; Continue ends the demo, keeping nothing it made. 1.4: the computer has no such fault, since its in-window dialogs are lifted into the window's overlay above the demo's layer and its other questions are their own windows. 2: `Entry525PhoneDemoTests`, and the headless walk fails a covered step, naming what covers it. 4: the tour page and guides describe the steps, not this case; unchanged.
+
+Alan relayed a user's report in the planning chat on 2026-12-10, with a screenshot: an Android phone (Samsung), nightly 259 or close to it,
+the guided demo on step "1 of 13, A sample sheet". The amber outline and its badge "1" sit over the small print of "Which caliber are you
+shooting?" ("GroupLab asks for every new target, so the caliber is never left over..."), cutting through the words, and the demo's card
+covers the rest of that question, its fields and its Continue and Cancel. The user's words: the box is not drawn around the correct part of
+the app or text. Record it in `docs/notes/error-reports.md` as "Told to Alan directly", with nothing personal. If it turns out to be a
+Discord thread too, the usual reply rules apply.
+
+## What the planning session found (check it before building on it)
+
+The outline is in the right place. Step 1 outlines `capture-choose-photo` (`PhoneDemo.Steps`), which is "Choose a photo", the left half of
+the two-column row under "Take a picture" (`CapturePage`, the `pair` grid). The outline in the screenshot is exactly that half-width shape.
+What went wrong is that the caliber question (`CapturePage.ask`, entry 309 section 1.2) had opened over the page and covered that button:
+
+1. The demo's layer leaves the screen usable around the card on purpose, and step 1's words invite the person to "choose a picture you
+   already have here". A tap on Choose a photo or Take a picture with no caliber set goes through `AskFirst`, which opens the question as
+   a sheet at the bottom of the start page.
+2. `PhoneDemo.Find` and `Place` only ask whether the control is `IsEffectivelyVisible`. A control covered by another sheet is still
+   "visible", so the outline is drawn round where it would be, now on top of the question's words.
+3. The card then places itself by the outline alone, below it, so it lands over the question's fields and buttons. The two overlays fight,
+   and neither is usable as meant.
+4. Probably also: if the person presses the demo's Next while the question is open, `OpenSample` sets the caliber and shares the sample,
+   but nothing closes the question, so `afterAsk` (the person's own Choose) stays pending and the caliber and distance fields stay moved
+   into the sheet (`Move(askFields)`). Confirm whether the question or its pending action outlives the demo, and on which screen it shows
+   next.
+
+The iPhone and iPad run the same `PhoneDemo` and `CapturePage`, so they have it too.
+
+## 1. The fix
+
+1.1 **Next with the question open:** close it first with `CloseAsk(false)`, so the pending action is dropped and the fields go back onto
+the page, then open the sample as now. `End` does the same if the question is open, so nothing from the demo is left behind.
+
+1.2 **The outline is drawn only round a control the person can actually see.** In `Place`, treat the spotlit control as not on show when
+something else is on top of it: for example, hit-test the outline's centre against the shell with the demo's own layer left out, and if the
+topmost control there is neither the spotlit control nor inside it, hide the outline, badge and pointer. This is general, so any later sheet
+or pop-up that covers an outlined control is handled the same way, not only this question.
+
+1.3 **While a sheet covers the step's control, the demo steps aside:** the card is hidden (or, if hiding it reads badly, kept clear of the
+sheet so the sheet's fields and buttons can always be pressed; the sheet always wins). When the sheet closes with Cancel, the demo comes back
+on the same step, outline and all. If the person goes on with Continue to read their own picture, the demo ends without keeping anything it
+made itself; the person's own target is theirs and is kept as any target is. If you find this last part is really a choice about how it
+should look or behave, build 1.1 and 1.2, post a DESIGN NEEDED line for the rest, and carry on.
+
+1.4 Check the desktop's guided demo (`MainWindow.Demo.cs`) for the same thing: an outline drawn round a control that a dialog or sheet has
+covered. Fix it the same way if it is there; say in the report if it is not.
+
+## 2. Tests
+
+- A new `Entry525PhoneDemoTests` (next to `Entry465PhoneDemoTests`): start the demo with no caliber, press `capture-choose-photo` as a person
+  would; the question shows (`CapturePage.Asking`), and the outline, badge and pointer are not visible, and the card does not overlap the
+  question's Continue or Cancel. Cancel: the outline is back round Choose a photo on step 1. Again, then Next with the question open: the
+  question is closed, no pending action runs afterwards, and the sample's result shows. The same with `capture-take-picture`.
+- In the headless walk of every step (entry 446), add the check that the outline's centre hit-tests to the spotlit control, so a step whose
+  control is covered fails a test rather than showing a box in the wrong place.
+
+## 3. Release note
+
+Kind `fixed`, something like: "During the guided demo on a phone or tablet, the amber outline no longer lands on the caliber question's
+words; the demo steps aside until you answer or cancel the question. (Entry 525)"
+
+## 4. The rest
+
+The tour page on the site and the guides describe the demo's steps, not this case, so no wording change is expected; say in the report
+whether that held. A clear, small and safe fix, so it may go ahead of other queued work.
+
+---
+
 ## 2026-12-07, entry 524: consistency audit of 7 December
 
 **Status: actioned 2026-12-08. Every section done; nothing waits.** 1: README's Status line now says a Mac version is waiting for Apple's review and that the download page says which, so it cannot go stale. 2: `for_release()` gives the statement's first paragraph whole (it names iPhone, iPad and Android) and then the other leads, ending "What each device needs, and the whole statement, always current"; `release_line_problems` fails `--release` and `--check` on a platform left out or the word unsigned. Published release bodies stay frozen; the newest thirty were not edited, since each links to the download page, which is current. 3: the Features page treats any phone platform as the phone (`set(platforms) & PHONES`), in the card and in the check; `app-store` has its own Mobile words; it was the only iPhone-only feature. 4: `any-photo-app` reworded as asked, `reworded` naming nightly 258; PHONE-PARITY.md says a sitting with an iPhone or iPad. 5: `compare` takes `fold-compare` and `cep` takes `fold-figures`, which shows CEP 50 and its circle; `shots-to-zero` and `why` keep their reasons, because that picture shows neither. The other `noPicture` reasons need steps the emulator walk does not have yet (a rifle and load, the camera, Android's own pickers), so they stay. 6: release-note-corrections.json replaces 0b9a29e7's note (internal) with "reaches Compare loads with two loads and the figures; Ballistics is reached but not pictured yet"; nightly 258's published notes stay as they are. 7: the releases page says a build follows each change that passes the tests and that since nightly 92 a gap means a number never used. 8: the tour, each tour page, the Features page and the README say the pictures follow the screens' changes and at least once a week. 9: "GroupLab's own updater does not install a Mac download" in PLATFORM-SUPPORT.md, the README regenerated, MacBuildsTests' held sentence with it.

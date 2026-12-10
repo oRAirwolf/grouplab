@@ -682,14 +682,14 @@ internal static class Scenario
         {
             var clock = Stopwatch.StartNew();
             bool found = false;
-            while (clock.Elapsed < most && !(found = await OnUi(() => shell.Demo.Running && shell.Demo.Spotlit is not null)))
+            while (clock.Elapsed < most && !(found = await OnUi(() => shell.Demo.Running && shell.Demo.Spotlit is not null && !shell.Demo.Aside)))
             {
                 await Task.Delay(250);
             }
 
             if (!found || await OnUi(() => shell.Demo.At) != i)
             {
-                missing.Add($"{i + 1} {PhoneDemo.Steps[i].Control}");
+                missing.Add($"{i + 1} {PhoneDemo.Steps[i].Control}" + (await OnUi(() => shell.Demo.CoveredBy) is { } over ? $" (covered by {over})" : ""));
             }
 
             if (i + 1 == shotAt)

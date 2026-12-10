@@ -2,6 +2,7 @@ using System.Globalization;
 using Avalonia.Controls;
 using Avalonia.LogicalTree;
 using Avalonia.Threading;
+using Avalonia.VisualTree;
 using GroupLab.App;
 using GroupLab.App.Diagnostics;
 using GroupLab.Core.Gltd.Model;
@@ -314,6 +315,18 @@ public sealed class CapturePage : UserControl
     /// <summary>Whether the question for a first caliber is showing, for the tests.</summary>
     internal bool Asking => ask.IsVisible;
 
+    /// <summary>
+    /// Entry 525 section 1.1: the question closed as Cancel closes it, where it is open, with what it was going to do dropped and the
+    /// caliber and distance back on the page: for the guided demo, which goes on with its own sample instead.
+    /// </summary>
+    internal void PutQuestionAway()
+    {
+        if (Asking)
+        {
+            CloseAsk(false);
+        }
+    }
+
     private void Continue()
     {
         if (!HasCalibre())
@@ -343,6 +356,9 @@ public sealed class CapturePage : UserControl
         afterAsk = null;
         if (goOn)
         {
+            // Entry 525 section 1.3: answered to read the person's own picture, so a guided demo under way ends first, before the
+            // picture is chosen, keeping nothing of its own.
+            home.GetVisualAncestors().OfType<Shell>().FirstOrDefault()?.Demo.QuestionAnswered();
             then?.Invoke();
         }
     }

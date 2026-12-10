@@ -9,7 +9,7 @@ him is mirrored in `docs/notes/panel.md` (local, not committed), and what needs 
 
 If something here disagrees with the logs, the logs are right and this file is out of date. Say so.
 
-**Last rewritten:** 2026-12-10, after error reports 72 to 80 (Alan's request of 10 December, and three that came in); the inbox is empty.
+**Last rewritten:** 2026-12-10, after entry 525 (the demo steps aside for the caliber question) and error reports 72 to 80; entry 526 waits.
 
 ---
 
@@ -24,10 +24,9 @@ If something here disagrees with the logs, the logs are right and this file is o
   real testers. Request 125: reapply no earlier than **2026-12-18** with 12 or more testers opted in throughout; answers drafted there;
   Alan posted request 118's Discord message on 5 December (118 closed). Add each Android-relevant fix to 125's last list as it ships.
   The opted-in count is only in Play Console. Site, README, ANDROID.md say Google asked for more testing; change them the day it approves.
-- **For nightly 260 (Alan's request, 2026-12-10):** error report 77 (tapping bulls outlived its sheet, so holes could not be dragged:
-  `StopTappingBulls`), 75 (code readings now take turns, `OpenCvSharpBackend.Read`; the trigger is not proven, so a new report asks for
-  Send to GroupLab), 76 (a pooled set's row has Rename; the name is kept in the pool's choices, `SessionPools.NameOf`). Replies 75-2,
-  76-2, 77-2 follow it. Error report 78 (the result's plot pinches back out, `CompositePlot.OnPointerPressed`) is for nightly 261.
+- **In nightlies 260 and 261 (2026-12-10, replies posted):** error reports 77 (`StopTappingBulls`), 75 (readings take turns, trigger
+  unproven), 76 (a pooled set's Rename, `SessionPools.NameOf`) in 260; 78 (the result's plot pinches back out) in 261. Entry 525 (the
+  phone's demo steps aside while a sheet covers its step, `PhoneDemo.Over`) is for nightly 262.
   Suggestions 73 (phone Choose a photo: picker first), 74 (HEIC on the computer), 79 (Fix holes' Done pinned) and 80 (delete from
   the phone's list) wait for Alan's yes.
 - **In nightlies 256 and 257 (2026-12-05, replies posted):** suggestions 68, "46 again", 69 and error report 70; in request 125's list.
@@ -74,7 +73,7 @@ Two, in `docs/QUESTIONS-FOR-PLANNING.md` (120 answered (b), 2026-11-25; 118 answ
 
 ## Builds and the site
 
-- **Last nightly:** 1.0.0-nightly.259 (2026-12-08): in both TestFlight groups; App Store 1.0.259 in review, 1.0.257 live.
+- **Last nightly:** 1.0.0-nightly.261 (2026-12-10, its macOS arm64 package rerun twice for runner capacity); the stores follow it.
 - **The site** follows main by itself (website.yml), and now also after the Store's version and either screenshot job (entry 476).
 
 ## The inbox
@@ -84,7 +83,7 @@ they differ.
 
 **Holds:** none
 
-Inbox files are never committed, so CI sees an empty inbox and this line says none. Waiting locally: none.
+Inbox files are never committed, so CI sees an empty inbox and this line says none. Waiting locally: entry 526 (the tour audit).
 
 ## Things that would surprise somebody who was not here yesterday
 
