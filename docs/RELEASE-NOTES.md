@@ -12,6 +12,20 @@ GroupLab 1.0 is ready to use and still in active development, so a new build arr
 
 ---
 
+## 1.0.0-nightly.261
+
+**2026-12-10**, commit `0d30286`. Nightly.
+
+**What you will notice**
+
+- On the phone, the plot of your group on the result can now be pinched back out once you have zoomed into it, instead of only moving; a double tap still fits it again (found from an error report sent from GroupLab).
+
+From your reports and targets in this build: 1 fix from 1 error report.
+
+[Downloads for this build](https://github.com/oRAirwolf/grouplab/releases/tag/v1.0.0-nightly.261)
+
+---
+
 ## 1.0.0-nightly.260
 
 **2026-12-10**, commit `930d8f9`. Nightly.
