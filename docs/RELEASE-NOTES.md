@@ -12,6 +12,24 @@ GroupLab 1.0 is ready to use and still in active development, so a new build arr
 
 ---
 
+## 1.0.0-nightly.263
+
+**2026-12-10**, commit `053505d`. Nightly.
+
+**What you will notice**
+
+- On the computer, the guided demo's Print a sheet step now scrolls Open to print into view and outlines it, the step's number grows with the text size so it is never cut, and in a small window the card narrows to sit beside what it describes.
+- On phones and tablets, the guided demo's card now fits small screens and stays clear of what it describes, outlining only the part in view, and it finds its place again when the screen changes size, as when a foldable is opened or closed.
+- Several of the guided demo's steps now say more plainly what is on the screen, and the computer's printing step names Open to print.
+
+**Under the hood**
+
+- The weekly check of the guided demo now pictures every step on the Android emulator at all six of its sizes.
+
+[Downloads for this build](https://github.com/oRAirwolf/grouplab/releases/tag/v1.0.0-nightly.263)
+
+---
+
 ## 1.0.0-nightly.262
 
 **2026-12-10**, commit `1290320`. Nightly.
