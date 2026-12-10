@@ -1,6 +1,6 @@
 {
   "about": "Written by scripts/store-follow.py, entry 369: the nightly last sent to the Microsoft Store, and whether sending has stopped.",
-  "submitted": "1.0.0-nightly.261",
+  "submitted": "1.0.0-nightly.262",
   "submittedOn": "2026-12-10",
   "stopped": false,
   "reason": null,
