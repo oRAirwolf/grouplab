@@ -54,6 +54,60 @@ public static class SessionPools
     }
 
     /// <summary>
+    /// Error report 76 (nightly 259 on a Mac): a pool's own name, as a session's is (entry 511 section 1), or null where it has none. It is kept
+    /// in the pool's choices, so it needs no new column and travels to other devices with the pool; older builds read past it.
+    /// </summary>
+    public static string? NameOf(PoolRecord pool)
+    {
+        ArgumentNullException.ThrowIfNull(pool);
+        return ChoicesObject(pool.Choices)?["name"] is JsonValue v && v.TryGetValue(out string? name) && !string.IsNullOrWhiteSpace(name) ? name.Trim() : null;
+    }
+
+    /// <summary>The pool with its own name, or with none where <paramref name="name"/> is empty.</summary>
+    public static PoolRecord Named(PoolRecord pool, string? name)
+    {
+        ArgumentNullException.ThrowIfNull(pool);
+        return pool with { Choices = WithName(pool.Choices, name) };
+    }
+
+    /// <summary>The choices with the name set, or taken out where it is empty.</summary>
+    internal static string WithName(string? choices, string? name)
+    {
+        var o = ChoicesObject(choices) ?? new JsonObject { ["as"] = PoolRecord.AsSet };
+        o.Remove("name");
+        if (!string.IsNullOrWhiteSpace(name))
+        {
+            o["name"] = name.Trim();
+        }
+
+        return o.ToJsonString();
+    }
+
+    /// <summary>How the pool was pooled, its name left out: two pools of the same sheets pooled the same way are one pool whatever it is called.</summary>
+    public static string? WithoutName(string? choices)
+    {
+        if (ChoicesObject(choices) is not { } o)
+        {
+            return choices;
+        }
+
+        o.Remove("name");
+        return o.ToJsonString();
+    }
+
+    private static JsonObject? ChoicesObject(string? choices)
+    {
+        try
+        {
+            return choices is { } json && JsonNode.Parse(json) is JsonObject o ? o : null;
+        }
+        catch (System.Text.Json.JsonException)
+        {
+            return null;
+        }
+    }
+
+    /// <summary>
     /// Saves the pool of these sessions and returns it: the pool <paramref name="poolId"/> names, updated to them; otherwise the pool already
     /// made of the same sheets pooled the same way; otherwise a new one.
     /// </summary>
@@ -63,10 +117,11 @@ public static class SessionPools
         ArgumentNullException.ThrowIfNull(sessionIds);
         var sheets = sessionIds.Select(store.Get).OfType<SessionRecord>().Select(DataExport.Identity).ToList();
         var existing = poolId is { } id ? store.GetPool(id) : null;
-        existing ??= store.Pools().FirstOrDefault(p => p.Choices == choices && p.Sheets.SequenceEqual(sheets, StringComparer.Ordinal));
+        existing ??= store.Pools().FirstOrDefault(p => WithoutName(p.Choices) == WithoutName(choices) && p.Sheets.SequenceEqual(sheets, StringComparer.Ordinal));
+        // Error report 76: a pool's own name is kept when it is saved again, which the choices it is saved with never carry.
         var pool = existing is null
             ? new PoolRecord(0, NewKey(), utcNow.ToString("yyyy-MM-dd'T'HH:mm:ss'Z'", CultureInfo.InvariantCulture), sheets, choices)
-            : existing with { Sheets = sheets, Choices = choices };
+            : existing with { Sheets = sheets, Choices = WithName(choices, NameOf(existing)) };
         if (existing is not null && existing.SameAs(pool))
         {
             return existing;
@@ -247,7 +302,8 @@ public static class SessionPools
                 continue;
             }
 
-            var row = Summary(AsRecord(opened, units));
+            // Error report 76: the pool's own name is its row's, as a session's is.
+            var row = Summary(AsRecord(opened, units)) with { Label = NameOf(pool) };
             if ((rifle is null || string.Equals(row.Rifle, rifle, StringComparison.OrdinalIgnoreCase)) && (load is null || string.Equals(row.Load, load, StringComparison.OrdinalIgnoreCase)))
             {
                 rows.Add((row, opened));
@@ -350,7 +406,7 @@ public static class SessionPools
     public static string Called(SessionSummary row)
     {
         ArgumentNullException.ThrowIfNull(row);
-        return row.SheetName.Split(", ")[0] + (row.ShotDate is { Length: >= 10 } date && DateTime.TryParse(date, CultureInfo.InvariantCulture, DateTimeStyles.None, out var day)
+        return (row.Label is { Length: > 0 } own ? own + ", " : "") + row.SheetName.Split(", ")[0] + (row.ShotDate is { Length: >= 10 } date && DateTime.TryParse(date, CultureInfo.InvariantCulture, DateTimeStyles.None, out var day)
             ? ", " + day.ToString("d MMM yyyy", CultureInfo.InvariantCulture)
             : "");
     }

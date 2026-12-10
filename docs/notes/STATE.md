@@ -9,7 +9,7 @@ him is mirrored in `docs/notes/panel.md` (local, not committed), and what needs 
 
 If something here disagrees with the logs, the logs are right and this file is out of date. Say so.
 
-**Last rewritten:** 2026-12-08, after Apple's rejection of 1.0.258 (request 126) and entry 524 (the 7 December audit); the inbox is empty.
+**Last rewritten:** 2026-12-10, after error reports 72 to 77 (Alan's request of 10 December); the inbox is empty.
 
 ---
 
@@ -24,13 +24,12 @@ If something here disagrees with the logs, the logs are right and this file is o
   real testers. Request 125: reapply no earlier than **2026-12-18** with 12 or more testers opted in throughout; answers drafted there;
   Alan posted request 118's Discord message on 5 December (118 closed). Add each Android-relevant fix to 125's last list as it ships.
   The opted-in count is only in Play Console. Site, README, ANDROID.md say Google asked for more testing; change them the day it approves.
-- **In nightly 256 (published 2026-12-05):** suggestion 68 (Alan's yes 2026-12-05): bulls in the same places with another shape (`SetPool.SameBullPlaces`)
-  pool drawn as the first sheet ticked, saying so (`SessionPools.PicturesDrawing`); error report 70 (Android): Copy under About's version
-  and a sent report's reference (`Screens.Copy`, `IOutsideWorld.WriteClipboardTextAsync`). Replies 68-3 and 70-2 follow it; both are
-  in request 125's second-period list.
-- **In nightly 257 (published 2026-12-05; Alan's yes the same day):** suggestion "46 again": the computer saves a pool as soon as it shows (`SavePoolOnShowing`,
-  Pool the chosen and a set's pool), like the phone; suggestion 69: on a phone the result shows the sheet, its holes and Fix holes above
-  the figures (no tabs). Replies 46-4 and 70-3 posted (links in for-alan.md); 69 is in request 125's list.
+- **For nightly 260 (Alan's request, 2026-12-10):** error report 77 (tapping bulls outlived its sheet, so holes could not be dragged:
+  `StopTappingBulls`), 75 (code readings now take turns, `OpenCvSharpBackend.Read`; the trigger is not proven, so a new report asks for
+  Send to GroupLab), 76 (a pooled set's row has Rename; the name is kept in the pool's choices, `SessionPools.NameOf`). Replies 75-2,
+  76-2, 77-2 follow it. Suggestions 73 (the phone's Choose a photo: picker first) and 74 (HEIC on the computer) wait for Alan's yes.
+- **In nightlies 256 and 257 (2026-12-05, all replies posted):** suggestions 68 (same bull places, `SetPool.SameBullPlaces`), "46 again"
+  (`SavePoolOnShowing`) and 69 (phone result: sheet above the figures); error report 70 (Copy, `Screens.Copy`). In request 125's list.
 
 ## The next three
 
@@ -74,7 +73,7 @@ Two, in `docs/QUESTIONS-FOR-PLANNING.md` (120 answered (b), 2026-11-25; 118 answ
 
 ## Builds and the site
 
-- **Last nightly:** 1.0.0-nightly.259 (2026-12-08), request 126's fix, in App Review and beta review; App Store keeps 1.0.257.
+- **Last nightly:** 1.0.0-nightly.259 (2026-12-08): in both TestFlight groups; App Store 1.0.259 in review, 1.0.257 live.
 - **The site** follows main by itself (website.yml), and now also after the Store's version and either screenshot job (entry 476).
 
 ## The inbox

@@ -141,4 +141,30 @@ public class AimedBullsControlTests
         Assert.Null(window.Canvas.BullTapTaker);
         window.Close();
     }
+
+    /// <summary>
+    /// Error report 77 (nightly 259 on a Mac): tapping bulls was started on one sheet and never pressed off, and on every target opened after
+    /// it a click on a hole tapped its bull instead, so no hole could be chosen or dragged. Tapping, and a bull chosen, end with their target.
+    /// </summary>
+    [AvaloniaFact]
+    public void TappingBullsEndsWithItsTarget()
+    {
+        var window = NewWindow();
+        window.Show();
+        Sheet(window);
+        window.TapBulls(MainWindow.BullTaps.FiredAt);
+        Assert.NotNull(window.Canvas.BullTapTaker);
+
+        Assert.NotNull(window.AddTarget(choose: false));
+        Dispatcher.UIThread.RunJobs();
+        Assert.Null(window.Canvas.BullTapTaker);
+
+        Sheet(window);
+        window.Canvas.Pick(window.Session.State.Bulls[2].Index);
+        Assert.True(window.ShowTarget(0));
+        Dispatcher.UIThread.RunJobs();
+        Assert.Null(window.Canvas.BullTapTaker);
+        Assert.Null(window.Canvas.PickingBull);
+        window.Close();
+    }
 }

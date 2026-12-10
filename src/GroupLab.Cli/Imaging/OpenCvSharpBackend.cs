@@ -552,8 +552,38 @@ public sealed class OpenCvSharpBackend : IImagingBackend
         return Read(input, firstOnly: true) is [var first, ..] ? Payload(first) : null;
     }
 
+    /// <summary>
+    /// Error report 75 (nightly 259 on a Mac): OpenCV's code detectors are not safe on two threads at once, even as
+    /// separate objects. Entry 400 read a sheet's codes in parallel and the macOS suite hung while Linux corrupted its heap (entry 414 put it
+    /// back). The application could still start a second read beside a first: Detect pressed while a sheet was being read cancels the first
+    /// run, which goes on reading until its next check, and the new run's reading ran beside it, so a sheet that reads every time alone came
+    /// back "no code could be read". Every read in the process now waits its turn here.
+    /// </summary>
+    private static readonly Lock OneReadAtATime = new();
+
+    private static int readsNow;
+
+    /// <summary>The most code reads that were ever running at once in this process, for the test that holds them to one.</summary>
+    public static int MostReadsAtOnce { get; private set; }
+
     /// <summary>Every code both detectors read in the picture; where <paramref name="located"/> is given, where each was found, read or not.</summary>
     private static List<string> Read(Mat input, List<IReadOnlyList<PointD>>? located = null, bool firstOnly = false)
+    {
+        lock (OneReadAtATime)
+        {
+            MostReadsAtOnce = Math.Max(MostReadsAtOnce, Interlocked.Increment(ref readsNow));
+            try
+            {
+                return ReadAlone(input, located, firstOnly);
+            }
+            finally
+            {
+                Interlocked.Decrement(ref readsNow);
+            }
+        }
+    }
+
+    private static List<string> ReadAlone(Mat input, List<IReadOnlyList<PointD>>? located, bool firstOnly)
     {
         using var locator = new WeChatQRCode("", "", "", "");
         using var decoder = new QRCodeDetector();

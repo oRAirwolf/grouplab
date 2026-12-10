@@ -26,10 +26,10 @@ public sealed partial class MainWindow
     internal TextBox? RenamingBox => renamingBox;
 
     /// <summary>A session row's menu, Open and Rename, and F2 on the row to rename it.</summary>
-    private void OfferRename(DockPanel row, Button open, long id, string? label)
+    private void OfferRename(DockPanel row, Button open, long id, string? label, Action openIt)
     {
         var openItem = new MenuItem { Header = "Open" };
-        openItem.Click += (_, _) => Leaving(() => OpenSession(id));
+        openItem.Click += (_, _) => Leaving(openIt);
         var renameItem = new MenuItem { Header = "Rename", InputGesture = new KeyGesture(Key.F2) };
         renameItem.Click += (_, _) => StartRenaming(row, open, id, label);
         open.ContextMenu = new ContextMenu { ItemsSource = new[] { openItem, renameItem } };
@@ -93,7 +93,11 @@ public sealed partial class MainWindow
     internal void FinishRenaming(long id, string? name)
     {
         renamingBox = null;
-        if (sessions?.Rename(id, name) is { } renamed)
+        if (SessionPools.PoolOf(id) is { } poolId)
+        {
+            RenamePool(poolId, name);
+        }
+        else if (sessions?.Rename(id, name) is { } renamed)
         {
             string? label = SessionNames.LabelOf(renamed.MarkingJson);
             RenameOpenCopies(id, label);
@@ -104,6 +108,26 @@ public sealed partial class MainWindow
         }
 
         FillSessions();
+    }
+
+    /// <summary>
+    /// Error report 76 (nightly 259 on a Mac): a pooled set named from Session records, as a session is. The name is kept with the pool, so its
+    /// row on the computer and on the phone leads with it, and it goes to other devices with the pool.
+    /// </summary>
+    private void RenamePool(long poolId, string? name)
+    {
+        if (sessions?.GetPool(poolId) is not { } pool)
+        {
+            return;
+        }
+
+        var named = SessionPools.Named(pool, name);
+        sessions.SavePool(named);
+        string? label = SessionPools.NameOf(named);
+        DiagnosticLog.Info("sessions.pool.rename", ("pool", poolId), ("named", label is not null));
+        status.Text = label is null
+            ? "The pooled set has no name of its own now, so it is called by its sheets again."
+            : $"The pooled set is now called {label}.";
     }
 
     /// <summary>Every open copy of session <paramref name="id"/>, the target showing and the tabs parked, given the same name.</summary>

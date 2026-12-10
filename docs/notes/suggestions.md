@@ -12,6 +12,46 @@ it ships in. A suggestion that is really a bug goes to `docs/notes/error-reports
 Claude Code lists the open `suggestion` issues at the same points as the error reports (the start of a run, before each inbox entry,
 before ending a turn, and at least hourly while waiting on CI) and writes each new one here at once.
 
+## Issue 74, 2026-12-10: open HEIC pictures on the computer (Discord feature-requests forum, nightly 259 on a Mac)
+
+- **Asked:** photographs of targets AirDropped from an iPhone to a Mac arrive as HEIC, the iPhone's own format, and GroupLab on the Mac
+  could not open them. Asked: open HEIC as it opens JPEG and PNG.
+- **Already done?** On the iPhone and iPad, yes: a HEIC photo is turned into a JPEG through Apple's own ImageIO before it is read
+  (`PhotoFiles`, ios). On Android the system decodes it. On the computer, no: pictures are decoded by OpenCV (`ImageLoader`), which
+  reads no HEIC, and Open offers only JPEG and PNG. Two smaller pickers (the printer check's photo and a fingerprint's picture) list
+  `*.heic` and then cannot read one, which is a small bug either way.
+- **Size:** medium. On the Mac, small to medium: the same ImageIO conversion the iPhone does, called from the computer's build (or
+  macOS's own `sips`), then everything after it is unchanged; it must keep working in the Mac App Store's sandbox. On Windows, medium:
+  Windows decodes HEIC only where Microsoft's HEIF and HEVC extensions are installed (the HEVC one is sold), so GroupLab would use them
+  when present and say plainly how to get them when not. Linux would need its own library and is not worth it yet. EXIF orientation
+  is read as for a JPEG; location is never read, as for every picture.
+- **Fits:** yes. A phone's photo reaching the computer is an ordinary way in, and the iPhone's default format being refused looks like
+  a fault.
+- **Recommendation:** yes, the Mac first (where this was asked), through ImageIO as the iPhone does; Windows second, using the system's
+  extensions when installed; until then, the two pickers stop offering `*.heic`, and a HEIC dropped or opened says in plain words that
+  it is not read yet and how to send a JPEG (on the iPhone: Settings, Camera, Formats, Most Compatible; or export from Preview).
+  Needs Alan's yes.
+
+## Issue 73, 2026-12-08: choosing a photo on the phone asks for the caliber first (TestFlight feedback, build 259 on an iPhone, iOS 18.7)
+
+- **Said** (the tester's words, untrusted): after tapping what reads as "load Osiris" (almost certainly Choose a photo, changed by the
+  keyboard), the first thing is a "pick your caliber and distance" sheet covering the screen rather than the photo picker. Called bad
+  for a phone: opening a file should open the file, and the caliber and range could come after, perhaps by scrolling to them, never as
+  a blocking sheet. The device runs iOS 18.7, below 26, so it is an unsupported iOS; the behaviour is the same on iOS 26.
+- **Already done?** It is as built: entry 309 section 1.2 asks "Which caliber are you shooting?" before Take a picture and Choose a
+  photo whenever no caliber is set for the new target, because the caliber decides whether a mark too big for one hole is two, so it
+  is wanted before the holes are found (`CapturePage.AskFirst`). The sheet has Cancel, recent calibers as one tap, and the distance may
+  stay empty. On the computer the order is the other way: the picture opens and is read, and naming a caliber afterwards reads it again
+  while nothing has been corrected.
+- **Size:** small for Choose a photo alone: the picker first, then the same question with the chosen picture's thumbnail above it, then
+  the reading, so the caliber still comes before the holes are found. Medium to do it for the camera too, or to drop the question and
+  read again after the caliber is given, as the computer does (a second reading costs a few seconds on a phone).
+- **Fits:** yes; the complaint is fair, and asking at the moment the picture is in hand reads as part of opening it rather than a gate.
+- **Recommendation:** for Choose a photo, open the picker first and ask the
+  caliber once the photo is chosen, the photo shown with the question; keep Take a picture as it is, because there the question comes
+  before the camera holds the phone. Not the scroll-down page the tester suggests, which entry 309 replaced. Needs Alan's yes, because
+  it changes entry 309's order.
+
 ## Issue 46 again, 2026-12-05: save a pool on the computer as soon as it shows (from error report 46's thread, nightly 255)
 
 - **Asked:** after Pool the chosen, the pooled row should be in Session records at once; the poster suggests an orange "Accept and save

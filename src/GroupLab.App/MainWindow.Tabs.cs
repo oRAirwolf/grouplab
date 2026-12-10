@@ -570,6 +570,11 @@ public sealed partial class MainWindow
             bindingTarget = false;
         }
 
+        // Error report 77 (Discord, nightly 259 on a Mac): "Tap the bulls you fired at", or a bull chosen to give holes to, belonged to the
+        // sheet it was started on and outlived it. Started on one sheet ("Choose the bulls myself") and never pressed off, every click on
+        // every later sheet in a bull's share went to tapping that bull, so a hole could no longer be chosen or dragged, and even the hand
+        // tool's click turned a bull on or off. Both end when another target comes in.
+        StopTappingBulls();
         destination = Destination.Analyse;
         SetAnalysing(p.Analysing);
         status.Text = p.Status;

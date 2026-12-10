@@ -11,6 +11,55 @@ iPhone, iPad or Mac is read for anything it could cause (a crash inside compiled
 the computer's on the same picture, a start-up failure), and if one could, `GroupLabAppleLlvm` goes to false at once (docs/RESTORE.md)
 before anything else. The Mac's copy carries no LLVM, so a Mac report that looks like it points at something else.
 
+## 77, 2026-12-10, nightly 259 on a Mac (Discord bug-reports forum): after several sheets, shots cannot be chosen or dragged
+
+- **Said:** after working through four or five sheets one at a time (open in a new tab, mark, Accept, pool each three, close the tabs),
+  the select tool stops taking shots: a click on a hole does not light it or move it and turns its bull on or off instead, and even the
+  hand tool's click sometimes does. Choosing the hole in the list and nudging it with the arrow keys still works.
+- **Cause:** "Tap the bulls you fired at" (and "Tap the bulls that took two") belonged to the sheet it was started on and outlived it.
+  Started on one sheet, most easily by "Choose the bulls myself" in "Which bulls did you fire at?", and never pressed off, every click
+  in any bull's share of every later sheet went to tapping that bull, before the hole under it was looked at (`MarkingCanvas`'s bull
+  tap taker). Opening a picture or switching tabs never ended it, and on a sheet without the Groups buttons showing there was no way to
+  see it was on. Issue 75's screenshot shows it: "Click each bull to say you fired at it" on a sheet with no bulls yet.
+- **Fixed:** the tapping, and a bull chosen to give holes to, end when another picture opens or another tab comes forward
+  (`MainWindow.StopTappingBulls`, from `BindParked` and the image opening). `AimedBullsControlTests.TappingBullsEndsWithItsTarget`.
+  Reply 77-1 says what was found; 77-2 follows nightly 260.
+
+## 76, 2026-12-10, nightly 259 on a Mac (Discord bug-reports forum, with a screenshot): a pooled set's row cannot be renamed
+
+- **Said:** Rename (right-click or F2, entry 511) works on a sheet's row in Session records and does nothing on a pooled set's row.
+- **Cause:** pool rows were left out on purpose when Rename was added, because a pool is not a session and had nowhere to keep a name;
+  the row had no menu at all.
+- **Fixed:** a pool's row has the same Open and Rename, and F2. The name is kept in the pool's own record, beside how it was pooled, so
+  no schema change; older builds read past it, it travels with the pool when devices synchronize, and the row leads with it on the
+  computer and the phone (`SessionPools.NameOf`, `Named`). Saving the pool again keeps the name, pooling the same sheets the same way
+  finds the named pool rather than making another, and a pool changed on two devices is not counted as pooled differently because of its
+  name (`PoolChoices`). Not yet: renaming a pool on the phone, and the name in Compare and the pool's tab. `Report76Tests`. Reply 76-1;
+  76-2 follows nightly 260.
+
+## 75, 2026-12-10, nightly 259 on a Mac (Discord bug-reports forum, with a screenshot): pressing anything while a sheet is read makes it fail
+
+- **Said:** while GroupLab is still reading a sheet just opened, entering the caliber or the distance, or pressing any Set, makes the
+  reading fail at once with "GroupLab could not read this sheet's codes"; reading it again then works.
+- **Found:** the screenshot shows the codes step failing after 4.3 s with 0 of 4 codes. Reading a sheet's codes gives the same answer
+  every time on the same picture, and the caliber's, distance's and rounds' Set buttons start no reading of their own while a sheet is
+  first being read (a headless run pressing Set mid-read read the sheet). The one known way a reading fails only sometimes is two
+  readings at once: OpenCV's code readers are not safe on two threads (entries 400 and 414), and Detect on a GroupLab sheet stays
+  pressable during a reading; pressing it cancels the first run, which goes on reading until its next check while the new run reads
+  beside it. Several pictures dropped together are read in the background too, which can overlap a reading.
+- **Fixed, as far as found:** every code reading in the program now takes its turn (`OpenCvSharpBackend.Read`), so two can never run at
+  once. `Report75CodeReadTests`. Whether this is all of it is not proven: if it happens again on nightly 260, Help and problems, Send to
+  GroupLab straight afterwards would show in its log what ran. Nothing in it points at compiled code (question 120 (b)): the Mac's copy
+  has no LLVM. Reply 75-1 says so; 75-2 follows nightly 260.
+
+## 72, 2026-12-08, nightly 259 on Android (API level 36, sent by a person, with their diagnostics, no note)
+
+- **Doing:** a first start of build 259 of about seven minutes at 17:05 UTC: the four first-run questions skipped, then each place in
+  turn (Capture, Sessions, Ballistics, Targets, Settings), each Settings page, the printer check opened and left, and Send to GroupLab.
+- **Cause:** not a fault; the log has no warning and no error, and the package carries no crash and no picture. It reads like a review
+  or a tester looking round the app.
+- **Status:** nothing to fix. Closed with this note; with no note and no contact there is nothing to answer.
+
 ## 71, 2026-12-05, nightly 257 on an iPhone (iOS 27.2.1, sent by a person, with their diagnostics, no note)
 
 - **Doing:** a first start of build 257 of about a minute at 15:23 UTC: the first-run error report question answered Always, then the

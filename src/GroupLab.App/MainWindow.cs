@@ -2010,6 +2010,8 @@ public sealed partial class MainWindow : Window
             ? new Setup(session.State.Rifle, session.State.Barrel, session.State.Load, session.State.Calibre, session.State.ShotDistanceInches)
             : lastSetup;
         session.Open(path, meta.Orientation);
+        // Error report 77: tapping bulls, or a bull chosen, was the last sheet's and ends with it.
+        StopTappingBulls();
 
         // The boxes that hold one sheet's own facts are emptied with it, or they would still read the last sheet's numbers over a state that
         // no longer has them.
@@ -4218,10 +4220,8 @@ public sealed partial class MainWindow : Window
             }
 
             row.Children.Add(open);
-            if (poolId is null)
-            {
-                OfferRename(row, open, id, s.Label);
-            }
+            // Error report 76: a pool's row is renamed as a session's is, its menu's Open opening the pool.
+            OfferRename(row, open, id, s.Label, () => { if (poolId is { } p) { OpenSavedPool(p); } else { OpenSession(id); } });
 
             // Delete asks first: the button gives way to the question and its two answers. Entry 495: deleting a pool deletes only the pool, and
             // deleting a sheet a pool uses names the pools and what happens to them.

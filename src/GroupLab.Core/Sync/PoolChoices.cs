@@ -115,7 +115,8 @@ public static class PoolChoices
             return sheets;
         }
 
-        bool asDiffers = here is null || here.Choices != there.Choices;
+        // Error report 76: a pool's name is not how its sheets were pooled.
+        bool asDiffers = here is null || SessionPools.WithoutName(here.Choices) != SessionPools.WithoutName(there.Choices);
         var mine = Sheets(hereKeys, hereSheets, there.Sheets);
         var theirs = Sheets(there.Sheets, thereSheets, hereKeys);
         var hereCard = new PoolChoiceCard(ThisDevice(hereDevice, phone), here is null ? "not on this device now" : "made " + When(here.CreatedUtc, zone, phone),

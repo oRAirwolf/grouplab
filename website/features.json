@@ -239,7 +239,9 @@
     "the camera's level works upright",
     "result comes up about a tenth sooner",
     "adding a hole in Fix holes now shows the bulls to choose from",
-    "The caliber line under Load no longer turns into a garbled figure"
+    "The caliber line under Load no longer turns into a garbled figure",
+    "a hole can be clicked and dragged again",
+    "no longer makes the reading fail"
   ],
   "features": [
     {

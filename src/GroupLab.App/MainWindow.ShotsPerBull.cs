@@ -109,6 +109,19 @@ public sealed partial class MainWindow
         ShowRule();
     }
 
+    /// <summary>
+    /// Error report 77: ends the tapping and any bull chosen, when another sheet or target comes into the window, so a click on the new one is
+    /// a click on the new one. Quiet when neither was on.
+    /// </summary>
+    private void StopTappingBulls()
+    {
+        if (tapping != BullTaps.None || canvas.BullTapTaker is not null || canvas.PickingBull is not null)
+        {
+            DiagnosticLog.Info("assignment.tap.stop", ("was", tapping.ToString()));
+            TapBulls(BullTaps.None);
+        }
+    }
+
     /// <summary>A bull tapped while this section takes taps: it takes two or one again, or goes into or out of the bulls fired at.</summary>
     internal void TapBullForGroups(int bull)
     {
