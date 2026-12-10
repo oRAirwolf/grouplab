@@ -77,11 +77,11 @@
    "kind": "decided",
    "where": "docs/notes/error-reports.md: reports 54, 55, 57 and 60 (nightlies 236, 239, 240 and 243) and Discord issue 62 (nightly 247) were sent from the second tester's Mac with Apple silicon; entry 516 section 3. Since then, from the same tester's Mac, on Discord: suggestion 63 (nightly 250), error reports 65 and 66 and suggestion 67 (nightly 252), error report 68 (nightly 254); entry 522 finding 3. The AI replies: entries 511, 512 and 515 (discord-replies/, each ending with that line), entry 516 section 5."
   },
-  "- **The iPhone and iPad build** is on the App Store: version 1.0 was released on 17 November 2026, and each nightly that passes its checks follows it there once Apple approves it.": {
+  "- **The iPhone and iPad build** is on the App Store: version 1.0 was released on 17 November 2026, and newer nightlies follow it there one review at a time, each once Apple approves it.": {
    "kind": "decided",
    "where": "Alan, entry 513, 2026-11-23: every new build goes to every store, released automatically once Apple approves; GroupLab 1.0 (build 226) was released on the App Store on 2026-11-17 (entry 500), version 1.0.243 live on 2026-11-24 (docs/notes/external-status.md)"
   },
-  "The iPhone and iPad build is on the App Store: version 1.0 was released on 17 November 2026, and each nightly that passes its checks follows it there once Apple approves it.": {
+  "The iPhone and iPad build is on the App Store: version 1.0 was released on 17 November 2026, and newer nightlies follow it there one review at a time, each once Apple approves it.": {
    "kind": "decided",
    "where": "Alan, entry 513, 2026-11-23: every new build goes to every store, released automatically once Apple approves; GroupLab 1.0 (build 226) was released on the App Store on 2026-11-17 (entry 500), version 1.0.243 live on 2026-11-24 (docs/notes/external-status.md)"
   },
@@ -8533,7 +8533,7 @@
    "kind": "decided",
    "where": "Alan, entry 513, 2026-11-23: every new build goes to every store automatically after its nightly passes its checks, each store accepting it in turn; App Store review one at a time per platform; iPhone and iPad 1.0.242 (build 242) and the Mac 1.0 (build 240) submitted 2026-11-23, not yet approved"
   },
-  "Version 1.0 was released on the App Store on 17 November 2026; every nightly that passes its checks is submitted to Apple on its own, and each version is released automatically once Apple approves it, one review at a time, so the App Store copy follows the nightlies by the days a review takes.": {
+  "Version 1.0 was released on the App Store on 17 November 2026; the newest nightly that passes its checks goes to Apple whenever no review is open, and each version is released automatically once Apple approves it, one review at a time, so the App Store copy follows the nightlies by the days a review takes.": {
    "kind": "decided",
    "where": "Alan, entry 513, 2026-11-23: every new build goes to every store automatically after its nightly passes its checks, each store accepting it in turn; App Store review one at a time per platform; iPhone and iPad 1.0.242 (build 242) and the Mac 1.0 (build 240) submitted 2026-11-23, not yet approved"
   },

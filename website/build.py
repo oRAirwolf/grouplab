@@ -972,7 +972,7 @@ def page_download() -> str:
     iphone = section("iphone", "iPhone and iPad", f"""<article class="panel card card-rec dl-card">
 <div class="card-head"><h3 class="h3">The App Store</h3><span class="badge mono">Released</span></div>
 <div>{btn("Get GroupLab on the App Store", APP_STORE, True, big=True)}</div>
-<p>GroupLab 1.0 is on Apple's App Store for iPhone and iPad. Every nightly that passes its checks is submitted to Apple on its own, and each version is released automatically once Apple approves it, one review at a time, so the App Store copy follows the nightlies by the days a review takes.</p>
+<p>GroupLab 1.0 is on Apple's App Store for iPhone and iPad. The newest nightly that passes its checks goes to Apple whenever no review is open, and each version is released automatically once Apple approves it, one review at a time, so the App Store copy follows the nightlies by the days a review takes.</p>
 {points(["Free, like every GroupLab download", "Released on 17 November 2026", app_store_words()])}
 </article>""",
         "Get GroupLab from the App Store.",

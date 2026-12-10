@@ -9,7 +9,7 @@ him is mirrored in `docs/notes/panel.md` (local, not committed), and what needs 
 
 If something here disagrees with the logs, the logs are right and this file is out of date. Say so.
 
-**Last rewritten:** 2026-12-10, after entry 526 (the guided demo audited at every size; `docs/TOUR-AUDIT.md`).
+**Last rewritten:** 2026-12-10, after entries 526 (the guided demo audited at every size; `docs/TOUR-AUDIT.md`) and 527 (consistency).
 
 ---
 
@@ -55,7 +55,7 @@ If something here disagrees with the logs, the logs are right and this file is o
 
 ## Blocked, and on what
 
-- **The Mac App Store**: 1.0.252 in App Review since 5 December (248's removed by our own step, not Apple). Request 111: build 248+.
+- **The Mac App Store**: 1.0.252 in App Review since 5 December (248's removed by our own step, not Apple). Request 111: possible now with Mac build 259.
 - **Google Play production**: declined 2026-12-04; 14 more days of engaged testers, then Alan reapplies, no earlier than 2026-12-18 (125).
 - **The iPhone Duo's inner screen**: the Duo leg on Xcode 27.2 (simulator starts folded; IOS-PLAN.md); nothing needed from Alan.
 - **Entry 380 section 3**: measuring the M220 labels waits on request 77's photos in `m220-labels`.

@@ -535,7 +535,8 @@
         "docs/CLAIMS.md",
         "docs/store/LISTING.md"
       ]
-    }
+    },
+    {"phrase": "follows the nightlies a day or so behind", "why": "entry 527 finding 1: since entry 513's change of 6 December a nightly goes to App Review only when no review is open, one at a time, so the App Store copy is often several builds behind", "allowedIn": ["docs/RETIRED-WORDING.json", "docs/RELEASE-NOTES.md", "docs/claims-backing.json", "docs/CLAIMS.md"]}
   ],
   "settled": []
 }

@@ -217,7 +217,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 11 0 R >>
 endobj
 11 0 obj
-<< /Length 7135 >>
+<< /Length 7141 >>
 stream
 q
 0.141732 0 0 -0.141732 0 792 cm
@@ -270,10 +270,10 @@ BT /F1 71 Tf 1 0 0 -1 494 3012 Tm (Sync between devices is built on every platfo
 BT /F1 71 Tf 1 0 0 -1 494 3100 Tm (yet run for weeks on two real devices on one cloud folder; keep the daily copies on, and say in a report if) Tj ET
 BT /F1 71 Tf 1 0 0 -1 494 3188 Tm (anything goes missing or comes back twice.) Tj ET
 BT /F1 71 Tf 1 0 0 -1 395 3290 Tm (-) Tj ET
-BT /F1 71 Tf 1 0 0 -1 494 3290 Tm (The iPhone and iPad build is on the App Store: version 1.0 was released on 17 November 2026, and each) Tj ET
-BT /F1 71 Tf 1 0 0 -1 494 3378 Tm (nightly that passes its checks follows it there once Apple approves it. On the iPhone Duo, the inner screen) Tj ET
-BT /F1 71 Tf 1 0 0 -1 494 3466 Tm (shows GroupLab in an iPhone-sized window until a fix in Microsoft's iOS tools lets it be built with Apple's) Tj ET
-BT /F1 71 Tf 1 0 0 -1 494 3554 Tm (newest tools.) Tj ET
+BT /F1 71 Tf 1 0 0 -1 494 3290 Tm (The iPhone and iPad build is on the App Store: version 1.0 was released on 17 November 2026, and newer) Tj ET
+BT /F1 71 Tf 1 0 0 -1 494 3378 Tm (nightlies follow it there one review at a time, each once Apple approves it. On the iPhone Duo, the inner) Tj ET
+BT /F1 71 Tf 1 0 0 -1 494 3466 Tm (screen shows GroupLab in an iPhone-sized window until a fix in Microsoft's iOS tools lets it be built with) Tj ET
+BT /F1 71 Tf 1 0 0 -1 494 3554 Tm (Apple's newest tools.) Tj ET
 BT /F1 71 Tf 1 0 0 -1 395 3656 Tm (-) Tj ET
 BT /F1 71 Tf 1 0 0 -1 494 3656 Tm (Chronograph readings from a file \(a spreadsheet CSV, a Garmin Xero export, and, still experimental, a) Tj ET
 BT /F1 71 Tf 1 0 0 -1 494 3744 Tm (LabRadar report or a BulletSeeker export\) are reconciled with the shots by a proposed pairing you accept;) Tj ET
@@ -1450,23 +1450,23 @@ xref
 0000014056 00000 n 
 0000017670 00000 n 
 0000017798 00000 n 
-0000024986 00000 n 
-0000025114 00000 n 
-0000027008 00000 n 
-0000291846 00000 n 
-0000291920 00000 n 
-0000292046 00000 n 
-0000292166 00000 n 
-0000292287 00000 n 
-0000292460 00000 n 
-0000292584 00000 n 
-0000292710 00000 n 
-0000292851 00000 n 
-0000292986 00000 n 
-0000293129 00000 n 
-0000293260 00000 n 
+0000024992 00000 n 
+0000025120 00000 n 
+0000027014 00000 n 
+0000291852 00000 n 
+0000291926 00000 n 
+0000292052 00000 n 
+0000292172 00000 n 
+0000292293 00000 n 
+0000292466 00000 n 
+0000292590 00000 n 
+0000292716 00000 n 
+0000292857 00000 n 
+0000292992 00000 n 
+0000293135 00000 n 
+0000293266 00000 n 
 trailer
 << /Size 27 /Root 1 0 R >>
 startxref
-293391
+293397
 %%EOF
