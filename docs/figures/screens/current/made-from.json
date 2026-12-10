@@ -1,9 +1,9 @@
 {
   "about": "Written by scripts/screens-stamp.py when these pictures were rendered: the newest nightly then, and each screen's source files' hash.",
-  "afterNightly": 259,
+  "afterNightly": 260,
   "screens": {
-    "analysis": "dee00960a688405e1327cf2a75f42c6c3679dedd842724c10a719e1dfd879a10",
-    "analysis-open": "02e1b461dd64a945fabebcc2e5b0626a2d5061c97afd2104477ef0e94f51cc9f",
+    "analysis": "d1d7f357f10ae87fafac16530d276730ef7d72bc9a2abe6fa241d0eb550efa0d",
+    "analysis-open": "1eb5270c5a564045ab9a23ead96367954f9f67ac3e56d6fc01a3124f0afc0081",
     "ballistics": "35ae3ad31173210ffd432508e4f7f3837d203dbbe83f2460507b4caae61d188f",
     "ballistics-hit": "8de5f43c737d407e55a89053f390a99d3aff6c036c7a28a9eebdb63418d0e464",
     "ballistics-point": "81ad80462c4a2a4d2cbf7e6e92b4643222e4896f260efafebd86726ce34329fb",
@@ -30,7 +30,7 @@
     "scale-markers": "8afd8fd1055be74bbe58300dea5ba1e3e9627dbcae3886f1ef6d49c91b508afc",
     "scope-unit": "8f88b2435cd471b414b0f2d5293f650e2f5122a2b98c61129f8ec24ec4c2d787",
     "sessions": "eb5df93493eeccb277d5d856b709f48bc5d8fedf705b45cbbb57dddc28cbe5fb",
-    "set-tab": "09ba0fbfa49c4b2d7daeca11cb2488ece8eb3b3d8e5b3f668bba53d045ecc29e",
+    "set-tab": "0a8a5895e6d41e2a37023619fcc0d204e1974026d5d4d88f36482c67470dc1cb",
     "settings": "d61d1e8b495a1297213e3c85a3ee3f624b37dc1f1dcea27c9004602abe3b3743",
     "settings-data": "01d965d801acd8ac6ee6a5170842da0b8ad6e375468bb3bb7eb43cf92fe11397",
     "settings-shooting": "c5a1bbb18e53006ca0736778849408cf01f8ebe7b72f73845bf20d1d2a091d4c",
@@ -62,7 +62,7 @@
     "sync-settings": "1214288981edfeaf7a4f578fbb235b25e34d02c25679d8d9fadc58a2ded1b3a3",
     "targets": "ce40ed9705346c9b89897c6c9bee28d0a531ce11c9c8fc7379fe63fa41141901",
     "targets-zero": "9e34ba5a0d274ecf5e7185aa6b24d2d35be68d3417d4f773a713db0a545d4baa",
-    "velocity": "ce76c524d077492f16c3c78901dccab943ba5a180f2a9f2632e734695631dde5",
+    "velocity": "904bbd755b092defb530bcfeae4c022a82b8b2eb2ca9ba07197af14db3881fd6",
     "which-target": "8ccb2033f127c426267fe74252c4f136e7dad74a65ad087fe7000b1dde6eaceb",
     "word-explained": "c07bcffff4ba1804d38fbb4d9a03b138a910c41ae3d1a9d6f1e89b3884c85885",
     "zero-window": "ffe462ce3f854aaf3de517a831e172dd4172b9acf18ef571b3b596a9f1bc59f7"
