@@ -11,6 +11,36 @@ iPhone, iPad or Mac is read for anything it could cause (a crash inside compiled
 the computer's on the same picture, a start-up failure), and if one could, `GroupLabAppleLlvm` goes to false at once (docs/RESTORE.md)
 before anything else. The Mac's copy carries no LLVM, so a Mac report that looks like it points at something else.
 
+## 80, 2026-12-10, nightly 259 on Android (diagnostics with a note, the same tester as 78 and 79): old sessions cannot be deleted
+
+- **Said** (the note, untrusted): old sessions cannot be deleted; asks for swipe to delete, as Android's notifications do, with a trash
+  button behind to confirm, and for choosing several to delete at once.
+- **Cause:** none; no exception. A session is deleted from its own result page (Sessions, open it, Delete this session, which asks
+  first), which the tester had not found from the list. Swiping a row and deleting several at once do not exist. A suggestion:
+  suggestions.md, "Issue 80". Closed here as assessed; no contact, so no reply.
+
+## 79, 2026-12-10, nightly 259 on Android (diagnostics with a note, the same tester): Fix holes' Done is off the bottom of the screen
+
+- **Said** (the note, untrusted): on Fix holes and other pages the button that finishes is out of sight below and has to be scrolled
+  to, while the Capture and Result switch at the top looks like an action button; suggests a different look for the switch.
+- **Cause:** none in the code; it is the layout. Fix holes is one scrolling column: the title, the words, a 420 point picture, then the
+  hole buttons, Lines to bulls, and only then Undo and Done (`FixHolesPage`), below the fold on most phones. The switch's look is the
+  theme's. Both are changes to how the screens look, so they are a suggestion for Alan: suggestions.md, "Issue 79". Closed here as
+  assessed.
+
+## 78, 2026-12-10, nightly 259 on Android (diagnostics with a note): the result's plot cannot be pinched smaller, only panned
+
+- **Said** (the note, untrusted): on the result page, the picture and the drawing cannot be pinched smaller again; they can only be
+  panned.
+- **Cause:** the result's plot of the group (`CompositePlot`), once enlarged, kept every touch from the gesture recognizers so a drag
+  moves it and not the page (entry 376 item B11), and that kept a pinch's second finger from them too: error report 53's fault, which
+  was fixed for the result's picture in nightly 240 (`TwoFingers`) and not for the plot. Worse, Avalonia's pinch recognizer took the
+  first finger as the second landed. The log carries no gesture lines (they are written only with verbose logging), so the picture
+  itself cannot be ruled out, but its two finger handling passes the same test.
+- **Fixed:** the plot follows two fingers itself, taken before the recognizers see the press (`CompositePlot.OnPointerPressed`); the
+  follower moved beside it so the computer's build and the phone's share it. A double tap still puts it back to fitted.
+  `Entry510PinchTests.TheResultPlotOnceZoomedInPinchesBackOut`. No contact, so no reply.
+
 ## 77, 2026-12-10, nightly 259 on a Mac (Discord bug-reports forum): after several sheets, shots cannot be chosen or dragged
 
 - **Said:** after working through four or five sheets one at a time (open in a new tab, mark, Accept, pool each three, close the tabs),

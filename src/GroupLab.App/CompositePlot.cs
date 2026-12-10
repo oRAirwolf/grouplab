@@ -200,6 +200,13 @@ internal sealed class CompositePlot : Control
 
     private double pinchStart = 1;
 
+    /// <summary>
+    /// Error report 78 (nightly 259 on Android): zoomed in, every press is kept from the gesture recognizers so a drag moves the plot and not
+    /// the page (entry 376 item B11), which kept a pinch's second finger from them too: the plot could be panned and never made smaller
+    /// again. It follows two fingers itself, as the result's picture has since error report 53.
+    /// </summary>
+    private readonly TwoFingers fingers = new();
+
     /// <summary>Back to the fitted framing, as a double click or tap does.</summary>
     public void ResetView()
     {
@@ -311,6 +318,28 @@ internal sealed class CompositePlot : Control
             : new PlotDisc(d.Diameter / 254.0, Tokens.Paper, true, d.Shape, d.Rotation))];
     }
 
+    /// <summary>
+    /// Error report 78: the fingers are taken here, before the gesture recognizers see the press (the event's own handlers come after them),
+    /// or the pinch recognizer takes the first finger as the second lands and the plot never sees it again.
+    /// </summary>
+    protected override void OnPointerPressed(PointerPressedEventArgs e)
+    {
+        base.OnPointerPressed(e);
+        if (!KeepsDrags && !fingers.Pinching)
+        {
+            return;
+        }
+
+        e.PreventGestureRecognition();
+        fingers.Press(e.Pointer.Id, e.GetPosition(this));
+        if (fingers.Pinching)
+        {
+            dragFrom = null;
+            e.Pointer.Capture(this);
+            e.Handled = true;
+        }
+    }
+
     public CompositePlot()
     {
         ClipToBounds = true;
@@ -353,6 +382,7 @@ internal sealed class CompositePlot : Control
         };
         PointerReleased += (_, e) =>
         {
+            fingers.Release(e.Pointer.Id);
             dragFrom = null;
             e.Pointer.Capture(null);
         };
@@ -382,9 +412,28 @@ internal sealed class CompositePlot : Control
         });
         AddHandler(InputElement.PinchEndedEvent, (_, _) => pinchStart = 1);
 
+        PointerCaptureLost += (_, e) => fingers.Release(e.Pointer.Id);
+
         // Entry 105 section 3: the tooltip names what is under the pointer, and goes when nothing is.
         PointerMoved += (_, e) =>
         {
+            if (fingers.Has(e.Pointer.Id))
+            {
+                e.PreventGestureRecognition();
+                var middle = fingers.Middle;
+                if (fingers.Move(e.Pointer.Id, e.GetPosition(this)) is { } factor)
+                {
+                    ZoomAbout(middle ?? e.GetPosition(this), factor);
+                    e.Handled = true;
+                    return;
+                }
+
+                if (fingers.Pinching)
+                {
+                    return;
+                }
+            }
+
             if (KeepsDrags && dragFrom is not null)
             {
                 e.PreventGestureRecognition();

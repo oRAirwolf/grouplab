@@ -241,7 +241,8 @@
     "adding a hole in Fix holes now shows the bulls to choose from",
     "The caliber line under Load no longer turns into a garbled figure",
     "a hole can be clicked and dragged again",
-    "no longer makes the reading fail"
+    "no longer makes the reading fail",
+    "can now be pinched back out once you have zoomed into it"
   ],
   "features": [
     {

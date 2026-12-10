@@ -99,6 +99,39 @@ public class Entry510PinchTests
         }
     }
 
+    /// <summary>
+    /// Error report 78 (nightly 259 on Android): the result's plot, once zoomed in, kept every touch from the gesture recognizers as the
+    /// picture used to, so it could be panned and never pinched smaller again. It follows two fingers itself now.
+    /// </summary>
+    [AvaloniaFact]
+    public void TheResultPlotOnceZoomedInPinchesBackOut()
+    {
+        var plot = new GroupLab.App.CompositePlot { PlotHeight = 360 };
+        var window = new Window { Width = 400, Height = 400, Content = plot };
+        window.Show();
+        Drawn(window);
+        try
+        {
+            plot.ZoomAbout(new Point(plot.Bounds.Width / 2, plot.Bounds.Height / 2), 4);
+            Assert.True(plot.KeepsDrags);
+            Pinch(plot, 300, 75);
+            Assert.Equal(1, plot.Zoom, 1);
+
+            // And a lone finger on it, zoomed in again, still moves it without zooming.
+            plot.ZoomAbout(new Point(plot.Bounds.Width / 2, plot.Bounds.Height / 2), 4);
+            double zoomed = plot.Zoom;
+            var finger = new Pointer(Pointer.GetNextFreeId(), PointerType.Touch, true);
+            Press(plot, finger, new Point(200, 200));
+            Move(plot, finger, new Point(150, 150));
+            Lift(plot, finger, new Point(150, 150));
+            Assert.Equal(zoomed, plot.Zoom, 6);
+        }
+        finally
+        {
+            window.Close();
+        }
+    }
+
     [AvaloniaFact]
     public void ALoneFingerOnTheEnlargedResultPictureStillMovesItAndDoesNotZoom()
     {

@@ -12,6 +12,34 @@ it ships in. A suggestion that is really a bug goes to `docs/notes/error-reports
 Claude Code lists the open `suggestion` issues at the same points as the error reports (the start of a run, before each inbox entry,
 before ending a turn, and at least hourly while waiting on CI) and writes each new one here at once.
 
+## Issue 80, 2026-12-10: delete sessions from the phone's list, by swiping or several at once (diagnostics note, nightly 259 on Android)
+
+- **Asked:** swipe a session's row aside, as Android's notifications, to show a trash button that deletes it; and a way to choose
+  several sessions and delete them together.
+- **Already done?** Partly. A session is deleted on its own result page (Sessions, open it, Delete this session, which asks first, and
+  for a sheet a pool uses names the pools); on the computer every row in Session records has Delete. Nothing deletes from the phone's
+  list, and nothing deletes several at once on either.
+- **Size:** small for a Delete in each row's long-press menu on the phone, as the computer's rows have; medium for swipe to delete
+  (Avalonia has no ready-made swipe row, so it is built, and it must not fight the list's scrolling); medium for several at once,
+  which needs a choosing mode and one question naming the pools any of them feed.
+- **Fits:** yes; a long list of test sessions is real, and deleting each from inside it is slow.
+- **Recommendation:** Delete in a row's menu on the phone (long press), asking first as today, and choosing several then Delete on both
+  platforms; swipe last, if at all, since a swipe that deletes is easy to do by mistake in a scrolling list. Needs Alan's yes.
+
+## Issue 79, 2026-12-10: the phone's Done buttons below the fold, and the Capture and Result switch (diagnostics note, nightly 259 on Android)
+
+- **Asked:** on Fix holes and other pages, the button that finishes is off the bottom and has to be scrolled to, and the Capture and
+  Result switch at the top looks like an action button; suggests a different look for the switch (square, blue) than the rounded
+  orange actions.
+- **Already done?** No. Fix holes is one scrolling column with Undo and Done after the picture and the hole buttons (error-reports.md,
+  79). The switch uses the theme's selected look.
+- **Size:** small for Fix holes: Undo and Done pinned at the bottom of the screen, outside the scrolling part, as a bar; the same
+  for any other page that ends in a finishing button, after a sweep of them. Small to medium for the switch's look, which touches the
+  theme on every phone page and its pictures on the site.
+- **Fits:** yes for the pinned buttons; the switch is a question of the app's look, which is Alan's.
+- **Recommendation:** pin Undo and Done at the bottom of Fix holes, and sweep the other phone pages for the same; leave the switch's
+  colors for Alan's own view of it. Needs Alan's yes for both, because both change how screens look.
+
 ## Issue 74, 2026-12-10: open HEIC pictures on the computer (Discord feature-requests forum, nightly 259 on a Mac)
 
 - **Asked:** photographs of targets AirDropped from an iPhone to a Mac arrive as HEIC, the iPhone's own format, and GroupLab on the Mac

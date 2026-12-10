@@ -9,7 +9,7 @@ him is mirrored in `docs/notes/panel.md` (local, not committed), and what needs 
 
 If something here disagrees with the logs, the logs are right and this file is out of date. Say so.
 
-**Last rewritten:** 2026-12-10, after error reports 72 to 77 (Alan's request of 10 December); the inbox is empty.
+**Last rewritten:** 2026-12-10, after error reports 72 to 80 (Alan's request of 10 December, and three that came in); the inbox is empty.
 
 ---
 
@@ -27,9 +27,10 @@ If something here disagrees with the logs, the logs are right and this file is o
 - **For nightly 260 (Alan's request, 2026-12-10):** error report 77 (tapping bulls outlived its sheet, so holes could not be dragged:
   `StopTappingBulls`), 75 (code readings now take turns, `OpenCvSharpBackend.Read`; the trigger is not proven, so a new report asks for
   Send to GroupLab), 76 (a pooled set's row has Rename; the name is kept in the pool's choices, `SessionPools.NameOf`). Replies 75-2,
-  76-2, 77-2 follow it. Suggestions 73 (the phone's Choose a photo: picker first) and 74 (HEIC on the computer) wait for Alan's yes.
-- **In nightlies 256 and 257 (2026-12-05, all replies posted):** suggestions 68 (same bull places, `SetPool.SameBullPlaces`), "46 again"
-  (`SavePoolOnShowing`) and 69 (phone result: sheet above the figures); error report 70 (Copy, `Screens.Copy`). In request 125's list.
+  76-2, 77-2 follow it. Error report 78 (the result's plot pinches back out, `CompositePlot.OnPointerPressed`) is for nightly 261.
+  Suggestions 73 (phone Choose a photo: picker first), 74 (HEIC on the computer), 79 (Fix holes' Done pinned) and 80 (delete from
+  the phone's list) wait for Alan's yes.
+- **In nightlies 256 and 257 (2026-12-05, replies posted):** suggestions 68, "46 again", 69 and error report 70; in request 125's list.
 
 ## The next three
 

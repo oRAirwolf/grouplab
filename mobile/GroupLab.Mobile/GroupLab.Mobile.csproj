@@ -80,6 +80,7 @@
     <Compile Include="..\..\src\GroupLab.App\SurveyQueue.cs" Link="Shared\SurveyQueue.cs" />
     <Compile Include="..\..\src\GroupLab.App\BenchmarkPanel.cs" Link="Shared\BenchmarkPanel.cs" />
     <Compile Include="..\..\src\GroupLab.App\CompositePlot.cs" Link="Shared\CompositePlot.cs" />
+    <Compile Include="..\..\src\GroupLab.App\TwoFingers.cs" Link="Shared\TwoFingers.cs" />
     <!-- Entry 323 section 3: Velocity and the vertical, the same block as the desktop's. -->
     <Compile Include="..\..\src\GroupLab.App\VelocityBlockView.cs" Link="Shared\VelocityBlockView.cs" />
     <!-- Entry 280 section 2, Share A: the picture with its results box, the same control as the desktop's window. -->
