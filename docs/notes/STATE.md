@@ -26,8 +26,8 @@ If something here disagrees with the logs, the logs are right and this file is o
   The opted-in count is only in Play Console. Site, README, ANDROID.md say Google asked for more testing; change them the day it approves.
 - **In nightlies 260 and 261 (2026-12-10, replies posted):** error reports 77 (`StopTappingBulls`), 75 (readings take turns, trigger
   unproven), 76 (a pooled set's Rename, `SessionPools.NameOf`) in 260; 78 (the result's plot pinches back out) in 261. Entry 525 (the
-  phone's demo steps aside, `PhoneDemo.Over`) and 526 (tour placement) are for nightly 262. **Weekly tour audit** (`tour-audit.yml`,
-  Mondays from 2026-12-14, a `tour-audit` issue; CLAUDE.md): first run unproven (and the simulator's tour step until a nightly runs it); DESIGN NEEDED, three questions.
+  phone's demo steps aside) is in 262; 526 (tour placement) and 527 are for 263. **Weekly tour audit** (`tour-audit.yml`, Mondays,
+  a `tour-audit` issue; CLAUDE.md): run once by hand (issue 7, closed); the emulator's and simulator's pictures unproven; DESIGN NEEDED, 3.
   Suggestions 73 (phone Choose a photo: picker first), 74 (HEIC on the computer), 79 (Fix holes' Done pinned) and 80 (delete from
   the phone's list) wait for Alan's yes.
 - **In nightlies 256 and 257 (2026-12-05, replies posted):** suggestions 68, "46 again", 69 and error report 70; in request 125's list.
@@ -74,7 +74,7 @@ Two, in `docs/QUESTIONS-FOR-PLANNING.md` (120 answered (b), 2026-11-25; 118 answ
 
 ## Builds and the site
 
-- **Last nightly:** 1.0.0-nightly.261 (2026-12-10, its macOS arm64 package rerun twice for runner capacity); the stores follow it.
+- **Last nightly:** 1.0.0-nightly.262 (2026-12-10; its iOS job found no Mac runner, and a stray draft of 262 is left); stores follow.
 - **The site** follows main by itself (website.yml), and now also after the Store's version and either screenshot job (entry 476).
 
 ## The inbox
