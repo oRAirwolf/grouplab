@@ -53,6 +53,9 @@ public class Entry363SenderTests
         finally
         {
             SharingSwitches.TargetsFromPhoneOverride = null;
+            // Left on Always, every later test that saved a target queued it to send, and Back's test on macOS saw the queue grow
+            // (CI run 48609089979).
+            Phone.Settings.SaveSending(SendingChoice.Unset, null);
         }
     }
 
