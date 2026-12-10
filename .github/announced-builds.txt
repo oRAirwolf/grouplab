@@ -161,3 +161,4 @@
 1.0.0-nightly.257
 1.0.0-nightly.258
 1.0.0-nightly.259
+1.0.0-nightly.260
