@@ -12,6 +12,18 @@ GroupLab 1.0 is ready to use and still in active development, so a new build arr
 
 ---
 
+## 1.0.0-nightly.262
+
+**2026-12-10**, commit `1290320`. Nightly.
+
+**What you will notice**
+
+- During the guided demo on a phone or tablet, the amber outline no longer lands on the caliber question's words: the demo steps aside while the question is open, comes back if you cancel it, and ends if you go on to read your own picture.
+
+[Downloads for this build](https://github.com/oRAirwolf/grouplab/releases/tag/v1.0.0-nightly.262)
+
+---
+
 ## 1.0.0-nightly.261
 
 **2026-12-10**, commit `0d30286`. Nightly.
