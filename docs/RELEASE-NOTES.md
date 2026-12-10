@@ -428,7 +428,7 @@ From your reports and targets in this build: 1 fix from 1 error report.
 
 - A Mac App Store copy of GroupLab is now built after each nightly and checked inside Apple's sandbox; it is not offered anywhere yet.
 
-[Downloads for this build](https://github.com/oRAirwolf/grouplab/releases/tag/v1.0.0-nightly.233)
+**This build's release no longer exists on GitHub**, so there is nothing to download from it. The entry stays as the record of what the build was.
 
 ---
 
@@ -444,7 +444,7 @@ From your reports and targets in this build: 1 fix from 1 error report.
 
 From your reports and targets in this build: 1 change suggested in a Discord post.
 
-[Downloads for this build](https://github.com/oRAirwolf/grouplab/releases/tag/v1.0.0-nightly.232)
+**This build's release no longer exists on GitHub**, so there is nothing to download from it. The entry stays as the record of what the build was.
 
 ---
 
