@@ -115,7 +115,7 @@ jobs:
       - name: Build for the simulator
         run: |
           # Built as a device builds it (GroupLabDeviceLike, ios/GroupLab.iOS/GroupLab.iOS.csproj), so the self-test, the sweep and the tour
-          # run the code a phone runs. It also keeps Mono's parts out of separate libraries, whose signing failed from .NET SDK 10.0.405.
+          # run code compiled as a phone's is.
           dotnet build ios/GroupLab.iOS --configuration Release -r iossimulator-arm64 -p:GroupLabDeviceLike=true \
             -p:GroupLabOpenCvFrameworks="${{ steps.opencv.outputs.frameworks }}" -p:GroupLabOpenCvLinkerFlags="${{ steps.opencv.outputs.flags }}" \
             -bl:build-simulator.binlog -v:minimal -clp:ErrorsOnly > build-simulator.log 2>&1 || { grep -E "error" build-simulator.log | head -60; exit 1; }

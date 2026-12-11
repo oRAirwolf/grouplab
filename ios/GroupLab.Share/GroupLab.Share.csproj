@@ -26,12 +26,15 @@
     -->
     <CodesignRequireProvisioningProfile Condition="'$(CodesignRequireProvisioningProfile)' == '' and $(RuntimeIdentifier.StartsWith('iossimulator'))">false</CodesignRequireProvisioningProfile>
     <TrimMode>partial</TrimMode>
-    <!-- GroupLabDeviceLike (GroupLab.iOS.csproj): the simulator build with a device's registrar and Mono linked in, as the application. -->
+    <!-- GroupLabDeviceLike (GroupLab.iOS.csproj): the simulator build with a device's registrar, as the application. -->
     <Registrar Condition="'$(GroupLabDeviceLike)' == 'true' and $(RuntimeIdentifier.StartsWith('iossimulator'))">managed-static</Registrar>
-    <_LibMonoLinkMode Condition="'$(GroupLabDeviceLike)' == 'true' and $(RuntimeIdentifier.StartsWith('iossimulator'))">static</_LibMonoLinkMode>
     <SuppressTrimAnalysisWarnings>true</SuppressTrimAnalysisWarnings>
     <UseSystemResourceKeys>false</UseSystemResourceKeys>
   </PropertyGroup>
+  <!-- Mono's hot reload library keeps the signature it came with on the simulator (GroupLab.iOS.csproj says why). -->
+  <ItemGroup Condition="$(RuntimeIdentifier.StartsWith('iossimulator'))">
+    <SkipCodesignItems Include="$(AssemblyName).appex/libmono-component-hot_reload.dylib" />
+  </ItemGroup>
 
   <!--
     Entry 315's amendment: GroupLab Dev's share extension, org.grouplab.app.dev.share, with GroupLab Dev's app group and name, from the .dev

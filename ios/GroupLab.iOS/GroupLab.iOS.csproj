@@ -48,14 +48,14 @@
     <MtouchUseLlvm Condition="'$(GroupLabAppleLlvm)' == 'true' and '$(Configuration)' == 'Release' and '$(RuntimeIdentifier)' == 'ios-arm64'">true</MtouchUseLlvm>
     <!--
       After request 126 (1.0.258 closed on launch on a device, while the simulator's self-test passed): GroupLabDeviceLike=true builds the
-      simulator app as a device's is built in the three ways the SDK otherwise makes them differ. The simulator's code is already compiled
-      ahead of time in the device's mode (the SDK compiles iossimulator-arm64 ahead of time, and MtouchInterpreter above applies to both);
-      what differs is the registrar (managed static on a device), LLVM, and Mono's runtime (linked in on a device). ios/launch-like-device.sh
-      builds it and starts it twice before anything is signed, in ios-app.yml and the nightly.
+      simulator app as a device's is built where the SDK otherwise makes them differ and the simulator can follow. Its code is already
+      compiled ahead of time in the device's mode (the SDK compiles iossimulator-arm64 ahead of time, and MtouchInterpreter above applies to
+      both); what differs is the registrar (managed static on a device) and LLVM. Mono's runtime stays a separate library on the simulator:
+      linked in, as on a device, the simulator's runtime pack still wants its hot reload part as a library and the app cannot start.
+      ios/launch-like-device.sh builds it and starts it twice before anything is signed, in ios-app.yml and the nightly.
     -->
     <Registrar Condition="'$(GroupLabDeviceLike)' == 'true' and $(RuntimeIdentifier.StartsWith('iossimulator'))">managed-static</Registrar>
     <MtouchUseLlvm Condition="'$(GroupLabDeviceLike)' == 'true' and '$(GroupLabAppleLlvm)' == 'true' and '$(Configuration)' == 'Release' and $(RuntimeIdentifier.StartsWith('iossimulator'))">true</MtouchUseLlvm>
-    <_LibMonoLinkMode Condition="'$(GroupLabDeviceLike)' == 'true' and $(RuntimeIdentifier.StartsWith('iossimulator'))">static</_LibMonoLinkMode>
     <!-- An exception says what went wrong in words, in the log and an error report, rather than a resource key. -->
     <UseSystemResourceKeys>false</UseSystemResourceKeys>
     <!-- Entry 292 section 2.3: the app group the share extension leaves shared pictures in. -->
@@ -71,6 +71,15 @@
     -->
     <CodesignRequireProvisioningProfile Condition="'$(CodesignRequireProvisioningProfile)' == '' and $(RuntimeIdentifier.StartsWith('iossimulator'))">false</CodesignRequireProvisioningProfile>
   </PropertyGroup>
+  <!--
+    From .NET SDK 10.0.405 (8 December 2026) every simulator build stopped at signing Mono's hot reload part, a library that arrives
+    already signed: codesign said "timestamps differ by 182 seconds" on every runner, whatever its clock. The simulator needs no new
+    signature on it, so it keeps the one it came with. A device build links Mono in and has no such library.
+  -->
+  <ItemGroup Condition="$(RuntimeIdentifier.StartsWith('iossimulator'))">
+    <SkipCodesignItems Include="$(AssemblyName).app/libmono-component-hot_reload.dylib" />
+    <SkipCodesignItems Include="$(AssemblyName).app/PlugIns/GroupLab.Share.appex/libmono-component-hot_reload.dylib" />
+  </ItemGroup>
 
   <!--
     NOTES-FROM-PLANNING.md entry 315's amendment, sections 2 and 5: GroupLab Dev, with -p:GroupLabDev=true, as on Android. Its own id, name,

@@ -1,11 +1,11 @@
 #!/bin/sh
 # Queue item 1 of 2026-12-11, after request 126: Apple closed 1.0.258 at once on launch on a real iPhone and iPad while the simulator's
-# self-test passed. The simulator's code is compiled ahead of time in the same mode as a device's (OpenCvSharp interpreted, the rest
-# compiled), but three things still differ, and each has a history of crashes that only a device shows: the registrar (a device build
-# uses the managed static one, the simulator the dynamic or partial one), LLVM (a device only, GroupLabAppleLlvm) and Mono's runtime
-# (linked in statically on a device, a separate library on the simulator). GroupLabDeviceLike=true builds the simulator app with all
-# three as a device has them (ios/GroupLab.iOS/GroupLab.iOS.csproj), and this starts it twice as a person would, a first start and a
-# second, and fails when either ends by itself or leaves a crash report.
+# self-test passed. The simulator's code goes through the ahead-of-time compiler in the same mode as a device's, but two things still
+# differ, and each has a history of crashes that only a device shows: the registrar (a device build uses the managed static one, the
+# simulator the dynamic or partial one) and LLVM (a device only, GroupLabAppleLlvm). GroupLabDeviceLike=true builds the simulator app
+# with both as a device has them (ios/GroupLab.iOS/GroupLab.iOS.csproj), and this starts it twice as a person would, a first start and
+# a second, and fails when either ends by itself or leaves a crash report. Mono's runtime stays a separate library on the simulator,
+# which cannot start with it linked in; that third difference is the one this cannot cover.
 #
 # Usage: sh ios/launch-like-device.sh "<OpenCV frameworks>" "<OpenCV linker flags>"
 # Run from the repository's top on a Mac runner with Xcode 26 and the iOS workload; the workflows ios-app and nightly run it before
@@ -74,7 +74,7 @@ fi
 xcrun simctl shutdown "$udid" 2>/dev/null || true
 
 if [ -n "$failed" ]; then
-  summary "### iOS launch check FAILED:$failed. Built for the simulator as a device builds it (managed static registrar, LLVM $llvm object files, Mono linked in), it did not stay open; nothing is sent to Apple."
+  summary "### iOS launch check FAILED:$failed. Built for the simulator as a device builds it (managed static registrar, LLVM, $llvm LLVM object files), it did not stay open; nothing is sent to Apple."
   exit 1
 fi
-summary "### iOS launch check: built for the simulator as a device builds it (managed static registrar, LLVM $llvm object files, Mono linked in), started twice and stayed open $seconds s each time, no crash report."
+summary "### iOS launch check: built for the simulator as a device builds it (managed static registrar, LLVM, $llvm LLVM object files), started twice and stayed open $seconds s each time, no crash report."
