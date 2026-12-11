@@ -31,8 +31,7 @@ If something here disagrees with the logs, the logs are right and this file is o
   a `tour-audit` issue; CLAUDE.md): run once by hand (issue 7, closed); the emulator's and simulator's pictures unproven; DESIGN NEEDED answered (B, B, C) and built.
   Suggestions 73, 74 (Mac), 79 and 80 in nightly 264. **2026-12-11, for 265:** the demo's three answers (sideways slim card, Next
   and End side by side, the phone in the computer's order, 12 steps) and HEIC on Windows (WIC) and Linux (libheif); reply 74-3, request 127.
-- **Suggestion 81 built** (Alan's yes, 2026-12-11): Pool these in the phone's open targets list and Pool sheets in Sessions, for the
-  next nightly; issue 81 is closed with the commit and that build.
+- **Suggestion 81 built** (Alan's yes): the phone's open targets have Pool these, Sessions Pool sheets; nightly 266, issue closed.
 
 ## The next three
 
@@ -76,7 +75,7 @@ Two, in `docs/QUESTIONS-FOR-PLANNING.md` (120 answered (b), 2026-11-25; 118 answ
 
 ## Builds and the site
 
-- **Last nightly:** 1.0.0-nightly.264 (2026-12-11, suggestions 73, 74, 79, 80); stores follow.
+- **Last nightly:** 1.0.0-nightly.265 (2026-12-11, the demo's three answers and HEIC); stores follow.
 - **The site** follows main by itself (website.yml), and now also after the Store's version and either screenshot job (entry 476).
 
 ## The inbox
