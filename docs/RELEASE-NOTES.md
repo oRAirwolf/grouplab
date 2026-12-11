@@ -12,6 +12,30 @@ GroupLab 1.0 is ready to use and still in active development, so a new build arr
 
 ---
 
+## 1.0.0-nightly.267
+
+**2026-12-11**, commit `5d36a33`. Nightly.
+
+**What you will notice**
+
+- On the phone, Rename a session under Sessions now renames a pooled set too, and a pooled set's own name now leads its tab and its group in Compare on the computer and the phone. (Error report 76) (found from a Discord post).
+
+**Under the hood**
+
+- Behind the scenes, notes on how the iPhone and iPad app runs its code were corrected; nothing that is sent to phones changes.
+- Behind the scenes, a test switch measures whether the iPhone and iPad app could run faster; nothing that is sent to phones changes.
+- Finding the holes on a 600 dpi scan is a little quicker, about a tenth, with every result exactly the same. (Phase 9).
+- Behind the scenes, the iPhone and iPad simulator checks build again after a .NET update stopped them, so every new build is started and tested on the simulator before it is sent.
+- Behind the scenes, the iPhone and iPad simulator checks build again after a .NET update stopped them, so every new build is started and tested on the simulator before it is sent.
+- Behind the scenes, the iPhone and iPad simulator checks build again after a .NET update stopped them, so every new build is started and tested on the simulator before it is sent.
+- The iPhone and iPad app's simulator checks now run a copy built the same way as the one sent to phones, so a problem that only shows on a real device is more likely to be caught first.
+
+From your reports and targets in this build: 1 fix from 1 error report.
+
+[Downloads for this build](https://github.com/oRAirwolf/grouplab/releases/tag/v1.0.0-nightly.267)
+
+---
+
 ## 1.0.0-nightly.266
 
 **2026-12-11**, commit `357c9cf`. Nightly.
