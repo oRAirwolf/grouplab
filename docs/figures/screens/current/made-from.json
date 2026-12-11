@@ -1,6 +1,6 @@
 {
   "about": "Written by scripts/screens-stamp.py when these pictures were rendered: the newest nightly then, and each screen's source files' hash.",
-  "afterNightly": 263,
+  "afterNightly": 264,
   "screens": {
     "analysis": "49d2a43346b48afc0b34e816e16218e1caaca652faaf634b1fc776616a6e5f84",
     "analysis-open": "20b713e2f2773bb9fa16334e92f2738116b9c07df3d11098cf6b5ec03b190e3b",
@@ -10,10 +10,10 @@
     "bull-lines": "5ac2ea4cd31ac0cf2b87423e1f08b6d9dfd38acc509ad6bd29f13507010ad391",
     "compare": "4c55e034ae0a76dd079a4577eb08ce4f7d4feb1615e990a8f6c3170942b62a97",
     "conditions": "0dd94ba0305c6887b064a04c1b58bb2064a508d452b268db2552b8258bd62c47",
-    "demo-tour": "48f5a8c5dd4ba478d7e184a7d98fcad7616848592f019152e17a2d13e8df6e7e",
+    "demo-tour": "1a9aa5da2e80dabd277d725a89ed05a2c8e9abb43405ab49c1247c5426a5e188",
     "equipment": "2d364f546e841d3d7256b78a7075ba8bbccfeac21e239ed911b19151867f81e3",
     "equipment-scope": "45ca03399f1dd97493ad53aefe106cb2cebb8bb26b2de1b4b0ff913a5b7bf70f",
-    "fingerprint": "0af28a54f05720e85fc6e74b38a795bc19deff2aaba7be29fdde79a02a96010f",
+    "fingerprint": "15dbb5b84239ef4bc69753d64d3dae662ac5d5ae46dadaba42462bd28af01a7f",
     "firstrun": "44becbb25fca081e0bc5b0b4af78063cf2433165b4d5114a13972284a09814c6",
     "groups": "4b4b31b12ad5cb454dd15f1cae08c765fae9ff2c73c090cd15cab5b5bc1a91bf",
     "keyboard": "8d16a9cad99e6664aa58973df212d574139688ec01a9a7f346a73e1305959aaa",
