@@ -962,7 +962,9 @@ finding, was the largest step left that a person waits on (a photograph's codes 
 processor time was each cell's two images made ready pixel by pixel. The render's level is now looked up by its byte, and the paper's level
 blended from per-column and per-row weights that `PaperAt` itself now uses (`PaperAxis`). The align step is 118 ms, the scan's holes 289,
 the whole scan 753 against 798; 74 markings over every local picture a sheet is found on (362 holes) are identical byte for byte, and the
-bench's fingerprints and the Core suite are unchanged. docs/PERFORMANCE.md has the table and what was left alone and why.
+bench's fingerprints and the Core suite are unchanged. docs/PERFORMANCE.md has the table and what was left alone and why. **A second
+change:** the hole finder's blobs are found without copying the 32 megapixel picture first (OpenCV leaves it as it was, which
+`FilledBlobsTests` holds): the marks step 41 to 34 ms, the same 74 markings identical byte for byte.
 
 ## Decision log
 

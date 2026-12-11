@@ -30,8 +30,8 @@ If something here disagrees with the logs, the logs are right and this file is o
 - **Alan's queue of 2026-12-11** (in order, ahead of nothing but error reports): (1) **done**: the simulator app is built as a device
   builds it (`GroupLabDeviceLike`), and the nightly starts it twice before building for a device (`ios/launch-like-device.sh`,
   `IosLaunchCheckTests`); GroupLab Dev's simulator job flakes about one run in two, either build (a real tap or a sweep step);
-  ios-app 48815762841 is the clean run on main; (2) **done**: report 76's leftovers, reply 76-3 after nightly 267; (3) **one change**: a scan's
-  align a sixth sooner, byte-identical (PERFORMANCE.md); more is open; (4) research rows: two added, one waits on question 121.
+  ios-app 48815762841 is the clean run on main; (2) **done**: report 76's leftovers, reply 76-3 after nightly 267; (3) **two changes**: a scan's
+  align a sixth sooner and its blobs without a copy, byte-identical (PERFORMANCE.md); more is open; (4) research rows: two added, one waits on question 121.
 - **Question 121**: every iPhone assembly runs in Mono's interpreter (`MtouchInterpreter` starts with an implicit "all"); compiling
   the rest (`compile_all`) crashed at OpenCvSharp's `Mat.At<int>` (25 calls in 8 files to replace first); the branch is deleted.
 - **ios-app.yml was red from 10 December** (.NET SDK 10.0.405's hot reload library failed codesign); fixed by unsigning it first.
@@ -77,7 +77,7 @@ Three, in `docs/QUESTIONS-FOR-PLANNING.md` (120 answered (b), 2026-11-25; 118 an
 
 ## Builds and the site
 
-- **Last nightly:** 1.0.0-nightly.265 (2026-12-11, the demo's three answers and HEIC); stores follow.
+- **Last nightly:** 1.0.0-nightly.267 (2026-12-11, report 76's leftovers, the iPhone launch check's first night: passed); stores follow.
 - **The site** follows main by itself (website.yml), and now also after the Store's version and either screenshot job (entry 476).
 
 ## The inbox

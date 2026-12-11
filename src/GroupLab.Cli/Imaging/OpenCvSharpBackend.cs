@@ -326,8 +326,9 @@ public sealed class OpenCvSharpBackend : IImagingBackend
     {
         ArgumentNullException.ThrowIfNull(binary);
         using var wrapped = Mat.FromPixelData(binary.Height, binary.Width, MatType.CV_8UC1, binary.Pixels);
-        using var source = wrapped.Clone();
-        Cv2.FindContours(source, out Point[][] outlines, out _, RetrievalModes.External, ContourApproximationModes.ApproxSimple);
+        // Alan's queue of 2026-12-11, item 3: no copy first. Since OpenCV 3.2 findContours copies the image into its own bordered buffer
+        // and leaves its input as it was; the copy cost a scan 10 ms of its 39 here, and every outline is the same.
+        Cv2.FindContours(wrapped, out Point[][] outlines, out _, RetrievalModes.External, ContourApproximationModes.ApproxSimple);
         using var filled = new Mat(binary.Height, binary.Width, MatType.CV_8UC1, Scalar.All(0));
         Cv2.DrawContours(filled, outlines, -1, Scalar.All(1), -1);
         using var labels = new Mat();

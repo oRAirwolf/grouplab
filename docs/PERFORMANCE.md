@@ -65,7 +65,7 @@ The phase correlation and the overlay are unchanged.
 
 | `grouplab bench --gate`, median ms | before | after |
 |---|---|---|
-| a 600 dpi scan, stage by stage | 798 | 753 |
+| a 600 dpi scan, stage by stage | 798 | 753, then 751 with the second change |
 | of that, finding the holes | 323 | 289 |
 | of that, aligning each bull | 143 | 118 |
 | the generated sheet, finding the holes | 122 | 116 |
@@ -77,6 +77,13 @@ committed samples), identical byte for byte; the bench's result fingerprints are
 phase correlation is two thirds of the step and is OpenCV's own, on cells whose size the registration decides, so making it cheaper
 means measuring on smaller or padded cells, which moves a shift; the batch of ten sheets is the command line's folder verb one sheet
 after another, and reading several sheets' codes at once is ruled out (OpenCV's QR reader hung macOS and corrupted memory on Linux).
+
+**The second, the marks step** (41 ms on the scan, timers taken out after): 39 ms of it was finding the blobs on the whole 32
+megapixel picture, a copy of it 10 ms, the outlines 5, a blank to fill them into 2.5 and the connected components 16, then 22 blobs in
+under a millisecond. **Taken, one change, which cannot move a pixel:** the copy is gone, because OpenCV's findContours (since 3.2)
+copies the picture into its own bordered buffer and leaves its input as it was; `FilledBlobsTests` holds OpenCV to that. The marks step
+is 34 ms (33 to 37), the whole scan 751 ms; the same 74 markings identical byte for byte again. The connected components are left: the
+order of the blobs comes from OpenCV's labelling, which a cheaper way would have to reproduce exactly.
 
 ## Alan's queue of 2026-11-24, part 3: opening a photo and finding holes on the phones, every result identical
 
