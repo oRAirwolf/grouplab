@@ -31,7 +31,7 @@ If something here disagrees with the logs, the logs are right and this file is o
   a `tour-audit` issue; CLAUDE.md): run once by hand (issue 7, closed); the emulator's and simulator's pictures unproven; DESIGN NEEDED answered (B, B, C) and built.
   Suggestions 73, 74 (Mac), 79 and 80 in nightly 264. **2026-12-11, for 265:** the demo's three answers (sideways slim card, Next
   and End side by side, the phone in the computer's order, 12 steps) and HEIC on Windows (WIC) and Linux (libheif); reply 74-3, request 127.
-- **In nightlies 256 and 257 (2026-12-05, replies posted):** suggestions 68, "46 again", 69 and error report 70; in request 125's list.
+- **Waiting on Alan's yes:** issue 81 (pool from the phone's open targets and a Pool sheets in Sessions; the phone pools today only via Compare loads).
 
 ## The next three
 
