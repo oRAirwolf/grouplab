@@ -114,7 +114,7 @@ Working from the terminal, 18 October: entries 441, 442 and 443 taken; nothing i
 **Corner brackets** (entry 375, not a request): a 2 mm gap at the corners made the target read 2 to 3 percent large, 10 mm up to 12; now the printed codes alone give the scale, 0.03 to 0.13 percent at any gap or however roughly they are cut, and the corners come from the paper's own edges.
 
 <!-- automation-week: written by scripts/automation-report.py each week; not a request -->
-**This week, by itself** (not a request): **no backup line on 3 December**: the nightly backup did not finish that night; backed up on 10 December (3970 MB, backup-2026-12-10); the restore test passed on 6 December; 1 archived submissions copied here; cleanup freed 0 MB; on the server, workers deleted or archived: archive 2; the server's own backup is from 2026-12-05; the Oracle boot volume backups are not seen by this report: Alan can check them in the Oracle console, under Boot Volume Backups, whenever he wants.
+**This week, by itself** (not a request): backed up on 10 December (3970 MB, backup-2026-12-10); the restore test passed on 6 December; 1 archived submissions copied here; cleanup freed 0 MB; on the server, workers deleted or archived: archive 2; the server's own backup is from 2026-12-05; the Oracle boot volume backups are not seen by this report: Alan can check them in the Oracle console, under Boot Volume Backups, whenever he wants.
 <!-- /automation-week -->
 **About that restore test** (Code, 11 October): the bundle's head ac0c1ff was entry 409's commit as first made on this computer; it was rebased onto the screenshot job's commit before it was pushed, and is on GitHub as e740a25a. Nothing is missing; the next weekly run tests a pushed head.
 

@@ -27,6 +27,8 @@ before ending a turn, and at least hourly while waiting on CI) and writes each n
   something else.
 - **Recommendation:** both, the open targets button and Pool sheets in Sessions, using the existing planner; the guide's phone section
   names the way. Needs Alan's yes. No contact (a diagnostics note), so no reply.
+- **Answered: yes, as recommended (Alan, 2026-12-11), and built** for the next nightly: Pool these in the open targets list and Pool
+  sheets in Sessions (PHASE1-RESULTS.md, suggestion 81).
 
 ## Issue 80, 2026-12-10: delete sessions from the phone's list, by swiping or several at once (diagnostics note, nightly 259 on Android)
 

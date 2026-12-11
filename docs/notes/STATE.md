@@ -9,7 +9,7 @@ him is mirrored in `docs/notes/panel.md` (local, not committed), and what needs 
 
 If something here disagrees with the logs, the logs are right and this file is out of date. Say so.
 
-**Last rewritten:** 2026-12-10, after entries 526 (the guided demo audited at every size; `docs/TOUR-AUDIT.md`) and 527 (consistency).
+**Last rewritten:** 2026-12-11, after suggestion 81 (pool from the phone's open targets and Sessions' Pool sheets).
 
 ---
 
@@ -31,7 +31,8 @@ If something here disagrees with the logs, the logs are right and this file is o
   a `tour-audit` issue; CLAUDE.md): run once by hand (issue 7, closed); the emulator's and simulator's pictures unproven; DESIGN NEEDED answered (B, B, C) and built.
   Suggestions 73, 74 (Mac), 79 and 80 in nightly 264. **2026-12-11, for 265:** the demo's three answers (sideways slim card, Next
   and End side by side, the phone in the computer's order, 12 steps) and HEIC on Windows (WIC) and Linux (libheif); reply 74-3, request 127.
-- **Waiting on Alan's yes:** issue 81 (pool from the phone's open targets and a Pool sheets in Sessions; the phone pools today only via Compare loads).
+- **Suggestion 81 built** (Alan's yes, 2026-12-11): Pool these in the phone's open targets list and Pool sheets in Sessions, for the
+  next nightly; issue 81 is closed with the commit and that build.
 
 ## The next three
 

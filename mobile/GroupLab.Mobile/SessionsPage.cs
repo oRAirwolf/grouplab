@@ -164,6 +164,12 @@ public sealed class SessionsPage : UserControl
             column.Children.Add(Screens.Choice("Compare loads", () => Content = Choose(saved, [])).Id("sessions-compare-loads"));
         }
 
+        // Suggestion 81 (Alan's yes, 2026-12-11): pooling named where people look for it, the same tick list and Pool the chosen.
+        if (saved.Count(s => s.Id > 0) >= 2)
+        {
+            column.Children.Add(Screens.Choice("Pool sheets", () => Content = PoolList(saved, [], out _)).Id("sessions-pool-sheets"));
+        }
+
         // Suggestion 80 (Alan's yes, 2026-12-10): several deleted at once, ticked, then one question.
         if (saved.Count > 0)
         {
@@ -313,8 +319,23 @@ public sealed class SessionsPage : UserControl
             Content = new ComparePage(records, units, () => Content = Choose(saved, chosen), () => Content = List());
         }).Id("sessions-compare-chosen");
         compare.IsEnabled = chosen.Count >= 2;
+        column.Children.Add(TickList(Named(saved), chosen, units, () => compare.IsEnabled = chosen.Count >= 2));
+        column.Children.Add(compare);
+        // Report 57's suggestion, Alan's yes to the general case (2026-11-24), on the phone: Pool the chosen takes any sheets, read by the
+        // computer's own planner; the pooled group is saved as a pool and opens as one, as a set's does.
+        var refused = new Border { Classes = { PhoneStyles.Card, PhoneStyles.Warn }, IsVisible = false };
+        column.Children.Add(Screens.Choice("Pool the chosen", () => PoolChosen(saved, chosen, refused, () => Content = Choose(saved, chosen))).Id("sessions-pool-chosen"));
+        column.Children.Add(Screens.Quiet(PoolChosenWords));
+        column.Children.Add(refused);
+        column.Children.Add(Screens.BackButton("Back to Sessions", () => Content = List()).Id("sessions-back"));
+        return Screens.Page(column);
+    }
+
+    /// <summary>The sessions as boxes to tick, kept in <paramref name="chosen"/> in the order ticked (entry 521).</summary>
+    private static Border TickList(IEnumerable<(SessionSummary Session, SessionName Name)> named, List<long> chosen, UnitSettings units, Action changed)
+    {
         var rows = new StackPanel { Spacing = 4 };
-        foreach (var (s, name) in Named(saved))
+        foreach (var (s, name) in named)
         {
             var box = new CheckBox
             {
@@ -324,25 +345,59 @@ public sealed class SessionsPage : UserControl
             }.Id(string.Create(CultureInfo.InvariantCulture, $"sessions-choose-{s.Id}"));
             box.IsCheckedChanged += (_, _) =>
             {
-                // Entry 521: kept in the order ticked, which Compare loads letters them by.
+                // Entry 521: kept in the order ticked, which Compare loads letters them by and Pool the chosen reads them in.
                 SessionPools.Tick(chosen, s.Id, box.IsChecked == true);
-
-                compare.IsEnabled = chosen.Count >= 2;
+                changed();
             };
             rows.Children.Add(box);
         }
 
-        column.Children.Add(new Border { Child = rows, Classes = { PhoneStyles.Card } });
-        column.Children.Add(compare);
-        // Report 57's suggestion, Alan's yes to the general case (2026-11-24), on the phone: Pool the chosen takes any sheets, read by the
-        // computer's own planner; the pooled group is saved as a pool and opens as one, as a set's does.
-        var refused = new Border { Classes = { PhoneStyles.Card, PhoneStyles.Warn }, IsVisible = false };
-        column.Children.Add(Screens.Choice("Pool the chosen", () => PoolChosen(saved, chosen, refused)).Id("sessions-pool-chosen"));
+        return new Border { Child = rows, Classes = { PhoneStyles.Card } };
+    }
+
+    /// <summary>
+    /// Suggestion 81 (Alan's yes, 2026-12-11): Sessions' Pool sheets, the saved sheets to tick (a pooled set is not offered, as Pool the
+    /// chosen leaves one out) and Pool the chosen as the page's own button. <paramref name="refused"/> is where a refusal is said.
+    /// </summary>
+    private Control PoolList(IReadOnlyList<SessionSummary> saved, List<long> chosen, out Border refused)
+    {
+        var units = Phone.Settings.LoadUnits();
+        var column = new StackPanel { Spacing = 8, Children = { Screens.Title("Pool sheets"), Screens.Line(PoolSheetsWords) } };
+        column.Children.Add(TickList(Named(saved).Where(x => x.Session.Id > 0), chosen, units, () => { }));
+        var said = new Border { Classes = { PhoneStyles.Card, PhoneStyles.Warn }, IsVisible = false };
+        refused = said;
+        column.Children.Add(Screens.Primary("Pool the chosen", () => PoolChosen(saved, chosen, said, () => Content = PoolList(saved, chosen, out _))).Id("sessions-pool-sheets-pool"));
         column.Children.Add(Screens.Quiet(PoolChosenWords));
-        column.Children.Add(refused);
-        column.Children.Add(Screens.BackButton("Back to Sessions", () => Content = List()).Id("sessions-back"));
+        column.Children.Add(said);
+        column.Children.Add(Screens.BackButton("Back to Sessions", () => Content = List()).Id("sessions-pool-sheets-back"));
         return Screens.Page(column);
     }
+
+    /// <summary>
+    /// Suggestion 81: the saved sheets open as targets, handed over by the open targets' Pool these, ticked on Pool sheets in the order they
+    /// were opened and pooled at once; a refusal stays on that list with them ticked, to change.
+    /// </summary>
+    internal void PoolSheets(IReadOnlyList<long> sheets)
+    {
+        IReadOnlyList<SessionSummary> saved;
+        try
+        {
+            var store = PhoneAnalysis.Store();
+            saved = SessionPools.Merged(store.List(), SessionPools.Rows(store, Phone.Settings.LoadUnits()).Select(p => p.Row));
+        }
+        catch (Microsoft.Data.Sqlite.SqliteException e)
+        {
+            DiagnosticLog.Exception(LogLevel.Warn, "session.list", e);
+            return;
+        }
+
+        var chosen = sheets.Where(id => saved.Any(s => s.Id == id)).ToList();
+        Content = PoolList(saved, chosen, out var refused);
+        PoolChosen(saved, chosen, refused, () => Content = PoolList(saved, chosen, out _));
+    }
+
+    /// <summary>Above Sessions' Pool sheets list.</summary>
+    internal const string PoolSheetsWords = "Choose the sheets to read as one group, then Pool the chosen. Sheets of one set count by their codes, whichever order you tick them in.";
 
     /// <summary>Entry 521: the phone's Compare loads asks for the sessions in the order they are to be lettered.</summary>
     internal const string ChooseWords = "Choose two or more sessions, in the order you want them lettered A, B, C.";
@@ -354,7 +409,7 @@ public sealed class SessionsPage : UserControl
     /// The sessions ticked pooled (pooled sets ticked are left out, as on the computer): a refusal said in amber under the button, a loose sheet
     /// that could stand in for several of a set's sheets asked about one at a time, and otherwise the pool saved and opened.
     /// </summary>
-    private void PoolChosen(IReadOnlyList<SessionSummary> saved, List<long> chosen, Border refused)
+    private void PoolChosen(IReadOnlyList<SessionSummary> saved, List<long> chosen, Border refused, Action back)
     {
         var store = PhoneAnalysis.Store();
         // Entry 521: in the order ticked, as Pool the chosen says.
@@ -368,7 +423,7 @@ public sealed class SessionsPage : UserControl
                 refused.IsVisible = true;
                 return;
             case ChosenPoolKind.StandIn:
-                PlaceStandIns(plan, new int?[records.Count], 0, () => Content = Choose(saved, chosen));
+                PlaceStandIns(plan, new int?[records.Count], 0, back);
                 return;
             default:
                 OpenChosenPool(plan, plan.Kind == ChosenPoolKind.Mixed ? SessionPools.Choices(pictures: true) : SessionPools.Choices(pictures: false));

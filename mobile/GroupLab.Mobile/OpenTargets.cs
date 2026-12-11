@@ -171,6 +171,21 @@ internal static class OpenTargetWords
     /// <summary>The question before closing a target with marks not saved.</summary>
     public static string CloseQuestion(IOpenTarget target) => $"Close {target.TargetName}?";
 
+    /// <summary>Suggestion 81 (Alan's yes, 2026-12-11): the button under the open targets that pools the saved sheets among them.</summary>
+    public const string PoolThese = "Pool these";
+
+    /// <summary>
+    /// Suggestion 81: the saved sheets among the open targets, in the order they were opened, each once. A target not saved yet, and a
+    /// pooled group (which has no session of its own), is left out, as Pool the chosen leaves a pooled set out.
+    /// </summary>
+    public static IReadOnlyList<long> PoolSheets(IEnumerable<IOpenTarget> open) =>
+        [.. open.Select(t => t.SessionId).OfType<long>().Where(id => id > 0).Distinct()];
+
+    /// <summary>Under Pool these: what it reads, and how many of the open targets it leaves out.</summary>
+    public static string PoolTheseWords(int sheets, int leftOut) =>
+        $"Reads the {sheets} saved sheets open here as one group, as Pool the chosen in Sessions does"
+        + (leftOut == 0 ? "." : $"; {leftOut} not saved as a sheet {(leftOut == 1 ? "is" : "are")} left out.");
+
     /// <summary>The note when the oldest target was closed to make room for a new one.</summary>
     public static string MadeRoom(IOpenTarget target) =>
         $"{target.TargetName} was closed to make room" + (target.SessionId is null ? "." : "; it is still in Sessions.");

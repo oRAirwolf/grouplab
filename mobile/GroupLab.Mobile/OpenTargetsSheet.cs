@@ -100,8 +100,28 @@ internal static class OpenTargetsSheet
             Restore(host, behind);
             shell.AnotherTarget();
         }).Id("open-targets-another");
-        var body = new StackPanel { Spacing = 8, Children = { new Border { Child = rows, Classes = { PhoneStyles.Card } }, another } };
-        host.Content = ProblemSheet.Over(behind, OpenTargetWords.SheetTitle, body, [another], () => Restore(host, behind));
+        var body = new StackPanel { Spacing = 8, Children = { new Border { Child = rows, Classes = { PhoneStyles.Card } } } };
+        var buttons = new List<Button>();
+
+        // Suggestion 81 (Alan's yes, 2026-12-11): two or more saved sheets open are pooled from here, by Sessions' own Pool the chosen.
+        var sheets = OpenTargetWords.PoolSheets(targets);
+        if (sheets.Count >= 2)
+        {
+            var pool = Screens.Choice(OpenTargetWords.PoolThese, () =>
+            {
+                Restore(host, behind);
+                DiagnosticLog.Info("targets.pool", ("sheets", sheets.Count), ("open", targets.Count));
+                shell.Show(Shell.Place.Sessions);
+                (shell.PageContent as SessionsPage)?.PoolSheets(sheets);
+            }).Id("open-targets-pool");
+            body.Children.Add(pool);
+            body.Children.Add(Screens.Quiet(OpenTargetWords.PoolTheseWords(sheets.Count, targets.Count - targets.Count(t => t.SessionId is > 0))));
+            buttons.Add(pool);
+        }
+
+        body.Children.Add(another);
+        buttons.Add(another);
+        host.Content = ProblemSheet.Over(behind, OpenTargetWords.SheetTitle, body, [.. buttons], () => Restore(host, behind));
     }
 
     /// <summary>One open target: its picture, its name and state, a tap to switch to it, and its close button.</summary>

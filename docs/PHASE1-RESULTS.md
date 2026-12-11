@@ -909,6 +909,18 @@ Given directly by Alan on 2026-12-10, not as an inbox entry.
   encoder on a runner (`tests/GroupLab.App.Tests/Fixtures/heic/`); Windows' codec reads no monochrome HEIC. CI's Linux job installs
   libheif so the Linux reader is tested. `Suggestion74HeicTests` (11). Request 127 is Alan's check with a real iPhone photo.
 
+## Suggestion 81, Alan's yes of 2026-12-11: pooling where the phone's users look for it
+
+Alan answered in the session ("yes, as you recommended"). **Open targets:** the list behind the target's name (tap it at the top of a
+result) has **Pool these** when two or more saved sheets are open (`OpenTargetWords.PoolSheets`: each open target's saved session, in
+the order opened, each once; a target not saved and a pooled group are left out), with a line naming how many it reads and how many it
+leaves out (`PoolTheseWords`). It shows Sessions and hands the sheets to `SessionsPage.PoolSheets`, which ticks them on the new Pool
+sheets list and runs the same `PoolChosen` (the computer's `ChosenPools` planner): a refusal stays in amber on that list with the sheets
+ticked to change, a stand-in asks which sheet as before, and a pool is saved and opens as an open target. **Sessions:** **Pool sheets**
+beside Compare loads (two or more saved sheets) opens a tick list of sheets only, Pool the chosen as its main button; Compare loads keeps
+its own. The guide's pooling section names both; the Features sentence and its note follow. `Suggestion81PhonePoolTests` (3); the
+whole phone suite run after.
+
 ## Decision log
 
 One line per method choice where there was a real alternative: what was rejected, and why.
