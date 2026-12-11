@@ -37,7 +37,10 @@ public class IosLaunchCheckTests
         string workflow = Text(".github", "workflows", "ios-app.yml");
         var builds = Regex.Matches(workflow, @"dotnet build ios/GroupLab\.iOS [^\n]*-r iossimulator-arm64[^\n]*").Select(m => m.Value).ToList();
         Assert.True(builds.Count >= 2, "ios-app.yml builds GroupLab and GroupLab Dev for the simulator");
-        Assert.All(builds, b => Assert.Contains("-p:GroupLabDeviceLike=true", b, StringComparison.Ordinal));
+        // Device-like unless a run asks otherwise, to compare with the old simulator build (device_like, on by default).
+        Assert.All(builds, b => Assert.Contains("-p:GroupLabDeviceLike=${{ inputs.device_like == false && 'false' || 'true' }}", b, StringComparison.Ordinal));
+        Assert.Contains("device_like:", workflow, StringComparison.Ordinal);
+        Assert.Matches(@"device_like:\n[^\n]*\n[^\n]*\n\s*default: true", workflow);
         Assert.Contains("run: sh ios/launch-like-device.sh", workflow, StringComparison.Ordinal);
         Assert.Contains("-p:GroupLabDeviceLike=true", Text("ios", "launch-like-device.sh"), StringComparison.Ordinal);
     }
