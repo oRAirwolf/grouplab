@@ -35,8 +35,11 @@ public sealed partial class MainWindow
     // Suggestion 74: a HEIC dropped is taken on every computer, so where it cannot be read yet it says how to send a JPEG.
     internal static readonly string[] ImageExtensions = [".jpg", ".jpeg", ".png", ".heic", ".heif"];
 
-    /// <summary>Suggestion 74: what Open and the pickers offer; HEIC only on a Mac, which reads it through Apple's ImageIO.</summary>
-    internal static string[] PicturePatterns => OperatingSystem.IsMacOS() ? ["*.jpg", "*.jpeg", "*.png", "*.heic", "*.heif"] : ["*.jpg", "*.jpeg", "*.png"];
+    /// <summary>
+    /// Suggestion 74: what Open and the pickers offer; HEIC wherever this computer reads it now (a Mac always, Windows with its extensions,
+    /// Linux with libheif and its HEVC decoder).
+    /// </summary>
+    internal static string[] PicturePatterns => ImageLoader.HeicReadable ? ["*.jpg", "*.jpeg", "*.png", "*.heic", "*.heif"] : ["*.jpg", "*.jpeg", "*.png"];
 
     /// <summary>Where a pasted image is written: GroupLab's own folder, never beside the person's files.</summary>
     internal static string PastedFolder =>
@@ -266,7 +269,7 @@ public sealed partial class MainWindow
         catch (Exception ex) when (ImageLoader.IsHeic(ex))
         {
             DiagnosticLog.Info("image.refused", [.. DiagnosticLog.File(path), ("reason", "heic")]);
-            Failed(GroupLab.Core.Imaging.HeicPictures.Heading, GroupLab.Core.Imaging.HeicPictures.Refusal);
+            ShowHeicHelp(path);
             return false;
         }
         catch (Exception ex) when (ImageLoader.IsTooLarge(ex))
@@ -284,7 +287,87 @@ public sealed partial class MainWindow
     }
 
     /// <summary>The accepted types as a person reads them, used in every message about a refusal.</summary>
-    private static string ImageWords => OperatingSystem.IsMacOS() ? "JPEG, PNG and HEIC images" : "JPEG and PNG images";
+    private static string ImageWords => ImageLoader.HeicReadable ? "JPEG, PNG and HEIC images" : "JPEG and PNG images";
+
+    // The HEIC picture waiting for something to be installed, read again when GroupLab comes back to the front with it now readable.
+    private string? heicWaiting;
+    private bool heicWatching;
+
+    /// <summary>
+    /// Suggestion 74 (Alan, 2026-12-11): a HEIC this computer cannot read yet. On Windows, Get the extensions opens the Store page of each of
+    /// the two extensions, where the person installs them; on Linux, the command that installs libheif for this distribution, with Copy the
+    /// command; and how to send a JPEG instead. Try again reads the picture, and so does coming back to GroupLab once they are in, with no
+    /// restart where Windows allows it. GroupLab never installs anything itself.
+    /// </summary>
+    internal void ShowHeicHelp(string path)
+    {
+        var help = ImageLoader.HeicHelp();
+        heicWaiting = path;
+        if (!heicWatching)
+        {
+            heicWatching = true;
+            Activated += (_, _) => ReadHeicIfReadableNow();
+        }
+
+        var choices = new List<(string Label, Action Act)>();
+        if (help.StorePages.Count > 0)
+        {
+            choices.Add((GroupLab.Core.Imaging.HeicPictures.GetExtensions, () =>
+            {
+                foreach (var (_, address) in help.StorePages)
+                {
+                    TheOutsideWorld.Current.OpenAddress(address);
+                }
+
+                DiagnosticLog.Info("heic.store-pages");
+                ShowHeicHelp(path);
+            }));
+        }
+
+        if (help.Command is { } command)
+        {
+            choices.Add((GroupLab.Core.Imaging.HeicPictures.CopyCommand, () =>
+            {
+                _ = TheOutsideWorld.Current.WriteClipboardTextAsync(command, CancellationToken.None);
+                ShowHeicHelp(path);
+            }));
+        }
+
+        if (choices.Count > 0)
+        {
+            choices.Add((GroupLab.Core.Imaging.HeicPictures.TryAgain, () => _ = ReadHeicAgain(path)));
+            choices.Add(("Not now", () => heicWaiting = null));
+        }
+
+        Failed(help.Heading, help.Command is { } shown ? help.Says + Environment.NewLine + Environment.NewLine + shown : help.Says, [.. choices]);
+    }
+
+    /// <summary>The HEIC heading showing now, for the tests and for reading the picture again on coming back to GroupLab.</summary>
+    private bool HeicHelpShown => ProblemOpen && heicWaiting is not null && ProblemTitle == ImageLoader.HeicHelp().Heading;
+
+    private async Task ReadHeicAgain(string path)
+    {
+        heicWaiting = null;
+        ImageLoader.HeicAskAgain();
+        DiagnosticLog.Info("heic.try-again", ("readable", ImageLoader.HeicReadable));
+        await OpenImageSafely(path).ConfigureAwait(true);
+    }
+
+    /// <summary>Back in GroupLab with the HEIC message showing: the picture read at once where what was missing is now in.</summary>
+    internal void ReadHeicIfReadableNow()
+    {
+        if (!HeicHelpShown || heicWaiting is not { } path)
+        {
+            return;
+        }
+
+        ImageLoader.HeicAskAgain();
+        if (ImageLoader.HeicReadable)
+        {
+            DismissProblem();
+            _ = ReadHeicAgain(path);
+        }
+    }
 
     /// <summary>
     /// Reads this window's clipboard. It is the only place in GroupLab that touches a real clipboard, and it is reached only through

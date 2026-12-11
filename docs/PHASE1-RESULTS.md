@@ -882,6 +882,33 @@ Given directly by Alan on 2026-12-10, not as an inbox entry.
   one question (`SessionPools.DeleteChosenQuestion`) counts sessions and pooled sets and names a pool left behind.
   `Suggestion80PhoneDeleteTests` (2), `Suggestion80DeleteChosenTests` (2).
 
+## The guided demo's three answers, and HEIC on Windows and Linux (2026-12-11)
+
+Given directly by Alan on 2026-12-10, not as an inbox entry.
+
+- **The demo (entry 526's DESIGN NEEDED: B, B, C).** On a phone held sideways the card is slim: the step's words beside its count,
+  End the tour and Next as an arrow, no title (a screen reader still hears it), and beside a whole page it keeps two touch heights of
+  the page in view rather than three (`PhoneDemo.Slim`). Next and End the tour sit side by side wherever both fit (`SideBySide`), one
+  above the other at the largest text. The phone's tour takes the computer's order where the screens offer the same thing: Fix a hole
+  before the figures, Shots and Each shot as one step (the computer's renamed Each shot too), Targets before Ballistics; twelve steps on
+  the phone, thirteen on the computer. A small control is brought into view with two touch heights above it, so Fix holes is not left
+  under the Capture and Result switch. `Entry526AnswersTests` (3). The full audit (`GROUPLAB_TOUR_AUDIT=full`) passes at all 21
+  computer and 21 phone combinations, a new `small Android, held sideways` among them (in CI); the known findings of the small Android,
+  the iPhone SE and the turned iPhone went with the answers, and one is left (the share picture at the largest text). Contact sheets
+  made locally and looked at; the weekly workflow makes them again.
+- **HEIC on Windows and Linux (suggestion 74, finished).** Windows: WIC in memory, a new factory each time (`WindowsHeif`), BGR, else
+  BGRA, else grey; turned by `System.Photo.Orientation` unless Windows has already turned it by the file's own box. Readable means a
+  HEIF decoder in WIC and an HEVC decoder in Media Foundation (`CanRead`). Linux: libheif loaded at run time, `heif_init` where it has
+  one, the HEVC decoder asked for (`LinuxHeif`); turned by the file's boxes, or by its EXIF orientation where it has none. Both hand on
+  a JPEG with a new EXIF block holding only the camera fields GroupLab reads and orientation 1 (`HeicExif`, read through
+  `ImageMetadataReader`, which never follows the GPS block). Missing: `HeicPictures.ForWindows` (Get the extensions opens both Store
+  pages; Try again; reading again on coming back to GroupLab) and `ForLinux` (the command for Debian and Ubuntu, Fedora, Arch, from
+  `/etc/os-release`; Copy the command). The session's copy and the report's picture now read through the loader, so a HEIC is not lost
+  there on any computer. Checked here on this Windows computer with both extensions: two of Alan's own Samsung HEIF photos (local only,
+  never committed, their location never read) open upright with their camera details. Two synthetic test pictures made by libheif's
+  encoder on a runner (`tests/GroupLab.App.Tests/Fixtures/heic/`); Windows' codec reads no monochrome HEIC. CI's Linux job installs
+  libheif so the Linux reader is tested. `Suggestion74HeicTests` (11). Request 127 is Alan's check with a real iPhone photo.
+
 ## Decision log
 
 One line per method choice where there was a real alternative: what was rejected, and why.

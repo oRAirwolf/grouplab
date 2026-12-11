@@ -73,7 +73,14 @@ before ending a turn, and at least hourly while waiting on CI) and writes each n
   and the meanwhile part: a HEIC (known by its bytes) becomes a JPEG in memory through ImageIO on a Mac, with the GPS block left out
   (`AppleImageIO`, in `ImageLoader`, so Open, a drop, paste, the printer check and the fingerprint picker all read it); Open and the
   pickers offer HEIC only on a Mac; on Windows and Linux a HEIC opened or dropped says how to send a JPEG. **Windows through its HEIF
-  and HEVC extensions is next**, not yet built. Ships in the first nightly after 263; the reply follows it through the bot.
+  and HEVC extensions is next**, not yet built (that part shipped in nightly 264; reply 74-2 followed it). Ships in the first nightly after 263; the reply follows it through the bot.
+- **Finished 2026-12-11 (Alan's word: Windows and Linux now).** Windows reads it through its own codecs (WIC) once Microsoft's HEIF Image
+  Extensions and HEVC Video Extensions are installed; where they are missing, Get the extensions opens each Store page (the person
+  installs them; the HEVC one may cost a small amount), Try again or coming back to GroupLab reads it. Linux reads it through the
+  system's libheif, loaded at run time and never bundled; where missing, the install command for Debian and Ubuntu, Fedora (RPM
+  Fusion's libheif-freeworld) or Arch with Copy the command. Both keep the camera's details and leave out the location, upright;
+  Open and the pickers offer HEIC wherever it can be read. Windows' codec reads no monochrome HEIC (no phone makes one). Ships in the
+  first nightly after 264; reply 74-3 follows it.
 
 ## Issue 73, 2026-12-08: choosing a photo on the phone asks for the caliber first (TestFlight feedback, build 259 on an iPhone, iOS 18.7)
 

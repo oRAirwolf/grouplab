@@ -85,22 +85,22 @@
    "kind": "decided",
    "where": "Alan, entry 513, 2026-11-23: every new build goes to every store, released automatically once Apple approves; GroupLab 1.0 (build 226) was released on the App Store on 2026-11-17 (entry 500), version 1.0.243 live on 2026-11-24 (docs/notes/external-status.md)"
   },
- "Sheets of one set count by their codes, as above; a loose sheet with the same bulls as the set's sheets, such as a single 3x3 2 MOA C bull sheet shot in place of a spoiled sheet of the 3x3 2 MOA C bull set, counts as the sheet missing from those ticked, and where several are missing GroupLab asks which one it replaces (on the phone, \"Which sheet of the set does this one replace?\").": {
-    "kind": "code",
-    "where": "src/GroupLab.Core/Records/ChosenPools.cs, shared by the computer and the phone, held by Core ChosenPoolsTests, computer Report57PoolRefusalTests and Entry512StandInPoolTests, phone Report57PhonePoolTests; Alan's yes to the general case of report 57's suggestion, 2026-11-24"
-   },
- "Any other mix, such as sheets of different designs or several loose sheets of one design, is pooled as separate sheets in the order ticked: each shot is measured about its own bull, with its own sheet's scale, and shot 2.5 is bull 5 on the second sheet.": {
-    "kind": "code",
-    "where": "src/GroupLab.Core/Records/ChosenPools.cs, shared by the computer and the phone, held by Core ChosenPoolsTests, computer Report57PoolRefusalTests and Entry512StandInPoolTests, phone Report57PhonePoolTests; Alan's yes to the general case of report 57's suggestion, 2026-11-24"
-   },
- "The phone's Targets screen draws its page the same way, and a sheet with a load block has a **Session name** box under its picture: the name, such as Rifle A 140 gr, prints in the square at the bottom right of the load block, above the sheet's code, with each sheet of a set's place in it, in Print, Share the PDF and the printer shares.": {
-    "kind": "code",
-    "where": "the phone's Targets screen, mobile/GroupLab.Mobile/TargetsPage.cs (SessionNameWords, SessionNameFor), held by Mobile Entry512PhoneNameTests; Alan's queue of 24 November 2026, part 1"
-   },
- "The phone's Targets screen draws its page the same way, and a sheet with a load block has a Session name box under its picture: the name, such as Rifle A 140 gr, prints in the square at the bottom right of the load block, above the sheet's code, with each sheet of a set's place in it, in Print, Share the PDF and the printer shares.": {
-    "kind": "code",
-    "where": "the phone's Targets screen, mobile/GroupLab.Mobile/TargetsPage.cs (SessionNameWords, SessionNameFor), held by Mobile Entry512PhoneNameTests; Alan's queue of 24 November 2026, part 1"
-   },
+  "Sheets of one set count by their codes, as above; a loose sheet with the same bulls as the set's sheets, such as a single 3x3 2 MOA C bull sheet shot in place of a spoiled sheet of the 3x3 2 MOA C bull set, counts as the sheet missing from those ticked, and where several are missing GroupLab asks which one it replaces (on the phone, \"Which sheet of the set does this one replace?\").": {
+   "kind": "code",
+   "where": "src/GroupLab.Core/Records/ChosenPools.cs, shared by the computer and the phone, held by Core ChosenPoolsTests, computer Report57PoolRefusalTests and Entry512StandInPoolTests, phone Report57PhonePoolTests; Alan's yes to the general case of report 57's suggestion, 2026-11-24"
+  },
+  "Any other mix, such as sheets of different designs or several loose sheets of one design, is pooled as separate sheets in the order ticked: each shot is measured about its own bull, with its own sheet's scale, and shot 2.5 is bull 5 on the second sheet.": {
+   "kind": "code",
+   "where": "src/GroupLab.Core/Records/ChosenPools.cs, shared by the computer and the phone, held by Core ChosenPoolsTests, computer Report57PoolRefusalTests and Entry512StandInPoolTests, phone Report57PhonePoolTests; Alan's yes to the general case of report 57's suggestion, 2026-11-24"
+  },
+  "The phone's Targets screen draws its page the same way, and a sheet with a load block has a **Session name** box under its picture: the name, such as Rifle A 140 gr, prints in the square at the bottom right of the load block, above the sheet's code, with each sheet of a set's place in it, in Print, Share the PDF and the printer shares.": {
+   "kind": "code",
+   "where": "the phone's Targets screen, mobile/GroupLab.Mobile/TargetsPage.cs (SessionNameWords, SessionNameFor), held by Mobile Entry512PhoneNameTests; Alan's queue of 24 November 2026, part 1"
+  },
+  "The phone's Targets screen draws its page the same way, and a sheet with a load block has a Session name box under its picture: the name, such as Rifle A 140 gr, prints in the square at the bottom right of the load block, above the sheet's code, with each sheet of a set's place in it, in Print, Share the PDF and the printer shares.": {
+   "kind": "code",
+   "where": "the phone's Targets screen, mobile/GroupLab.Mobile/TargetsPage.cs (SessionNameWords, SessionNameFor), held by Mobile Entry512PhoneNameTests; Alan's queue of 24 November 2026, part 1"
+  },
   "On the tour · In the user guide · The research behind it Compare loads honestly Compare loads draws each load&#x27;s figures with the range they could really be, so you can see whether the shots can tell two loads apart; with two loads, What the difference means sets their main figures side by side beside the pictures and says in a sentence whether these shots tell them apart and how many would.": {
    "kind": "code",
    "where": "src/GroupLab.App/LoadGroups.cs Means and WithMeaning, from src/GroupLab.Core/Statistics/LoadComparison.cs Compare (Headline, Apart, ShotsNeeded), held by Entry465CompareTests and Entry465PhoneTests (entry 465 item 7B)"
@@ -8552,6 +8552,34 @@
   "The App Store copy is version 1.0, from build 226; what later builds changed on iPhone and iPad reaches it with the next version Apple approves.": {
    "kind": "decided",
    "where": "Alan, entry 513, 2026-11-23: every new build goes to every store automatically after its nightly passes its checks, each store accepting it in turn (Google Play production from the first day Google allows it, after 12 testers for 14 days); App Store review one at a time per platform; iPhone and iPad 1.0.242 (build 242) and the Mac 1.0 (build 240) submitted 2026-11-23, not yet approved; docs/notes/external-status.md"
+  },
+  "On the tour · In the user guide Walk me through a demo A guided tour on a sample sheet GroupLab makes itself, thirteen steps on the computer and twelve on the phone in the same order, offered once after the first run&#x27;s questions and any time from Settings, that you can do yourself or let GroupLab do with Next, and that nothing you make in it is kept unless you choose.": {
+   "kind": "code",
+   "where": "PhoneDemo.Steps, PhoneDemo.Slim and SideBySide in mobile/GroupLab.Mobile; Entry446Tests and Entry526AnswersTests (Alan's answers to entry 526, 2026-12-10)"
+  },
+  "Where something is missing, opening one says what: on Windows, Get the extensions opens each one's Store page, where you install them yourself; on Linux, the command for your distribution, with Copy the command ; then Try again reads the picture, or it is read when you come back to GroupLab.": {
+   "kind": "code",
+   "where": "HeicPictures.ForWindows and ForLinux, MainWindow.ShowHeicHelp and ReadHeicIfReadableNow; Suggestion74HeicTests.WhereAHeicCannotBeReadItSaysWhatToInstallAndReadsItOnceItCan (suggestion 74, Alan 2026-12-10)"
+  },
+  "GroupLab never installs anything itself and carries no HEVC decoder of its own.": {
+   "kind": "code",
+   "where": "WindowsHeif and LinuxHeif use the system's own codecs, loaded at run time; GroupLab only opens the Store pages through IOutsideWorld.OpenAddress (Suggestion74HeicTests.WindowsNamesBothExtensionsAndTheirCost); no HEVC decoder in the package (Alan, 2026-12-10)"
+  },
+  "The copy GroupLab reads keeps the camera's details but not the photo's location.": {
+   "kind": "code",
+   "where": "HeicExif.Block writes only the camera fields and orientation 1; Suggestion74HeicTests.TheJpegsExifHoldsTheCameraAndNothingElse"
+  },
+  "It is offered once after the first questions, and any time from Settings, General , Walk me through a demo , which also says Carry on from step N of 12 when you left one part way.": {
+   "kind": "code",
+   "where": "PhoneDemo.Steps, PhoneDemo.Slim and SideBySide in mobile/GroupLab.Mobile; Entry446Tests and Entry526AnswersTests (Alan's answers to entry 526, 2026-12-10)"
+  },
+  "Where something is missing, opening one says what: on Windows, **Get the extensions** opens each one's Store page, where you install them yourself; on Linux, the command for your distribution, with **Copy the command**; then **Try again** reads the picture, or it is read when you come back to GroupLab.": {
+   "kind": "code",
+   "where": "HeicPictures.ForWindows and ForLinux, MainWindow.ShowHeicHelp and ReadHeicIfReadableNow; Suggestion74HeicTests.WhereAHeicCannotBeReadItSaysWhatToInstallAndReadsItOnceItCan (suggestion 74, Alan 2026-12-10)"
+  },
+  "It is offered once after the first questions, and any time from Settings, **General**, **Walk me through a demo**, which also says **Carry on from step N of 12** when you left one part way.": {
+   "kind": "code",
+   "where": "PhoneDemo.Steps, PhoneDemo.Slim and SideBySide in mobile/GroupLab.Mobile; Entry446Tests and Entry526AnswersTests (Alan's answers to entry 526, 2026-12-10)"
   }
  },
  "rules": [
@@ -8963,6 +8991,10 @@
    "kind": "decided",
    "where": "entry 505 section 1 (Alan, 2026-11-20) and the code it describes: ios/GroupLab.iOS/GroupLab.iOS.csproj, ios/GroupLab.Share/GroupLab.Share.csproj and ios/opencv/build-extern.sh (SupportedOSPlatformVersion and IOS_MIN 18.0); mobile/GroupLab.Mobile/UnsupportedIosView.cs (UnsupportedIos, UnsupportedIosView), Shell.Begin, SettingsView.BuildAbout; held by Mobile Entry505UnsupportedIosTests; entry 502's build and self-test measurement on iOS 18.6"
   },
-  {"surface": "^docs/TOUR-AUDIT\\.md$", "kind": "code", "where": "entry 526 (2026-12-10) and the code it describes: tests/tour-matrix.json (the combinations), tests/Shared/TourAudit.cs (the checks), Entry526ComputerTourTests and Entry526PhoneTourTests (the walks, every combination passing on 2026-12-10), .github/workflows/tour-audit.yml, scripts/android-tour.sh and scripts/tour-audit.py; the fixes in src/GroupLab.App/MainWindow.Demo.cs, DemoCardPlacement.cs and mobile/GroupLab.Mobile/PhoneDemo.cs; the DESIGN NEEDED line in docs/notes/for-alan.md"}
+  {
+   "surface": "^docs/TOUR-AUDIT\\.md$",
+   "kind": "code",
+   "where": "entry 526 (2026-12-10) and the code it describes: tests/tour-matrix.json (the combinations), tests/Shared/TourAudit.cs (the checks), Entry526ComputerTourTests and Entry526PhoneTourTests (the walks, every combination passing on 2026-12-10), .github/workflows/tour-audit.yml, scripts/android-tour.sh and scripts/tour-audit.py; the fixes in src/GroupLab.App/MainWindow.Demo.cs, DemoCardPlacement.cs and mobile/GroupLab.Mobile/PhoneDemo.cs; the DESIGN NEEDED line in docs/notes/for-alan.md"
+  }
  ]
 }

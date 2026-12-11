@@ -111,6 +111,7 @@ internal static class TourAudit
             {
                 ["A sample sheet"] = (["Choose a photo"], []),
                 ["Fix a hole"] = (["Fix holes"], []),
+                ["Each shot"] = (["Shots"], []),
                 // The tab the step is on; at the largest text the bar shows its icons alone, so the word is not always there.
                 ["Where to get help"] = ([], ["Settings"]),
                 ["Your picture, your choice"] = (["Save to gallery", "Share"], []),

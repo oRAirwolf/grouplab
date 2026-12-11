@@ -628,7 +628,8 @@
       "note": [
         "You can now open a target by dropping the image on the GroupLab window",
         "opens beside it instead of replacing it",
-        "HEIC photos from an iPhone now open"
+        "HEIC photos from an iPhone now open",
+        "HEIC photos from an iPhone now open on Windows and Linux"
       ],
       "tour": "marking",
       "guide": "3-photograph-or-scan-it"
@@ -967,7 +968,7 @@
       "key": "demo-tour",
       "group": "Reading a target",
       "name": "Walk me through a demo",
-      "sentence": "A guided tour of thirteen steps on a sample sheet GroupLab makes itself, offered once after the first run's questions and any time from Settings, that you can do yourself or let GroupLab do with Next, and that nothing you make in it is kept unless you choose.",
+      "sentence": "A guided tour on a sample sheet GroupLab makes itself, thirteen steps on the computer and twelve on the phone in the same order, offered once after the first run's questions and any time from Settings, that you can do yourself or let GroupLab do with Next, and that nothing you make in it is kept unless you choose.",
       "shot": "demo-tour",
       "platforms": [
         "Windows",
@@ -979,6 +980,7 @@
       "since": "next",
       "note": [
         "New users can choose Walk me through a demo",
+        "The guided demo on the phone now takes the computer's steps in the same order",
         "The guided demo's printing step now works on macOS and Linux",
         "Walk me through a demo now takes you round the phone's own screens",
         "The guided demo's card now sits beside the part it describes",

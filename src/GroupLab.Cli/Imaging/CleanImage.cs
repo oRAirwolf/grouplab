@@ -13,8 +13,9 @@ public static class CleanImage
     /// <summary>The image as a JPEG at quality 92, or a PNG where the original was one; null where it cannot be read.</summary>
     public static (byte[] Bytes, string Extension)? From(string path)
     {
-        using var image = Cv2.ImRead(path, ImreadModes.Unchanged | ImreadModes.IgnoreOrientation);
-        if (image.Empty())
+        // Through the loader, so a HEIC is read as the JPEG it was turned into (suggestion 74), as everything else reads it.
+        using var image = Read(path, ImreadModes.Unchanged);
+        if (image is null || image.Empty())
         {
             return null;
         }
@@ -23,5 +24,18 @@ public static class CleanImage
         return png
             ? (image.ImEncode(".png"), ".png")
             : (image.ImEncode(".jpg", new ImageEncodingParam(ImwriteFlags.JpegQuality, 92)), ".jpg");
+    }
+
+    /// <summary>The picture decoded through the loader, so a HEIC is read as the JPEG it became (suggestion 74); null where it cannot be.</summary>
+    private static Mat? Read(string path, ImreadModes mode)
+    {
+        try
+        {
+            return Cv2.ImDecode(ImageLoader.Checked(path), mode | ImreadModes.IgnoreOrientation);
+        }
+        catch (Exception e) when (e is IOException or InvalidDataException or UnauthorizedAccessException or OpenCVException)
+        {
+            return null;
+        }
     }
 }

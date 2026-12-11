@@ -208,9 +208,13 @@ For photographs:
 - use the phone's main camera, not its wide or zoom lens;
 - keep the whole sheet and all its corner squares in the frame;
 - do not crop the pictures, and do not send them through a messaging app, which shrinks them;
-- an iPhone's photos are HEIC unless its camera is set otherwise: GroupLab reads them on the phone and on a Mac (Open, a drop, or
-  the pickers), and on Windows and Linux it says so and how to send a JPEG instead (on the iPhone, Settings, Camera, Formats, Most
-  Compatible).
+- an iPhone's photos are HEIC unless its camera is set otherwise: GroupLab reads them on the phone, on a Mac, on Windows once
+  Microsoft's HEIF Image Extensions and HEVC Video Extensions are installed from the Microsoft Store (the second may cost a small
+  amount), and on Linux with the system's libheif and its HEVC decoder (Open, a drop, or the pickers). Where something is missing,
+  opening one says what: on Windows, **Get the extensions** opens each one's Store page, where you install them yourself; on Linux,
+  the command for your distribution, with **Copy the command**; then **Try again** reads the picture, or it is read when you come back
+  to GroupLab. GroupLab never installs anything itself and carries no HEVC decoder of its own. Or send a JPEG instead: on the iPhone,
+  Settings, Camera, Formats, Most Compatible. The copy GroupLab reads keeps the camera's details but not the photo's location.
 
 ### Flat on a table, or straight on at the backer
 
@@ -947,7 +951,7 @@ A guided tour of thirteen steps on a sample sheet of 25 shots that GroupLab make
 
 ![The demo tour at step 9 of 13, its card beside the zero correction: 1 Next, 2 End the tour](figures/screens/current/demo-tour-light-1400x900.png)
 <!-- marks: Next | End the tour -->
-**On the phone** (Android, iPhone and iPad) the tour is thirteen steps on the phone's own screens, with the same sample sheet: it opens it as a chosen picture from GroupLab's own files, never the camera, then shows the result, its figures, Fix holes, Shots, Zero from this group, Share a picture, Sessions, Ballistics, Targets and Settings. It is offered once after the first questions, and any time from Settings, **General**, **Walk me through a demo**, which also says **Carry on from step N of 13** when you left one part way. The card under or over each outlined control points at it and says the step's number, and scrolls when the phone's text is at its largest; a screen reader reads the card with its number. **Next** does the step for you; **End the tour**, or the phone's Back, stops it, and what it made is removed unless you tick **Keep this demo in Sessions** on the last step. If a question opens over the step, as the caliber question does when you press **Choose a photo** yourself, the tour steps aside until it closes: **Cancel** brings it back on the same step, and **Continue** ends the tour and reads your own picture.
+**On the phone** (Android, iPhone and iPad) the tour is twelve steps on the phone's own screens, in the computer's order wherever the two screens offer the same thing, with the same sample sheet: it opens it as a chosen picture from GroupLab's own files, never the camera, then shows the result, Fix holes, the figures, Shots, Zero from this group, Share a picture, Sessions, Targets, Ballistics and Settings. It is offered once after the first questions, and any time from Settings, **General**, **Walk me through a demo**, which also says **Carry on from step N of 12** when you left one part way. The card under or over each outlined control points at it and says the step's number, with **Next** and **End the tour** side by side where both fit, and scrolls when the phone's text is at its largest; on a phone held sideways the card is slim, the step's words beside **End the tour** and an arrow for **Next**; a screen reader reads the card with its number. **Next** does the step for you; **End the tour**, or the phone's Back, stops it, and what it made is removed unless you tick **Keep this demo in Sessions** on the last step. If a question opens over the step, as the caliber question does when you press **Choose a photo** yourself, the tour steps aside until it closes: **Cancel** brings it back on the same step, and **Continue** ends the tour and reads your own picture.
 
 ## 13. On the phone
 

@@ -66,7 +66,15 @@ The workflow uploads every picture and one contact sheet per platform (`scripts/
 accepted set, and opens or updates one issue labelled `tour-audit`, even when every check passed. Code looks at the pictures that changed
 or failed, fixes what is wrong, and closes the issue (CLAUDE.md, the weekly tour audit).
 
-## Waiting on Alan
+## Alan's answers, 2026-12-10
 
-The DESIGN NEEDED line in `docs/notes/for-alan.md` of 2026-12-10: the card on a phone held sideways, Next and End the tour side by side on
-the smallest phones, and the tour's flow (the two platforms' tours differ in their steps; the phone's steps 5 and 6 could be one).
+The three DESIGN NEEDED questions of the first audit, answered and built:
+
+- **A phone held sideways (B):** a slim card, the step's words beside its count, End the tour and Next as an arrow, with no title (a
+  screen reader still hears it); beside a whole page it keeps two touch heights of the page in view rather than three. The matrix's
+  `small Android, held sideways` walks it in CI.
+- **The smallest phones (B):** Next and End the tour side by side wherever both fit at their own width, one above the other where they do
+  not (the largest text). The small Android's and the iPhone SE's known findings went with it.
+- **The tours' steps (C):** the phone takes the computer's order where the screens offer the same thing (Fix a hole before the figures,
+  Targets before Ballistics), its Shots and Each shot are one step as on the computer, and a step only one platform needs stays: twelve
+  steps on the phone, thirteen on the computer. `Entry526AnswersTests` holds all three.

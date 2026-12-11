@@ -55,20 +55,91 @@ public static class ImageLoader
             return bytes;
         }
 
-        if (OperatingSystem.IsMacOS() && AppleImageIO.ToJpeg(bytes) is { Length: > 0 } jpeg)
+        if (Heic(bytes) is { Length: > 0 } jpeg)
         {
+            heicReadable = true;
             return jpeg;
         }
 
-        var refused = new InvalidDataException($"{path}: {HeicPictures.Refusal}");
+        // Asked afresh next time; and where this computer does read HEIC, the file itself is what is wrong, not what is installed.
+        heicReadable = null;
+        if (HeicReadable)
+        {
+            throw new InvalidDataException($"{path}: this HEIC picture could not be read; the file may be damaged or cut short.");
+        }
+
+        var help = HeicHelp();
+        var refused = new InvalidDataException($"{path}: {help.Says}");
         refused.Data[HeicKey] = true;
         throw refused;
     }
 
+    /// <summary>
+    /// Suggestion 74: a HEIC as a JPEG by this computer's own means, Apple's ImageIO on a Mac, Windows' codecs once its extensions are in, and
+    /// the system's libheif on Linux; null where none of them can read it.
+    /// </summary>
+    private static byte[]? Heic(byte[] bytes)
+    {
+        if (HeicForcedMissing)
+        {
+            return null;
+        }
+
+        if (OperatingSystem.IsMacOS())
+        {
+            return AppleImageIO.ToJpeg(bytes);
+        }
+
+        if (OperatingSystem.IsWindows())
+        {
+            return WindowsHeif.ToJpeg(bytes);
+        }
+
+        return OperatingSystem.IsLinux() ? LinuxHeif.ToJpeg(bytes) : null;
+    }
+
     private const string HeicKey = "GroupLab.Heic";
+
+    private static bool? heicReadable;
+
+    /// <summary>For the tests: behave as a computer that cannot read HEIC (Windows without its extensions, Linux without libheif).</summary>
+    public static bool HeicForcedMissing { get; set; }
 
     /// <summary>Suggestion 74: whether an exception is the refusal of a HEIC this computer cannot read, whose message says what to do.</summary>
     public static bool IsHeic(Exception e) => e is InvalidDataException && e.Data.Contains(HeicKey);
+
+    /// <summary>What a person reads where a HEIC cannot be read on this computer: what to install here, and how to send a JPEG instead.</summary>
+    public static HeicHelp HeicHelp() =>
+        OperatingSystem.IsWindows() ? HeicPictures.ForWindows()
+        : OperatingSystem.IsLinux() ? HeicPictures.ForLinux(File.Exists("/etc/os-release") ? File.ReadAllText("/etc/os-release") : null)
+        : new HeicHelp(HeicPictures.Heading, HeicPictures.Refusal, null, []);
+
+    /// <summary>
+    /// Suggestion 74: whether this computer reads HEIC now, for the pickers and the words naming what opens: always on a Mac, and on Windows
+    /// and Linux where the system has the decoders a phone's HEIC needs, the answer kept until a HEIC is read or refused, or
+    /// <see cref="HeicAskAgain"/>.
+    /// </summary>
+    public static bool HeicReadable
+    {
+        get
+        {
+            if (HeicForcedMissing)
+            {
+                return false;
+            }
+
+            if (OperatingSystem.IsMacOS())
+            {
+                return true;
+            }
+
+            heicReadable ??= OperatingSystem.IsWindows() ? WindowsHeif.CanRead() : OperatingSystem.IsLinux() && LinuxHeif.CanRead();
+            return heicReadable.Value;
+        }
+    }
+
+    /// <summary>Forgets whether HEIC can be read, so the next question reads the small HEIC again: after the person has installed something.</summary>
+    public static void HeicAskAgain() => heicReadable = null;
 
     /// <summary>
     /// The most pixels GroupLab will decode from one file, NOTES-FROM-PLANNING.md entry 143, question 43.

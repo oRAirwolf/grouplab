@@ -47,7 +47,7 @@ public sealed partial class MainWindow
         new(Destination.Analyse, "Show work", "Each figure, with its range",
             "Every figure comes with the range it could really be, and its why is one click away. The statistics guide on grouplab.org explains them from the beginning.",
             w => { w.SetEveryWhy(null); return Task.CompletedTask; }),
-        new(Destination.Analyse, "Plot", "Click a hole",
+        new(Destination.Analyse, "Plot", "Each shot",
             "Click a hole on the plot, or its row in the shot table, to edit it: move it, call it a flyer, or leave it out of the figures, with your reason.",
             w => { w.PickShots([]); return Task.CompletedTask; }),
         new(Destination.Analyse, "ZeroCorrection", "The zero correction",

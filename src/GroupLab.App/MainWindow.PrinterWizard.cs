@@ -219,7 +219,7 @@ public sealed partial class MainWindow
                 catch (Exception ex) when (ImageLoader.IsHeic(ex) || ImageLoader.IsTooLarge(ex) || ex is InvalidDataException or IOException or UnauthorizedAccessException or OpenCvSharp.OpenCVException)
                 {
                     DiagnosticLog.Info("printer.check", ("step", "unread"), ("heic", ImageLoader.IsHeic(ex)));
-                    Wrong(ImageLoader.IsHeic(ex) ? GroupLab.Core.Imaging.HeicPictures.Refusal : $"That file could not be opened as an image. GroupLab opens {ImageWords}.");
+                    Wrong(ImageLoader.IsHeic(ex) ? ImageLoader.HeicHelp().Says : $"That file could not be opened as an image. GroupLab opens {ImageWords}.");
                     return;
                 }
 

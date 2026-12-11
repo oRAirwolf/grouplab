@@ -50,14 +50,12 @@ internal sealed class PhoneDemo
             DemoAct.OpenSample),
         new(Shell.Place.Capture, "result-plot", "GroupLab reads it by itself",
             "The codes in the corners say which sheet it is and how big. GroupLab found every hole, gave each one to its bull, and drew every shot on one bull from its own aim point."),
-        new(Shell.Place.Capture, "result-figures", "The group's figures",
-            "Each figure comes with the range it could really be. Tap a number to switch between inches, MOA and mils; a section opens to say why."),
         new(Shell.Place.Capture, "result-fix-holes", "Fix a hole",
             "Anything GroupLab is unsure of is shown, never guessed at quietly. Fix holes moves, adds or removes a hole under a crosshair, with zoom and undo."),
-        new(Shell.Place.Capture, "result-shots", "Shots",
-            "Every shot's offset and clicks. Next opens the list.", DemoAct.Press),
-        new(Shell.Place.Capture, "shots-table", "Each shot",
-            "Tap a shot to call it a flyer, leave it out of the figures with your reason, or delete it as not a hole. Next goes back to the result.", DemoAct.Back),
+        new(Shell.Place.Capture, "result-figures", "The group, and its figures",
+            "Each figure comes with the range it could really be. Tap a number to switch between inches, MOA and mils; a section opens to say why."),
+        new(Shell.Place.Capture, "result-shots", "Each shot",
+            "Shots lists every shot's offset and clicks. Tap a shot there to call it a flyer, leave it out of the figures with your reason, or delete it as not a hole."),
         new(Shell.Place.Capture, "result-zero", "Zero from this group",
             "How far the group's center is from your aim, in your scope's clicks. When the shots cannot tell a click from luck, it says to leave it, and why."),
         new(Shell.Place.Capture, "result-share-picture", "Share a picture",
@@ -66,10 +64,10 @@ internal sealed class PhoneDemo
             "Drag the box anywhere and tap it to choose its lines. Nothing leaves the phone until you press Save to gallery or Share. Next goes back.", DemoAct.Back),
         new(Shell.Place.Sessions, "sessions-list", "Sessions",
             "Every target you analyze is saved here by load, date and time, to reopen or compare loads."),
-        new(Shell.Place.Ballistics, "ballistics-tabs", "Ballistics",
-            "Dope table, trajectory, and your chance of a hit on a plate or ring, from your own group."),
         new(Shell.Place.Targets, "targets-optic", "Targets",
             "Every sheet GroupLab prints, and one made for your optic: say how far and the magnification, and its bulls are sized to center on. The tour stops here: printing is always your own press."),
+        new(Shell.Place.Ballistics, "ballistics-tabs", "Ballistics",
+            "Dope table, trajectory, and your chance of a hit on a plate or ring, from your own group."),
         new(Shell.Place.Settings, "settings-demo", "Where to get help",
             "The user guide and glossary are on grouplab.org, and Settings is where you report a problem. You can take this tour again here."),
     ];
@@ -99,6 +97,15 @@ internal sealed class PhoneDemo
     private readonly TextBlock says = Screens.Line("");
     private readonly CheckBox keep = new() { Content = new TextBlock { Text = DemoWords.Keep, TextWrapping = TextWrapping.Wrap }, MinHeight = Screens.Touch };
     private readonly Button next;
+    private readonly Button end;
+    // Alan, 2026-12-10 (entry 526's DESIGN NEEDED, answers B and B): Next and End the tour side by side where both fit, which saves the
+    // smallest phones a line, and on a phone held sideways a slim card, the step's words only with Next as an arrow.
+    private readonly SideBySide actions = new();
+    private readonly StackPanel tall = new() { Spacing = 10 };
+    private readonly Grid slimCard = new() { ColumnDefinitions = new ColumnDefinitions("*,Auto"), ColumnSpacing = 12 };
+    private readonly StackPanel slimWords = new() { Spacing = 8 };
+    private readonly StackPanel slimSide = new() { Spacing = 6, VerticalAlignment = VerticalAlignment.Center };
+    private bool slim;
     private readonly Border offer = new() { IsVisible = false, Classes = { PhoneStyles.Card } };
     private int at;
     private string? sample;
@@ -117,8 +124,12 @@ internal sealed class PhoneDemo
         spot.Child = new Border { Classes = { AppStyles.DemoSpot } };
         badge.Child = badgeText;
         next = Screens.Primary(DemoWords.Next, () => _ = Next()).Id("demo-next");
-        var end = Screens.Choice(DemoWords.End, () => End(keep: false)).Id("demo-end");
-        cardScroll.Content = new StackPanel { Spacing = 10, Children = { count, title, says, keep, next, end } };
+        end = Screens.Choice(DemoWords.End, () => End(keep: false)).Id("demo-end");
+        AutomationProperties.SetName(next, DemoWords.Next);
+        actions.Children.Add(next);
+        actions.Children.Add(end);
+        tall.Children.AddRange([count, title, says, keep, actions]);
+        cardScroll.Content = tall;
         card.Child = cardScroll;
         card.Id("demo-card");
         Layer.Children.Add(spot);
@@ -302,16 +313,38 @@ internal sealed class PhoneDemo
         badgeText.Text = (index + 1).ToString(System.Globalization.CultureInfo.InvariantCulture);
         bool last = index == Steps.Count - 1;
         keep.IsVisible = last;
-        ((TextBlock)next.Content!).Text = last ? DemoWords.Finish : DemoWords.Next;
+        Face();
         // A screen reader hears the step, with its number, as the card's name, and again on Next, which takes the focus.
         AutomationProperties.SetName(card, $"{of}: {step.Title}. {step.Says}");
         AutomationProperties.SetHelpText(next, $"{of}: {step.Title}. {step.Says}");
         DiagnosticLog.Info("demo.step", ("step", index + 1));
         Spotlit = Find(step.Control);
-        Spotlit?.BringIntoView();
+        Reveal(Spotlit);
         cardScroll.Offset = default;
         Place();
         next.Focus();
+    }
+
+    /// <summary>
+    /// The step's control scrolled into view; a small one with two touch heights of the page above it, so that coming up to it from lower on
+    /// the page (Fix holes after the plot, since the tour took the computer's order) leaves it clear of the Capture and Result switch,
+    /// which stays at the top of the page, rather than just under it.
+    /// </summary>
+    private static void Reveal(Control? control)
+    {
+        if (control is null)
+        {
+            return;
+        }
+
+        if (control.Bounds.Height is > 0 and < 3 * Screens.Touch)
+        {
+            control.BringIntoView(new Rect(0, -2 * Screens.Touch, control.Bounds.Width, control.Bounds.Height + 2 * Screens.Touch));
+        }
+        else
+        {
+            control.BringIntoView();
+        }
     }
 
     /// <summary>The control named on show on the screen, never one of the demo's own.</summary>
@@ -334,6 +367,7 @@ internal sealed class PhoneDemo
 
         // Entry 526: on a short screen (a phone turned on its side) the card may be wider, so its words take fewer lines.
         double margin = Tokens.Space12, cardWidth = Math.Min(width - 2 * margin, height < 480 ? 640 : 440);
+        Slim(height < 480 && width > height);
         if (OfferShown)
         {
             Set(pointer, Visual.IsVisibleProperty, false);
@@ -421,7 +455,7 @@ internal sealed class PhoneDemo
                 y = Math.Clamp(ring.Center.Y - want / 2, margin, height - margin - want);
                 room = want;
             }
-            else if (want <= whole && InView(ring, want, margin, height) is { } shown)
+            else if (want <= whole && InView(ring, want, margin, height, Least) is { } shown)
             {
                 // Entry 526: a control too large to leave the card room anywhere (the plot, the list of shots, the picture to share): the card
                 // whole on the side with more room, and the outline round the part of the control it leaves in view, so it is never over
@@ -441,8 +475,8 @@ internal sealed class PhoneDemo
                 room = Math.Max(below, 3 * Screens.Touch);
                 side = DemoCardSide.Below;
             }
-            else if (Math.Min(want, whole - margin - Math.Min(ring.Height, 3 * Screens.Touch)) is var fit && fit >= 3 * Screens.Touch
-                && InView(ring, fit, margin, height) is { } kept)
+            else if (Math.Min(want, whole - margin - Math.Min(ring.Height, Least)) is var fit && fit >= 3 * Screens.Touch
+                && InView(ring, fit, margin, height, Least) is { } kept)
             {
                 // Entry 526: the card fits the screen but leaves the control no room (the largest text): it gives up enough height to leave
                 // the control three touch heights, or all of a smaller one, and scrolls its words there instead of lying over it.
@@ -509,15 +543,85 @@ internal sealed class PhoneDemo
     /// what is outlined) or at its top (above it), whichever leaves more of it; none where that is less than three touch heights of it, or
     /// for a control smaller than that, less than the whole of it, so a small control is never outlined in part.
     /// </summary>
-    private static (Rect Ring, DemoCardSide Side)? InView(Rect ring, double want, double margin, double height)
+    private static (Rect Ring, DemoCardSide Side)? InView(Rect ring, double want, double margin, double height, double least)
     {
         double cardTop = height - margin - want, cardBottom = margin + want;
         var above = new Rect(ring.X, ring.Y, ring.Width, Math.Max(0, Math.Min(ring.Bottom, cardTop - margin) - ring.Y));
         double fromY = Math.Max(ring.Y, cardBottom + margin);
         var below = new Rect(ring.X, fromY, ring.Width, Math.Max(0, ring.Bottom - fromY));
         var (best, side) = above.Height >= below.Height ? (above, DemoCardSide.Below) : (below, DemoCardSide.Above);
-        return best.Height >= Math.Min(ring.Height, 3 * Screens.Touch) ? (best, side) : null;
+        return best.Height >= Math.Min(ring.Height, least) ? (best, side) : null;
     }
+
+    /// <summary>
+    /// Alan, 2026-12-10, answer B to entry 526's first question: on a phone held sideways, a third of the usual height, the card is slim: the
+    /// step's words beside its count, End the tour and Next as an arrow, with no title and no line of its own for the buttons. The title
+    /// is still what a screen reader hears. Upright again, the card is as before.
+    /// </summary>
+    private void Slim(bool sideways)
+    {
+        if (sideways == slim)
+        {
+            return;
+        }
+
+        slim = sideways;
+        // Every part leaves the shape it was in before it joins the other, since a control has one parent.
+        tall.Children.Clear();
+        slimWords.Children.Clear();
+        slimSide.Children.Clear();
+        slimCard.Children.Clear();
+        if (slim)
+        {
+            slimWords.Children.AddRange([says, keep]);
+            slimSide.Children.AddRange([count, actions]);
+            count.HorizontalAlignment = HorizontalAlignment.Right;
+            Grid.SetColumn(slimSide, 1);
+            slimCard.Children.AddRange([slimWords, slimSide]);
+            actions.Equal = false;
+            // End the tour first and the arrow at the right edge, where the thumb is.
+            actions.Children.Clear();
+            actions.Children.AddRange([end, next]);
+            cardScroll.Content = slimCard;
+        }
+        else
+        {
+            count.HorizontalAlignment = HorizontalAlignment.Stretch;
+            tall.Children.AddRange([count, title, says, keep, actions]);
+            actions.Equal = true;
+            actions.Children.Clear();
+            actions.Children.AddRange([next, end]);
+            cardScroll.Content = tall;
+        }
+
+        Face();
+    }
+
+    /// <summary>Next's face: its word, or on the slim card an arrow, with Finish in words on the last step either way.</summary>
+    private void Face()
+    {
+        bool last = at == Steps.Count - 1;
+        string word = last ? DemoWords.Finish : DemoWords.Next;
+        AutomationProperties.SetName(next, word);
+        next.Content = slim && !last
+            ? GroupLab.App.Theme.Icons.Draw(NextArrow, 18)
+            : new TextBlock { Text = word, TextWrapping = TextWrapping.Wrap, TextAlignment = TextAlignment.Center };
+        next.MinWidth = slim && !last ? 2 * Screens.Touch : 0;
+    }
+
+    private const string NextArrow = "M1,7 L12.2,7 L7.6,2.4 L9,1 L16,8 L9,15 L7.6,13.6 L12.2,9 L1,9 Z";
+
+    /// <summary>
+    /// How much of a large control has to stay in view beside the card: three touch heights, or two on the slim card, since a phone held
+    /// sideways has about 290 points above its tab bar, and a whole page (Targets' sheet made for your optic) leaves no more beside a card.
+    /// </summary>
+    private double Least => (slim ? 2 : 3) * Screens.Touch;
+
+    /// <summary>Whether the card is the slim one a phone held sideways has, for the tests.</summary>
+    internal bool CardSlim => slim;
+
+    /// <summary>Next and End the tour, for the tests: side by side, or one above the other where both cannot fit across.</summary>
+    internal SideBySide Actions => actions;
 
     /// <summary>The card's pointer, for the headless walk.</summary>
     internal Border Pointer => pointer;
@@ -805,5 +909,75 @@ internal sealed class PhoneDemo
 
         column.Children.Add(Screens.Dim(DemoWords.SettingsSays));
         return Screens.Card(column);
+    }
+}
+
+/// <summary>
+/// Alan, 2026-12-10, answer B to entry 526's second question: two buttons side by side where both fit at their own widths, Next and End the
+/// tour on the tour's card, which saves the smallest phones a line; one above the other where they do not, as at the largest text size.
+/// Equal, they share the width in halves; otherwise each keeps its own width, at the right.
+/// </summary>
+internal sealed class SideBySide : Panel
+{
+    public double Spacing { get; set; } = 8;
+
+    public bool Equal { get; set; } = true;
+
+    /// <summary>Whether the last layout put them one above the other.</summary>
+    public bool Stacked { get; private set; }
+
+    protected override Size MeasureOverride(Size availableSize)
+    {
+        var shown = Children.Where(c => c.IsVisible).ToList();
+        foreach (var child in shown)
+        {
+            child.Measure(Size.Infinity);
+        }
+
+        double widest = shown.Count == 0 ? 0 : shown.Max(c => c.DesiredSize.Width);
+        double across = Equal ? shown.Count * widest : shown.Sum(c => c.DesiredSize.Width);
+        across += Math.Max(0, shown.Count - 1) * Spacing;
+        Stacked = shown.Count > 1 && across > availableSize.Width;
+        if (Stacked)
+        {
+            double height = 0;
+            foreach (var child in shown)
+            {
+                child.Measure(new Size(availableSize.Width, double.PositiveInfinity));
+                height += child.DesiredSize.Height;
+            }
+
+            return new Size(double.IsInfinity(availableSize.Width) ? widest : availableSize.Width, height + (shown.Count - 1) * Spacing);
+        }
+
+        double tallest = shown.Count == 0 ? 0 : shown.Max(c => c.DesiredSize.Height);
+        return new Size(Equal && !double.IsInfinity(availableSize.Width) ? availableSize.Width : across, tallest);
+    }
+
+    protected override Size ArrangeOverride(Size finalSize)
+    {
+        var shown = Children.Where(c => c.IsVisible).ToList();
+        if (Stacked)
+        {
+            double y = 0;
+            foreach (var child in shown)
+            {
+                child.Arrange(new Rect(0, y, finalSize.Width, child.DesiredSize.Height));
+                y += child.DesiredSize.Height + Spacing;
+            }
+
+            return finalSize;
+        }
+
+        double each = shown.Count == 0 ? 0 : (finalSize.Width - (shown.Count - 1) * Spacing) / shown.Count;
+        double x = Equal ? 0 : finalSize.Width - shown.Sum(c => c.DesiredSize.Width) - (shown.Count - 1) * Spacing;
+        foreach (var child in shown)
+        {
+            double w = Equal ? each : child.DesiredSize.Width;
+            child.Arrange(new Rect(Math.Max(0, x), 0, w, finalSize.Height));
+            x += w + Spacing;
+        }
+
+        return finalSize;
     }
 }

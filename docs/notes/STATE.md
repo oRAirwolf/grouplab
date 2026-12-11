@@ -28,9 +28,9 @@ If something here disagrees with the logs, the logs are right and this file is o
 - **In nightlies 260 and 261 (2026-12-10, replies posted):** error reports 77 (`StopTappingBulls`), 75 (readings take turns, trigger
   unproven), 76 (a pooled set's Rename, `SessionPools.NameOf`) in 260; 78 (the result's plot pinches back out) in 261. Entry 525 (the
   phone's demo steps aside) is in 262; 526 (tour placement) and 527 are for 263. **Weekly tour audit** (`tour-audit.yml`, Mondays,
-  a `tour-audit` issue; CLAUDE.md): run once by hand (issue 7, closed); the emulator's and simulator's pictures unproven; DESIGN NEEDED, 3.
-  Suggestions 73 (picker first), 74 (HEIC on a Mac; Windows next), 79 (Done pinned) and 80 (delete from the list, several at
-  once) built 2026-12-11 for nightly 264; reply 74-2 posts after it.
+  a `tour-audit` issue; CLAUDE.md): run once by hand (issue 7, closed); the emulator's and simulator's pictures unproven; DESIGN NEEDED answered (B, B, C) and built.
+  Suggestions 73, 74 (Mac), 79 and 80 in nightly 264. **2026-12-11, for 265:** the demo's three answers (sideways slim card, Next
+  and End side by side, the phone in the computer's order, 12 steps) and HEIC on Windows (WIC) and Linux (libheif); reply 74-3, request 127.
 - **In nightlies 256 and 257 (2026-12-05, replies posted):** suggestions 68, "46 again", 69 and error report 70; in request 125's list.
 
 ## The next three
@@ -63,7 +63,7 @@ If something here disagrees with the logs, the logs are right and this file is o
 - **The iOS GroupLab Dev upload**: request 61 (its App ID, profiles and record).
 - **The phones**: not reachable over adb since 2026-09-30. **Entry 170 section 4.4.** Request 9. **Entry 166 section 3.2.** Request 16.
 
-Open requests in `docs/notes/for-alan.md`: **28**; waiting on him: 126 (optional: build 258 and the next on his iPad), 125 (Play: keep 12+ testers, reapply on or after 18 December), 111 (the Mac TestFlight build on a real Mac), 105 (a screen reader sitting, later), 83, 70, 72, 74 to 77, 104 (104 the point blank card on the M220; 86 aim points through the other optics, for later; 83 the M834 from the computer; 77 M220 labels; 76 scale markers on real paper; 75 two reference files and a tape measure; 74 a kitchen table photo; 70 Fenix's report package; 67 TestFlight team distribution off; 59 TestFlight groups; 62 Firebase Test Lab; 56 printer scale; 50 the device sitting,
+Open requests in `docs/notes/for-alan.md`: **29**; waiting on him: 127 (a HEIC photo on Windows), 126 (optional: build 258 and the next on his iPad), 125 (Play: keep 12+ testers, reapply on or after 18 December), 111 (the Mac TestFlight build on a real Mac), 105 (a screen reader sitting, later), 83, 70, 72, 74 to 77, 104 (104 the point blank card on the M220; 86 aim points through the other optics, for later; 83 the M834 from the computer; 77 M220 labels; 76 scale markers on real paper; 75 two reference files and a tape measure; 74 a kitchen table photo; 70 Fenix's report package; 67 TestFlight team distribution off; 59 TestFlight groups; 62 Firebase Test Lab; 56 printer scale; 50 the device sitting,
 now with a look at the velocity card; 54, 57, 58 at the range; 46 backups on 4 October; 61 GroupLab Dev's Apple
 steps; then 33, 9, 16 and 20).
 
@@ -75,7 +75,7 @@ Two, in `docs/QUESTIONS-FOR-PLANNING.md` (120 answered (b), 2026-11-25; 118 answ
 
 ## Builds and the site
 
-- **Last nightly:** 1.0.0-nightly.263 (2026-12-10; a stray draft of 262 is left); stores follow.
+- **Last nightly:** 1.0.0-nightly.264 (2026-12-11, suggestions 73, 74, 79, 80); stores follow.
 - **The site** follows main by itself (website.yml), and now also after the Store's version and either screenshot job (entry 476).
 
 ## The inbox

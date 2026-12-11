@@ -18,8 +18,8 @@ public static class ReportPicture
             return null;
         }
 
-        using var image = Cv2.ImRead(path, ImreadModes.Color | ImreadModes.IgnoreOrientation);
-        if (image.Empty())
+        using var image = Read(path, ImreadModes.Color);
+        if (image is null || image.Empty())
         {
             return null;
         }
@@ -45,5 +45,18 @@ public static class ReportPicture
 
         Cv2.ImEncode(".jpg", turned, out byte[] jpeg, new ImageEncodingParam(ImwriteFlags.JpegQuality, 85));
         return new DocumentImage(jpeg, turned.Width, turned.Height);
+    }
+
+    /// <summary>The picture decoded through the loader, so a HEIC is read as the JPEG it became (suggestion 74); null where it cannot be.</summary>
+    private static Mat? Read(string path, ImreadModes mode)
+    {
+        try
+        {
+            return Cv2.ImDecode(ImageLoader.Checked(path), mode | ImreadModes.IgnoreOrientation);
+        }
+        catch (Exception e) when (e is IOException or InvalidDataException or UnauthorizedAccessException or OpenCVException)
+        {
+            return null;
+        }
     }
 }

@@ -75,6 +75,12 @@ jobs:
           node --version
           node reference/ballistics-js/cases.corrected.js > tests/GroupLab.Core.Tests/Fixtures/ballistics-js-corrected.json
 
+      # Suggestion 74: the system's libheif with its HEVC decoder, as a Linux user installs it, so the Linux HEIC reader is tested for real;
+      # GroupLab never bundles it.
+      - name: libheif, for the HEIC tests
+        if: runner.os == 'Linux'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq libheif1 libheif-plugin-libde265
+
       - name: Build
         run: dotnet build GroupLab.slnx --configuration Release
 
