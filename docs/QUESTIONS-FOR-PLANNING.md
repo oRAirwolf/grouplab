@@ -21,6 +21,25 @@ number is never reused and a question is never lost:
 
 ---
 
+## 2026-12-11, question 121: compile GroupLab's own code ahead of time on the iPhone and iPad?
+
+**Status: open.** Found during Alan's queue of 2026-12-11, item 1. The iPhone project says (`ios/GroupLab.iOS/GroupLab.iOS.csproj`, the
+comment above `MtouchInterpreter`) that only OpenCvSharp runs in Mono's interpreter and "everything else stays compiled ahead of time".
+The SDK's own source (dotnet/macios release/10.0.1xx, `Application.IsInterpreted`) reads the list as starting with an implicit "all":
+`OpenCvSharp` interprets every assembly, and only `-all,OpenCvSharp` interprets OpenCvSharp alone. The device build's LLVM evidence
+agrees: object files only for .NET's core library and the shared generic code, none for GroupLab's assemblies. So every iPhone and iPad
+build since 1.0 has run GroupLab's own code in the interpreter, and question 120's LLVM touches almost none of it; that is also why the
+simulator reads a picture in 20 to 37 s.
+
+- **(a) Leave it.** Nothing changes; the app is as fast as it has been, and as correct.
+- **(b) Compile everything but OpenCvSharp ahead of time** (`-all,OpenCvSharp`), after a simulator run with it shows the self-test's
+  results unchanged and the launch check passing, then a TestFlight build on a real device before it goes to the App Store. Expected: a
+  picture read several times sooner, as Android's compiled build is; risk: code the interpreter forgave and the compiler does not (a
+  launch crash like 1.0.258's, which the launch check now catches before Apple sees it).
+
+Recommendation: (b), gated on the experiment. The switch exists, off (`GroupLabCompileAll`, ios-app.yml's `compile_all`); its first run
+is ios-app 48806217781 on branch `ios/q121`, and its figures go here when it finishes.
+
 ## 2026-11-25, question 120: turn on LLVM for the iPhone and iPad, which nothing in CI can measure?
 
 **Status: answered 2026-11-25: (b), on now for the iPhone and iPad** (Alan, in the Claude Code session; NOTES-FROM-PLANNING.md has

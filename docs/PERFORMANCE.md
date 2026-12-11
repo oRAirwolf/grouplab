@@ -122,9 +122,10 @@ sample's holes in 2,864 ms on an earlier build, so the same share is expected th
 (`read.holes`, `phone.detect`'s fingerprint).
 
 **The iPhone: not measurable in CI, so nothing changed.** The iOS simulator run on the same commit (ios-app 45520857473) reads a picture
-in 20 to 37 s, its holes 14 to 37 s, because the simulator runs GroupLab's code in Mono's interpreter: its log says `jit=False`, and
-nothing is compiled ahead of time for a simulator. An iPhone or iPad runs code compiled ahead of time, as Android does, so the simulator's
-figures say nothing about it. A device build with LLVM asked for (`MtouchUseLlvm`) passed (ios-app 45526275997, 4 min 16 s against 4 min
+in 20 to 37 s, its holes 14 to 37 s, because the simulator runs GroupLab's code in Mono's interpreter: its log says `jit=False`. **Corrected
+2026-12-11 (question 121):** the SDK does compile a simulator build ahead of time, and the iPhone and iPad run GroupLab's code in the
+interpreter too, because `MtouchInterpreter=OpenCvSharp` starts with an implicit "all"; the simulator's figures say more about a phone
+than was written here. A device build with LLVM asked for (`MtouchUseLlvm`) passed (ios-app 45526275997, 4 min 16 s against 4 min
 47 s without), though its log could not show that LLVM ran (errors only, no build log kept, 63 MB either way). **Question 120 answered
 (b), 2026-11-25: on for the iPhone and iPad**, on Android's evidence (`GroupLabAppleLlvm`); each device build now says in `ios-llvm.txt`
 whether LLVM ran. The iPhone's own figures, and its fingerprint against a build without LLVM, wait for a real device at request 50's

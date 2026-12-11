@@ -56,8 +56,8 @@
     <!--
       After request 126 (1.0.258 closed on launch on a device, while the simulator's self-test passed): GroupLabDeviceLike=true builds the
       simulator app as a device's is built where the SDK otherwise makes them differ and the simulator can follow. Its code is already
-      compiled ahead of time in the device's mode (the SDK compiles iossimulator-arm64 ahead of time, and MtouchInterpreter above applies to
-      both); what differs is the registrar (managed static on a device) and LLVM. Mono's runtime stays a separate library on the simulator:
+      built the device's way (the SDK compiles iossimulator-arm64 ahead of time, and MtouchInterpreter above, which interprets every
+      assembly on both, applies to both); what differs is the registrar (managed static on a device) and LLVM. Mono's runtime stays a separate library on the simulator:
       linked in, as on a device, the simulator's runtime pack still wants its hot reload part as a library and the app cannot start.
       ios/launch-like-device.sh builds it and starts it twice before anything is signed, in ios-app.yml and the nightly.
     -->
