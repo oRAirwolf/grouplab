@@ -12,6 +12,27 @@ GroupLab 1.0 is ready to use and still in active development, so a new build arr
 
 ---
 
+## 1.0.0-nightly.264
+
+**2026-12-11**, commit `f8e1c25`. Nightly.
+
+**What you will notice**
+
+- HEIC photos from an iPhone now open in GroupLab on a Mac; on Windows and Linux GroupLab says how to send a JPEG instead. (Suggestion 74).
+- On the phone, holding a session's row in Sessions now offers Delete, and Delete several deletes the sessions you tick; on the computer, Delete the chosen does the same in Session records. (Suggestion 80).
+- On the phone, Choose a photo now opens the picker first and asks for the caliber once the photo is chosen, with the photo shown above the question. (Suggestion 73) (suggested in a Discord post and 2 error reports sent from GroupLab).
+- On the phone, Undo and Done on Fix holes now stay at the bottom of the screen, as do the buttons that finish marking by hand and How you shot this sheet. (Suggestion 79).
+
+**Under the hood**
+
+- The iPhone and iPad copy is compiled exactly as in the last build; a change made in error earlier today was undone before any build carried it.
+
+From your reports and targets in this build: 1 change suggested in a Discord post and 2 error reports sent from GroupLab.
+
+[Downloads for this build](https://github.com/oRAirwolf/grouplab/releases/tag/v1.0.0-nightly.264)
+
+---
+
 ## 1.0.0-nightly.263
 
 **2026-12-10**, commit `053505d`. Nightly.
