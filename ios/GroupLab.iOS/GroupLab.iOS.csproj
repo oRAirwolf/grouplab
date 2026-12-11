@@ -43,8 +43,10 @@
       The Mac App Store copy is the computer's application (mac-store.yml), on .NET's own runtime and ReadyToRun since question 110, which
       has no Mono and so no LLVM to turn on. ios/llvm-evidence.sh says in the build's log whether it ran. The switch is the next line:
       false turns it off for every Apple build, and -p:GroupLabAppleLlvm=false builds one without it (docs/RESTORE.md has the undo).
+      Off since 2026-12-10: Apple turned down 1.0.258 for closing on launch and then 1.0.259, which carried the only other fix found,
+      so LLVM could be the cause (the rule in docs/notes/error-reports.md, request 126). true turns it back on.
     -->
-    <GroupLabAppleLlvm Condition="'$(GroupLabAppleLlvm)' == ''">true</GroupLabAppleLlvm>
+    <GroupLabAppleLlvm Condition="'$(GroupLabAppleLlvm)' == ''">false</GroupLabAppleLlvm>
     <MtouchUseLlvm Condition="'$(GroupLabAppleLlvm)' == 'true' and '$(Configuration)' == 'Release' and '$(RuntimeIdentifier)' == 'ios-arm64'">true</MtouchUseLlvm>
     <!-- An exception says what went wrong in words, in the log and an error report, rather than a resource key. -->
     <UseSystemResourceKeys>false</UseSystemResourceKeys>

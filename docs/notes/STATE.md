@@ -15,11 +15,12 @@ If something here disagrees with the logs, the logs are right and this file is o
 
 ## In flight
 
-- **Apple turned down iPhone and iPad 1.0.258 and TestFlight 258 on 7 December** (2.1(a), closes on launch; request 126 has
-  Apple's words). The one new launch code, entry 523's pop-up tracker, now starts only in a scripted run (`Request126LaunchTests`);
-  a device runs AOT, the simulator the interpreter, so the self-test cannot see it. Unproven without a crash log (the iPad, 126).
-- **Question 120 (b): LLVM on for the iPhone and iPad** (`GroupLabAppleLlvm`; RESTORE.md has the undo): nightly 247 says `llvm: ran`.
-  Apple error reports are read for an LLVM cause (switch off at once if one could be); the device comparison at request 50's sitting.
+- **Apple turned down iPhone and iPad 1.0.258 on 7 December** (2.1(a), closes on launch) **and 1.0.259 on 10 December, 17:46 UTC**
+  (reason not in the API; Alan pastes Apple's words, request 126). 259 carried the only fix found (entry 523's pop-up tracker, now only
+  in a scripted run, `Request126LaunchTests`); TestFlight's beta review passed 259 and a tester ran it. 1.0.261 is in App Review (built
+  with LLVM, left there).
+- **LLVM is off for the iPhone and iPad from 2026-12-10** (`GroupLabAppleLlvm` false, the rule in error-reports.md; it was on from
+  question 120 (b), nightly 247): nightly 264 or later builds without it. RESTORE.md has the undo.
 - **Google declined Play production on 2026-12-04** (applied 3 December): "more testing required", 14 more days of closed testing with
   real testers. Request 125: reapply no earlier than **2026-12-18** with 12 or more testers opted in throughout; answers drafted there;
   Alan posted request 118's Discord message on 5 December (118 closed). Add each Android-relevant fix to 125's last list as it ships.
@@ -49,7 +50,7 @@ If something here disagrees with the logs, the logs are right and this file is o
 - **Deferred on purpose**: the designer's canvas and automatic detection on a bought target; nine are recognized by fingerprint.
 - **A numbered release** (made by release.yml from a tag): only when Alan asks, after the eight checks in `docs/RELEASE-PLAN.md`.
 
-1. Apple's answer on the nightly after 258 (request 126), Play production on or after 18 December (125), and Mac 1.0.252.
+1. Apple's words for 259 and its answer on 1.0.261 (request 126), Play production on or after 18 December (125), and Mac 1.0.252.
 2. Report 60's .338 fix is in nightly 250 (reply 60-5 follows it); what it still misses is in error-reports.md.
 3. Request 83, the M834 printing from the computer; request 50's sitting, when Alan has it.
 
@@ -74,7 +75,7 @@ Two, in `docs/QUESTIONS-FOR-PLANNING.md` (120 answered (b), 2026-11-25; 118 answ
 
 ## Builds and the site
 
-- **Last nightly:** 1.0.0-nightly.262 (2026-12-10; its iOS job found no Mac runner, and a stray draft of 262 is left); stores follow.
+- **Last nightly:** 1.0.0-nightly.263 (2026-12-10; a stray draft of 262 is left); stores follow.
 - **The site** follows main by itself (website.yml), and now also after the Store's version and either screenshot job (entry 476).
 
 ## The inbox
