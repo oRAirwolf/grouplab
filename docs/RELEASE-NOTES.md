@@ -12,6 +12,21 @@ GroupLab 1.0 is ready to use and still in active development, so a new build arr
 
 ---
 
+## 1.0.0-nightly.265
+
+**2026-12-11**, commit `2af8400`. Nightly.
+
+**What you will notice**
+
+- HEIC photos from an iPhone now open on Windows and Linux too: on Windows once Microsoft's HEIF and HEVC extensions are installed, on Linux with the system's libheif, and where they are missing GroupLab says what to install and how to send a JPEG. (Suggestion 74) (suggested in a Discord post).
+- The guided demo on the phone now takes the computer's steps in the same order, its buttons sit side by side, and held sideways its card is slim with Next as an arrow.
+
+From your reports and targets in this build: 1 change suggested in a Discord post.
+
+[Downloads for this build](https://github.com/oRAirwolf/grouplab/releases/tag/v1.0.0-nightly.265)
+
+---
+
 ## 1.0.0-nightly.264
 
 **2026-12-11**, commit `f8e1c25`. Nightly.
