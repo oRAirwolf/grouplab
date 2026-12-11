@@ -441,7 +441,7 @@ From your reports and targets in this build: 1 fix from 2 error reports.
 - The question mark beside an unsure line to its bull no longer covers that hole's number; it now goes where it lies on no number, tag or hole.
 - GroupLab for iPhone and iPad now also installs on iOS 18 to 25, without support: below iOS 26 it first shows a warning you accept once for that version.
 
-[Downloads for this build](https://github.com/oRAirwolf/grouplab/releases/tag/v1.0.0-nightly.236)
+**This build's release no longer exists on GitHub**, so there is nothing to download from it. The entry stays as the record of what the build was.
 
 ---
 
