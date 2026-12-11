@@ -11,6 +11,11 @@ on:
   push:
     branches: ['ios/**']
   workflow_dispatch:
+    inputs:
+      compile_all:
+        description: 'Question 121, an experiment: GroupLab simulator build with every assembly but OpenCvSharp compiled ahead of time'
+        type: boolean
+        default: false
 
 concurrency:
   group: ios-app-${{ github.ref }}
@@ -116,7 +121,7 @@ jobs:
         run: |
           # Built as a device builds it (GroupLabDeviceLike, ios/GroupLab.iOS/GroupLab.iOS.csproj), so the self-test, the sweep and the tour
           # run code compiled as a phone's is.
-          dotnet build ios/GroupLab.iOS --configuration Release -r iossimulator-arm64 -p:GroupLabDeviceLike=true \
+          dotnet build ios/GroupLab.iOS --configuration Release -r iossimulator-arm64 -p:GroupLabDeviceLike=true -p:GroupLabCompileAll=${{ inputs.compile_all == true && 'true' || 'false' }} \
             -p:GroupLabOpenCvFrameworks="${{ steps.opencv.outputs.frameworks }}" -p:GroupLabOpenCvLinkerFlags="${{ steps.opencv.outputs.flags }}" \
             -bl:build-simulator.binlog -v:minimal -clp:ErrorsOnly > build-simulator.log 2>&1 || { grep -E "error" build-simulator.log | head -60; exit 1; }
           app=$(find ios/GroupLab.iOS/bin/Release -path '*iossimulator-arm64*' -name 'GroupLab.iOS.app' -type d | head -1)

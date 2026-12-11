@@ -38,6 +38,13 @@
     -->
     <MtouchInterpreter>OpenCvSharp</MtouchInterpreter>
     <!--
+      Found 2026-12-11 (question 121): the SDK reads this list as starting with an implicit "all", so naming OpenCvSharp alone leaves every
+      assembly in the interpreter, GroupLab's own included, and the device build's LLVM output holds only .NET's core library and the shared
+      generic code. -all,OpenCvSharp would compile everything else ahead of time, as this comment's first paragraph meant. It is an
+      experiment only, behind GroupLabCompileAll (ios-app.yml's compile_all), until question 121 is answered; nothing shipped uses it.
+    -->
+    <MtouchInterpreter Condition="'$(GroupLabCompileAll)' == 'true'">-all,OpenCvSharp</MtouchInterpreter>
+    <!--
       Question 120, answered (b) by Alan on 2026-11-24: a device's Release build (the iPhone and iPad package) is compiled ahead of time
       with Mono's LLVM code generator, on Android's evidence (docs/PERFORMANCE.md). The simulator gets it only as GroupLabDeviceLike, below.
       The Mac App Store copy is the computer's application (mac-store.yml), on .NET's own runtime and ReadyToRun since question 110, which
