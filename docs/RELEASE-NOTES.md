@@ -12,6 +12,20 @@ GroupLab 1.0 is ready to use and still in active development, so a new build arr
 
 ---
 
+## 1.0.0-nightly.266
+
+**2026-12-11**, commit `357c9cf`. Nightly.
+
+**What you will notice**
+
+- On the phone, the list of open targets now has Pool these when two or more saved sheets are open, and Sessions now has Pool sheets beside Compare loads, so pooling sheets is where you look for it. (Suggestion 81) (suggested in an error report sent from GroupLab).
+
+From your reports and targets in this build: 1 change suggested in an error report sent from GroupLab.
+
+[Downloads for this build](https://github.com/oRAirwolf/grouplab/releases/tag/v1.0.0-nightly.266)
+
+---
+
 ## 1.0.0-nightly.265
 
 **2026-12-11**, commit `2af8400`. Nightly.
