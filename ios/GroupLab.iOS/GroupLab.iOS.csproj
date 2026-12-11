@@ -77,8 +77,9 @@
     signature on it, so it keeps the one it came with. A device build links Mono in and has no such library.
   -->
   <ItemGroup Condition="$(RuntimeIdentifier.StartsWith('iossimulator'))">
-    <SkipCodesignItems Include="$(AssemblyName).app/libmono-component-hot_reload.dylib" />
-    <SkipCodesignItems Include="$(AssemblyName).app/PlugIns/GroupLab.Share.appex/libmono-component-hot_reload.dylib" />
+    <!-- The SDK reads these from inside the bundle, though its own words say beside it; a path that is not there is passed over, so both. -->
+    <SkipCodesignItems Include="libmono-component-hot_reload.dylib;PlugIns/GroupLab.Share.appex/libmono-component-hot_reload.dylib" />
+    <SkipCodesignItems Include="GroupLab.iOS.app/libmono-component-hot_reload.dylib;GroupLab.iOS.app/PlugIns/GroupLab.Share.appex/libmono-component-hot_reload.dylib" />
   </ItemGroup>
 
   <!--

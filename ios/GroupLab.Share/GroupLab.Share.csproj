@@ -33,7 +33,7 @@
   </PropertyGroup>
   <!-- Mono's hot reload library keeps the signature it came with on the simulator (GroupLab.iOS.csproj says why). -->
   <ItemGroup Condition="$(RuntimeIdentifier.StartsWith('iossimulator'))">
-    <SkipCodesignItems Include="$(AssemblyName).appex/libmono-component-hot_reload.dylib" />
+    <SkipCodesignItems Include="libmono-component-hot_reload.dylib;GroupLab.Share.appex/libmono-component-hot_reload.dylib" />
   </ItemGroup>
 
   <!--
