@@ -921,6 +921,25 @@ beside Compare loads (two or more saved sheets) opens a tick list of sheets only
 its own. The guide's pooling section names both; the Features sentence and its note follow. `Suggestion81PhonePoolTests` (3); the
 whole phone suite run after.
 
+## Alan's queue of 2026-12-11, item 1: a launch check on a device-like build before anything goes to Apple
+
+**What differed.** From the iOS SDK's own targets (release/10.0.1xx): an iossimulator-arm64 build already goes through Mono's
+ahead-of-time compiler in the device's mode, so the simulator's self-test was not as far from a device as believed; what differed was the
+registrar (managed static on a device, dynamic or partial on the simulator), LLVM (a device only) and Mono's runtime (linked in on a
+device, a separate library on the simulator). **Built:** `GroupLabDeviceLike=true` gives the simulator app the device's registrar and LLVM,
+in both projects; every simulator build in ios-app.yml uses it, so the self-test, the sweep and the tour run code compiled as a phone's is;
+`ios/launch-like-device.sh` builds it and starts it twice as a person would, failing when either start ends by itself or a crash report
+appears; ios-app.yml's device job runs it, and **the nightly's iOS job runs it before building for a device**, so a build that closes on
+launch is never signed or sent to TestFlight or App Review. `IosLaunchCheckTests` (3) hold the three in place. **Proved:** the check
+caught two launch crashes, both of its own making, with the crash reports: linking Mono in on the simulator left its hot reload part
+wanted as a library (that difference stays; the simulator cannot follow it), and leaving that library's old signature made the simulator
+kill the app; ios-app 48799024413 then passed it, both starts open 40 s, and the self-test ran on the device-like build.
+**Mended on the way:** ios-app.yml's two simulator jobs had been red since 10 December, from .NET SDK 10.0.405, whose hot reload library
+failed codesign on every runner ("timestamps differ by 182 seconds"); its old signature is now taken off just before the SDK signs.
+**Found:** the device build's LLVM evidence lists object files only for .NET's core library and the shared generic code, which agrees with
+the SDK's source: `MtouchInterpreter=OpenCvSharp` starts its list with an implicit "all", so every assembly, GroupLab's own included, runs
+in Mono's interpreter on iPhone and iPad, not only OpenCvSharp as the project's comment said. Question 121 asks about compiling the rest.
+
 ## Alan's queue of 2026-12-11, item 2: error report 76's leftovers, on both platforms
 
 **The phone renames a pooled set:** Sessions' **Rename a session** lists pooled sets with the sessions, as Sessions does

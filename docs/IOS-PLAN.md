@@ -84,6 +84,11 @@ the icon from the desktop's mark, OpenCV linked statically, and the camera's pla
 workflow `ios app` builds it for the simulator and for a device, unsigned, and runs a self-test on an iOS 26 simulator: every place along
 the bottom is opened and photographed, the imaging is checked on a rendered sheet, and the committed sample scan is analyzed through the
 phone's own pipeline and compared with the desktop running the same checks in the same job.
+Since 2026-12-11 (Alan's queue, item 1, after request 126) the simulator app is built as a device builds it
+(`GroupLabDeviceLike`: the device's managed static registrar and LLVM; Mono stays a separate library, which the simulator needs), and
+the nightly starts that build twice before it builds anything for a device (`ios/launch-like-device.sh`): if it ends by itself or
+leaves a crash report, nothing is signed or sent to TestFlight or App Review. The first runs of the check caught two launch crashes of
+the check's own making, a missing library and an invalid signature, each with dyld's or the kernel's crash report.
 
 **The camera (entry 290 section 2 item 5):** built in `ios/GroupLab.iOS/Camera`, Capture B as on Android. An AVFoundation session on the
 back wide camera in the 4:3 mode whose stream is nearest 1920 by 1440 (`PhoneCamera.ChooseMode` in Core, the rule CameraX follows on

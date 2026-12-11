@@ -578,6 +578,25 @@ jobs:
           [ $code -eq 1 ] && { echo "::error::An Apple secret is malformed; the lines above name it. Nothing was signed or sent."; exit 1; }
           if [ $code -eq 3 ]; then echo "### iOS: no Apple secrets yet, so this build is not signed or sent to TestFlight (request 55)." >> "$GITHUB_STEP_SUMMARY"; fi
 
+      # Alan's queue of 2026-12-11, item 1, after request 126: Apple turned 1.0.258 down for closing on launch on a device while the
+      # simulator's self-test passed. Before anything is built for a device, signed or sent, the simulator app is built as a device builds
+      # it (its registrar and LLVM) and started twice as a person would; if it ends by itself or leaves a crash report the job stops here,
+      # so the build never reaches TestFlight or App Review (ios/launch-like-device.sh). The nightly's other platforms are not held.
+      - name: Launch check, built as a device builds it
+        timeout-minutes: 45
+        run: sh ios/launch-like-device.sh "${{ steps.opencv.outputs.frameworks }}" "${{ steps.opencv.outputs.flags }}"
+
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: ios-nightly-launch-check
+          path: |
+            launch-like-device/*.png
+            launch-like-device/*.log
+            launch-like-device/*.ips
+          if-no-files-found: ignore
+          retention-days: 14
+
       # 2026-11-17: releasing 1.0 on the App Store closed Apple's 1.0 train ("Invalid Pre-Release Train ... closed for new build
       # submissions", 90186), so every iPhone build is 1.0.<build> from nightly 232, as Android's version name already is; it is always
       # above the released 1.0 and digits only, as Apple asks.
