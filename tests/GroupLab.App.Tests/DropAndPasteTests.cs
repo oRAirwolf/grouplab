@@ -119,7 +119,7 @@ public class DropAndPasteTests
             window.OpenDropped([]);
             window.OpenFinished();
 
-            Assert.Contains("JPEG and PNG images", window.StatusText, StringComparison.Ordinal);
+            Assert.Contains(OperatingSystem.IsMacOS() ? "JPEG, PNG and HEIC images" : "JPEG and PNG images", window.StatusText, StringComparison.Ordinal);
         }
         finally
         {
