@@ -97,9 +97,8 @@ nothing is compiled ahead of time for a simulator. An iPhone or iPad runs code c
 figures say nothing about it. A device build with LLVM asked for (`MtouchUseLlvm`) passed (ios-app 45526275997, 4 min 16 s against 4 min
 47 s without), though its log could not show that LLVM ran (errors only, no build log kept, 63 MB either way). **Question 120 answered
 (b), 2026-11-25: on for the iPhone and iPad**, on Android's evidence (`GroupLabAppleLlvm`); each device build now says in `ios-llvm.txt`
-whether LLVM ran. **Off again from 2026-12-10**: Apple turned down 1.0.258 for closing on launch and then 1.0.259, which carried the
-only other fix found, so LLVM could be the cause (request 126); builds from nightly 264 run without it. The iPhone's own figures, and
-its fingerprint against a build with LLVM, wait for a real device at request 50's sitting.
+whether LLVM ran. The iPhone's own figures, and its fingerprint against a build without LLVM, wait for a real device at request 50's
+sitting.
 
 ## Entry 514 section 5, 2026-11-23: a phone photograph on Android, stage by stage
 

@@ -11,6 +11,6 @@ On the Mac, GroupLab:
 • Prints its own targets, sized exactly
 • Keeps your sessions, and can keep them in step with the phone through a cloud folder you choose
 
-It uses the same reading engine as GroupLab for iPhone, iPad, Android, Windows and Linux, so a sheet reads the same on every device. Settings, General, Walk me through a demo shows it on a sample sheet.
+It uses the same reading engine as GroupLab for iPhone and iPad, so a sheet reads the same on your Mac, iPhone and iPad. Settings, General, Walk me through a demo shows it on a sample sheet.
 
 GroupLab is free and open source under the GPL-3.0 license. It sends nothing about you unless you choose to, and it never reads where a photo was taken.

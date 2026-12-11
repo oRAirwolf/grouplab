@@ -20,6 +20,19 @@ can be run again at any time without doing anything twice:
    "What you will notice" lines, cut to Apple's limit, on every version after a platform's first.
 5. Then it is submitted for App Review. Anything still missing is named and nothing is submitted.
 
+Request 126, 2026-12-10: Apple turned down iPhone 1.0.259 under Guideline 2.3.10 only because its description named Android and other
+platforms, and offered to approve it as a bug fix on a reply; the step had already put build 261 into the same submission, and the offer
+was lost. So:
+
+6. No text this step sends Apple (the description, keywords, promotional text and What's New, on every platform) names a platform other
+   than Apple's: a description that does is replaced by the committed one (docs/store/apple/ios-description.txt or
+   mac-description.txt), a keyword that does is dropped, a What's New line that does is left out, and promotional text that does is
+   replaced; anything still naming one is named as missing and nothing is submitted.
+7. A version Apple's App Review turned down stops its platform: nothing is changed or submitted there, and a line for
+   docs/notes/for-alan.md says so, because only Apple's message (which the API does not give) says whether it was the listing alone and
+   whether Apple offers to approve it on a reply. Alan replies to Apple first; a newer build goes in only on his word, by
+   APP_STORE_REJECTION_READ naming the version ("iPhone 1.0.259"), the testflight workflow's rejection_read.
+
 Age rating, category, privacy answers and export compliance are the app's and its builds' own, set for 1.0 and reused. A version turned
 down is said in a line for docs/notes/for-alan.md; Apple's words are in App Store Connect, which the API does not give.
 
@@ -74,6 +87,13 @@ COPIED = ("description", "keywords", "supportUrl", "marketingUrl", "promotionalT
 IOS_FLOOR = "Requires iOS 26 or later. It also installs on iOS 18 to 25, without support."
 WHATS_NEW_LIMIT = 4000
 COPYRIGHT = "2026 Alan Hayes"
+# Request 126: Guideline 2.3.10, "Revise the app's description to remove Android references and non-Apple platform references."
+OTHER_PLATFORMS = re.compile(r"\b(android|windows|linux|ubuntu|debian|fedora|flathub|chromebook|chrome ?os|google|play store|microsoft|"
+                             r"samsung|huawei|xiaomi|oneplus|motorola|kindle|cross[- ]platform|pcs?)\b", re.I)
+CHECKED = ("description", "keywords", "promotionalText", "whatsNew")
+PROMOTIONAL = "Measure your shot groups from a photo or scan of a printed target. Free and open source."
+DESCRIPTIONS = {"IOS": "ios-description.txt", "MAC_OS": "mac-description.txt"}
+REJECTION_READ = "APP_STORE_REJECTION_READ"
 
 
 @dataclass
@@ -133,7 +153,36 @@ def published(notes: str) -> set[int]:
 
 
 def whats_new(number: int, notes: str) -> str:
-    return testflight.whats_new(number, notes)[:WHATS_NEW_LIMIT]
+    return apple_only("IOS", "whatsNew", testflight.whats_new(number, notes))[:WHATS_NEW_LIMIT]
+
+
+def names_other(text: str | None) -> bool:
+    """Request 126: whether a text names a platform other than Apple's."""
+    return bool(text and OTHER_PLATFORMS.search(text))
+
+
+def apple_only(platform: str, field: str, text: str) -> str:
+    """Request 126: the text with every mention of another platform taken out, by the means that fits the field."""
+    if not names_other(text):
+        return text
+    if field == "keywords":
+        return ",".join(k for k in text.split(",") if not names_other(k))
+    if field == "whatsNew":
+        kept = [line for line in text.split("\n") if not names_other(line)]
+        if not any(line.startswith("- ") for line in kept):
+            kept.insert(0, "- Fixes and improvements.")
+        return "\n".join(kept)
+    if field == "description":
+        committed = STORE_FILES / DESCRIPTIONS[platform]
+        return committed.read_text(encoding="utf-8").strip() if committed.is_file() else text
+    return PROMOTIONAL
+
+
+def read_word(said: str | None) -> tuple[str, str] | None:
+    """Alan's word that a rejection was read and a newer build may go in: "iPhone 1.0.259" as (platform, version), or None."""
+    parts = (said or "").split()
+    platform = WORDS.get(parts[0].lower()) if len(parts) == 2 else None
+    return (platform, parts[1]) if platform else None
 
 
 def paused() -> bool:
@@ -144,7 +193,8 @@ def newest(versions: list[Version], states: set[str]) -> Version | None:
     return next((v for v in sorted(versions, key=lambda v: v.created, reverse=True) if v.state in states), None)
 
 
-def step(store: Connect, platform: str, notes: str, dry_run: bool = False) -> tuple[list[str], str | None]:
+def step(store: Connect, platform: str, notes: str, dry_run: bool = False, read: tuple[str, str] | None = None
+         ) -> tuple[list[str], str | None]:
     """One step for one platform. Returns the lines for the summary and, where Alan should know, the line for docs/notes/for-alan.md."""
     name = f"App Store, {PLATFORMS[platform]}"
     would = "would be " if dry_run else ""
@@ -197,6 +247,15 @@ def step(store: Connect, platform: str, notes: str, dry_run: bool = False) -> tu
     turned = (f"Apple's App Review turned down GroupLab for {PLATFORMS[platform]} {down.number} (build {down.build}); its review "
               f"submission shows it rejected ({down.state}). Apple's words "
               "are under App Review in App Store Connect; ") if down else None
+    # Request 126: a rejection stops the platform until Alan has read Apple's message and, where Apple offers it, replied: a new build
+    # put into the same submission loses Apple's offer to approve a listing-only issue as a bug fix, as 1.0.259's was lost.
+    if down and read != (platform, down.number):
+        word = "Mac" if platform == "MAC_OS" else "iPhone"
+        alan = (f"Apple's App Review turned down GroupLab for {PLATFORMS[platform]} {down.number} (build {down.build}) ({down.state}). "
+                "Nothing was changed or submitted, so it can still be answered: read Apple's message under App Review in App Store Connect "
+                "and, if Apple offers to approve it as a bug fix or the issue is only the listing, reply to Apple there first. A newer build "
+                f"goes in only on your word: \"put the next build in for {word} {down.number}\" (request 126).")
+        return [f"{name}: {alan}"], alan
     if candidate is None or candidate.number <= floor:
         lines = [f"{name}: nothing newer to submit; on the App Store: {'version ' + live.number if live else 'nothing yet'}."]
         alan = turned + "the next nightly's build is submitted in its place." if turned else None
@@ -260,6 +319,11 @@ def complete(store: Connect, app: str, platform: str, version: str, build: Build
         mac = STORE_FILES / "mac-description.txt"
         if not fields.get("description") and mac.is_file():
             change["description"] = mac.read_text(encoding="utf-8").strip()
+    # Request 126: nothing sent names another platform, whether carried over, committed or already on the version.
+    for key in CHECKED:
+        value = change.get(key, fields.get(key) or "")
+        if names_other(value):
+            change[key] = apple_only(platform, key, value)
     description = change.get("description", fields.get("description") or "")
     if platform == "IOS" and description and "installs on iOS 18 to 25" not in description:
         change["description"] = description.rstrip() + "\n\n" + IOS_FLOOR
@@ -269,6 +333,7 @@ def complete(store: Connect, app: str, platform: str, version: str, build: Build
         store.change_localization(localization, change)
         fields = {**fields, **change}
     missing = [f"no {k} in its English listing" for k in NEEDED if not fields.get(k)]
+    missing += [f"its {k} names a platform other than Apple's (Guideline 2.3.10, request 126)" for k in CHECKED if names_other(fields.get(k))]
     counts = store.screenshot_counts(localization)
     for display, folder in SETS[platform].items():
         if counts.get(display):
@@ -630,14 +695,21 @@ def self_test() -> int:
            and p.submitted.count(newer.id) == 1, lines)
     p.builds_["IOS"].insert(0, Build("b245", 245, "1.0.245", "VALID"))
     notes3 = "## 1.0.0-nightly.245\n\n**What you will notice**\n\n- Fixed.\n\n" + notes2
-    lines, _ = step(p, "IOS", notes3)
+    # Request 126: with a newer build ready, a rejection still stops the platform until Alan's word, so Apple can be answered first.
+    before = p.writes
+    lines, alan = step(p, "IOS", notes3)
+    expect("a rejection stops the platform, changing nothing", p.writes == before and newer.build == 244 and alan
+           and "turned down" in alan and "reply to Apple" in alan and "iPhone 1.0.244" in alan, (lines, alan))
+    lines, _ = step(p, "IOS", notes3, read=("IOS", "1.0.243"))
+    expect("a word for another version moves nothing", p.writes == before and newer.build == 244, lines)
+    lines, _ = step(p, "IOS", notes3, read=read_word("iPhone 1.0.244"))
     expect("the next build reuses the turned-down version", newer.build == 245 and newer.number == "1.0.245"
            and newer.state == "WAITING_FOR_REVIEW" and p.submitted.count(newer.id) == 2, (lines, newer))
     # Entry 516 section 2: turned down with a newer build already waiting: the rejection is still said, and the newer build goes in.
     newer.state = "REJECTED"
     p.builds_["IOS"].insert(0, Build("b246", 246, "1.0.246", "VALID"))
     notes4 = "## 1.0.0-nightly.246\n\n**What you will notice**\n\n- Fixed.\n\n" + notes3
-    lines, alan = step(p, "IOS", notes4)
+    lines, alan = step(p, "IOS", notes4, read=read_word("ipad 1.0.245"))
     expect("a rejection is said even when a newer build replaces it", alan and "turned down" in alan and "build 246 was submitted" in alan
            and newer.build == 246 and newer.state == "WAITING_FOR_REVIEW", (lines, alan))
     expect("a refusal says where the newest version stands", "is waiting for review" in standing(p, "IOS"), standing(p, "IOS"))
@@ -700,8 +772,30 @@ def self_test() -> int:
     # A rejection Apple answered (the submission has unresolved issues, the item rejected): the newer build goes in, as before.
     p.review_[mac.id] = ("UNRESOLVED_ISSUES", "REJECTED")
     lines, alan = step(p, "MAC_OS", notes)
+    expect("a rejection on the Mac stops it too", mac.build == 242 and alan and "Mac 1.0.242" in alan, (lines, alan))
+    lines, alan = step(p, "MAC_OS", notes, read=read_word("Mac 1.0.242"))
     expect("a rejection the submission shows is said and the newer build goes in", alan and "turned down GroupLab for Mac 1.0.242" in alan
            and mac.build == 243 and mac.state == "WAITING_FOR_REVIEW", (lines, alan))
+    # Request 126: no text sent to Apple names another platform; what does is replaced, dropped or left out.
+    p = world()
+    p.texts["lv1"] = dict(listing, description="Reads the same on Android and Windows.", keywords="group size,android,MOA",
+                          promotionalText="Now on Google Play too.")
+    android_notes = ("## 1.0.0-nightly.242\n\n**What you will notice**\n\n- On Android, the camera opens faster.\n"
+                     "- Something you can see.\n\n## 1.0.0-nightly.226\n")
+    step(p, "IOS", android_notes)
+    made = p.versions_["IOS"][-1]
+    t = p.texts["l" + made.id]
+    expect("a description naming another platform is the committed one", t["description"].startswith(
+        (STORE_FILES / "ios-description.txt").read_text(encoding="utf-8").strip()) and t["description"].endswith(IOS_FLOOR), t)
+    expect("keywords naming another platform are dropped", t["keywords"] == "group size,MOA", t)
+    expect("promotional text naming another platform is replaced", t["promotionalText"] == PROMOTIONAL, t)
+    expect("a What's New line naming another platform is left out", "Android" not in t["whatsNew"]
+           and "Something you can see." in t["whatsNew"], t)
+    expect("nothing sent names another platform", not any(names_other(t.get(k)) for k in CHECKED) and p.submitted == [made.id], t)
+    expect("the committed descriptions name no other platform",
+           all(not names_other((STORE_FILES / n).read_text(encoding="utf-8")) for n in DESCRIPTIONS.values()))
+    expect("a What's New with every line about another platform still says something",
+           apple_only("IOS", "whatsNew", "- On Windows, a fix.\n\nEverything: https://grouplab.org/releases/").startswith("- Fixes"))
     # Missing pieces are named and nothing is submitted.
     p = world()
     p.details = {}
@@ -773,7 +867,7 @@ def main(argv: list[str]) -> int:
         for platform in PLATFORMS:
             # Each platform on its own, so a refusal on one moves nothing on the other.
             try:
-                said, alan = step(store, platform, notes, dry_run="--dry-run" in argv)
+                said, alan = step(store, platform, notes, dry_run="--dry-run" in argv, read=read_word(os.environ.get(REJECTION_READ)))
             except Refused as refused:
                 said, alan = [f"App Store, {PLATFORMS[platform]}: App Store Connect refused a request ({refused}){standing(store, platform)}; "
                               "the next run tries again."], None

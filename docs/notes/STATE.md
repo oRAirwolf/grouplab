@@ -15,12 +15,12 @@ If something here disagrees with the logs, the logs are right and this file is o
 
 ## In flight
 
-- **Apple turned down iPhone and iPad 1.0.258 on 7 December** (2.1(a), closes on launch) **and 1.0.259 on 10 December, 17:46 UTC**
-  (reason not in the API; Alan pastes Apple's words, request 126). 259 carried the only fix found (entry 523's pop-up tracker, now only
-  in a scripted run, `Request126LaunchTests`); TestFlight's beta review passed 259 and a tester ran it. 1.0.261 is in App Review (built
-  with LLVM, left there).
-- **LLVM is off for the iPhone and iPad from 2026-12-10** (`GroupLabAppleLlvm` false, the rule in error-reports.md; it was on from
-  question 120 (b), nightly 247): nightly 264 or later builds without it. RESTORE.md has the undo.
+- **Apple turned down iPhone and iPad 1.0.258** (7 December, closes on launch; fixed, `Request126LaunchTests`) **and 1.0.259** (10
+  December, Guideline 2.3.10 only: the description named Android and others; no crash). Its bug fix offer was lost when the step put
+  261 into the same submission (1.0.261 waits for review; never cancel or withdraw it). app-store.py now sends no other platform and
+  stops a platform on any rejection until Alan's `rejection_read`; its line lands in external-status.md for for-alan.md (request 126).
+- **LLVM on for the iPhone and iPad** (question 120 (b), `GroupLabAppleLlvm`; RESTORE.md has the undo); off for a moment on 11
+  December (0944f4e2) on a wrong guess about 259, back on before any nightly built it.
 - **Google declined Play production on 2026-12-04** (applied 3 December): "more testing required", 14 more days of closed testing with
   real testers. Request 125: reapply no earlier than **2026-12-18** with 12 or more testers opted in throughout; answers drafted there;
   Alan posted request 118's Discord message on 5 December (118 closed). Add each Android-relevant fix to 125's last list as it ships.
@@ -50,7 +50,7 @@ If something here disagrees with the logs, the logs are right and this file is o
 - **Deferred on purpose**: the designer's canvas and automatic detection on a bought target; nine are recognized by fingerprint.
 - **A numbered release** (made by release.yml from a tag): only when Alan asks, after the eight checks in `docs/RELEASE-PLAN.md`.
 
-1. Apple's words for 259 and its answer on 1.0.261 (request 126), Play production on or after 18 December (125), and Mac 1.0.252.
+1. Apple's answer on 1.0.261 (request 126), Play production on or after 18 December (125), and Mac 1.0.252.
 2. Report 60's .338 fix is in nightly 250 (reply 60-5 follows it); what it still misses is in error-reports.md.
 3. Request 83, the M834 printing from the computer; request 50's sitting, when Alan has it.
 

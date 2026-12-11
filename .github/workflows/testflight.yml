@@ -24,6 +24,10 @@ on:
         description: "Alan's word only: take this one App Store version out of App Review, as 'Mac 1.0.247' (request 122). Empty takes nothing out."
         required: false
         default: ""
+      rejection_read:
+        description: "Alan's word only, after he has read and answered Apple's message: a newer build may replace this turned-down version, as 'iPhone 1.0.259' (request 126). Empty moves nothing."
+        required: false
+        default: ""
       inspect:
         description: "Only read what App Store Connect holds for iPhone, iPad and Mac (entry 513); submit nothing"
         type: boolean
@@ -87,6 +91,8 @@ jobs:
           APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
           APPLE_API_KEY_P8: ${{ secrets.APPLE_API_KEY_P8 }}
           STORE_SUBMISSIONS_PAUSED: ${{ vars.STORE_SUBMISSIONS_PAUSED }}
+          # Request 126: a turned-down version stops its platform until this names it.
+          APP_STORE_REJECTION_READ: ${{ inputs.rejection_read }}
         run: python scripts/app-store.py ${{ inputs.inspect && '--inspect' || '--run' }} | tee submit-lines.txt
 
       # Entry 311 section 3 item 4: new beta feedback (a tester's screenshot shared from GroupLab) and crashes, a line each in this run's

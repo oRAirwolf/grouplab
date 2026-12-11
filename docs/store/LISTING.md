@@ -126,6 +126,10 @@ Set by the planning session in App Store Connect (GroupLab, Apple ID 6817635137)
   review contact is Alan, at support@grouplab.org; the phone number stays in App Store Connect only.
 - **Release:** manual for 1.0, which Alan released on 2026-11-17. From entry 513 (2026-11-23) the release type after approval is automatic: an approved version goes live with no further word (see below).
 - **Screenshots:** from the simulators (entry 487 section 4, `docs/store/apple/`).
+- **No other platform, from 2026-12-10** (request 126): Apple turned down 1.0.259 under Guideline 2.3.10 for naming Android and other
+  platforms in the description. The App Store descriptions are committed, `docs/store/apple/ios-description.txt` and
+  `mac-description.txt`, and `scripts/app-store.py` sends no description, keyword, promotional text or What's New naming another
+  platform. A turned-down version stops its platform until Alan has answered Apple.
 - **Next version:** the description gains "Requires iOS 26 or later. It also installs on iOS 18 to 25, without support.", set in App Store Connect with the version (entry 505 section 1.7); it went to review as 1.0.242 on 2026-11-23 and Apple released it on 2026-11-23 (see below).
 
 ### Submissions from entry 513, 2026-11-23
