@@ -34,7 +34,7 @@ public static class ImageLoader
         {
             try
             {
-                return File.ReadAllBytes(path);
+                return Readable(File.ReadAllBytes(path), path);
             }
             catch (IOException) when (attempt < Tries)
             {
@@ -42,6 +42,33 @@ public static class ImageLoader
             }
         }
     }
+
+    /// <summary>
+    /// Suggestion 74 (Alan's yes, 2026-12-10): a HEIC picture, known by its bytes, turned into a JPEG through Apple's ImageIO on a Mac, so
+    /// every reader after this one sees a JPEG; on Windows and Linux, refused with words saying how to send a JPEG instead
+    /// (<see cref="IsHeic(Exception)"/>). Anything else is returned as it is.
+    /// </summary>
+    private static byte[] Readable(byte[] bytes, string path)
+    {
+        if (!HeicPictures.IsHeic(bytes))
+        {
+            return bytes;
+        }
+
+        if (OperatingSystem.IsMacOS() && AppleImageIO.ToJpeg(bytes) is { Length: > 0 } jpeg)
+        {
+            return jpeg;
+        }
+
+        var refused = new InvalidDataException($"{path}: {HeicPictures.Refusal}");
+        refused.Data[HeicKey] = true;
+        throw refused;
+    }
+
+    private const string HeicKey = "GroupLab.Heic";
+
+    /// <summary>Suggestion 74: whether an exception is the refusal of a HEIC this computer cannot read, whose message says what to do.</summary>
+    public static bool IsHeic(Exception e) => e is InvalidDataException && e.Data.Contains(HeicKey);
 
     /// <summary>
     /// The most pixels GroupLab will decode from one file, NOTES-FROM-PLANNING.md entry 143, question 43.

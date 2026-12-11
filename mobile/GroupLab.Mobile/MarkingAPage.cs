@@ -137,7 +137,9 @@ internal sealed class MarkingAPage : UserControl
         intro.Text = said ?? "";
         intro.IsVisible = said is not null;
 
-        var buttons = new StackPanel { Spacing = 8, Children = { statedSays, statedUse, main, new Grid { ColumnDefinitions = new ColumnDefinitions("*,*"), ColumnSpacing = 8, Children = { undo, next } }, findHoles, template, storeWarning, checkScale } };
+        var buttons = new StackPanel { Spacing = 8, Children = { statedSays, statedUse, main, findHoles, template, storeWarning, checkScale } };
+        // Suggestion 79: Undo and the step's Next (Done on the last) stay at the bottom of the screen, as on Fix holes.
+        var closing = new Grid { ColumnDefinitions = new ColumnDefinitions("*,*"), ColumnSpacing = 8, Children = { undo, next } };
         Grid.SetColumn(next, 1);
         var column = new StackPanel { Spacing = 10, Margin = new Thickness(16, 12, 16, 12) };
         // Several targets open at once (Alan, 2026-10-07): the target's name above the step, the way to the others open; hidden where this
@@ -150,7 +152,7 @@ internal sealed class MarkingAPage : UserControl
         column.Children.Add(length);
         column.Children.Add(buttons);
         column.Children.Add(Screens.Choice("Cancel", cancel).LeavesPage());
-        Content = new ScrollViewer { Content = column };
+        Content = Screens.Pinned(new ScrollViewer { Content = column }, closing);
         Show();
     }
 

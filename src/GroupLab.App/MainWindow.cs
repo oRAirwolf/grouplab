@@ -2332,7 +2332,7 @@ public sealed partial class MainWindow : Window
         {
             Title = "Open a photograph or scan of a target",
             AllowMultiple = false,
-            FileTypeFilter = [new FilePickerFileType("Images") { Patterns = ["*.jpg", "*.jpeg", "*.png"] }],
+            FileTypeFilter = [new FilePickerFileType("Images") { Patterns = PicturePatterns }],
         });
         DiagnosticLog.Info("dialog.result", ("dialog", "open-image"), ("chosen", files.Count > 0));
         if (files.Count > 0 && files[0].TryGetLocalPath() is { } path)
@@ -4043,7 +4043,10 @@ public sealed partial class MainWindow : Window
         // Entry 113 section 2: each row's box chooses it for comparing, and two or more chosen compare side by side.
         column.Children.Add(Row(Button("Compare the chosen", CompareChosen), new TextBlock { Text = "Tick two or more sessions to compare their loads.", VerticalAlignment = VerticalAlignment.Center, Classes = { AppStyles.Secondary } }));
         column.Children.Add(Row(Button("Pool the chosen", PoolChosen), new TextBlock { Text = PoolChosenHint, VerticalAlignment = VerticalAlignment.Center, Classes = { AppStyles.Secondary } }));
+        // Suggestion 80 (Alan's yes, 2026-12-10): the ticked rows deleted together, asking first.
+        column.Children.Add(Row(Button("Delete the chosen", DeleteChosen), new TextBlock { Text = DeleteChosenHint, VerticalAlignment = VerticalAlignment.Center, Classes = { AppStyles.Secondary } }));
         column.Children.Add(sessionPoolPanel);
+        column.Children.Add(sessionDeletePanel);
         column.Children.Add(sessionTrendPanel);
         column.Children.Add(sessionRows);
         return new ScrollViewer { Content = column, IsVisible = false };

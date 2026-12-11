@@ -49,6 +49,63 @@ public sealed partial class MainWindow
         SessionPools.Tick(sessionChosen, id, chosen);
     }
 
+    /// <summary>Suggestion 80: beside Delete the chosen.</summary>
+    internal const string DeleteChosenHint = "Tick the sessions and pooled sets to delete; GroupLab asks first.";
+
+    /// <summary>Suggestion 80: where Delete the chosen asks its question.</summary>
+    private readonly StackPanel sessionDeletePanel = new() { Spacing = Tokens.Space4 };
+
+    /// <summary>
+    /// Suggestion 80 (Alan's yes, 2026-12-10): every row ticked in Session records deleted together, after one question that counts them
+    /// and names each pooled set left behind that uses a chosen sheet; a pooled set deleted keeps its sheets, as one row's Delete does.
+    /// </summary>
+    internal void DeleteChosen()
+    {
+        sessionDeletePanel.Children.Clear();
+        if (sessions is null || sessionChosen.Count == 0)
+        {
+            sessionDeletePanel.Children.Add(Line("Tick the sessions and pooled sets to delete first."));
+            return;
+        }
+
+        var chosen = sessionChosen.ToList();
+        var pools = chosen.Select(SessionPools.PoolOf).OfType<long>().ToHashSet();
+        var sheets = chosen.Where(id => id > 0).ToList();
+        var names = SessionPools.Rows(sessions, units).ToDictionary(p => p.Row.Id, p => SessionPools.Called(p.Row));
+        var using_ = sheets.Select(id => sessions.Get(id)).OfType<SessionRecord>().SelectMany(sessions.PoolsUsing)
+            .Where(p => !pools.Contains(p.Id)).DistinctBy(p => p.Id)
+            .Select(p => (p, names.TryGetValue(SessionPools.RowId(p.Id), out var n) ? n : SessionPools.RowName(p.Sheets.Count))).ToList();
+        sessionDeletePanel.Children.Add(Row(
+            new TextBlock { Text = SessionPools.DeleteChosenQuestion(sheets.Count, pools.Count, using_), TextWrapping = TextWrapping.Wrap, MaxWidth = 640, VerticalAlignment = VerticalAlignment.Center, Classes = { AppStyles.Warn } },
+            Button("Delete", () =>
+            {
+                foreach (long p in pools)
+                {
+                    sessions.DeletePool(p);
+                    if (poolSources?.PoolId == p)
+                    {
+                        poolSources = null;
+                    }
+                }
+
+                foreach (long id in sheets)
+                {
+                    sessions.Delete(id);
+                    if (currentSession == id)
+                    {
+                        currentSession = null;
+                    }
+                }
+
+                DiagnosticLog.Info("sessions.delete.chosen", ("sessions", sheets.Count), ("pools", pools.Count));
+                sessionChosen.Clear();
+                sessionDeletePanel.Children.Clear();
+                status.Text = SessionPools.DeletedChosenWords(sheets.Count, pools.Count);
+                FillSessions();
+            }),
+            Button("Keep them", () => sessionDeletePanel.Children.Clear())));
+    }
+
     /// <summary>
     /// The chosen sessions as groups: each its shots about their own bulls, excluded ones left out as every comparison figure leaves them out,
     /// and sighters never in. Groups shot at different distances are compared as angles, scaled to the first one's distance, and it says so.
@@ -278,6 +335,13 @@ public sealed partial class MainWindow
     }
 
     /// <summary>What the pooled set says, for the headless tests.</summary>
+    /// <summary>Suggestion 80: the words Delete the chosen shows, for the tests.</summary>
+    internal IReadOnlyList<string> DeleteText => [.. sessionDeletePanel.GetLogicalDescendants().OfType<TextBlock>().Select(t => t.Text ?? "")];
+
+    /// <summary>Suggestion 80: presses Delete the chosen's own Delete, for the tests.</summary>
+    internal void ConfirmDeleteChosen() => sessionDeletePanel.GetLogicalDescendants().OfType<Avalonia.Controls.Button>().First(b => b.Content as string == "Delete")
+        .RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Avalonia.Controls.Button.ClickEvent));
+
     internal IReadOnlyList<string> PoolText => [.. sessionPoolPanel.Children.OfType<TextBlock>().Select(t => t.Text ?? "")];
 
     internal void CompareChosen()

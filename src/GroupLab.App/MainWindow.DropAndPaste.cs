@@ -32,7 +32,11 @@ public sealed partial class MainWindow
     /// <summary>
     /// What Open accepts, and therefore what a drop and a paste accept. One list, so the three routes cannot drift apart.
     /// </summary>
-    internal static readonly string[] ImageExtensions = [".jpg", ".jpeg", ".png"];
+    // Suggestion 74: a HEIC dropped is taken on every computer, so where it cannot be read yet it says how to send a JPEG.
+    internal static readonly string[] ImageExtensions = [".jpg", ".jpeg", ".png", ".heic", ".heif"];
+
+    /// <summary>Suggestion 74: what Open and the pickers offer; HEIC only on a Mac, which reads it through Apple's ImageIO.</summary>
+    internal static string[] PicturePatterns => OperatingSystem.IsMacOS() ? ["*.jpg", "*.jpeg", "*.png", "*.heic", "*.heif"] : ["*.jpg", "*.jpeg", "*.png"];
 
     /// <summary>Where a pasted image is written: GroupLab's own folder, never beside the person's files.</summary>
     internal static string PastedFolder =>
@@ -259,6 +263,12 @@ public sealed partial class MainWindow
                 $"GroupLab stopped waiting for {name} after {OpenTimeLimit.TotalSeconds:0} seconds. The file may be very large or damaged; a copy saved at a lower resolution will open."));
             return false;
         }
+        catch (Exception ex) when (ImageLoader.IsHeic(ex))
+        {
+            DiagnosticLog.Info("image.refused", [.. DiagnosticLog.File(path), ("reason", "heic")]);
+            Failed(GroupLab.Core.Imaging.HeicPictures.Heading, GroupLab.Core.Imaging.HeicPictures.Refusal);
+            return false;
+        }
         catch (Exception ex) when (ImageLoader.IsTooLarge(ex))
         {
             DiagnosticLog.Info("image.refused", [.. DiagnosticLog.File(path), ("reason", "too-large")]);
@@ -274,7 +284,7 @@ public sealed partial class MainWindow
     }
 
     /// <summary>The accepted types as a person reads them, used in every message about a refusal.</summary>
-    private const string ImageWords = "JPEG and PNG images";
+    private static string ImageWords => OperatingSystem.IsMacOS() ? "JPEG, PNG and HEIC images" : "JPEG and PNG images";
 
     /// <summary>
     /// Reads this window's clipboard. It is the only place in GroupLab that touches a real clipboard, and it is reached only through

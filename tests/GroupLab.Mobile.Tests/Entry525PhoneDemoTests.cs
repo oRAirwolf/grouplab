@@ -50,6 +50,8 @@ public class Entry525PhoneDemoTests
         await Until(() => shell.Demo.Spotlit is not null && shell.Demo.Outline.IsVisible && shell.Demo.Card.Bounds.Width > 0);
         var capture = CapturePage.Latest!;
         capture.TypedCalibre = "";
+        // Suggestion 73: Choose a photo opens the picker first, so the stand-in picker hands a photo back before the question.
+        ((TestPhone)Phone.Platform!).PhotosToPick = [Suggestion73PhoneChooseTests.Picture("entry525.jpg")];
         return (window, shell, capture);
     }
 
@@ -102,6 +104,7 @@ public class Entry525PhoneDemoTests
         }
         finally
         {
+            ((TestPhone)Phone.Platform!).PhotosToPick = null;
             shell.Demo.End(keep: false);
             window.Close();
         }
@@ -124,6 +127,7 @@ public class Entry525PhoneDemoTests
         }
         finally
         {
+            ((TestPhone)Phone.Platform!).PhotosToPick = null;
             shell.Demo.End(keep: false);
             window.Close();
         }

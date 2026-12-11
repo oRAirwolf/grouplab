@@ -138,8 +138,17 @@ internal sealed class TestPhone : IPhonePlatform
         return true;
     }
 
+    /// <summary>Suggestion 73: the files the stand-in picker hands back as chosen photos; null opens the file picker as before.</summary>
+    public IReadOnlyList<string>? PhotosToPick { get; set; }
+
     public Task<IReadOnlyList<PhotoHandle>> PickPhotos(PhotoSource source, TopLevel? top)
     {
+        if (PhotosToPick is { } files)
+        {
+            return Task.FromResult<IReadOnlyList<PhotoHandle>>(files.Select(f => new PhotoHandle(null, null, null, new FileInfo(f).Length,
+                Path.GetExtension(f), () => Task.FromResult<Stream?>(File.OpenRead(f)))).ToList());
+        }
+
         if (!NoCameraOpensPicker)
         {
             return PhotoIntake.FromFilePicker(top, several: false);

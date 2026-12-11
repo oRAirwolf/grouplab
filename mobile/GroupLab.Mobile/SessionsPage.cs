@@ -1,5 +1,6 @@
 using System.Globalization;
 using Avalonia.Controls;
+using Avalonia.Input;
 using Avalonia.Platform.Storage;
 using GroupLab.App.Diagnostics;
 using GroupLab.Core.Gltd.Json;
@@ -120,8 +121,30 @@ public sealed class SessionsPage : UserControl
         {
             string detail = Detail(s, name, units);
             long id = s.Id;
-            rows.Children.Add(Screens.Row(name.Name, twoVersions.Contains(id) ? GroupLab.Core.Sync.SyncScreens.TwoVersions + " · " + detail : detail,
-                () => Open(id, said), explain: false));
+            // Suggestion 80: a press held long enough to open the row's menu does not also open the session when it is let go.
+            bool held = false;
+            var row = Screens.Row(name.Name, twoVersions.Contains(id) ? GroupLab.Core.Sync.SyncScreens.TwoVersions + " · " + detail : detail,
+                () =>
+                {
+                    if (held)
+                    {
+                        held = false;
+                        return;
+                    }
+
+                    Open(id, said);
+                }, explain: false);
+            row.ContextMenu = RowMenu(id, said);
+            row.AddHandler(InputElement.HoldingEvent, (_, e) =>
+            {
+                if (e.HoldingState == HoldingState.Started)
+                {
+                    held = true;
+                    row.ContextMenu.Open(row);
+                    e.Handled = true;
+                }
+            });
+            rows.Children.Add(row);
         }
 
         if (rows.Children.Count > 0)
@@ -141,7 +164,122 @@ public sealed class SessionsPage : UserControl
             column.Children.Add(Screens.Choice("Compare loads", () => Content = Choose(saved, [])).Id("sessions-compare-loads"));
         }
 
+        // Suggestion 80 (Alan's yes, 2026-12-10): several deleted at once, ticked, then one question.
+        if (saved.Count > 0)
+        {
+            column.Children.Add(Screens.Choice("Delete several", () => Content = ChooseToDelete(saved, [])).Id("sessions-delete-several"));
+            column.Children.Add(Screens.Quiet(HoldWords));
+        }
+
         return Screens.Page(column);
+    }
+
+    /// <summary>Suggestion 80: under Delete several, the other way to delete, which nothing on the row shows.</summary>
+    internal const string HoldWords = "Or hold a session's row for its menu: Open, or Delete, which asks first.";
+
+    /// <summary>
+    /// Suggestion 80 (Alan's yes, 2026-12-10): a row's menu, opened by holding it (or a right click): Open, and Delete, which asks first as the
+    /// result page's Delete this session does, naming each pooled set that uses the sheet; a pooled set's Delete keeps its sheets.
+    /// </summary>
+    private ContextMenu RowMenu(long id, TextBlock said)
+    {
+        var open = new MenuItem { Header = "Open" }.Id("sessions-row-open");
+        open.Click += (_, _) => Open(id, said);
+        var delete = new MenuItem { Header = "Delete" }.Id("sessions-row-delete");
+        delete.Click += (_, _) => AskDelete([id]);
+        return new ContextMenu { ItemsSource = new[] { open, delete } };
+    }
+
+    /// <summary>Suggestion 80: the sessions and pooled sets to delete, each a box to tick; Delete the chosen asks first.</summary>
+    private Control ChooseToDelete(IReadOnlyList<SessionSummary> saved, List<long> chosen)
+    {
+        var units = Phone.Settings.LoadUnits();
+        var column = new StackPanel { Spacing = 8, Children = { Screens.Title("Delete several"), Screens.Line("Tick the sessions and pooled sets to delete.") } };
+        var delete = Screens.Choice("Delete the chosen", () => AskDelete(chosen, () => Content = ChooseToDelete(saved, chosen))).Id("sessions-delete-chosen");
+        delete.IsEnabled = chosen.Count > 0;
+        var rows = new StackPanel { Spacing = 4 };
+        foreach (var (s, name) in Named(saved))
+        {
+            var box = new CheckBox
+            {
+                IsChecked = chosen.Contains(s.Id),
+                MinHeight = Screens.Touch,
+                Content = new StackPanel { Children = { Screens.Line(name.Name), Screens.Quiet(Detail(s, name, units)) } },
+            }.Id(string.Create(CultureInfo.InvariantCulture, $"sessions-delete-{s.Id}"));
+            box.IsCheckedChanged += (_, _) =>
+            {
+                SessionPools.Tick(chosen, s.Id, box.IsChecked == true);
+                delete.IsEnabled = chosen.Count > 0;
+            };
+            rows.Children.Add(box);
+        }
+
+        column.Children.Add(new Border { Child = rows, Classes = { PhoneStyles.Card } });
+        column.Children.Add(delete);
+        column.Children.Add(Screens.BackButton("Back to Sessions", () => Content = List()).Id("sessions-delete-back"));
+        return Screens.Page(column);
+    }
+
+    /// <summary>
+    /// Suggestion 80: the question before the rows given are deleted, one or several, with Delete and Keep; Keep goes back to where it was
+    /// asked from, the list by default.
+    /// </summary>
+    private void AskDelete(IReadOnlyList<long> ids, Action? back = null)
+    {
+        back ??= () => Content = List();
+        var store = PhoneAnalysis.Store();
+        var units = Phone.Settings.LoadUnits();
+        var pools = ids.Select(SessionPools.PoolOf).OfType<long>().ToHashSet();
+        var sheets = ids.Where(i => i > 0).ToList();
+        string question;
+        if (ids.Count == 1)
+        {
+            question = pools.Count == 1 ? SessionPools.DeletePoolQuestion : PhoneAnalysis.DeleteSessionQuestion(sheets[0], units);
+        }
+        else
+        {
+            var names = SessionPools.Rows(store, units).ToDictionary(p => p.Row.Id, p => SessionPools.Called(p.Row));
+            var using_ = sheets.Select(i => store.Get(i)).OfType<SessionRecord>().SelectMany(store.PoolsUsing)
+                .Where(p => !pools.Contains(p.Id)).DistinctBy(p => p.Id)
+                .Select(p => (p, names.TryGetValue(SessionPools.RowId(p.Id), out var n) ? n : SessionPools.RowName(p.Sheets.Count))).ToList();
+            question = SessionPools.DeleteChosenQuestion(sheets.Count, pools.Count, using_);
+        }
+
+        var column = new StackPanel
+        {
+            Spacing = 12,
+            Children =
+            {
+                Screens.Title(ids.Count == 1 ? "Delete" : "Delete the chosen"),
+                Screens.Line(question).Id("sessions-delete-question"),
+                Screens.Choice("Delete", () =>
+                {
+                    foreach (long p in pools)
+                    {
+                        store.DeletePool(p);
+                        DiagnosticLog.Info("sessions.pool.delete", ("pool", p));
+                    }
+
+                    foreach (long i in sheets)
+                    {
+                        PhoneAnalysis.DeleteSession(i);
+                    }
+
+                    // A result still open as one of the targets closes with what it showed.
+                    if (Shell.Current is { } shell)
+                    {
+                        foreach (var view in shell.Targets.All.Where(v => v.SessionId is { } open && sheets.Contains(open)).ToList())
+                        {
+                            shell.CloseTarget(view);
+                        }
+                    }
+
+                    Content = List();
+                }).Id("sessions-delete-yes"),
+                Screens.Choice("Keep it", back).Id("sessions-delete-keep"),
+            },
+        };
+        Content = Screens.Page(column);
     }
 
     /// <summary>The sessions to compare, each a box to tick; Compare once two or more are ticked.</summary>

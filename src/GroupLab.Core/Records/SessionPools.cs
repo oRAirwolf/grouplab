@@ -402,6 +402,39 @@ public static class SessionPools
         return $"Delete this session? It is in {where}: {names}. {keeps} its other sheets{after}";
     }
 
+    /// <summary>
+    /// Suggestion 80 (Alan's yes, 2026-12-10): asked before the sessions and pooled sets chosen are deleted together, on the phone and the
+    /// computer: how many of each, that a pooled set's own sheets stay, and each pooled set left behind that uses a chosen sheet, by name.
+    /// <paramref name="using_"/> holds only the pools not themselves chosen.
+    /// </summary>
+    public static string DeleteChosenQuestion(int sessions, int pools, IReadOnlyList<(PoolRecord Pool, string Name)> using_)
+    {
+        ArgumentNullException.ThrowIfNull(using_);
+        string what = string.Join(" and ", new[] { sessions > 0 ? Counted(sessions, "session") : null, pools > 0 ? Counted(pools, "pooled set") : null }.OfType<string>());
+        string question = $"Delete {what}?";
+        if (pools > 0)
+        {
+            question += pools == 1 ? " The pooled set's sheets stay in Session records unless they are chosen too."
+                : " The pooled sets' sheets stay in Session records unless they are chosen too.";
+        }
+
+        if (using_.Count > 0)
+        {
+            string names = using_.Count == 1 ? using_[0].Name : string.Join(", ", using_.Take(using_.Count - 1).Select(u => u.Name)) + " and " + using_[^1].Name;
+            string where = using_.Count == 1 ? "a pooled set" : string.Create(CultureInfo.InvariantCulture, $"{using_.Count} pooled sets");
+            string keeps = using_.Count == 1 ? "That pool keeps" : "Each keeps";
+            bool tooFew = using_.Any(u => u.Pool.Sheets.Count <= 2);
+            question += $" {(sessions == 1 ? "The session is" : "Chosen sessions are")} in {where}: {names}. {keeps} its other sheets"
+                + (tooFew ? ", and a pool left with one sheet says so when it is opened." : ".");
+        }
+
+        return question;
+    }
+
+    /// <summary>Suggestion 80: said once the chosen are deleted.</summary>
+    public static string DeletedChosenWords(int sessions, int pools) =>
+        "Deleted " + string.Join(" and ", new[] { sessions > 0 ? Counted(sessions, "session") : null, pools > 0 ? Counted(pools, "pooled set") : null }.OfType<string>()) + ".";
+
     /// <summary>What a pool is called where it is named alone: "Pooled set of 3 sheets, 12 Nov 2026".</summary>
     public static string Called(SessionSummary row)
     {

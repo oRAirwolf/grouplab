@@ -195,7 +195,7 @@ public sealed class FingerprintStepsView : UserControl
         {
             Title = FingerprintWords.ChoosePhoto,
             AllowMultiple = false,
-            FileTypeFilter = [new FilePickerFileType("Pictures") { Patterns = ["*.jpg", "*.jpeg", "*.png", "*.heic", "*.tif", "*.tiff"] }],
+            FileTypeFilter = [new FilePickerFileType("Pictures") { Patterns = [.. MainWindow.PicturePatterns, "*.tif", "*.tiff"] }],
         });
         if (files.FirstOrDefault()?.TryGetLocalPath() is { } path)
         {

@@ -207,7 +207,10 @@ For photographs:
 - stand about 2 ft (60 cm) from the sheet, close enough that the sheet nearly fills the frame;
 - use the phone's main camera, not its wide or zoom lens;
 - keep the whole sheet and all its corner squares in the frame;
-- do not crop the pictures, and do not send them through a messaging app, which shrinks them.
+- do not crop the pictures, and do not send them through a messaging app, which shrinks them;
+- an iPhone's photos are HEIC unless its camera is set otherwise: GroupLab reads them on the phone and on a Mac (Open, a drop, or
+  the pickers), and on Windows and Linux it says so and how to send a JPEG instead (on the iPhone, Settings, Camera, Formats, Most
+  Compatible).
 
 ### Flat on a table, or straight on at the backer
 
@@ -514,7 +517,9 @@ Accept and analyze saves the sheet as a session: the marking with every edit, it
 - filter them by rifle (1) and by load (2);
 - open one back to its analysis, which needs no image;
 - name one: right-click its row and choose **Rename**, or press F2 on it, type the name and press Enter. The name comes first in Session records, in the target's tab and in Compare, with the target's name after it, and an empty name takes it away. The same name is the box **Name this session** at the top of the analysis screen, beside the target's name; on the phone it is on the result page, and Sessions has **Rename a session**. A pooled set's row is named the same way on the computer; its name leads its row there and on the phone, though not yet its tab or Compare, and the phone cannot rename one yet. A name given on one device reaches the others with the session when they synchronize;
-- delete one (3), after GroupLab asks; on the phone, **Delete this session** is on the session's result page.
+- delete one (3), after GroupLab asks, or tick several and choose **Delete the chosen**, which asks once, counting them and naming any
+  pooled set that keeps a sheet you chose; on the phone, **Delete this session** is on the session's result page, holding a row in
+  Sessions opens its menu with **Open** and **Delete**, and **Delete several** deletes the ones you tick, asking first.
 
 ![Session records: 1 Rifle filter, 2 Load filter, 3 Delete](figures/screens/current/sessions-light-1400x900.png)
 <!-- marks: Rifle | Load | Delete -->
@@ -971,8 +976,9 @@ still reads each one out by name, and a long press shows it. A wider screen, suc
 Capture is the first screen: the GroupLab mark, as wide as the screen allows without the page scrolling, one row with the caliber
 and distance (**Change** types new ones; the distance is remembered from the last target, the caliber never is), **Take a picture**, **Choose a photo** and **Print a target** side by side, with **From another app** and **Paste a
 picture** beneath, a **Getting started on your phone** card that opens this section, and grouplab.org and the version at the foot. For
-every new target **Take a picture** or **Choose a photo** asks for the caliber in a sheet over the page, with the calibers you used
-lately as one-tap choices and none chosen for you, so a caliber is never left over from the last target; then it goes straight on. The
+every new target GroupLab asks for the caliber in a sheet over the page, with the calibers you used lately as one-tap choices and none
+chosen for you, so a caliber is never left over from the last target: **Take a picture** asks before the camera opens, and **Choose a
+photo** opens the picker first and asks once the photo is chosen, with the photo shown above the question; then it goes straight on. The
 distance may stay empty if you do not know it. **Take a picture**: the camera fills the screen with the instruction at the top, the
 checks beneath it (focus, light, the tags and codes read) and a bar that forecasts the picture's quality. In **Guided** it takes the
 picture by itself once everything holds; in **Manual** you press the shutter when you choose. Fill the frame with the sheet: GroupLab
@@ -1052,7 +1058,8 @@ picture itself: mostly what GroupLab corrected, sometimes what would help next t
 The same figures as the computer: tap a figure's name for what it means and what your number of shots can tell, and tap a
 number to switch its units. The picture of the sheet stands upright across the screen, with a ring on every hole and a line from each hole to its bull; **Lines to bulls** turns them off. Unsure lines are dashed in orange with a **?**. Pinch the picture to zoom in and drag it to move around; once it is large enough for every hole's tag to fit without touching another tag or a hole, the tags appear, as on Fix holes, and they go again when you pinch back out. In Fix holes, **Next unsure hole** goes to the next one, tapping a bull chooses it, and tapping holes gives them to it or takes them away; **Done with bull C3** ends it. **Bull by bull** in the
 figures does the same from a list, which is the way to check which bull each shot was given to. **Fix holes** opens it under a crosshair fixed in the middle: pinch to zoom and drag the picture until the crosshair is on a hole,
-then **Add a hole here**, or **Remove this hole**, with **Undo** for each. After adding or moving a hole, GroupLab asks which bull it
+then **Add a hole here**, or **Remove this hole**, with **Undo** for each; **Undo** and **Done** stay at the bottom of the screen, as
+**Undo** and the next step do when marking by hand and **Done** does on How you shot this sheet. After adding or moving a hole, GroupLab asks which bull it
 was fired at, its own choice first. Each hole's circle is drawn at your bullet's diameter, so a
 correct circle sits on the edge of its hole; with no caliber set, a line says that setting it makes the circles true size. **Move this
 hole** leaves the circle where it was: drag the circle itself with your finger, ringed in magenta with four short ticks pointing at its center, while a dashed ghost stays

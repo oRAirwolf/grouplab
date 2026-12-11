@@ -101,10 +101,10 @@ internal sealed class FixHolesPage : UserControl
             viewer.LinesToBulls = on;
             viewer.InvalidateVisual();
         }));
-        column.Children.Add(closing);
         column.Children.Add(ask);
         column.Children.Add(Screens.BackButton("Back to the result", Leave).Id("fix-back"));
-        Content = new ScrollViewer { Content = column };
+        // Suggestion 79 (Alan's yes, 2026-12-10): Undo and Done stay at the bottom of the screen, never scrolled to.
+        Content = Screens.Pinned(new ScrollViewer { Content = column }, closing);
 
         // The picture takes most of the screen, the buttons under it within a thumb's reach.
         SizeChanged += (_, e) => viewer.Height = Math.Max(300, e.NewSize.Height * 0.55);

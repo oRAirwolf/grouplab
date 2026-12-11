@@ -25,6 +25,10 @@ before ending a turn, and at least hourly while waiting on CI) and writes each n
 - **Fits:** yes; a long list of test sessions is real, and deleting each from inside it is slow.
 - **Recommendation:** Delete in a row's menu on the phone (long press), asking first as today, and choosing several then Delete on both
   platforms; swipe last, if at all, since a swipe that deletes is easy to do by mistake in a scrolling list. Needs Alan's yes.
+- **Answered 2026-12-10 (Alan): yes, without swipe.** Delete in each row's long-press menu on the phone, asking first, and choosing
+  several then Delete on the phone and the computer. **Built** 2026-12-11: holding a row in Sessions opens Open and Delete; Sessions
+  has Delete several; Session records has Delete the chosen; one question counts them and names a pooled set left behind
+  (`SessionPools.DeleteChosenQuestion`). Ships in the first nightly after 263. No contact (a diagnostics note), so no reply.
 
 ## Issue 79, 2026-12-10: the phone's Done buttons below the fold, and the Capture and Result switch (diagnostics note, nightly 259 on Android)
 
@@ -39,6 +43,11 @@ before ending a turn, and at least hourly while waiting on CI) and writes each n
 - **Fits:** yes for the pinned buttons; the switch is a question of the app's look, which is Alan's.
 - **Recommendation:** pin Undo and Done at the bottom of Fix holes, and sweep the other phone pages for the same; leave the switch's
   colors for Alan's own view of it. Needs Alan's yes for both, because both change how screens look.
+- **Answered 2026-12-10 (Alan):** pin Undo and Done at the bottom of Fix holes and sweep the other phone pages for the same; leave the
+  Capture and Result switch as it is. **Built** 2026-12-11 (`Screens.Pinned`): Fix holes (Undo, Done), marking by hand (Undo and the
+  step's Next or Done) and How you shot this sheet (Done). Pages where something is typed (the rifle and load editors, the printer
+  check, a session's name, the velocity distance) are left as they are, because a pinned bar would sit on the keyboard. Ships in the
+  first nightly after 263. No contact, so no reply.
 
 ## Issue 74, 2026-12-10: open HEIC pictures on the computer (Discord feature-requests forum, nightly 259 on a Mac)
 
@@ -59,6 +68,12 @@ before ending a turn, and at least hourly while waiting on CI) and writes each n
   extensions when installed; until then, the two pickers stop offering `*.heic`, and a HEIC dropped or opened says in plain words that
   it is not read yet and how to send a JPEG (on the iPhone: Settings, Camera, Formats, Most Compatible; or export from Preview).
   Needs Alan's yes.
+- **Answered 2026-12-10 (Alan): yes**, the Mac first through ImageIO, Windows second through the system's extensions when installed,
+  and meanwhile the pickers stop offering HEIC and a HEIC opened says plainly how to send a JPEG. **Built** 2026-12-11, the Mac part
+  and the meanwhile part: a HEIC (known by its bytes) becomes a JPEG in memory through ImageIO on a Mac, with the GPS block left out
+  (`AppleImageIO`, in `ImageLoader`, so Open, a drop, paste, the printer check and the fingerprint picker all read it); Open and the
+  pickers offer HEIC only on a Mac; on Windows and Linux a HEIC opened or dropped says how to send a JPEG. **Windows through its HEIF
+  and HEVC extensions is next**, not yet built. Ships in the first nightly after 263; the reply follows it through the bot.
 
 ## Issue 73, 2026-12-08: choosing a photo on the phone asks for the caliber first (TestFlight feedback, build 259 on an iPhone, iOS 18.7)
 
@@ -79,6 +94,9 @@ before ending a turn, and at least hourly while waiting on CI) and writes each n
   caliber once the photo is chosen, the photo shown with the question; keep Take a picture as it is, because there the question comes
   before the camera holds the phone. Not the scroll-down page the tester suggests, which entry 309 replaced. Needs Alan's yes, because
   it changes entry 309's order.
+- **Answered 2026-12-10 (Alan): yes.** On the phone, Choose a photo (and From another app) opens the picker first, then the caliber
+  question with the chosen photo shown; Take a picture is unchanged. **Built** 2026-12-11 (`CapturePage.ChooseFirst`); Cancel deletes
+  the chosen copy. Ships in the first nightly after 263. A TestFlight screenshot, with no Discord thread, so no reply can be sent.
 
 ## Issue 46 again, 2026-12-05: save a pool on the computer as soon as it shows (from error report 46's thread, nightly 255)
 

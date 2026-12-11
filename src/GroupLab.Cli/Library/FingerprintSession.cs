@@ -139,6 +139,11 @@ public sealed class FingerprintSession : IDisposable
             Forget();
             (grey, value, metadata, colour) = (Upright.Apply(g, m.Orientation), Upright.Apply(v, m.Orientation), m, c);
         }
+        catch (Exception e) when (ImageLoader.IsHeic(e))
+        {
+            // Suggestion 74: a HEIC on a computer that cannot read one yet says how to send a JPEG.
+            return GroupLab.Core.Imaging.HeicPictures.Refusal;
+        }
         catch (Exception e) when (e is IOException or InvalidDataException or OpenCVException or UnauthorizedAccessException)
         {
             return "That file is not a picture GroupLab can read.";

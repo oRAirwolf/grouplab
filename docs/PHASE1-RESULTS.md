@@ -857,6 +857,31 @@ Walk me through a demo, walked step by step at 21 computer and 20 phone combinat
 
 Four small findings from the planning session's audit, all fixed. The App Store was said to follow the nightlies "a day or so behind" in six places; since entry 513's change of 6 December a nightly goes to App Review only when no review is open, so the App Store copy (1.0.257 today, with nightly 261 out) is often several builds behind. The words now say one review at a time, and the old phrase is retired wording. A pooled set's Rename (nightly 260) is now on its Features card, and the guide no longer implies its name shows in its tab or Compare. The guide's phone tour now says what entry 525 changed. Requests 111 and 126 and STATE now say what external-status.md says.
 
+## Request 126 corrected, and Alan's answers to suggestions 73, 74, 79 and 80 (2026-12-10 and 11)
+
+Given directly by Alan on 2026-12-10, not as an inbox entry.
+
+- **Apple and 1.0.259.** `app-store.py --inspect` (testflight run 48696605342) shows 1.0.261 waiting for review and no trace of 259's
+  review, whose version now carries build 261. On a first guess that 259 too closed on launch, LLVM was set off (0944f4e2). Alan's
+  correction: Apple reviewed 259 on an iPhone 17 Pro Max with no crash and turned it down only under Guideline 2.3.10 for Android and
+  other platforms in the description, offering a bug fix approval on a reply, lost when the step put 261 into the same submission.
+  LLVM is back on (7aa10bd6, before any nightly built it; 0944f4e2's note dropped in `docs/release-note-corrections.json`).
+  `app-store.py` now sends no description, keyword, promotional text or What's New naming another platform (committed Apple-only
+  descriptions in `docs/store/apple/`), and stops a platform on any rejection until Alan's word (`rejection_read`), since the API
+  cannot see Apple's bug fix offer; 259 read as plain REJECTED. Its self-test holds both.
+- **73:** on the phone, Choose a photo and From another app open the picker first; the caliber question follows with the chosen photo
+  shown (`CapturePage.ChooseFirst`); Cancel deletes the copy; Take a picture unchanged. `Suggestion73PhoneChooseTests` (4).
+- **74:** a HEIC, known by its bytes (`HeicPictures`), becomes a JPEG in memory through ImageIO on a Mac with the GPS block left out
+  (`AppleImageIO`, called from `ImageLoader`); Open and the pickers offer HEIC only on a Mac; on Windows and Linux a HEIC says how to
+  send a JPEG (Open, a drop, the printer check, the fingerprint picker). Windows through its HEIF extensions is not built yet.
+  `Suggestion74HeicTests` (3; the Mac part runs on CI's Mac).
+- **79:** `Screens.Pinned` keeps Undo and Done at the foot of Fix holes, Undo and Next on marking by hand, and Done on How you shot
+  this sheet; pages with typing are left, since a pinned bar would sit on the keyboard; the switch is unchanged.
+  `Suggestion79PinnedTests` (3, at a short phone and the Fold's sizes).
+- **80:** a Sessions row held opens Open and Delete (asks first); Sessions has Delete several; Session records has Delete the chosen;
+  one question (`SessionPools.DeleteChosenQuestion`) counts sessions and pooled sets and names a pool left behind.
+  `Suggestion80PhoneDeleteTests` (2), `Suggestion80DeleteChosenTests` (2).
+
 ## Decision log
 
 One line per method choice where there was a real alternative: what was rejected, and why.

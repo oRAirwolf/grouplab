@@ -67,19 +67,20 @@ internal sealed class BullsPage : UserControl
                 Screens.Heading("Loads on this sheet"),
                 loads,
                 readBack,
-                Screens.Primary("Done", () =>
-                {
-                    // Entry 472 section 1: Android's back presses Done, so a visit that changed nothing saves nothing.
-                    if (!ReferenceEquals(opened, session.State))
-                    {
-                        changed();
-                    }
-
-                    back();
-                }).Id("bulls-done").LeavesPage(),
             },
         };
-        Content = Screens.Page(column);
+        var done = Screens.Primary("Done", () =>
+        {
+            // Entry 472 section 1: Android's back presses Done, so a visit that changed nothing saves nothing.
+            if (!ReferenceEquals(opened, session.State))
+            {
+                changed();
+            }
+
+            back();
+        }).Id("bulls-done").LeavesPage();
+        // Suggestion 79: Done stays at the bottom of the screen, never scrolled to.
+        Content = Screens.Pinned(Screens.Page(column), done);
         Draw();
     }
 

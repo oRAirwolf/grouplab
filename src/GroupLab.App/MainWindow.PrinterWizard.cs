@@ -192,7 +192,7 @@ public sealed partial class MainWindow
                 {
                     Title = method == PrinterMethod.Card ? "The photo of the check page" : "The scan of the check page",
                     AllowMultiple = false,
-                    FileTypeFilter = [new FilePickerFileType("Images") { Patterns = ["*.jpg", "*.jpeg", "*.png", "*.tif", "*.tiff", "*.heic"] }],
+                    FileTypeFilter = [new FilePickerFileType("Images") { Patterns = [.. PicturePatterns, "*.tif", "*.tiff"] }],
                 });
                 if (files.Count == 0 || files[0].TryGetLocalPath() is not { } path || CheckPageDefinition() is not { } check)
                 {
@@ -201,7 +201,8 @@ public sealed partial class MainWindow
 
                 said.Text = "Measuring…";
                 said.IsVisible = true;
-                var result = await Task.Run(() =>
+                // Suggestion 74: a picture that cannot be read says why here, rather than reaching the crash reporter.
+                var reading = Task.Run(() =>
                 {
                     var (grey, metadata) = ImageLoader.Load(path);
                     // The page the picture shows, Letter or A4, from its own codes; the machine's own paper when it cannot be told.
@@ -210,6 +211,18 @@ public sealed partial class MainWindow
                     var shown = pages.FirstOrDefault(p => p.Id == identity.DefinitionId) ?? check;
                     return PrinterCheck.Measure(grey, metadata, shown, new OpenCvSharpBackend(), name, today);
                 });
+                PrinterCheckResult result;
+                try
+                {
+                    result = await reading;
+                }
+                catch (Exception ex) when (ImageLoader.IsHeic(ex) || ImageLoader.IsTooLarge(ex) || ex is InvalidDataException or IOException or UnauthorizedAccessException or OpenCvSharp.OpenCVException)
+                {
+                    DiagnosticLog.Info("printer.check", ("step", "unread"), ("heic", ImageLoader.IsHeic(ex)));
+                    Wrong(ImageLoader.IsHeic(ex) ? GroupLab.Core.Imaging.HeicPictures.Refusal : $"That file could not be opened as an image. GroupLab opens {ImageWords}.");
+                    return;
+                }
+
                 DiagnosticLog.Info("printer.check", ("step", "measured"), ("method", method.ToString()), ("found", result.Profile is not null));
                 if (result.Profile is { } profile)
                 {

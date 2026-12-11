@@ -627,7 +627,8 @@
       },
       "note": [
         "You can now open a target by dropping the image on the GroupLab window",
-        "opens beside it instead of replacing it"
+        "opens beside it instead of replacing it",
+        "HEIC photos from an iPhone now open"
       ],
       "tour": "marking",
       "guide": "3-photograph-or-scan-it"
@@ -1371,7 +1372,8 @@
         "a loose sheet with the same bulls as the set's sheets can now stand in", "now pools two printed copies of the same sheet of a set", "now keeps the target's picture and rings", "now draws sheets whose bulls are in the same places",
         "now has Delete this session, which asks first",
         "now pools any sheets you tick",
-        "now has Pool the chosen, which pools the sessions you tick into one group"
+        "now has Pool the chosen, which pools the sessions you tick into one group",
+        "holding a session's row in Sessions now offers Delete"
       ],
       "reworded": "1.0.0-nightly.261",
       "tour": "sessions",
@@ -1623,7 +1625,8 @@
       "guide": "13-on-the-phone",
       "note": [
         "side by side",
-        "now shows the sheet with its holes and Fix holes first"
+        "now shows the sheet with its holes and Fix holes first",
+        "Undo and Done on Fix holes now stay at the bottom"
       ],
       "mobile": {
         "shot": "tab-result-landscape"
@@ -1844,6 +1847,6 @@
     },
     {"key": "settings-menu", "group": "Updates and platforms", "name": "Settings in eight categories", "sentence": "Settings is a menu of eight categories, from General to Help and problems, with Find a setting searching every page's rows by their names and other words for them, one page at a time, and Put this page back as it came on each; on the computer the text can be Larger or Largest with nothing cut off, and Reduce motion turns every flash into a still tint on every platform.", "shot": "settings", "platforms": ["Windows", "macOS", "Linux", "Android", "iPhone and iPad"], "since": "next", "note": ["side menu of eight categories", "a larger text size", "the back gesture on Settings, Sync and your data"], "tour": "settings", "guide": "12-settings", "mobile": {"shot": "fold-settings"}},
     {"key": "daily-copies", "group": "Sharing and privacy", "name": "Daily copies of your records", "sentence": "Once a day GroupLab keeps a whole copy of your records, the newest 14 kept and older ones 14 days in its trash, with Back up now, and Restore a copy, which lists each copy with its day and its sessions and copies your records as they are before it puts one back.", "shot": "settings-data", "platforms": ["Windows", "macOS", "Linux", "Android", "iPhone and iPad"], "since": "next", "note": ["keeps a daily copy of your records"], "tour": "settings", "guide": "daily-copies-of-your-records", "mobile": {"shot": "fold-settings-data"}},
-    {"key": "shooting-defaults", "group": "Reading a target", "name": "Shooting defaults", "sentence": "What a new target starts with: the last distance or always the one you choose, rounds fired asked for, one a bull or not known, and the last rifle and load or none, with the caliber still asked every time; on the phone, whether the camera starts in Guided or Manual and makes a sound; and whether the analysis opens with every figure.", "shot": "settings-shooting", "platforms": ["Windows", "macOS", "Linux", "Android", "iPhone and iPad"], "since": "next", "note": ["what a new target starts with"], "tour": "settings", "guide": "12-settings", "mobile": {"shot": "fold-settings-shooting"}}
+    {"key": "shooting-defaults", "group": "Reading a target", "name": "Shooting defaults", "sentence": "What a new target starts with: the last distance or always the one you choose, rounds fired asked for, one a bull or not known, and the last rifle and load or none, with the caliber still asked every time; on the phone, whether the camera starts in Guided or Manual and makes a sound; and whether the analysis opens with every figure.", "shot": "settings-shooting", "platforms": ["Windows", "macOS", "Linux", "Android", "iPhone and iPad"], "since": "next", "note": ["what a new target starts with", "Choose a photo now opens the picker first"], "tour": "settings", "guide": "12-settings", "mobile": {"shot": "fold-settings-shooting"}}
   ]
 }

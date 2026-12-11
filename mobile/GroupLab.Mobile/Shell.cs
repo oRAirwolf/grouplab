@@ -905,6 +905,30 @@ internal static class Screens
         return control;
     }
 
+    /// <summary>
+    /// Suggestion 79 (Alan's yes, 2026-12-10): a page whose finishing buttons stay at the bottom of the screen, under a thin line, while
+    /// the rest scrolls above them, so Done is never below the fold. Used on pages where nothing is typed, so the bar never sits on the
+    /// keyboard.
+    /// </summary>
+    public static Control Pinned(Control scrolling, Control foot)
+    {
+        var bar = new Border { Child = foot, Padding = new Thickness(16, 10, 16, 12), BorderThickness = new Thickness(0, 1, 0, 0) }.Id("pinned-foot");
+        void Paint()
+        {
+            var palette = GroupLab.App.Theme.Tokens.For(bar.ActualThemeVariant);
+            bar.BorderBrush = new SolidColorBrush(palette.Line);
+            bar.Background = new SolidColorBrush(palette.Bg);
+        }
+
+        bar.AttachedToVisualTree += (_, _) => Paint();
+        bar.ActualThemeVariantChanged += (_, _) => Paint();
+        var dock = new DockPanel();
+        DockPanel.SetDock(bar, Dock.Bottom);
+        dock.Children.Add(bar);
+        dock.Children.Add(scrolling);
+        return dock;
+    }
+
     /// <summary>A page of words: a title and a paragraph, scrolled when it does not fit.</summary>
     public static Control Words(string heading, string words) => Page(new StackPanel { Spacing = 12, Children = { Title(heading), Line(words) } });
 

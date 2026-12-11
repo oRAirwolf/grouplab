@@ -29,8 +29,8 @@ If something here disagrees with the logs, the logs are right and this file is o
   unproven), 76 (a pooled set's Rename, `SessionPools.NameOf`) in 260; 78 (the result's plot pinches back out) in 261. Entry 525 (the
   phone's demo steps aside) is in 262; 526 (tour placement) and 527 are for 263. **Weekly tour audit** (`tour-audit.yml`, Mondays,
   a `tour-audit` issue; CLAUDE.md): run once by hand (issue 7, closed); the emulator's and simulator's pictures unproven; DESIGN NEEDED, 3.
-  Suggestions 73 (phone Choose a photo: picker first), 74 (HEIC on the computer), 79 (Fix holes' Done pinned) and 80 (delete from
-  the phone's list) wait for Alan's yes.
+  Suggestions 73 (picker first), 74 (HEIC on a Mac; Windows next), 79 (Done pinned) and 80 (delete from the list, several at
+  once) built 2026-12-11 for nightly 264; reply 74-2 posts after it.
 - **In nightlies 256 and 257 (2026-12-05, replies posted):** suggestions 68, "46 again", 69 and error report 70; in request 125's list.
 
 ## The next three

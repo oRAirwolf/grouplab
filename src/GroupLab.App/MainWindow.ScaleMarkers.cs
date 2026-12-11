@@ -253,7 +253,7 @@ public partial class MainWindow
         {
             Title = "A photo of the board, its four stickers and a GroupLab sheet on it",
             AllowMultiple = false,
-            FileTypeFilter = [new FilePickerFileType("Images") { Patterns = ["*.jpg", "*.jpeg", "*.png"] }],
+            FileTypeFilter = [new FilePickerFileType("Images") { Patterns = PicturePatterns }],
         });
         if (files.Count == 0 || files[0].TryGetLocalPath() is not { } path)
         {

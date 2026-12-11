@@ -29,6 +29,8 @@ before anything else. The Mac's copy carries no LLVM, so a Mac report that looks
 - **Cause:** none; no exception. A session is deleted from its own result page (Sessions, open it, Delete this session, which asks
   first), which the tester had not found from the list. Swiping a row and deleting several at once do not exist. A suggestion:
   suggestions.md, "Issue 80". Closed here as assessed; no contact, so no reply.
+- **Alan's yes, 2026-12-10, built 2026-12-11:** Delete in a row's held menu on the phone, Delete several there, Delete the chosen on
+  the computer (suggestions.md, "Issue 80"); first nightly after 263.
 
 ## 79, 2026-12-10, nightly 259 on Android (diagnostics with a note, the same tester): Fix holes' Done is off the bottom of the screen
 
@@ -38,6 +40,8 @@ before anything else. The Mac's copy carries no LLVM, so a Mac report that looks
   hole buttons, Lines to bulls, and only then Undo and Done (`FixHolesPage`), below the fold on most phones. The switch's look is the
   theme's. Both are changes to how the screens look, so they are a suggestion for Alan: suggestions.md, "Issue 79". Closed here as
   assessed.
+- **Alan's answer, 2026-12-10, built 2026-12-11:** Undo and Done pinned at the bottom of Fix holes, and the same on marking by hand
+  and How you shot this sheet; the switch left as it is (suggestions.md, "Issue 79"); first nightly after 263.
 
 ## 78, 2026-12-10, nightly 259 on Android (diagnostics with a note): the result's plot cannot be pinched smaller, only panned
 

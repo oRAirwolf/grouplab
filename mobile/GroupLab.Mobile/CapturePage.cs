@@ -19,8 +19,9 @@ namespace GroupLab.Mobile;
 /// Entry 309 section 1, Alan: "Lets use A as the capture page and make it the default landing page." So the tab's start is Home A: the
 /// GroupLab mark and word, one line saying what GroupLab does, one row with the caliber and distance remembered from the last target and
 /// Change, Take a picture, Choose a photo and Print a target, the "Getting started on your phone" card, and grouplab.org and the version at
-/// the foot. It does not ask every time: only where no caliber has been set yet does Take a picture or Choose a photo ask for it first, in a
-/// sheet over the page, then go straight on.
+/// the foot. It does not ask every time: only where no caliber has been set yet does Take a picture ask for it first, in a sheet over the
+/// page, then go straight on. Suggestion 73 (Alan's yes, 2026-12-10): Choose a photo opens the picker first and asks once the photo is
+/// chosen, with the photo shown in the sheet, so the caliber still comes before its holes are found.
 /// </para>
 /// </summary>
 public sealed class CapturePage : UserControl
@@ -35,6 +36,10 @@ public sealed class CapturePage : UserControl
     private readonly StackPanel askFields = new() { Spacing = 8 };
     private readonly TextBlock askSaid = Screens.Line("");
     private Action? afterAsk;
+    /// <summary>Suggestion 73: what Cancel drops when the question was asked about a photo already chosen, its copy in the cache.</summary>
+    private Action? droppedAsk;
+    /// <summary>Suggestion 73: the chosen photo, shown in the question's sheet above the caliber.</summary>
+    private readonly Image askPicture = new() { MaxHeight = 160, Stretch = Avalonia.Media.Stretch.Uniform, IsVisible = false, HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Center };
     private readonly TextBlock status = Screens.Line("");
     private readonly CaliberBox calibre = new();
 
@@ -126,7 +131,7 @@ public sealed class CapturePage : UserControl
         setupRow.Children.Add(change);
         Summarize();
 
-        var choose = Screens.Choice("Choose a photo", () => AskFirst(() => _ = Choose())).Id("capture-choose-photo");
+        var choose = Screens.Choice("Choose a photo", () => _ = ChooseFirst(PhotoSource.Photos)).Id("capture-choose-photo");
         var print = Screens.Choice("Print a target", () => Shell.Current?.Show(Shell.Place.Targets)).Id("capture-print-target");
         var pair = new Grid { ColumnDefinitions = new ColumnDefinitions("*,*"), ColumnSpacing = 8, Children = { choose, print } };
         Grid.SetColumn(print, 1);
@@ -136,7 +141,7 @@ public sealed class CapturePage : UserControl
         {
             Children =
             {
-                Link("From another app", () => AskFirst(() => _ = Choose(PhotoSource.OtherApp))),
+                Link("From another app", () => _ = ChooseFirst(PhotoSource.OtherApp)),
                 Link("Paste a picture", () => AskFirst(() => _ = Paste())),
             },
         };
@@ -184,6 +189,7 @@ public sealed class CapturePage : UserControl
         // The question for a first caliber, in a sheet over the page (entry 309 section 1.2).
         ask = Screens.Card(
             Screens.Heading("Which caliber are you shooting?"),
+            askPicture.Id("capture-ask-picture"),
             Screens.Dim("GroupLab asks for every new target, so the caliber is never left over from the last one. The distance may stay empty if you do not know it; both can be changed on the result."),
             recent,
             askFields,
@@ -289,7 +295,13 @@ public sealed class CapturePage : UserControl
     private readonly WrapPanel recent = new() { Orientation = Avalonia.Layout.Orientation.Horizontal, ItemSpacing = 8, LineSpacing = 8 };
 
     /// <summary>Entry 309 section 1.2: straight on where a caliber is set; otherwise the question first, then straight on.</summary>
-    internal void AskFirst(Action then)
+    internal void AskFirst(Action then) => AskFirst(then, null, null);
+
+    /// <summary>
+    /// Suggestion 73: the same, about a photo already chosen, shown in the sheet; <paramref name="dropped"/> runs where the question is
+    /// cancelled instead, to delete the photo's copy.
+    /// </summary>
+    private void AskFirst(Action then, string? picture, Action? dropped)
     {
         if (HasCalibre())
         {
@@ -298,6 +310,8 @@ public sealed class CapturePage : UserControl
         }
 
         afterAsk = then;
+        droppedAsk = dropped;
+        ShowAskPicture(picture);
         OfferRecent();
         Move(askFields);
         // Entry 432: the question sits on the start, so where a result is showing, as when a second picture is shared or opened into
@@ -353,7 +367,15 @@ public sealed class CapturePage : UserControl
         Move((Panel)setupFields.Child!);
         Summarize();
         var then = afterAsk;
+        var dropped = droppedAsk;
         afterAsk = null;
+        droppedAsk = null;
+        ShowAskPicture(null);
+        if (!goOn)
+        {
+            dropped?.Invoke();
+        }
+
         if (goOn)
         {
             // Entry 525 section 1.3: answered to read the person's own picture, so a guided demo under way ends first, before the
@@ -513,7 +535,7 @@ public sealed class CapturePage : UserControl
         Content = Phone.Platform.Camera((path, torch) => _ = Analyze(path, setup, torch), () => CloseCamera(), () =>
         {
             CloseCamera();
-            _ = Choose();
+            _ = ChooseFirst(PhotoSource.Photos);
         }, lastResult is null ? null : () =>
         {
             CloseCamera();
@@ -647,20 +669,69 @@ public sealed class CapturePage : UserControl
         await Analyze(copy, setup);
     }
 
-    /// <summary>Entry 292 section 1.1: Choose a photograph opens the system photo picker, or the apps that offer pictures where there is none.</summary>
-    private Task Choose() => Choose(PhotoSource.Photos);
-
-    private async Task Choose(PhotoSource source)
+    /// <summary>
+    /// Entry 292 section 1.1: Choose a photograph opens the system photo picker, or the apps that offer pictures where there is none.
+    /// Suggestion 73 (Alan's yes, 2026-12-10): the picker comes first, and where no caliber is set the question follows with the chosen
+    /// photo shown, so the caliber is still given before its holes are found. Cancel there deletes the photo's copy.
+    /// </summary>
+    private async Task ChooseFirst(PhotoSource source)
     {
-        if (Setup() is not { } setup)
+        // A caliber or distance already typed that cannot be read is said before the picker, as before.
+        if (HasCalibre() && Setup() is null)
         {
             return;
         }
 
         // The picker hands a content address, not a path; the picture is copied into the cache, analyzed, and the copy deleted.
         status.Text = "";
-        await AnalyzeAll(await PhotoPages.Pick(this, source, "chosen", words => status.Text = words), setup);
+        var photos = await PhotoPages.Pick(this, source, "chosen", words => status.Text = words);
+        if (photos.Count == 0)
+        {
+            return;
+        }
+
+        AskFirst(() => _ = ReadChosen(photos), photos[0].Path, () => PhotoPages.Forget(photos));
     }
+
+    private async Task ReadChosen(IReadOnlyList<PickedPhoto> photos)
+    {
+        if (Setup() is not { } setup)
+        {
+            PhotoPages.Forget(photos);
+            return;
+        }
+
+        await AnalyzeAll(photos, setup);
+    }
+
+    /// <summary>Suggestion 73: the chosen photo in the question's sheet, made small as it is read, or nothing where it cannot be shown.</summary>
+    private void ShowAskPicture(string? path)
+    {
+        var old = askPicture.Source as IDisposable;
+        askPicture.Source = null;
+        askPicture.IsVisible = false;
+        old?.Dispose();
+        if (path is null || !File.Exists(path))
+        {
+            return;
+        }
+
+        try
+        {
+            using var stream = File.OpenRead(path);
+            askPicture.Source = Avalonia.Media.Imaging.Bitmap.DecodeToWidth(stream, 480);
+            askPicture.IsVisible = true;
+        }
+        catch (Exception e) when (e is not OutOfMemoryException)
+        {
+            // A photo the phone cannot draw small, such as a HEIC where the drawing library has no decoder for it, is still read: the
+            // question only goes without its picture.
+            DiagnosticLog.Info("capture.ask.picture", ("shown", false), ("type", Path.GetExtension(path)));
+        }
+    }
+
+    /// <summary>Whether the question's sheet is showing the chosen photo, for the tests.</summary>
+    internal bool AskShowsPicture => askPicture.IsVisible;
 
     /// <summary>
     /// Entry 292 section 1.3: several pictures at once, each read and saved in turn. Entry 423 section 5: where every one is a sheet of one
