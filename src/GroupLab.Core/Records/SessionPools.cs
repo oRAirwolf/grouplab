@@ -70,6 +70,17 @@ public static class SessionPools
         return pool with { Choices = WithName(pool.Choices, name) };
     }
 
+    /// <summary>
+    /// What an open copy of the pool is labelled once it is named <paramref name="name"/>: the name, or with none what pooling calls it
+    /// ("3 pictures pooled"), worked out from its sheets as opening it does.
+    /// </summary>
+    public static string? LabelWhenNamed(SessionStore store, PoolRecord pool, string? name)
+    {
+        ArgumentNullException.ThrowIfNull(store);
+        ArgumentNullException.ThrowIfNull(pool);
+        return Open(store, Named(pool, name)).Composite.SheetLabel;
+    }
+
     /// <summary>The choices with the name set, or taken out where it is empty.</summary>
     internal static string WithName(string? choices, string? name)
     {
@@ -236,6 +247,13 @@ public static class SessionPools
             {
                 said += " " + drawnAs;
             }
+        }
+
+        // Error report 76's leftovers: a pool with a name of its own is labelled by it, as a session is by its own, so its tab and Compare,
+        // which name a group by its marking's label, lead with it on the computer and the phone. Without one it keeps what pooling called it.
+        if (NameOf(pool) is { } own)
+        {
+            composite = composite with { SheetLabel = own };
         }
 
         if (missing > 0)

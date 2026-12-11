@@ -1,5 +1,6 @@
 using Avalonia.Threading;
 using GroupLab.App;
+using GroupLab.Core.Marking;
 using GroupLab.Core.Records;
 
 namespace GroupLab.App.Tests;
@@ -55,6 +56,55 @@ public class Report76Tests
             Settle();
             Assert.Null(SessionPools.NameOf(store.GetPool(pool.Id)!));
             Assert.DoesNotContain(window.SessionRowTexts, t => t.Contains("Range day", StringComparison.Ordinal));
+            window.Close();
+        }
+        finally
+        {
+            GroupLab.Tests.Support.Temp.Delete(Path.GetDirectoryName(path)!);
+        }
+    }
+
+    /// <summary>
+    /// Report 76's leftovers: the pool's own name leads its tab and its group in Compare, as a session's does, and renaming it while its tab
+    /// is open renames the tab at once, with nothing left unsaved; taking the name away gives back what pooling called it.
+    /// </summary>
+    [Avalonia.Headless.XUnit.AvaloniaFact]
+    public void APooledSetsNameLeadsItsTabAndCompare()
+    {
+        var (window, path, _) = Entry109Tests.Sheet();
+        try
+        {
+            window.CalibreAnswered();
+            window.Analyse();
+            long id = window.CurrentSession!.Value;
+            var store = window.Sessions!;
+            var units = UnitSettings.Imperial;
+            var pool = SessionPools.Save(store, null, [id, id], SessionPools.Choices(pictures: true), DateTime.UtcNow);
+            long row = SessionPools.RowId(pool.Id);
+            string unnamed = SessionPools.Open(store, pool).Composite.SheetLabel!;
+            Assert.EndsWith(" pooled", unnamed, StringComparison.Ordinal);
+
+            store.SavePool(SessionPools.Named(pool, "Range day"));
+            var groups = CompareSessions.From(SessionPools.Chosen(store, units, [row, id]), units).Groups;
+            Assert.Equal("Range day", groups[0].Name);
+            Assert.Contains("Pooled set of", groups[0].Detail, StringComparison.Ordinal);
+
+            window.OpenSavedPool(pool.Id);
+            Settle();
+            Assert.StartsWith("Range day, ", window.Targets[^1].Name, StringComparison.Ordinal);
+
+            // Renamed from Session records with its tab open: the tab follows, and is not left with unsaved work.
+            window.ShowSessions();
+            Settle();
+            window.FinishRenaming(row, "Second day");
+            Settle();
+            Assert.StartsWith("Second day, ", window.Targets[^1].Name, StringComparison.Ordinal);
+            Assert.False(window.Targets[^1].Unsaved);
+
+            window.FinishRenaming(row, "");
+            Settle();
+            Assert.StartsWith(unnamed + ", ", window.Targets[^1].Name, StringComparison.Ordinal);
+            Assert.Equal(unnamed, CompareSessions.From(SessionPools.Chosen(store, units, [row, id]), units).Groups[0].Name);
             window.Close();
         }
         finally

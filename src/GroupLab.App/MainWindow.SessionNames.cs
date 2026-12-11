@@ -124,10 +124,51 @@ public sealed partial class MainWindow
         var named = SessionPools.Named(pool, name);
         sessions.SavePool(named);
         string? label = SessionPools.NameOf(named);
+        RenamePoolOpenCopies(named);
         DiagnosticLog.Info("sessions.pool.rename", ("pool", poolId), ("named", label is not null));
         status.Text = label is null
             ? "The pooled set has no name of its own now, so it is called by its sheets again."
             : $"The pooled set is now called {label}.";
+    }
+
+    /// <summary>
+    /// Error report 76's leftovers: every open tab of the pool, the one showing and those parked, labelled as the pool now opens, so its tab
+    /// leads with the new name, or goes back to what pooling called it. The name lives in the pool's record, so nothing is left unsaved.
+    /// </summary>
+    private void RenamePoolOpenCopies(PoolRecord pool)
+    {
+        string? label;
+        try
+        {
+            label = SessionPools.LabelWhenNamed(sessions!, pool, SessionPools.NameOf(pool));
+        }
+        catch (MarkingFileException)
+        {
+            return;
+        }
+
+        if (showingPool && poolSources?.PoolId == pool.Id && session.State.SheetLabel != label)
+        {
+            bool wasSaved = !HasUnsavedWork;
+            session.SetSheetLabel(label);
+            if (wasSaved)
+            {
+                MarkingIsSaved();
+                ShowSaved();
+            }
+
+            UpdateCurrentTab();
+        }
+
+        foreach (var tab in targets.All)
+        {
+            if (tab.Parked is ParkedTarget { ShowingPool: true, PoolSources.PoolId: { } id } copy && id == pool.Id
+                && !ReferenceEquals(copy.Session, session) && copy.Session.State.SheetLabel != label)
+            {
+                copy.Session.SetSheetLabel(label);
+                tab.Name = (label is { Length: > 0 } ? label + ", " : "") + TargetName(copy.Session.State, copy.PlotDefinition);
+            }
+        }
     }
 
     /// <summary>Every open copy of session <paramref name="id"/>, the target showing and the tabs parked, given the same name.</summary>

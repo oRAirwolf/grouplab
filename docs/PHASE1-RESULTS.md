@@ -921,6 +921,18 @@ beside Compare loads (two or more saved sheets) opens a tick list of sheets only
 its own. The guide's pooling section names both; the Features sentence and its note follow. `Suggestion81PhonePoolTests` (3); the
 whole phone suite run after.
 
+## Alan's queue of 2026-12-11, item 2: error report 76's leftovers, on both platforms
+
+**The phone renames a pooled set:** Sessions' **Rename a session** lists pooled sets with the sessions, as Sessions does
+(`SessionPools.Merged`), and a pooled set's row opens **Name this pooled set** with its own box and Save name
+(`SessionNameCard.OnePool`, `RenamePool`); the name is written into the pool's record as the computer's Rename writes it, and any open
+result of the pool takes it at once. **The name in the tab and Compare:** a named pool now opens labelled by its name
+(`SessionPools.Open`), and both name a group by its marking's label, so the pool's tab ("Range day, GroupLab 3x3 2 MOA") and its group
+in Compare lead with it on the computer and the phone; with no name it keeps what pooling called it. Renaming a pool on the computer
+while its tab is open renames the tab, the one showing and those parked, and leaves nothing unsaved (`RenamePoolOpenCopies`).
+**Found on the way:** a pool of one picture was called "1 pictures pooled"; it is "1 picture pooled" now. The guide, the Features
+sentence and its note follow. `Report76Tests` (2), `Report76PhoneTests`; the Core, App and phone suites run whole after.
+
 ## Decision log
 
 One line per method choice where there was a real alternative: what was rejected, and why.

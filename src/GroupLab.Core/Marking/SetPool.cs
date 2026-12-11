@@ -71,7 +71,7 @@ public static class SetPool
         var numbered = pictures.Select((p, i) => p with { SetSheet = i }).Where(p => p.Scale is not null).ToList();
         return Composite(PictureGap, numbered,
             string.Create(CultureInfo.InvariantCulture, $"{numbered.Count} of {pictures.Count} pictures pooled, each shot about its own aim point with its own picture's scale"),
-            string.Create(CultureInfo.InvariantCulture, $"{pictures.Count} pictures pooled"));
+            string.Create(CultureInfo.InvariantCulture, $"{pictures.Count} picture{(pictures.Count == 1 ? "" : "s")} pooled"));
     }
 
     /// <summary>How far apart pictures with no page size are laid, page dmm: ten feet, wider than any target photographed whole.</summary>

@@ -86,8 +86,11 @@ before anything else. The Mac's copy carries no LLVM, so a Mac report that looks
   no schema change; older builds read past it, it travels with the pool when devices synchronize, and the row leads with it on the
   computer and the phone (`SessionPools.NameOf`, `Named`). Saving the pool again keeps the name, pooling the same sheets the same way
   finds the named pool rather than making another, and a pool changed on two devices is not counted as pooled differently because of its
-  name (`PoolChoices`). Not yet: renaming a pool on the phone, and the name in Compare and the pool's tab. `Report76Tests`. Reply 76-1;
-  76-2 follows nightly 260.
+  name (`PoolChoices`). `Report76Tests`. Reply 76-1; 76-2 follows nightly 260.
+- **The rest, 2026-12-11:** the phone's Rename a session lists pooled sets too and renames them (`SessionNameCard.RenamePool`), and a
+  named pool opens labelled by its name (`SessionPools.Open`), so its tab and its group in Compare lead with it on both platforms;
+  renaming one with its tab open renames the tab, unsaved nothing (`RenamePoolOpenCopies`). "1 pictures pooled" now reads "1 picture".
+  `Report76Tests.APooledSetsNameLeadsItsTabAndCompare`, `Report76PhoneTests`. Nightly 267.
 
 ## 75, 2026-12-10, nightly 259 on a Mac (Discord bug-reports forum, with a screenshot): pressing anything while a sheet is read makes it fail
 

@@ -153,7 +153,7 @@ public sealed class SessionsPage : UserControl
         }
 
         // Entry 511 section 1 (suggestion 56): a session given a name of its own, the computer's Rename.
-        if (saved.Any(s => s.Id > 0))
+        if (saved.Count > 0)
         {
             column.Children.Add(Screens.Choice("Rename a session", () => Content = SessionNameCard.Page(() => Content = List())).Id("sessions-rename"));
         }
