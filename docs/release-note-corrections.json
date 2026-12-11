@@ -270,6 +270,10 @@
     "0944f4e2bef982f55b8ef0ffefaf2775da54d3e8": {
       "why": "Request 126, 2026-12-11: this commit turned LLVM off for the iPhone and iPad on a wrong guess about Apple's rejection of 1.0.259 (it was the description, Guideline 2.3.10, not a crash); the next commit turned it back on before any nightly built it, so no build changed and its note would be untrue.",
       "notes": []
+    },
+    "5f652ded2fad54bb55d28d32069569699ca3d228": {
+      "why": "Suggestions 73, 74, 79 and 80: the commit left out its Reported-via trailer. 74 was asked in the Discord's feature-requests forum and 79 and 80 in diagnostics sent from GroupLab; 73 came as a screenshot through Apple's test service, which has no source word here.",
+      "reported_via": "Discord, error report sent from GroupLab x2"
     }
   }
 }

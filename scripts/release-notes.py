@@ -199,6 +199,17 @@ def corrected(sha):
     return None
 
 
+def corrected_reported(sha):
+    """Request 126 and suggestions 73 to 80 (2026-12-11): where a pushed commit left out its Reported-via trailer, the value it should have
+    carried, kept in docs/release-note-corrections.json as "reported_via" and read as if the trailer were there; None where none is kept."""
+    try:
+        data = json.loads(CORRECTIONS.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return None
+    return next((entry["reported_via"] for full, entry in data.get("corrections", {}).items()
+                 if full.startswith(sha) and "reported_via" in entry), None)
+
+
 def fixes_no_report(sha):
     """Entry 480: a commit whose message names an error report it did not fix from (an answer recorded, an assessment), marked in
     docs/release-note-corrections.json with "reported": "none" and why, since its message cannot be rewritten."""
@@ -581,7 +592,8 @@ def build_notes(version, head, previous, heading=True, new=True):
             notes["internal"].append(line)
             generated.append(sha)
             continue
-        reported, submitted, bad = sources(message)
+        extra = corrected_reported(sha)
+        reported, submitted, bad = sources(message + (f"\nReported-via: {extra}" if extra else ""))
         wrong += [f"{sha}: {b}" for b in bad]
         if new and CLOSES_REPORT.search(message) and not reported and not fixes_no_report(sha):
             wrong.append(f"{sha}: it closes a crash or error report and has no Reported-via trailer saying where the report came from (entries 458 and 476)")
