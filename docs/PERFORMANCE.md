@@ -48,6 +48,36 @@ so a record of the emulator rather than a phone, and never a gate. Its figures a
 - **Responsiveness separately from speed.** A window that freezes for four seconds feels worse than one that works for six and says what it is doing. The interface table below records the freeze as its own figure for exactly that reason.
 - **Memory too**, since a 600 dpi colour scan is about 25 MB before anything is derived from it.
 
+## Alan's queue of 2026-12-11, item 3: aligning a scan's bulls a sixth sooner, every result the same
+
+**Measured first** (`grouplab bench --gate`, Release, this desktop, 16 cores, then timers put into `Align` and taken out after): everything
+is well inside the gate, most figures about half the October baseline. With a photograph's codes left by question 106 (454 ms), the
+largest step left that a person waits on is the 600 dpi scan's alignment of each bull, 143 ms of its 323 ms of hole finding. Of it, about
+105 ms was the 28 bulls' cells measured at once and 22 ms laying the render over the picture; within the cells, OpenCV's phase correlation
+took about 1,050 ms of processor time over the 16 cores and getting each cell's two images ready about 470 ms, because every pixel
+worked out its paper level from scratch (`PaperAt`: two divisions, two floors and four clamps a pixel) and the render's level with four
+operations on a byte.
+
+**Taken, one change, which cannot move a byte:** the render's level depends only on its byte, so it is looked up from 256 worked out once;
+the paper level's two columns and weight are worked out once a column and once a row (`PaperAxis`), and blended with the same expression
+`PaperAt` uses, which now calls the same two pieces. The same operations on the same numbers in the same order give the same doubles.
+The phase correlation and the overlay are unchanged.
+
+| `grouplab bench --gate`, median ms | before | after |
+|---|---|---|
+| a 600 dpi scan, stage by stage | 798 | 753 |
+| of that, finding the holes | 323 | 289 |
+| of that, aligning each bull | 143 | 118 |
+| the generated sheet, finding the holes | 122 | 116 |
+| a phone photograph, finding the holes (its cells are small) | 94 | 93 |
+
+**Nothing moved:** `grouplab analyze-folder --calibre 0.308 --markings` over every local picture a sheet is found on, before and after:
+74 markings, 362 holes among them (the 20 September range day's 32 photographs and 5 scans, the 35 Phase 0 pictures and the 2
+committed samples), identical byte for byte; the bench's result fingerprints are unchanged and the Core suite passes. **Left alone:** the
+phase correlation is two thirds of the step and is OpenCV's own, on cells whose size the registration decides, so making it cheaper
+means measuring on smaller or padded cells, which moves a shift; the batch of ten sheets is the command line's folder verb one sheet
+after another, and reading several sheets' codes at once is ruled out (OpenCV's QR reader hung macOS and corrupted memory on Linux).
+
 ## Alan's queue of 2026-11-24, part 3: opening a photo and finding holes on the phones, every result identical
 
 **Measured first, step by step.** Finding the holes (S5 to S8) now times its own nine steps (`RenderDifferenceResult.Took`): drawing the

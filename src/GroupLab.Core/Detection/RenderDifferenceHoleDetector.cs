@@ -1262,6 +1262,16 @@ public static partial class RenderDifferenceHoleDetector
         // Entry 352 item 4: each cell is measured on its own, from images nothing writes to, so the cells are measured at once and their
         // results gathered in the cells' order, which is all that reads them: the same shifts, a fifth of the time on the bench's sheet.
         var each = new (int Left, int Top, int Right, int Bottom, PointD Shift, bool Usable)[cells.Count];
+
+        // Alan's queue of 2026-12-11, item 3: the render's level depends only on its byte, so it is looked up; and the paper's level is
+        // blended from the same columns and rows, with the same weights, as PaperAt works them out pixel by pixel, so every byte is the same.
+        var shaded = new byte[256];
+        for (int v = 0; v < 256; v++)
+        {
+            shaded[v] = (byte)Math.Clamp(Math.Round(255 * (1 - ((1 - (v / 255.0)) * (1 - inkFraction)))), 0, 255);
+        }
+
+        int bw = (width + block - 1) / block, bh = (height + block - 1) / block;
         Parallel.For(0, cells.Count, k =>
         {
             var cell = cells[k];
@@ -1278,13 +1288,20 @@ public static partial class RenderDifferenceHoleDetector
 
             var e = new byte[w * h];
             var n = new byte[w * h];
+            var columns = new PaperAxis[w];
+            for (int x = 0; x < w; x++)
+            {
+                columns[x] = PaperAxis.Of(left + x, block, bw);
+            }
+
             for (int y = 0; y < h; y++)
             {
+                var row = PaperAxis.Of(top + y, block, bh);
                 for (int x = 0; x < w; x++)
                 {
                     int i = ((top + y) * width) + left + x;
-                    double p = Math.Max(1, PaperAt(paper, block, width, height, left + x, top + y));
-                    e[(y * w) + x] = (byte)Math.Clamp(Math.Round(255 * (1 - ((1 - (expected.Pixels[i] / 255.0)) * (1 - inkFraction)))), 0, 255);
+                    double p = Math.Max(1, PaperAxis.Blend(paper, bw, columns[x], row));
+                    e[(y * w) + x] = shaded[expected.Pixels[i]];
                     n[(y * w) + x] = (byte)Math.Clamp(Math.Round(255 * observed.Pixels[i] / p), 0, 255);
                 }
             }
@@ -1598,11 +1615,28 @@ public static partial class RenderDifferenceHoleDetector
     private static double PaperAt(double[] level, int block, int width, int height, int x, int y)
     {
         int bw = (width + block - 1) / block, bh = (height + block - 1) / block;
-        double fx = ((x + 0.5) / block) - 0.5, fy = ((y + 0.5) / block) - 0.5;
-        int i0 = Math.Clamp((int)Math.Floor(fx), 0, bw - 1), j0 = Math.Clamp((int)Math.Floor(fy), 0, bh - 1);
-        int i1 = Math.Min(i0 + 1, bw - 1), j1 = Math.Min(j0 + 1, bh - 1);
-        double tx = Math.Clamp(fx - i0, 0, 1), ty = Math.Clamp(fy - j0, 0, 1);
-        return ((1 - ty) * (((1 - tx) * level[(j0 * bw) + i0]) + (tx * level[(j0 * bw) + i1]))) + (ty * (((1 - tx) * level[(j1 * bw) + i0]) + (tx * level[(j1 * bw) + i1])));
+        return PaperAxis.Blend(level, bw, PaperAxis.Of(x, block, bw), PaperAxis.Of(y, block, bh));
+    }
+
+    /// <summary>
+    /// One column's or one row's place among the paper's blocks: the two blocks either side and the weight of the second, which
+    /// <see cref="PaperAt"/> and <see cref="Align"/> share, so a level worked out once for a whole row is the very number worked out alone.
+    /// </summary>
+    private readonly record struct PaperAxis(int Lower, int Upper, double Weight)
+    {
+        public static PaperAxis Of(int at, int block, int blocks)
+        {
+            double f = ((at + 0.5) / block) - 0.5;
+            int lower = Math.Clamp((int)Math.Floor(f), 0, blocks - 1);
+            return new PaperAxis(lower, Math.Min(lower + 1, blocks - 1), Math.Clamp(f - lower, 0, 1));
+        }
+
+        public static double Blend(double[] level, int blocksAcross, PaperAxis column, PaperAxis row)
+        {
+            int i0 = column.Lower, i1 = column.Upper, j0 = row.Lower, j1 = row.Upper;
+            double tx = column.Weight, ty = row.Weight;
+            return ((1 - ty) * (((1 - tx) * level[(j0 * blocksAcross) + i0]) + (tx * level[(j0 * blocksAcross) + i1]))) + (ty * (((1 - tx) * level[(j1 * blocksAcross) + i0]) + (tx * level[(j1 * blocksAcross) + i1])));
+        }
     }
 
     /// <summary>

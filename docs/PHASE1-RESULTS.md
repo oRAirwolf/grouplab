@@ -933,6 +933,15 @@ while its tab is open renames the tab, the one showing and those parked, and lea
 **Found on the way:** a pool of one picture was called "1 pictures pooled"; it is "1 picture pooled" now. The guide, the Features
 sentence and its note follow. `Report76Tests` (2), `Report76PhoneTests`; the Core, App and phone suites run whole after.
 
+## Alan's queue of 2026-12-11, item 3: Phase 9, aligning a scan's bulls a sixth sooner
+
+Measured with the bench gate and timers in `Align` (taken out after): the 600 dpi scan's alignment of each bull, 143 ms of 323 ms of hole
+finding, was the largest step left that a person waits on (a photograph's codes stay as question 106 left them). About a third of its
+processor time was each cell's two images made ready pixel by pixel. The render's level is now looked up by its byte, and the paper's level
+blended from per-column and per-row weights that `PaperAt` itself now uses (`PaperAxis`). The align step is 118 ms, the scan's holes 289,
+the whole scan 753 against 798; 74 markings over every local picture a sheet is found on (362 holes) are identical byte for byte, and the
+bench's fingerprints and the Core suite are unchanged. docs/PERFORMANCE.md has the table and what was left alone and why.
+
 ## Decision log
 
 One line per method choice where there was a real alternative: what was rejected, and why.
