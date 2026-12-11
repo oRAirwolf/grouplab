@@ -31,10 +31,10 @@
     <SuppressTrimAnalysisWarnings>true</SuppressTrimAnalysisWarnings>
     <UseSystemResourceKeys>false</UseSystemResourceKeys>
   </PropertyGroup>
-  <!-- Mono's hot reload library keeps the signature it came with on the simulator (GroupLab.iOS.csproj says why). -->
-  <ItemGroup Condition="$(RuntimeIdentifier.StartsWith('iossimulator'))">
-    <SkipCodesignItems Include="libmono-component-hot_reload.dylib;GroupLab.Share.appex/libmono-component-hot_reload.dylib" />
-  </ItemGroup>
+  <!-- Mono's hot reload library loses the signature it came with before the bundle is signed, on the simulator (GroupLab.iOS.csproj says why). -->
+  <Target Name="GroupLabUnsignHotReload" BeforeTargets="_CodesignAppBundle" Condition="$(RuntimeIdentifier.StartsWith('iossimulator')) and '$(OS)' != 'Windows_NT'">
+    <Exec Condition="Exists('$(AppBundleDir)/libmono-component-hot_reload.dylib')" Command="codesign --remove-signature &quot;$(AppBundleDir)/libmono-component-hot_reload.dylib&quot;" />
+  </Target>
 
   <!--
     Entry 315's amendment: GroupLab Dev's share extension, org.grouplab.app.dev.share, with GroupLab Dev's app group and name, from the .dev

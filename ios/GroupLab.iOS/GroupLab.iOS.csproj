@@ -73,14 +73,17 @@
   </PropertyGroup>
   <!--
     From .NET SDK 10.0.405 (8 December 2026) every simulator build stopped at signing Mono's hot reload part, a library that arrives
-    already signed: codesign said "timestamps differ by 182 seconds" on every runner, whatever its clock. The simulator needs no new
-    signature on it, so it keeps the one it came with. A device build links Mono in and has no such library.
+    already signed: codesign, replacing that signature, said "timestamps differ by 182 seconds" on every runner, whatever its clock.
+    Leaving it unsigned was no answer: the build changes the library, its old signature no longer matched, and the simulator killed the
+    app as it loaded it (ios-app 48793962574, caught by the launch check). So the old signature is taken off just before the SDK signs
+    the bundle, and the SDK signs the library as it signs everything else. A device build links Mono in and has no such library.
   -->
-  <ItemGroup Condition="$(RuntimeIdentifier.StartsWith('iossimulator'))">
-    <!-- The SDK reads these from inside the bundle, though its own words say beside it; a path that is not there is passed over, so both. -->
-    <SkipCodesignItems Include="libmono-component-hot_reload.dylib;PlugIns/GroupLab.Share.appex/libmono-component-hot_reload.dylib" />
-    <SkipCodesignItems Include="GroupLab.iOS.app/libmono-component-hot_reload.dylib;GroupLab.iOS.app/PlugIns/GroupLab.Share.appex/libmono-component-hot_reload.dylib" />
-  </ItemGroup>
+  <Target Name="GroupLabUnsignHotReload" BeforeTargets="_CodesignAppBundle" Condition="$(RuntimeIdentifier.StartsWith('iossimulator')) and '$(OS)' != 'Windows_NT'">
+    <ItemGroup>
+      <_GroupLabHotReload Include="$(AppBundleDir)/libmono-component-hot_reload.dylib;$(AppBundleDir)/PlugIns/GroupLab.Share.appex/libmono-component-hot_reload.dylib" />
+    </ItemGroup>
+    <Exec Condition="Exists('%(_GroupLabHotReload.Identity)')" Command="codesign --remove-signature &quot;%(_GroupLabHotReload.Identity)&quot;" />
+  </Target>
 
   <!--
     NOTES-FROM-PLANNING.md entry 315's amendment, sections 2 and 5: GroupLab Dev, with -p:GroupLabDev=true, as on Android. Its own id, name,
