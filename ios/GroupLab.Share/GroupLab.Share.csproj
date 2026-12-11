@@ -26,6 +26,9 @@
     -->
     <CodesignRequireProvisioningProfile Condition="'$(CodesignRequireProvisioningProfile)' == '' and $(RuntimeIdentifier.StartsWith('iossimulator'))">false</CodesignRequireProvisioningProfile>
     <TrimMode>partial</TrimMode>
+    <!-- GroupLabDeviceLike (GroupLab.iOS.csproj): the simulator build with a device's registrar and Mono linked in, as the application. -->
+    <Registrar Condition="'$(GroupLabDeviceLike)' == 'true' and $(RuntimeIdentifier.StartsWith('iossimulator'))">managed-static</Registrar>
+    <_LibMonoLinkMode Condition="'$(GroupLabDeviceLike)' == 'true' and $(RuntimeIdentifier.StartsWith('iossimulator'))">static</_LibMonoLinkMode>
     <SuppressTrimAnalysisWarnings>true</SuppressTrimAnalysisWarnings>
     <UseSystemResourceKeys>false</UseSystemResourceKeys>
   </PropertyGroup>
