@@ -12,6 +12,22 @@ it ships in. A suggestion that is really a bug goes to `docs/notes/error-reports
 Claude Code lists the open `suggestion` issues at the same points as the error reports (the start of a run, before each inbox entry,
 before ending a turn, and at least hourly while waiting on CI) and writes each new one here at once.
 
+## Issue 81, 2026-12-11: pool several sheets from the phone's open targets (diagnostics note, nightly 264 on Android)
+
+- **Asked:** on the phone, a way to pool several sheets as on the computer; the person looked in Sessions for the computer's tick boxes
+  and found the nearest thing to be the open targets list ("3 open") after reading several cell photos, and suggests a Pool button there.
+- **Already done?** Yes, but hard to find. The phone pools in Sessions, Compare loads, tick the sheets, Pool the chosen (the computer's
+  planner, the same rules); and several photos of one single-page design chosen together are asked about at once (Pool as one group).
+  Neither is reachable from the open targets list, and Sessions shows no tick boxes until Compare loads is pressed, so somebody coming
+  from the computer's Session records does not find it.
+- **Size:** small. A Pool these button in the open targets list, offered when two or more saved sheets are open, handing them to the
+  same Pool the chosen (anything not saved is saved first or left out with a line saying so); and a Pool sheets entry in Sessions beside
+  Compare loads, opening the same tick list, so the word pool is where people look for it.
+- **Fits:** yes; pooling cells of a set from the phone is the ordinary use, and the work is already there behind a button named for
+  something else.
+- **Recommendation:** both, the open targets button and Pool sheets in Sessions, using the existing planner; the guide's phone section
+  names the way. Needs Alan's yes. No contact (a diagnostics note), so no reply.
+
 ## Issue 80, 2026-12-10: delete sessions from the phone's list, by swiping or several at once (diagnostics note, nightly 259 on Android)
 
 - **Asked:** swipe a session's row aside, as Android's notifications, to show a trash button that deletes it; and a way to choose

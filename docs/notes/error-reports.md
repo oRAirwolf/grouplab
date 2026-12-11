@@ -11,6 +11,13 @@ iPhone, iPad or Mac is read for anything it could cause (a crash inside compiled
 the computer's on the same picture, a start-up failure), and if one could, `GroupLabAppleLlvm` goes to false at once (docs/RESTORE.md)
 before anything else. The Mac's copy carries no LLVM, so a Mac report that looks like it points at something else.
 
+## 81, 2026-12-11, nightly 264 on Android (diagnostics with a note): sheets cannot be pooled on the phone
+
+- **What the person did:** read several cell photos in Capture and looked for the computer's way to pool them; no error was recorded.
+- **Cause:** not a fault. The phone pools under Sessions, Compare loads, Pool the chosen, which nothing on the open targets list or the
+  Sessions list points to. **Where it stands:** a suggestion (issue 81 in suggestions.md, a Pool button in the open targets list and
+  Pool sheets in Sessions), waiting on Alan's yes; the issue stays open until it is built or declined.
+
 ## Told to Alan directly, 2026-12-10, on Android, nightly 259 or near it (entry 525): the guided demo's outline across the caliber question
 
 - **Said** (relayed with a screenshot, untrusted): on step 1 of 13 the amber outline and its badge sit over the small print of "Which caliber
