@@ -29,11 +29,11 @@ If something here disagrees with the logs, the logs are right and this file is o
 - **Suggestion 81 built** (Alan's yes): the phone's open targets have Pool these, Sessions Pool sheets; nightly 266, issue closed.
 - **Alan's queue of 2026-12-11** (in order, ahead of nothing but error reports): (1) **done**: the simulator app is built as a device
   builds it (`GroupLabDeviceLike`), and the nightly starts it twice before building for a device (`ios/launch-like-device.sh`,
-  `IosLaunchCheckTests`); GroupLab Dev's real taps failed once on it (keyboard Next bar), and run 48806182905 (`device_like=false`)
-  tells the build from the code; (2) **done**: report 76's leftovers, reply 76-3 after nightly 267; (3) **one change**: a scan's
+  `IosLaunchCheckTests`); GroupLab Dev's simulator job flakes about one run in two, either build (a real tap or a sweep step);
+  ios-app 48815762841 is the clean run on main; (2) **done**: report 76's leftovers, reply 76-3 after nightly 267; (3) **one change**: a scan's
   align a sixth sooner, byte-identical (PERFORMANCE.md); more is open; (4) research rows: two added, one waits on question 121.
-- **Question 121**: every iPhone assembly runs in Mono's interpreter (`MtouchInterpreter` starts with an implicit "all"); the
-  experiment `GroupLabCompileAll` runs on branch `ios/q121` (ios-app 48806217781); delete the branch when it is answered.
+- **Question 121**: every iPhone assembly runs in Mono's interpreter (`MtouchInterpreter` starts with an implicit "all"); compiling
+  the rest (`compile_all`) crashed at OpenCvSharp's `Mat.At<int>` (25 calls in 8 files to replace first); the branch is deleted.
 - **ios-app.yml was red from 10 December** (.NET SDK 10.0.405's hot reload library failed codesign); fixed by unsigning it first.
 
 ## The next three

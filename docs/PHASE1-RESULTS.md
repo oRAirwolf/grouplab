@@ -938,7 +938,10 @@ kill the app; ios-app 48799024413 then passed it, both starts open 40 s, and the
 failed codesign on every runner ("timestamps differ by 182 seconds"); its old signature is now taken off just before the SDK signs.
 **Found:** the device build's LLVM evidence lists object files only for .NET's core library and the shared generic code, which agrees with
 the SDK's source: `MtouchInterpreter=OpenCvSharp` starts its list with an implicit "all", so every assembly, GroupLab's own included, runs
-in Mono's interpreter on iPhone and iPad, not only OpenCvSharp as the project's comment said. Question 121 asks about compiling the rest.
+in Mono's interpreter on iPhone and iPad, not only OpenCvSharp as the project's comment said. Question 121 asks about compiling the rest;
+the first try (`compile_all`, ios-app 48806217781) crashed at the first picture read, in OpenCvSharp's `Mat.At<int>` called from compiled
+code. **GroupLab Dev's simulator job flaked** on the device-like build (the keyboard's Next bar, once) and on the old build (a sweep step,
+once); a second device-like run passed both, so the build is not the cause.
 
 ## Alan's queue of 2026-12-11, item 2: error report 76's leftovers, on both platforms
 

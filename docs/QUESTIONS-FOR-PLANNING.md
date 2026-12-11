@@ -37,8 +37,17 @@ simulator reads a picture in 20 to 37 s.
   picture read several times sooner, as Android's compiled build is; risk: code the interpreter forgave and the compiler does not (a
   launch crash like 1.0.258's, which the launch check now catches before Apple sees it).
 
-Recommendation: (b), gated on the experiment. The switch exists, off (`GroupLabCompileAll`, ios-app.yml's `compile_all`); its first run
-is ios-app 48806217781 on branch `ios/q121`, and its figures go here when it finishes.
+**The first experiment crashed** (ios-app 48806217781, `compile_all`, 2026-12-11): the app started, the self-test photographed every
+screen, and the first picture read ended in a segmentation fault in `OpenCvSharpBackend.FilledBlobs`, at OpenCvSharp's `Mat.At<int>`, a
+generic method returning a reference, called from compiled code into the interpreted OpenCvSharp. GroupLab calls `At`, `Get` or `Set`
+25 times in 8 files (all in the shared imaging code the computer runs too). So (b) now costs more: those reads replaced by copies of the
+Mat's memory (exact, the same numbers, the computer's results unchanged and checked byte for byte), then the experiment again, and
+whatever else crosses between compiled and interpreted code found the same way. The launch check would catch a crash at start, but not
+one like this, which needs a picture read: the self-test catches it.
+
+Recommendation: (b) as a piece of work of its own, ahead of nothing urgent: the replacements first (by themselves they change no platform's speed),
+then the experiment; if a second kind of crash appears, (a) and the switch stays off. The switch exists, off (`GroupLabCompileAll`,
+ios-app.yml's `compile_all`).
 
 ## 2026-11-25, question 120: turn on LLVM for the iPhone and iPad, which nothing in CI can measure?
 
