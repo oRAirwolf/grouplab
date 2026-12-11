@@ -12,6 +12,18 @@ GroupLab 1.0 is ready to use and still in active development, so a new build arr
 
 ---
 
+## 1.0.0-nightly.268
+
+**2026-12-11**, commit `246c2ce`. Nightly.
+
+**Under the hood**
+
+- Finding the holes on a scan is a few milliseconds quicker again, with every result exactly the same. (Phase 9).
+
+[Downloads for this build](https://github.com/oRAirwolf/grouplab/releases/tag/v1.0.0-nightly.268)
+
+---
+
 ## 1.0.0-nightly.267
 
 **2026-12-11**, commit `5d36a33`. Nightly.
