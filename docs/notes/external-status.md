@@ -3,13 +3,11 @@
 Written by scripts/status-note.py from the testflight and store status workflows (entries 335 and 336), only when a state changes. Both sessions read it at the start of a run; anything here that needs Alan goes into for-alan.md the same day.
 
 <!-- status:testflight -->
-## TestFlight, 2026-12-11 08:32 UTC
+## TestFlight, 2026-12-11 09:51 UTC
 
-- Build 265 added to Public Beta, with its release notes as What to Test.
-- Build 265 submitted for Beta App Review.
 - Build 265 for Public Beta: waiting for beta review, review waiting for review.
 - Both groups have build 263.
-- GroupLab Team also has build 264, newer than Public Beta's; it was added by hand and is left there.
+- GroupLab Team also has build 265, 264, newer than Public Beta's; it was added by hand and is left there.
 - Apple approved Mac build 263 for Mac testers, who can install it; Alan copies the public link from App Store Connect (Apps, GroupLab, TestFlight, Mac testers, Public Link). The link is never written here.
 <!-- /status:testflight -->
 
