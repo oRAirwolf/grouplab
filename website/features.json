@@ -658,7 +658,7 @@
       "key": "six-figures",
       "group": "The numbers",
       "name": "The figures you read off a target",
-      "sentence": "The analysis leads with the figures a shooter reads off a target and the zero correction on the paper and in your scope's unit, mil or MOA, with the clicks to dial; an axis too close to the aim to tell from the scatter is named \"leave it\", with why, or given its click anyway if you choose that in Settings. Below five shots only extreme spread is shown, from three, the figure a maker's accuracy guarantee uses, with how far the true group could be from it.",
+      "sentence": "The analysis leads with the figures a shooter reads off a target and the zero correction on the paper and in your scope's unit, mil or MOA, with the clicks to dial; an axis too close to the aim to tell from the scatter is named \"leave it\", with why, or given its click anyway if you choose that in Settings. From two shots every figure is shown, each with its range; below five a plain warning says how far the true group could be from what so few shots measure.",
       "shot": "analysis",
       "platforms": [
         "Windows",
@@ -671,7 +671,8 @@
       "note": [
         "The analysis screen shows the six figures you read off a target", "The shot you select now stands out", "The shot you select is now ringed in magenta",
         "now says leave it, and why",
-        "From three shots, the analysis now shows the extreme spread"
+        "From three shots, the analysis now shows the extreme spread",
+        "From two shots, every group figure is now shown"
       ],
       "tour": "analysis",
       "guide": "six-figures-stay-in-view",

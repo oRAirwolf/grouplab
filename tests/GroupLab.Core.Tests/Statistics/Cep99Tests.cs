@@ -74,7 +74,8 @@ public class Cep99Tests
     [Fact]
     public void NoCepFromTooFewShotsOrAPercentOutOfRange()
     {
-        Assert.Null(GroupAnalysis.Cep(Normal(4, 1, 1), 99));
+        Assert.Null(GroupAnalysis.Cep(Normal(1, 1, 1), 99));
+        Assert.NotNull(GroupAnalysis.Cep(Normal(2, 1, 1), 99)); // suggestion 82: from two shots
         Assert.Null(GroupAnalysis.Cep(Normal(10, 1, 1), 100));
         Assert.Null(GroupAnalysis.Cep(Normal(10, 1, 1), 0));
     }

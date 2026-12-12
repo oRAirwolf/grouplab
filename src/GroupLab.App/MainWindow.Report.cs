@@ -61,17 +61,16 @@ public sealed partial class MainWindow
 
             if (all.DispersionWithheld is { } withheld)
             {
-                if (all.ExtremeSpread is { } fewSpread)
-                {
-                    // Suggestion 82: extreme spread alone from three shots, as the panel shows it.
-                    var few = Sized(fewSpread.Value, state.ShotDistanceInches);
-                    figures.Add(new ReportFigure("Extreme spread", few.Value, few.Beneath is { } under ? [under] : []));
-                }
-
                 summary.Add(withheld);
             }
             else
             {
+                // Suggestion 82: below five shots the report says plainly how little the figures can say, as the panel does.
+                if (GroupAnalysis.SmallGroupSentence(all.Shots) is { } small)
+                {
+                    summary.Add(small);
+                }
+
                 GroupFigures? without = excluded ? reduced : null;
                 // Entry 189 section 3: the same order as the panel, the angle first where the distance is known and the size on the paper beneath.
                 double? distance = state.ShotDistanceInches;

@@ -3223,14 +3223,7 @@ public sealed partial class MainWindow : Window
 
             if (all.DispersionWithheld is { } withheld)
             {
-                // Entry 24 section 1: below the minimum there is no headline figure to misread, only what is missing. Suggestion 82: from
-                // three shots extreme spread alone, the figure a maker's guarantee uses, with the sentence saying why and how far it can be out.
-                if (all.ExtremeSpread is { } fewSpread)
-                {
-                    var few = Sized(fewSpread.Value, distance);
-                    statistics.Children.Add(Rowed(Kept("Extreme spread", few.Value, FigureDetails(fewSpread, reducedOrNull, f => f.ExtremeSpread, interval: true), beneath: few.Beneath)));
-                }
-
+                // Entry 24 section 1, and suggestion 82: one shot is not a group, so there is only what is missing.
                 statistics.Children.Add(new TextBlock { Text = withheld, TextWrapping = TextWrapping.Wrap, FontWeight = FontWeight.SemiBold });
             }
             else
@@ -3241,8 +3234,19 @@ public sealed partial class MainWindow : Window
                 // Entry 169 section 1: the figures a shooter reads off any target, in the order he named them, each a value in view with its
                 // angle, interval and the figure without exclusions in its tooltip rather than on a second line. Sigma goes to Advanced.
                 // Entry 189 section 3: each size as an angle first where the distance is known, the size on the paper beneath it.
+                // Suggestion 82: from two shots every figure is shown; below five a plain warning comes first and each figure's range is in
+                // view beneath it, so none is read without how little it can say.
+                if (GroupAnalysis.SmallGroupSentence(all.Shots) is { } small)
+                {
+                    statistics.Children.Add(new TextBlock { Text = small, TextWrapping = TextWrapping.Wrap, FontWeight = FontWeight.SemiBold });
+                }
+
+                bool few = all.Shots < GroupAnalysis.FewShots;
+                string? Ranged(string? beneath, ReportedEstimate? e) => few && e is { Lower: { } lower, Upper: { } upper }
+                    ? (beneath is null ? "" : beneath + ", ") + "could be " + units.Number(lower) + " to " + units.Length(upper)
+                    : beneath;
                 var es = Sized(all.ExtremeSpread!.Value, distance);
-                statistics.Children.Add(Rowed(Kept("Extreme spread", es.Value, FigureDetails(all.ExtremeSpread, reducedOrNull, f => f.ExtremeSpread, interval: false), beneath: es.Beneath)));
+                statistics.Children.Add(Rowed(Kept("Extreme spread", es.Value, FigureDetails(all.ExtremeSpread, reducedOrNull, f => f.ExtremeSpread, interval: few), beneath: Ranged(es.Beneath, all.ExtremeSpread))));
                 if (all is { SdX: not null, SdY: not null, Width: { } width, Height: { } height })
                 {
                     var size = SizedPair(width, height, distance);
@@ -3250,15 +3254,15 @@ public sealed partial class MainWindow : Window
                 }
 
                 var mr = Sized(all.MeanRadius!.Value, distance);
-                statistics.Children.Add(Rowed(Kept("Mean radius", mr.Value, FigureDetails(all.MeanRadius, reducedOrNull, f => f.MeanRadius, interval: true), headline: true, beneath: mr.Beneath)));
+                statistics.Children.Add(Rowed(Kept("Mean radius", mr.Value, FigureDetails(all.MeanRadius, reducedOrNull, f => f.MeanRadius, interval: true), headline: true, beneath: Ranged(mr.Beneath, all.MeanRadius))));
                 if (all is { Cep90: { } cep90, Cep50: { } cep50, Cep95: not null })
                 {
                     var cepLines = CepDetails(all, reducedOrNull);
                     cepLines.Add(CepWhy);
                     var c50 = Sized(cep50.Value, distance);
                     var c90 = Sized(cep90.Value, distance);
-                    statistics.Children.Add(Rowed(Kept("CEP 50", c50.Value, cepLines, beneath: c50.Beneath)));
-                    statistics.Children.Add(Rowed(Kept("CEP 90", c90.Value, cepLines, beneath: c90.Beneath)));
+                    statistics.Children.Add(Rowed(Kept("CEP 50", c50.Value, cepLines, beneath: Ranged(c50.Beneath, cep50))));
+                    statistics.Children.Add(Rowed(Kept("CEP 90", c90.Value, cepLines, beneath: Ranged(c90.Beneath, cep90))));
 
                     // Entry 227 section 3: CEP 99 in the numbers when its toggle is on, with its range and, where the shots cannot reach so
                     // far into the tail, what that means.
@@ -6614,11 +6618,6 @@ public sealed partial class MainWindow : Window
         sighterPanel.Children.Add(Line(sighters.CentreFromAim is { } centre ? CentreLine(AsDisplayed(centre)) : $"Center from aim: {sighters.CentreFromAimUnavailable}."));
         if (sighters.DispersionWithheld is { } withheld)
         {
-            if (sighters.ExtremeSpread is { } sighterSpread)
-            {
-                sighterPanel.Children.Add(Line("Extreme spread " + units.Length(sighterSpread.Value) + ", center to center."));
-            }
-
             sighterPanel.Children.Add(Line(withheld));
         }
 
@@ -6824,7 +6823,7 @@ public sealed partial class MainWindow : Window
         if (Zeroing.For(state) is not { } zero)
         {
             string refusal = state.Scale is null
-                ? "Set a scale, then mark at least five shots, and the correction to dial appears here."
+                ? "Set a scale, then mark at least two shots, and the correction to dial appears here."
                 : $"Needs at least {GroupAnalysis.MinimumShotsForDispersion} shots on bulls or a point of aim: an offset cannot be told from noise without the group's own spread.";
             return new ZeroView(refusal, [], null, refusal, false, []);
         }

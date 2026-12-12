@@ -213,14 +213,14 @@ public static class AnalyzeVerb
             : string.Create(CultureInfo.InvariantCulture, $"  {name,-15} {e.Value:0.000} in   no interval: {e.IntervalUnavailable}");
         if (all.DispersionWithheld is { } withheld)
         {
-            // Suggestion 82: from three shots extreme spread alone, before the sentence saying why.
-            if (all.ExtremeSpread is { } fewSpread)
-            {
-                output.WriteLine(Figure("extreme spread", fewSpread));
-            }
-
             output.WriteLine("  " + withheld);
             return;
+        }
+
+        // Suggestion 82: from two shots every figure, and below five the plain warning first.
+        if (GroupAnalysis.SmallGroupSentence(all.Shots) is { } small)
+        {
+            output.WriteLine("  " + small);
         }
 
         output.WriteLine(Figure("mean radius", all.MeanRadius!));

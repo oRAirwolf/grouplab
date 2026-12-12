@@ -133,13 +133,15 @@ public static class OnePageReports
             return withheld;
         }
 
-        return counted.MeanRadius switch
+        // Suggestion 82: below five shots the plain warning leads, then the interval.
+        string small = GroupAnalysis.SmallGroupSentence(counted.Shots) is { } warning ? warning + " " : "";
+        return small + (counted.MeanRadius switch
         {
             { Lower: { } lower, Upper: { } upper, Coverage: { } coverage } => string.Create(CultureInfo.InvariantCulture,
                 $"From {counted.Shots} shots, the true mean radius of this rifle and load lies between {units.Length(lower)} and {units.Length(upper)}, with {100 * coverage:0.0} percent confidence; more shots would narrow it."),
             { IntervalUnavailable: { } why } => string.Create(CultureInfo.InvariantCulture, $"From {counted.Shots} shots there is no interval for the mean radius: {why}."),
             _ => string.Create(CultureInfo.InvariantCulture, $"From {counted.Shots} shots."),
-        };
+        });
     }
 
     /// <summary>The load and equipment line: rifle with its click value, barrel, load, caliber and distance, those recorded.</summary>

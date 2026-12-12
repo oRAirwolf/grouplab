@@ -9,7 +9,7 @@ him is mirrored in `docs/notes/panel.md` (local, not committed), and what needs 
 
 If something here disagrees with the logs, the logs are right and this file is out of date. Say so.
 
-**Last rewritten:** 2026-12-12, after Apple's words on request 126 and Alan's yes to suggestion 82.
+**Last rewritten:** 2026-12-12, after Apple's words on request 126 and Alan's change to suggestion 82 (no minimum shot count).
 
 ---
 
@@ -29,8 +29,8 @@ If something here disagrees with the logs, the logs are right and this file is o
   anything goes to Apple (`ios/launch-like-device.sh`, `IosLaunchCheckTests`; GroupLab Dev's simulator job still flakes about one run
   in two); (2) report 76's leftovers, reply 76-3 posted; (3) a scan's align 143 to 118 ms and the blobs without a copy, byte-identical
   (PERFORMANCE.md); (4) research rows, one waiting on question 121. Nightly 268 (12 December) carries (3)'s second change.
-- **Suggestion 82, built** (Alan's yes, 12 December): extreme spread alone from three shots, with its range and the maker's
-  guarantee line (`GroupAnalysis.MinimumShotsForExtremeSpread`); everything else keeps five. In nightly 269; reply 82-2 `post-after` it.
+- **Suggestion 82, changed by Alan 2026-12-12**: no minimum; every figure from two shots (shape and worst shot from three), Compare
+  and corrections from two, plain warning and ranges in view below five (`GroupAnalysis.FewShots`). Nightly 270; reply 82-3 after it.
 - **Question 121**: every iPhone assembly runs in Mono's interpreter (`MtouchInterpreter` starts with an implicit "all"); compiling
   the rest (`compile_all`) crashed at OpenCvSharp's `Mat.At<int>` (25 calls in 8 files to replace first); the branch is deleted.
 

@@ -32,7 +32,12 @@ before ending a turn, and at least hourly while waiting on CI) and writes each n
   range at that count, on the computer's panel and report, the phone's result, the one-page report, the share card and the command
   line; mean radius, sigma, CEP, the shape, Compare loads and the corrections keep five. Tests in `MarkingSessionTests` and
   `ResultFiguresTests`; the guide's Six figures paragraph, STATISTICS.md 9.1, the README and the Features page say so. Reply 82-2
-  `post-after` nightly 269.
+  `post-after` nightly 269 (posted).
+- **Alan changed it the same day, 2026-12-12: no minimum shot count.** From two shots every figure (extreme spread, mean radius,
+  sigma, CEP, the center against the aim; the shape and the worst shot from three, because two points have none), with Compare loads
+  and the corrections from two as well; one shot is still not a group. Below five a plain warning leads with section 9.1's range and
+  each figure's range is in view beneath it; Compare loads puts each test's p-value in its plain words (the phone and the exported
+  page too) with a line on what a p-value is. STATISTICS.md 9.1 retires the five-shot rule. Reply 82-3 `post-after` nightly 270.
 
 ## Issue 81, 2026-12-11: pool several sheets from the phone's open targets (diagnostics note, nightly 264 on Android)
 

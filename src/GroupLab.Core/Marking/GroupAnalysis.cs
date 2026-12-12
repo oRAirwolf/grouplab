@@ -21,8 +21,8 @@ public sealed record TrueSizeRange(double Lower, double Upper);
 
 /// <summary>
 /// One set of group figures, in inches at the target. What needs no sample size is there at any count: the count and the centre
-/// relative to the aim. The dispersion figures are there only from <see cref="GroupAnalysis.MinimumShotsForDispersion"/> shots (extreme
-/// spread alone from <see cref="GroupAnalysis.MinimumShotsForExtremeSpread"/>, suggestion 82), and
+/// relative to the aim. The dispersion figures are there from <see cref="GroupAnalysis.MinimumShotsForDispersion"/> shots (two since
+/// suggestion 82; the shape and the worst shot from three), and
 /// otherwise null with <see cref="DispersionWithheld"/> saying so in the shooter's terms (NOTES-FROM-PLANNING.md entry 24 section 1).
 /// The headline order is mean radius, then sigma, then extreme spread, subordinate (docs/PHASE1-BRIEF.md section 5).
 /// <para>
@@ -130,20 +130,35 @@ public sealed record SubgroupReport(IReadOnlyList<Subgroup> Subgroups, double? D
 public static class GroupAnalysis
 {
     /// <summary>
-    /// The fewest shots a dispersion figure is quoted for. Below it the screen says what is missing instead of printing a number:
-    /// two shots gave a mean radius of 0.914 in whose interval spanned a factor of twelve (NOTES-FROM-PLANNING.md entry 24 section 1).
-    /// Five is docs/STATISTICS.md section 9.1's "the five-shot row is the one to put in front of a user", where the true dispersion
-    /// lies within a factor of 2.84 of the measured; section 9 gives no sharper threshold, so it is interim and question 12 in
-    /// docs/QUESTIONS-FOR-PLANNING.md.
+    /// The fewest shots any group figure is quoted for: two, because one shot is not a group. Suggestion 82, changed by Alan on 2026-12-12:
+    /// from two shots up every figure is shown, each with how sure it is at that count, and Compare loads and the corrections work from
+    /// two as well. It retires the five-shot floor of NOTES-FROM-PLANNING.md entry 24 section 1 (two shots had given a mean radius whose
+    /// interval spanned a factor of twelve), which hid the numbers; now they are shown and below <see cref="FewShots"/> the screen says
+    /// plainly how little they can say (<see cref="SmallGroupSentence"/>). docs/STATISTICS.md section 9.1 says so.
     /// </summary>
-    public const int MinimumShotsForDispersion = 5;
+    public const int MinimumShotsForDispersion = 2;
 
     /// <summary>
-    /// Suggestion 82, Alan's yes on 2026-12-12: the fewest shots extreme spread alone is quoted for. A maker's accuracy guarantee is stated
-    /// as the extreme spread of a three-shot group, so from three shots it is shown, with section 9.1's range beside it and a line saying
-    /// why; every other figure, Compare loads and the corrections keep <see cref="MinimumShotsForDispersion"/>.
+    /// Suggestion 82: below this many shots every figure is still shown, with its range beside it and a plain warning that so few shots
+    /// cannot say much. Five is section 9.1's "the five-shot row is the one to put in front of a user".
     /// </summary>
-    public const int MinimumShotsForExtremeSpread = 3;
+    public const int FewShots = 5;
+
+    /// <summary>
+    /// Suggestion 82: the plain warning for a group of two to four shots, with section 9.1's range at that count; null from
+    /// <see cref="FewShots"/> shots and below <see cref="MinimumShotsForDispersion"/>, where there is no group.
+    /// </summary>
+    public static string? SmallGroupSentence(int shots)
+    {
+        if (shots < MinimumShotsForDispersion || shots >= FewShots)
+        {
+            return null;
+        }
+
+        var (lower, upper) = SampleSize.SigmaIntervalMultiples(shots);
+        return string.Create(CultureInfo.InvariantCulture,
+            $"Only {shots} shots, so read every figure with its range. From {shots} shots the true group size could be anywhere from {lower:0.00} to {upper:0.00} times what they measure; {FewShots} shots or more narrow that a great deal.");
+    }
 
     /// <summary>
     /// Entry 227 section 3: a CEP for any share of shots, from the same sigma and the same circular normal model as CEP 50, 90 and 95, with
@@ -405,25 +420,9 @@ public static class GroupAnalysis
         return state.PointOfAim is not null || shots.Any(s => s.Bull is { } b && bulls.Contains(b));
     }
 
-    /// <summary>The plain sentence the screen shows for a group too small to quote, with section 9.1's range at that count where there is one.</summary>
-    public static string WithheldSentence(int shots)
-    {
-        string range = "";
-        if (shots >= 2)
-        {
-            var (lower, upper) = SampleSize.SigmaIntervalMultiples(shots);
-            range = string.Create(CultureInfo.InvariantCulture, $" From {shots} shots the true group size could be anywhere from {lower:0.00} to {upper:0.00} times what they measure.");
-        }
-
-        if (shots >= MinimumShotsForExtremeSpread && shots < MinimumShotsForDispersion)
-        {
-            return string.Create(CultureInfo.InvariantCulture,
-                $"{shots} shots. Only extreme spread is shown, because it is the figure a maker's accuracy guarantee uses; the other figures need at least {MinimumShotsForDispersion} shots.{range}");
-        }
-
-        return string.Create(CultureInfo.InvariantCulture,
-            $"{shots} shot{(shots == 1 ? "" : "s")}. At least {MinimumShotsForDispersion} are needed before a group size is worth quoting, so none is shown.{range}");
-    }
+    /// <summary>The plain sentence the screen shows where there is no group to measure: one shot is not a group (suggestion 82).</summary>
+    public static string WithheldSentence(int shots) => string.Create(CultureInfo.InvariantCulture,
+        $"{shots} shot{(shots == 1 ? "" : "s")}. One shot is not a group: at least {MinimumShotsForDispersion} are needed before a group size can be measured, so none is shown.");
 
     /// <summary>
     /// The sentence shown where the figures would be when shots on a sheet of several bulls are not all assigned to one (entry 39
@@ -520,23 +519,9 @@ public static class GroupAnalysis
 
         if (n < MinimumShotsForDispersion)
         {
-            string withheld = string.Create(CultureInfo.InvariantCulture, $"not quoted below {MinimumShotsForDispersion} shots");
-            string shape = n < MinimumShotsForShape ? string.Create(CultureInfo.InvariantCulture, $"needs at least {MinimumShotsForShape} shots") : withheld;
-            var figures = Withheld(n, centreFromAim, centreUnavailable, withheld, shape, WithheldSentence(n));
-            if (n < MinimumShotsForExtremeSpread)
-            {
-                return figures;
-            }
-
-            // Suggestion 82: extreme spread alone, with its interval from the range-statistic table, and the edge to edge size beside it.
-            double few = GroupGeometry.MaximumPairDistance(offsets).Distance;
-            return figures with
-            {
-                ExtremeSpread = Reported(RangeStatistics.MeanInterval(RangeStatistic.ExtremeSpread, few, n), 0.95, RangeBasis, "outside the range-statistic table"),
-                ExtremeSpreadUnavailable = null,
-                ExtremeSpreadEdgeToEdge = calibre is { } small ? few + small.DiameterInches : null,
-                ExtremeSpreadEdgeToEdgeUnavailable = calibre is null ? "needs the group's caliber" : null,
-            };
+            string withheld = string.Create(CultureInfo.InvariantCulture, $"needs at least {MinimumShotsForDispersion} shots");
+            string shape = string.Create(CultureInfo.InvariantCulture, $"needs at least {MinimumShotsForShape} shots");
+            return Withheld(n, centreFromAim, centreUnavailable, withheld, shape, WithheldSentence(n));
         }
 
         var rayleigh = GroupStatistics.Rayleigh(offsets);
@@ -545,9 +530,12 @@ public static class GroupAnalysis
         var spreadInterval = RangeStatistics.MeanInterval(RangeStatistic.ExtremeSpread, spread, n);
         var (xx, xy, yy) = GroupStatistics.Covariance(offsets);
         var ellipse = GroupStatistics.Shape(xx, xy, yy);
-        bool shapeDefined = double.IsFinite(ellipse.AspectRatio) && double.IsFinite(ellipse.AngleDegrees);
-        const string collinear = "undefined: the shots lie on a line";
-        double worst = GroupStatistics.Radii(offsets, centre).Max() / rayleigh.MeanRadius.Value;
+        bool shapeDefined = n >= MinimumShotsForShape && double.IsFinite(ellipse.AspectRatio) && double.IsFinite(ellipse.AngleDegrees);
+        double worst = double.NaN;
+        string collinear = n < MinimumShotsForShape
+            ? string.Create(CultureInfo.InvariantCulture, $"needs at least {MinimumShotsForShape} shots")
+            : "undefined: the shots lie on a line";
+        bool worstDefined = n >= 3 && double.IsFinite(worst = GroupStatistics.Radii(offsets, centre).Max() / rayleigh.MeanRadius.Value);
         var (lower, upper) = SampleSize.SigmaIntervalMultiples(n);
         double width = offsets.Max(o => o.X) - offsets.Min(o => o.X), height = offsets.Max(o => o.Y) - offsets.Min(o => o.Y);
         return new GroupFigures(
@@ -568,14 +556,14 @@ public static class GroupAnalysis
             AspectRatioUnavailable: shapeDefined ? null : collinear,
             AngleDegrees: shapeDefined ? ellipse.AngleDegrees : null,
             AngleDegreesUnavailable: shapeDefined ? null : collinear,
-            CircularMedianAspect: CircularAspect.Median(n),
-            CircularMedianAspectUnavailable: null,
-            CircularAspectExceedance: shapeDefined ? CircularAspect.ProbabilityAbove(n, ellipse.AspectRatio) : null,
+            CircularMedianAspect: n >= CircularAspect.MinimumShots ? CircularAspect.Median(n) : null,
+            CircularMedianAspectUnavailable: n >= CircularAspect.MinimumShots ? null : collinear,
+            CircularAspectExceedance: shapeDefined && n >= CircularAspect.MinimumShots ? CircularAspect.ProbabilityAbove(n, ellipse.AspectRatio) : null,
             CircularAspectExceedanceUnavailable: shapeDefined ? null : collinear,
-            WorstShotInMeanRadii: double.IsFinite(worst) ? worst : null,
-            WorstShotInMeanRadiiUnavailable: double.IsFinite(worst) ? null : "undefined: every shot is in the same place",
-            ExpectedWorstInMeanRadii: Flyers.ExpectedWorstInMeanRadii(n),
-            ExpectedWorstInMeanRadiiUnavailable: null,
+            WorstShotInMeanRadii: worstDefined ? worst : null,
+            WorstShotInMeanRadiiUnavailable: worstDefined ? null : n < 3 ? "needs at least 3 shots" : "undefined: every shot is in the same place",
+            ExpectedWorstInMeanRadii: n >= 3 ? Flyers.ExpectedWorstInMeanRadii(n) : null,
+            ExpectedWorstInMeanRadiiUnavailable: n >= 3 ? null : "needs at least 3 shots",
             DispersionWithheld: null,
             Cep50: Reported(rayleigh.Cep(0.5), rayleighCoverage, RayleighBasis, null),
             Cep90: Reported(rayleigh.Cep(0.9), rayleighCoverage, RayleighBasis, null),
@@ -588,7 +576,7 @@ public static class GroupAnalysis
             Circularity: shapeDefined ? ShapeTests.Circularity(offsets) : null,
             Stringing: shapeDefined ? ShapeTests.VerticalStringing(offsets) : null,
             ShapeTestsUnavailable: shapeDefined ? null : collinear,
-            WorstShot: double.IsFinite(worst) ? Flyers.CalibrateWorst(n, worst) : null);
+            WorstShot: worstDefined ? Flyers.CalibrateWorst(n, worst) : null);
     }
 
     private static ReportedEstimate Reported(Estimate e, double coverage, string basis, string? whyNoInterval) =>

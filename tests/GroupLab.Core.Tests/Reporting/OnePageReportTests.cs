@@ -100,9 +100,13 @@ public class OnePageReportTests
     [Fact]
     public void BelowTheShotsASpreadNeedsTheConfidenceSentenceSaysSo()
     {
+        // Suggestion 82: one shot is not a group, and the sentence says so; two shots give every figure, with the plain warning first.
+        var one = OnePageReports.For(ShotCsv.Marking([new PointD(0, 0)], 3600), "Test", "2026-09-29", UnitSettings.Imperial, PageSize.Letter, null, "");
+        Assert.Equal(GroupAnalysis.Analyse(ShotCsv.Marking([new PointD(0, 0)], 3600)).Counted!.DispersionWithheld, one.Confidence);
+        Assert.DoesNotContain(one.Figures, f => f.Figure == "Mean radius");
         var report = OnePageReports.For(ShotCsv.Marking([new PointD(0, 0), new PointD(0.2, 0.1)], 3600), "Test", "2026-09-29", UnitSettings.Imperial, PageSize.Letter, null, "");
-        Assert.Equal(GroupAnalysis.Analyse(ShotCsv.Marking([new PointD(0, 0), new PointD(0.2, 0.1)], 3600)).Counted!.DispersionWithheld, report.Confidence);
-        Assert.DoesNotContain(report.Figures, f => f.Figure == "Mean radius");
+        Assert.StartsWith(GroupAnalysis.SmallGroupSentence(2) + " From 2 shots, the true mean radius", report.Confidence, StringComparison.Ordinal);
+        Assert.Contains(report.Figures, f => f.Figure == "Mean radius");
         Assert.Equal("No rifle, load, caliber or distance was recorded with this target.", OnePageReports.Equipment(MarkingState.Empty, UnitSettings.Imperial));
     }
 }

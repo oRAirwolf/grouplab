@@ -86,8 +86,11 @@ public static class LoadComparison
     /// <summary>The noncentrality at which a chi-square test on 2 degrees of freedom has 80 percent power at 5 percent, the large-sample Hotelling T\u00b2.</summary>
     public const double CentreNoncentrality = 9.635;
 
-    /// <summary>The fewest shots a group needs to take part: a sigma needs two, and a test on so few says nothing, which its power statement shows.</summary>
-    public const int MinimumShots = 3;
+    /// <summary>
+    /// The fewest shots a group needs to take part: two, as a sigma needs (suggestion 82, Alan, 2026-12-12, which lowered it from three). A
+    /// test on so few says very little, and its power statement and p-value show how little.
+    /// </summary>
+    public const int MinimumShots = 2;
 
     /// <summary>
     /// Suggestion 63: the short label of the load at <paramref name="index"/> in the order chosen, A, B, C and on, used wherever a full
@@ -109,6 +112,9 @@ public static class LoadComparison
     }
 
     private static string Percent(double ratio) => (100 * (ratio - 1)).ToString("0", CultureInfo.InvariantCulture);
+
+    /// <summary>Suggestion 82: what a p-value is, in a shooter's words, said once under the verdicts.</summary>
+    public const string PValueMeaning = "A p-value is the chance of seeing a difference at least this large if the loads really shot alike; below 0.05 is called beyond chance, and with few shots a real difference often stays above it.";
 
     private static string P(double p) => p < 0.001 ? "p < 0.001" : "p = " + p.ToString("0.000", CultureInfo.InvariantCulture);
 
@@ -234,6 +240,11 @@ public static class LoadComparison
 
         int said = explanation.Count;
         var plain = new List<string>(explanation);
+
+        // Suggestion 82 (Alan, 2026-12-12): wherever a comparison is shown, the phone and the exported page included, each test's p-value in
+        // its verdict, with one line on what a p-value is, so a comparison of two-shot groups says plainly how little it can tell.
+        plain.AddRange(tests.Select(t => t.Verdict));
+        plain.Add(PValueMeaning);
         string? apart = null;
         if (compared.Count == 2)
         {

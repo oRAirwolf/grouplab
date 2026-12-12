@@ -56,11 +56,15 @@ public class ZeroingTests
         Assert.Equal(18, zero.DegreesOfFreedom);
     }
 
-    /// <summary>Below the dispersion floor there is no sigma, so there is nothing to tell an offset from noise with and no correction is offered.</summary>
+    /// <summary>
+    /// Below the dispersion floor there is no sigma, so there is nothing to tell an offset from noise with and no correction is offered. Since
+    /// suggestion 82 (Alan, 2026-12-12) the floor is two shots: one shot gives none, two give one.
+    /// </summary>
     [Fact]
     public void TooFewShotsGiveNoCorrectionAtAll()
     {
-        Assert.Null(Zeroing.For(Group(offsetInches: 1.0, sigmaInches: 0.27, shots: 3).State));
+        Assert.Null(Zeroing.For(Group(offsetInches: 1.0, sigmaInches: 0.27, shots: 1).State));
+        Assert.NotNull(Zeroing.For(Group(offsetInches: 1.0, sigmaInches: 0.27, shots: 2).State));
         Assert.Null(Zeroing.For(new MarkingSession().State));
     }
 

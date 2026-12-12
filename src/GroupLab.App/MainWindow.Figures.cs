@@ -134,6 +134,12 @@ public sealed partial class MainWindow
         fullFigures.Children.Add(FieldLabel(heading));
         var rayleigh = GroupStatistics.Rayleigh(offsets);
         var (xx, xy, yy) = GroupStatistics.Covariance(offsets);
+        // Suggestion 82: from two shots the circular column is there, but the two that follow the group's own shape need one, which two shots,
+        // or shots on a line, do not have; their search for it never ends, so they say why instead.
+        var shape = GroupStatistics.Shape(xx, xy, yy);
+        string? shapeless = offsets.Count < GroupAnalysis.MinimumShotsForShape
+            ? string.Create(CultureInfo.InvariantCulture, $"needs {GroupAnalysis.MinimumShotsForShape} shots")
+            : double.IsFinite(shape.AspectRatio) && double.IsFinite(shape.AngleDegrees) ? null : "shots on a line";
         var grid = new Grid { ColumnDefinitions = new ColumnDefinitions("44,*,*,*") };
         // Question 70, answered B (entry 290): each value shows its own unit and switches alone, remembered for its cell, so a tapped cell never
         // sits under a heading naming another unit.
@@ -170,8 +176,8 @@ public sealed partial class MainWindow
             Cell(string.Create(CultureInfo.InvariantCulture, $"{100 * q:0}"), r + 1, 0, heading: false);
             string level = string.Create(CultureInfo.InvariantCulture, $"{100 * q:0}");
             Cell($"{units.Length(circular.Value)} ({units.Number(circular.Lower)} to {units.Length(circular.Upper)})", r + 1, 1, heading: false, "cepTable.circular." + level);
-            Cell(units.Length(GroupStatistics.CepCorrNormal(xx, xy, yy, q)), r + 1, 2, heading: false, "cepTable.correlated." + level);
-            Cell(units.Length(GroupStatistics.CepGrubbsPatnaik(xx, xy, yy, q)), r + 1, 3, heading: false, "cepTable.grubbs." + level);
+            Cell(shapeless ?? units.Length(GroupStatistics.CepCorrNormal(xx, xy, yy, q)), r + 1, 2, heading: false, shapeless is null ? "cepTable.correlated." + level : null);
+            Cell(shapeless ?? units.Length(GroupStatistics.CepGrubbsPatnaik(xx, xy, yy, q)), r + 1, 3, heading: false, shapeless is null ? "cepTable.grubbs." + level : null);
         }
 
         fullFigures.Children.Add(grid);

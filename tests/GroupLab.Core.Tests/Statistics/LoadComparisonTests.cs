@@ -58,8 +58,29 @@ public class LoadComparisonTests
         Assert.Equal(3, report.Pairs.Count);
         Assert.All(report.Pairs, p => Assert.True(p.HolmPValue >= p.PValue));
         Assert.Contains(report.Explanation, e => e.Contains("Holm's method", StringComparison.Ordinal));
-        Assert.Throws<ArgumentException>(() => LoadComparison.Compare([("a", Group(5, 8, 0.1)), ("b", Group(6, 2, 0.1))], Inches));
+        Assert.Throws<ArgumentException>(() => LoadComparison.Compare([("a", Group(5, 8, 0.1)), ("b", Group(6, 1, 0.1))], Inches));
         Assert.Throws<ArgumentException>(() => LoadComparison.Compare([("a", Group(5, 8, 0.1))], Inches));
+    }
+
+    /// <summary>
+    /// Suggestion 82, as Alan changed it on 2026-12-12: Compare loads works from two shots a load, and says how little so few can tell: each
+    /// test with its p-value, and the power statement saying how large a difference two shots could see.
+    /// </summary>
+    [Fact]
+    public void TwoShotsALoadAreComparedWithTheirPValueAndWhatTheyCouldSee()
+    {
+        Assert.Equal(2, LoadComparison.MinimumShots);
+        var report = LoadComparison.Compare([("a", Group(11, 2, 0.1)), ("b", Group(12, 2, 0.1)), ("c", Group(13, 3, 0.1))], Inches);
+        Assert.All(report.Tests, t => Assert.InRange(t.PValue, 0, 1));
+        Assert.All(report.Tests, t => Assert.Matches(@"p [=<] \d", t.Verdict));
+        Assert.Contains("With 2 shots in the smallest group", report.Tests[0].Power, StringComparison.Ordinal);
+        Assert.All(report.Pairs, p => Assert.True(double.IsFinite(p.Ratio.Lower) && double.IsFinite(p.Ratio.Upper)));
+        Assert.All(report.Tests, t => Assert.Contains(t.Verdict, report.Plain));
+        Assert.Contains(LoadComparison.PValueMeaning, report.Plain);
+
+        var pair = LoadComparison.Compare([("a", Group(14, 2, 0.1)), ("b", Group(15, 2, 0.3))], Inches);
+        Assert.Equal("Sigma ratio, F test on the Rayleigh sigmas", pair.Tests[0].Name);
+        Assert.InRange(pair.Tests[0].PValue, 0, 1);
     }
 
     /// <summary>

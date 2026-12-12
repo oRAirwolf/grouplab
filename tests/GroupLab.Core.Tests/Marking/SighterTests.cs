@@ -89,8 +89,10 @@ public class SighterTests
         Assert.Equal(0, GroupAnalysis.Analyse(sighters).SighterShots);
         Assert.All(sighters.Shots, s => Assert.Contains(s.Bull!.Value, new[] { 3, 4 }));
 
-        // Three sighters are too few to quote a dispersion, and the zero correction says what it can at that count.
-        Assert.NotNull(GroupAnalysis.Analyse(sighters).AllShots!.DispersionWithheld);
+        // Suggestion 82: three sighters are a group, with every figure and the plain warning that three shots say little.
+        Assert.Null(GroupAnalysis.Analyse(sighters).AllShots!.DispersionWithheld);
+        Assert.NotNull(GroupAnalysis.Analyse(sighters).AllShots!.MeanRadius);
+        Assert.NotNull(GroupAnalysis.SmallGroupSentence(3));
         Assert.Contains(state.Shots, s => GroupAnalysis.OnSighter(state, s));
     }
 }

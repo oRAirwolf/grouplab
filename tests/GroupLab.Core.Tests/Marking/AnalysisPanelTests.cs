@@ -92,13 +92,15 @@ public class AnalysisPanelTests
     [Fact]
     public void AFigureThatCannotBeQuotedKeepsItsRowAndGivesTheReason()
     {
-        var panel = AnalysisPanel.Build(Group(shots: 3), UnitSettings.Imperial);
+        // Suggestion 82: one shot is not a group; from two every figure is quoted.
+        var panel = AnalysisPanel.Build(Group(shots: 1), UnitSettings.Imperial);
         var group = panel.Blocks.Single(b => b.Key == "group");
 
         var meanRadius = group.Figures.Single(f => f.Key == "meanRadius");
         Assert.True(meanRadius.Withheld);
         Assert.False(string.IsNullOrWhiteSpace(meanRadius.Value));
-        Assert.Contains("5", meanRadius.Value, StringComparison.Ordinal);
+        Assert.Contains("2", meanRadius.Value, StringComparison.Ordinal);
+        Assert.False(AnalysisPanel.Build(Group(shots: 2), UnitSettings.Imperial).Blocks.Single(b => b.Key == "group").Figures.Single(f => f.Key == "meanRadius").Withheld);
         Assert.Equal(["shots", "meanRadius", "sigma", "extremeSpread"], group.Figures.Select(f => f.Key));
     }
 

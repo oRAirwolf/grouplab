@@ -42,22 +42,30 @@ public class ResultFiguresTests
     }
 
     /// <summary>
-    /// Suggestion 82: from three shots the extreme spread tile has its number and range, the mean radius and CEP tiles still say they are not
-    /// quoted below five, and the note under All figures is the sentence naming a maker's guarantee and the range at that count.
+    /// Suggestion 82, as changed on 2026-12-12: from two shots every tile has its number with its range beneath it in place of the smaller
+    /// line, the amber box says what two shots can say, and the note under All figures is the plain warning; one shot has no figure.
     /// </summary>
     [Fact]
-    public void FromThreeShotsOnlyExtremeSpreadHasANumber()
+    public void FromTwoShotsEveryTileHasItsNumberAndItsRange()
     {
-        var (tiles, sections) = ResultFigures.Build(Group(3), UnitSettings.Imperial);
-        var spread = Assert.Single(tiles, t => t.Key == "extremeSpread");
-        Assert.EndsWith(" in", spread.Value, StringComparison.Ordinal);
-        Assert.NotNull(spread.Range);
-        Assert.Equal("not quoted below 5 shots", Assert.Single(tiles, t => t.Key == "meanRadius").Value);
-        Assert.Equal("not quoted below 5 shots", Assert.Single(tiles, t => t.Key == "cep50").Value);
-        Assert.Contains("maker's accuracy guarantee", sections[0].Note, StringComparison.Ordinal);
+        var (tiles, sections) = ResultFigures.Build(Group(2), UnitSettings.Imperial);
+        foreach (string key in new[] { "meanRadius", "extremeSpread", "cep50" })
+        {
+            var tile = Assert.Single(tiles, t => t.Key == key);
+            Assert.EndsWith(" in", tile.Value, StringComparison.Ordinal);
+            Assert.StartsWith("could be ", tile.Beneath, StringComparison.Ordinal);
+            Assert.StartsWith("From 2 shots the true value lies between", tile.ShotsCanSay, StringComparison.Ordinal);
+        }
 
-        var (two, _) = ResultFigures.Build(Group(2), UnitSettings.Imperial);
-        Assert.Equal("not quoted below 5 shots", Assert.Single(two, t => t.Key == "extremeSpread").Value);
+        Assert.Contains("Only 2 shots", sections[0].Note, StringComparison.Ordinal);
+
+        var (five, fiveSections) = ResultFigures.Build(Group(5), UnitSettings.Imperial);
+        Assert.Equal("center to center", Assert.Single(five, t => t.Key == "extremeSpread").Beneath);
+        Assert.Null(fiveSections[0].Note);
+
+        var (one, oneSections) = ResultFigures.Build(Group(1), UnitSettings.Imperial);
+        Assert.Equal("needs at least 2 shots", Assert.Single(one, t => t.Key == "meanRadius").Value);
+        Assert.Contains("One shot is not a group", oneSections[0].Note, StringComparison.Ordinal);
     }
 
     /// <summary>The same figure as the desktop's: the mean radius tile is the shared analysis's own value, in the chosen unit.</summary>

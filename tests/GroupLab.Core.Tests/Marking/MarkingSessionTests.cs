@@ -125,55 +125,62 @@ public class MarkingSessionTests
     }
 
     /// <summary>
-    /// NOTES-FROM-PLANNING.md entry 24 section 1: two shots print no dispersion figure, only what is missing, while the count and the
-    /// centre from the aim, which are exact at any count, are still reported. At the minimum the figures appear, each interval
-    /// labelled with its actual coverage rather than a bare 95 percent.
+    /// Suggestion 82, as Alan changed it on 2026-12-12: one shot is not a group and prints no figure, only what is missing, while the centre
+    /// from the aim is reported. From two shots every figure is there, each interval labelled with its actual coverage, and below five the
+    /// plain warning with section 9.1's range at that count; the shape and the worst shot wait for three.
     /// </summary>
     [Fact]
-    public void BelowTheMinimumTheReportWithholdsDispersionButKeepsTheCentre()
+    public void FromTwoShotsEveryFigureIsQuotedWithAPlainWarningBelowFive()
     {
         var session = new MarkingSession();
         session.SetScale(new LengthReference(new PointD(0, 0), new PointD(100, 0), 1));
         session.SetPointOfAim(new PointD(100, 100));
         session.AddShot(new PointD(150, 120));
-        session.AddShot(new PointD(190, 60));
 
+        var one = GroupAnalysis.Analyse(session.State).AllShots!;
+        Assert.Equal(1, one.Shots);
+        Assert.Null(one.MeanRadius);
+        Assert.Null(one.ExtremeSpread);
+        Assert.Contains("One shot is not a group", one.DispersionWithheld, StringComparison.Ordinal);
+        Assert.Null(GroupAnalysis.SmallGroupSentence(1));
+        Assert.Equal(0.5, one.CentreFromAim!.Value.X, 12);
+
+        session.AddShot(new PointD(190, 60));
         var two = GroupAnalysis.Analyse(session.State).AllShots!;
         Assert.Equal(2, two.Shots);
-        Assert.Null(two.MeanRadius);
-        Assert.Null(two.Sigma);
-        Assert.Null(two.ExtremeSpread);
-        Assert.NotNull(two.MeanRadiusUnavailable);
-        Assert.Contains("At least 5", two.DispersionWithheld, StringComparison.Ordinal);
+        Assert.Null(two.DispersionWithheld);
+        Assert.Equal(IntervalCoverage.RayleighSigma(2), two.MeanRadius!.Coverage!.Value, 15);
+        Assert.True(two.MeanRadius.Lower < two.MeanRadius.Value && two.MeanRadius.Value < two.MeanRadius.Upper);
+        Assert.NotNull(two.Sigma);
+        Assert.NotNull(two.Cep50);
+        Assert.NotNull(two.Cep90);
+        Assert.Equal(Math.Sqrt(0.4 * 0.4 + 0.6 * 0.6), two.ExtremeSpread!.Value, 12);
+        Assert.NotNull(two.ExtremeSpread.Lower);
+        Assert.Equal(SampleSize.SigmaIntervalMultiples(2).Upper, two.TrueSizeRange!.Upper, 15);
+        Assert.Equal(0.521, SampleSize.SigmaIntervalMultiples(2).Lower, 3); // STATISTICS.md 9.1's two-shot range, 0.521 to 6.285
+        Assert.Equal(6.285, SampleSize.SigmaIntervalMultiples(2).Upper, 3);
         Assert.Equal(0.7, two.CentreFromAim!.Value.X, 12);
         Assert.Equal(-0.1, two.CentreFromAim.Value.Y, 12);
+        Assert.Null(two.AspectRatio);
+        Assert.Equal("needs at least 3 shots", two.AspectRatioUnavailable);
+        Assert.Null(two.WorstShot);
+        Assert.Null(two.CircularMedianAspect);
+        Assert.Contains("Only 2 shots", GroupAnalysis.SmallGroupSentence(2), StringComparison.Ordinal);
+        Assert.Contains("From 2 shots the true group size could be anywhere from", GroupAnalysis.SmallGroupSentence(2), StringComparison.Ordinal);
 
-        // Suggestion 82: from three shots extreme spread alone is quoted, with its interval, the line saying it is the figure a maker's
-        // guarantee uses and section 9.1's range at that count; every other figure still waits for five.
         session.AddShot(new PointD(160, 90));
         var three = GroupAnalysis.Analyse(session.State).AllShots!;
-        Assert.Equal(GroupGeometry.MaximumPairDistance(GroupAnalysis.CompositeOffsets(session.State, session.State.Shots)).Distance, three.ExtremeSpread!.Value, 12);
-        Assert.Equal(0.95, three.ExtremeSpread.Coverage);
-        Assert.True(three.ExtremeSpread.Lower < three.ExtremeSpread.Value && three.ExtremeSpread.Value < three.ExtremeSpread.Upper);
-        Assert.Null(three.ExtremeSpreadUnavailable);
-        Assert.Null(three.ExtremeSpreadEdgeToEdge);
-        Assert.Null(three.MeanRadius);
-        Assert.Null(three.Sigma);
-        Assert.Null(three.Cep50);
-        Assert.Null(three.TrueSizeRange);
-        Assert.Null(three.WorstShotInMeanRadii);
-        Assert.Contains("maker's accuracy guarantee", three.DispersionWithheld, StringComparison.Ordinal);
-        Assert.Contains("From 3 shots the true group size could be anywhere from", three.DispersionWithheld, StringComparison.Ordinal);
-        Assert.Null(two.ExtremeSpreadEdgeToEdge);
+        Assert.NotNull(three.AspectRatio);
+        Assert.NotNull(three.WorstShot);
+        Assert.NotNull(three.Circularity);
 
         session.AddShot(new PointD(170, 110));
-        var four = GroupAnalysis.Analyse(session.State).AllShots!;
-        Assert.Null(four.MeanRadius);
-        Assert.NotNull(four.ExtremeSpread);
-        Assert.Contains("at least 5 shots", four.DispersionWithheld, StringComparison.Ordinal);
+        Assert.NotNull(GroupAnalysis.SmallGroupSentence(4));
+        Assert.NotNull(GroupAnalysis.Analyse(session.State).AllShots!.MeanRadius);
         session.AddShot(new PointD(140, 100));
         var five = GroupAnalysis.Analyse(session.State).AllShots!;
         Assert.Null(five.DispersionWithheld);
+        Assert.Null(GroupAnalysis.SmallGroupSentence(5));
         Assert.NotNull(five.MeanRadius);
         Assert.Equal(IntervalCoverage.RayleighSigma(5), five.MeanRadius.Coverage!.Value, 15);
         Assert.True(five.MeanRadius.Coverage < 0.95);
@@ -203,7 +210,8 @@ public class MarkingSessionTests
             var figures = json.RootElement.GetProperty("report").GetProperty("allShots");
             Assert.Equal(JsonValueKind.Null, figures.GetProperty("aspectRatio").ValueKind);
             Assert.Equal("needs at least 3 shots", figures.GetProperty("aspectRatioUnavailable").GetString());
-            Assert.Equal(JsonValueKind.Null, figures.GetProperty("meanRadius").ValueKind);
+            Assert.Equal(JsonValueKind.Null, figures.GetProperty("worstShot").ValueKind);
+            Assert.Equal(JsonValueKind.Object, figures.GetProperty("meanRadius").ValueKind);
             Assert.Equal(JsonValueKind.Null, figures.GetProperty("centreFromAim").ValueKind);
             Assert.False(string.IsNullOrEmpty(figures.GetProperty("centreFromAimUnavailable").GetString()));
         }

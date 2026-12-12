@@ -47,8 +47,11 @@ public static class ResultFigures
         }
 
         int n = all.Shots;
+        // Suggestion 82: below five shots each figure's range is beside it, in the place of its smaller line, so it is never read alone.
+        bool few = n < GroupAnalysis.FewShots;
         ResultFigure Figure(string key, string label, ReportedEstimate? e, string? unavailable, bool headline = false, string? beneath = null) =>
-            new(key, label, e is null ? unavailable ?? "not available" : Size(e.Value), Range(e, Size), Explain(key), ShotsCanSay(e, n, Size), headline, beneath);
+            new(key, label, e is null ? unavailable ?? "not available" : Size(e.Value), Range(e, Size), Explain(key), ShotsCanSay(e, n, Size), headline,
+                few && Range(e, Size) is { } range ? "could be " + range : beneath);
 
         tiles.Add(Figure("meanRadius", "Mean radius", all.MeanRadius, all.MeanRadiusUnavailable, headline: true,
             beneath: all.MeanRadius is { } mr && shown is not null ? Paper(mr.Value) : null));
@@ -84,7 +87,7 @@ public static class ResultFigures
             figures.Add(new ResultFigure("zero", "Zero, " + zero.Label.ToLowerInvariant(), zero.Value, Explanation: zero.Explanation, Beneath: zero.Interval));
         }
 
-        sections.Add(new ResultSection("all", "All figures", true, figures, report.Problem ?? all.DispersionWithheld));
+        sections.Add(new ResultSection("all", "All figures", true, figures, report.Problem ?? all.DispersionWithheld ?? GroupAnalysis.SmallGroupSentence(n)));
 
         var advanced = new List<ResultFigure> { Figure("sigma", "Sigma", all.Sigma, all.SigmaUnavailable) };
         if (all.SdX is { } sx && all.SdY is { } sy)
@@ -150,13 +153,13 @@ public static class ResultFigures
     public static string? ShotsCanSay(ReportedEstimate? estimate, int shots, Func<double, string> size)
     {
         ArgumentNullException.ThrowIfNull(size);
-        if (estimate is not { Lower: { } low, Upper: { } high } || shots < 3)
+        if (estimate is not { Lower: { } low, Upper: { } high } || shots < GroupAnalysis.MinimumShotsForDispersion)
         {
             return null;
         }
 
         string said = $"From {shots} shots the true value lies between {size(low)} and {size(high)}, 95 times in 100.";
-        int half = Math.Max(3, shots / 2);
+        int half = Math.Max(GroupAnalysis.MinimumShotsForDispersion, shots / 2);
         if (half < shots)
         {
             var (l1, u1) = SampleSize.SigmaIntervalMultiples(shots);

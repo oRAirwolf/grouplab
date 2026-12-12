@@ -163,14 +163,16 @@ public class ScopeMountTests(ITestOutputHelper output)
         Assert.EndsWith(" " + TopGun.WorseThanTrend, TopGun.Compared(1.04, new Estimate(1.6, 1.2, 2.1), 20));
         Assert.DoesNotContain("Clearly", TopGun.Compared(1.04, new Estimate(1.6, double.NaN, double.NaN), 20));
 
-        // Compare loads: under the load's trend, each group of it with the shots and the distance, and none without.
+        // Compare loads: under the load's trend, each group of it with the shots and the distance, and none without; a group of four counts
+        // since suggestion 82 (Alan, 2026-12-12) lowered the floor to two shots.
         var rifle = new Rifle("Heavy", 0.1, AngularUnit.Mrad) { WeightAsFiredLb = 11 };
         var load = new Load("Test load", null) { BulletWeightGrains = 140, MuzzleVelocityFps = 2710 };
         var book = RecordBook.Empty.With(rifle).With(load);
         GroupLab.Core.Imaging.PointD[] five = [new(0, 0), new(0.5, 0), new(0, 0.5), new(-0.5, 0), new(0, -0.5)];
         var lines = TopGun.Lines([("Heavy", "Test load", "Monday", five), ("Heavy", "Test load", "Tuesday", five[..4])], book, 3600);
-        Assert.Equal(2, lines.Count);
+        Assert.Equal(3, lines.Count);
         Assert.StartsWith("Monday on the same basis: about ", lines[1]);
+        Assert.StartsWith("Tuesday on the same basis: about ", lines[2]);
         Assert.Single(TopGun.Lines([("Heavy", "Test load", "Monday", five)], book, null));
     }
 }

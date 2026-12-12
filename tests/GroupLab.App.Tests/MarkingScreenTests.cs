@@ -172,17 +172,18 @@ public class MarkingScreenTests
                 Tap(new PointD(x + 3, y - 2));
             }
 
-            // Four shots: entry 24 section 1, the panel says what is missing and prints no mean radius. Suggestion 82: extreme spread alone is
-            // shown, with the sentence naming a maker's guarantee and the five the other figures need.
-            Assert.Null(GroupAnalysis.Analyse(window.Session.State).AllShots!.MeanRadius);
-            Assert.Contains(window.StatisticsText, t => t.Contains("maker's accuracy guarantee", StringComparison.Ordinal) && t.Contains("at least 5 shots", StringComparison.Ordinal));
+            // Four shots: suggestion 82, every figure is shown, the plain warning comes first and each figure's range is beneath it.
+            Assert.NotNull(GroupAnalysis.Analyse(window.Session.State).AllShots!.MeanRadius);
+            Assert.Contains(window.StatisticsText, t => t.StartsWith("Only 4 shots", StringComparison.Ordinal));
             Assert.Contains(window.StatisticsText, t => t == "Extreme spread");
-            Assert.DoesNotContain(window.StatisticsText, t => t == "Mean radius");
+            Assert.Contains(window.StatisticsText, t => t == "Mean radius");
+            Assert.Contains(window.KeptBeneath, b => b.Contains("could be ", StringComparison.Ordinal));
 
             Tap(new PointD(holes[4].X + 3, holes[4].Y - 2));
             var state = window.Session.State;
             Assert.Equal(5, state.Shots.Count);
             Assert.Contains(window.StatisticsText, t => t == "Mean radius");
+            Assert.DoesNotContain(window.StatisticsText, t => t.StartsWith("Only ", StringComparison.Ordinal));
             Assert.DoesNotContain(window.StatisticsText, t => t.Contains("95%", StringComparison.Ordinal) && !t.Contains("95.0%", StringComparison.Ordinal));
             Assert.NotNull(state.PointOfAim);
             Assert.All(state.Shots, s => Assert.Equal(ShotProvenance.Manual, s.Provenance));
@@ -199,7 +200,7 @@ public class MarkingScreenTests
 
             window.Session.Undo();
             Assert.Equal(4, window.Session.State.Shots.Count);
-            Assert.Contains(window.StatisticsText, t => t.Contains("at least 5 shots", StringComparison.Ordinal));
+            Assert.Contains(window.StatisticsText, t => t.StartsWith("Only 4 shots", StringComparison.Ordinal));
             window.Close();
         }
         finally
