@@ -12,6 +12,20 @@ GroupLab 1.0 is ready to use and still in active development, so a new build arr
 
 ---
 
+## 1.0.0-nightly.269
+
+**2026-12-12**, commit `d8c2e87`. Nightly.
+
+**What you will notice**
+
+- From three shots, the analysis now shows the extreme spread on its own, the figure a maker's accuracy guarantee uses, with how far the true group could be from it; every other figure still waits for five shots. (Suggestion 82) (suggested in a Discord post).
+
+From your reports and targets in this build: 1 change suggested in a Discord post.
+
+[Downloads for this build](https://github.com/oRAirwolf/grouplab/releases/tag/v1.0.0-nightly.269)
+
+---
+
 ## 1.0.0-nightly.268
 
 **2026-12-11**, commit `246c2ce`. Nightly.
