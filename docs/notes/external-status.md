@@ -12,14 +12,15 @@ Written by scripts/status-note.py from the testflight and store status workflows
 <!-- /status:testflight -->
 
 <!-- status:app-store -->
-## The App Store version, 2026-12-12 04:59 UTC
+## The App Store version, 2026-12-12 07:54 UTC
 
 - App Store version 1.0.261 (build 261): rejected by App Review.
 - The App Store page: https://apps.apple.com/app/id6817635137
 - On the App Store now: version 1.0.257; TestFlight stays the way in.
 - Apple's App Review turned down GroupLab 1.0.261 (build 261). Apple's own words are under App Review in App Store Connect, which this check cannot read; the planning session copies them into for-alan.md. TestFlight goes on as before.
 - App Store, iPhone and iPad: Apple's App Review turned down GroupLab for iPhone and iPad 1.0.261 (build 261) (REJECTED). Nothing was changed or submitted, so it can still be answered: read Apple's message under App Review in App Store Connect and, if Apple offers to approve it as a bug fix or the issue is only the listing, reply to Apple there first. A newer build goes in only on your word: "put the next build in for iPhone 1.0.261" (request 126).
-- App Store, Mac: Apple's App Review turned down GroupLab for Mac 1.0.252 (build 252) (REJECTED). Nothing was changed or submitted, so it can still be answered: read Apple's message under App Review in App Store Connect and, if Apple offers to approve it as a bug fix or the issue is only the listing, reply to Apple there first. A newer build goes in only on your word: "put the next build in for Mac 1.0.252" (request 126).
+- App Store, Mac: build 263 submitted for App Review as version 1.0.263, released by itself once approved.
+- Apple's App Review turned down GroupLab for Mac 1.0.252 (build 252); its review submission shows it rejected (REJECTED). Apple's words are under App Review in App Store Connect; build 263 was submitted in its place.
 <!-- /status:app-store -->
 
 <!-- status:store -->
