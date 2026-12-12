@@ -117,7 +117,8 @@ Set by the planning session in App Store Connect (GroupLab, Apple ID 6817635137)
   contain, show, or access third-party content" (GroupLab ships measurements of the nine store-bought targets, not pictures of them).
 - **Age rating:** no or none to every question except Guns or Other Weapons: Frequent, since rifles, calibres and loads are named
   throughout; calculated 13+, set to 18+ at Alan's word to match Google Play's audience of 18 and over. Apple shows 18+ in 173
-  countries or regions, 19+ in Korea, and 17+ on systems before version 26.
+  countries or regions, 19+ in Korea, and 17+ on systems before version 26. Apple's new age rating questions, answered by Alan on
+  2026-12-12: Shared Location, No; Dating and Relationships, No.
 - **Version 1.0:** promotional text; a 1,615 character description (the Play text for iPhone and iPad, plus "Settings, General, Walk
   me through a demo"); keywords "group size,shooting,target,MOA,mils,reloading,ballistics,precision rifle,load development,CEP";
   support URL https://grouplab.org/support/; marketing URL https://grouplab.org/; copyright "2026 Alan Hayes"; sign-in not required.
@@ -145,7 +146,8 @@ At Alan's word ("Submit now"), by the planning session at 20:36 Denver time on 2
 
 - **Build:** 226, version 1.0, attached to iOS version 1.0; it carries the privacy manifest from entry 489.
 - **Content rights** saved again on App Information ("No third-party content"): the first answer was set but its page never saved.
-- **Pricing and Availability:** free ($0.00, base United States) in all 175 countries or regions. **Not offered on Apple silicon Macs
+- **Pricing and Availability:** free ($0.00, base United States) in 174 countries or regions: all 175 until 2026-12-12, when Alan
+  removed China mainland. **Not offered on Apple silicon Macs
   or Apple Vision Pro**: both were on by default and neither has been tried; GroupLab has its own signed macOS build. Either can be
   turned on later.
 - **Status:** 1.0 was Waiting for Review at submission (Apple said up to 48 hours); Alan released it on 2026-11-17 and App Store Connect says Ready for Distribution, at https://apps.apple.com/app/id6817635137. The testflight workflow reads the version's state through the API

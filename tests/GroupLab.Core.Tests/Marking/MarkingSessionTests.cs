@@ -148,9 +148,29 @@ public class MarkingSessionTests
         Assert.Equal(0.7, two.CentreFromAim!.Value.X, 12);
         Assert.Equal(-0.1, two.CentreFromAim.Value.Y, 12);
 
+        // Suggestion 82: from three shots extreme spread alone is quoted, with its interval, the line saying it is the figure a maker's
+        // guarantee uses and section 9.1's range at that count; every other figure still waits for five.
         session.AddShot(new PointD(160, 90));
+        var three = GroupAnalysis.Analyse(session.State).AllShots!;
+        Assert.Equal(GroupGeometry.MaximumPairDistance(GroupAnalysis.CompositeOffsets(session.State, session.State.Shots)).Distance, three.ExtremeSpread!.Value, 12);
+        Assert.Equal(0.95, three.ExtremeSpread.Coverage);
+        Assert.True(three.ExtremeSpread.Lower < three.ExtremeSpread.Value && three.ExtremeSpread.Value < three.ExtremeSpread.Upper);
+        Assert.Null(three.ExtremeSpreadUnavailable);
+        Assert.Null(three.ExtremeSpreadEdgeToEdge);
+        Assert.Null(three.MeanRadius);
+        Assert.Null(three.Sigma);
+        Assert.Null(three.Cep50);
+        Assert.Null(three.TrueSizeRange);
+        Assert.Null(three.WorstShotInMeanRadii);
+        Assert.Contains("maker's accuracy guarantee", three.DispersionWithheld, StringComparison.Ordinal);
+        Assert.Contains("From 3 shots the true group size could be anywhere from", three.DispersionWithheld, StringComparison.Ordinal);
+        Assert.Null(two.ExtremeSpreadEdgeToEdge);
+
         session.AddShot(new PointD(170, 110));
-        Assert.Null(GroupAnalysis.Analyse(session.State).AllShots!.MeanRadius);
+        var four = GroupAnalysis.Analyse(session.State).AllShots!;
+        Assert.Null(four.MeanRadius);
+        Assert.NotNull(four.ExtremeSpread);
+        Assert.Contains("at least 5 shots", four.DispersionWithheld, StringComparison.Ordinal);
         session.AddShot(new PointD(140, 100));
         var five = GroupAnalysis.Analyse(session.State).AllShots!;
         Assert.Null(five.DispersionWithheld);

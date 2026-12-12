@@ -172,9 +172,11 @@ public class MarkingScreenTests
                 Tap(new PointD(x + 3, y - 2));
             }
 
-            // Four shots: entry 24 section 1, the panel says what is missing and prints no mean radius.
+            // Four shots: entry 24 section 1, the panel says what is missing and prints no mean radius. Suggestion 82: extreme spread alone is
+            // shown, with the sentence naming a maker's guarantee and the five the other figures need.
             Assert.Null(GroupAnalysis.Analyse(window.Session.State).AllShots!.MeanRadius);
-            Assert.Contains(window.StatisticsText, t => t.Contains("At least 5", StringComparison.Ordinal));
+            Assert.Contains(window.StatisticsText, t => t.Contains("maker's accuracy guarantee", StringComparison.Ordinal) && t.Contains("at least 5 shots", StringComparison.Ordinal));
+            Assert.Contains(window.StatisticsText, t => t == "Extreme spread");
             Assert.DoesNotContain(window.StatisticsText, t => t == "Mean radius");
 
             Tap(new PointD(holes[4].X + 3, holes[4].Y - 2));
@@ -197,7 +199,7 @@ public class MarkingScreenTests
 
             window.Session.Undo();
             Assert.Equal(4, window.Session.State.Shots.Count);
-            Assert.Contains(window.StatisticsText, t => t.Contains("At least 5", StringComparison.Ordinal));
+            Assert.Contains(window.StatisticsText, t => t.Contains("at least 5 shots", StringComparison.Ordinal));
             window.Close();
         }
         finally

@@ -21,7 +21,8 @@ public sealed record TrueSizeRange(double Lower, double Upper);
 
 /// <summary>
 /// One set of group figures, in inches at the target. What needs no sample size is there at any count: the count and the centre
-/// relative to the aim. The dispersion figures are there only from <see cref="GroupAnalysis.MinimumShotsForDispersion"/> shots, and
+/// relative to the aim. The dispersion figures are there only from <see cref="GroupAnalysis.MinimumShotsForDispersion"/> shots (extreme
+/// spread alone from <see cref="GroupAnalysis.MinimumShotsForExtremeSpread"/>, suggestion 82), and
 /// otherwise null with <see cref="DispersionWithheld"/> saying so in the shooter's terms (NOTES-FROM-PLANNING.md entry 24 section 1).
 /// The headline order is mean radius, then sigma, then extreme spread, subordinate (docs/PHASE1-BRIEF.md section 5).
 /// <para>
@@ -136,6 +137,13 @@ public static class GroupAnalysis
     /// docs/QUESTIONS-FOR-PLANNING.md.
     /// </summary>
     public const int MinimumShotsForDispersion = 5;
+
+    /// <summary>
+    /// Suggestion 82, Alan's yes on 2026-12-12: the fewest shots extreme spread alone is quoted for. A maker's accuracy guarantee is stated
+    /// as the extreme spread of a three-shot group, so from three shots it is shown, with section 9.1's range beside it and a line saying
+    /// why; every other figure, Compare loads and the corrections keep <see cref="MinimumShotsForDispersion"/>.
+    /// </summary>
+    public const int MinimumShotsForExtremeSpread = 3;
 
     /// <summary>
     /// Entry 227 section 3: a CEP for any share of shots, from the same sigma and the same circular normal model as CEP 50, 90 and 95, with
@@ -407,6 +415,12 @@ public static class GroupAnalysis
             range = string.Create(CultureInfo.InvariantCulture, $" From {shots} shots the true group size could be anywhere from {lower:0.00} to {upper:0.00} times what they measure.");
         }
 
+        if (shots >= MinimumShotsForExtremeSpread && shots < MinimumShotsForDispersion)
+        {
+            return string.Create(CultureInfo.InvariantCulture,
+                $"{shots} shots. Only extreme spread is shown, because it is the figure a maker's accuracy guarantee uses; the other figures need at least {MinimumShotsForDispersion} shots.{range}");
+        }
+
         return string.Create(CultureInfo.InvariantCulture,
             $"{shots} shot{(shots == 1 ? "" : "s")}. At least {MinimumShotsForDispersion} are needed before a group size is worth quoting, so none is shown.{range}");
     }
@@ -508,7 +522,21 @@ public static class GroupAnalysis
         {
             string withheld = string.Create(CultureInfo.InvariantCulture, $"not quoted below {MinimumShotsForDispersion} shots");
             string shape = n < MinimumShotsForShape ? string.Create(CultureInfo.InvariantCulture, $"needs at least {MinimumShotsForShape} shots") : withheld;
-            return Withheld(n, centreFromAim, centreUnavailable, withheld, shape, WithheldSentence(n));
+            var figures = Withheld(n, centreFromAim, centreUnavailable, withheld, shape, WithheldSentence(n));
+            if (n < MinimumShotsForExtremeSpread)
+            {
+                return figures;
+            }
+
+            // Suggestion 82: extreme spread alone, with its interval from the range-statistic table, and the edge to edge size beside it.
+            double few = GroupGeometry.MaximumPairDistance(offsets).Distance;
+            return figures with
+            {
+                ExtremeSpread = Reported(RangeStatistics.MeanInterval(RangeStatistic.ExtremeSpread, few, n), 0.95, RangeBasis, "outside the range-statistic table"),
+                ExtremeSpreadUnavailable = null,
+                ExtremeSpreadEdgeToEdge = calibre is { } small ? few + small.DiameterInches : null,
+                ExtremeSpreadEdgeToEdgeUnavailable = calibre is null ? "needs the group's caliber" : null,
+            };
         }
 
         var rayleigh = GroupStatistics.Rayleigh(offsets);

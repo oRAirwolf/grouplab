@@ -208,15 +208,21 @@ public static class AnalyzeVerb
             output.WriteLine("  " + detection);
         }
 
+        static string Figure(string name, ReportedEstimate e) => e is { Lower: { } lo, Upper: { } hi, Coverage: { } c }
+            ? string.Create(CultureInfo.InvariantCulture, $"  {name,-15} {e.Value:0.000} in   {100 * c:0.0}% interval {lo:0.000} to {hi:0.000} in")
+            : string.Create(CultureInfo.InvariantCulture, $"  {name,-15} {e.Value:0.000} in   no interval: {e.IntervalUnavailable}");
         if (all.DispersionWithheld is { } withheld)
         {
+            // Suggestion 82: from three shots extreme spread alone, before the sentence saying why.
+            if (all.ExtremeSpread is { } fewSpread)
+            {
+                output.WriteLine(Figure("extreme spread", fewSpread));
+            }
+
             output.WriteLine("  " + withheld);
             return;
         }
 
-        static string Figure(string name, ReportedEstimate e) => e is { Lower: { } lo, Upper: { } hi, Coverage: { } c }
-            ? string.Create(CultureInfo.InvariantCulture, $"  {name,-15} {e.Value:0.000} in   {100 * c:0.0}% interval {lo:0.000} to {hi:0.000} in")
-            : string.Create(CultureInfo.InvariantCulture, $"  {name,-15} {e.Value:0.000} in   no interval: {e.IntervalUnavailable}");
         output.WriteLine(Figure("mean radius", all.MeanRadius!));
         output.WriteLine(Figure("sigma", all.Sigma!));
         output.WriteLine(Figure("extreme spread", all.ExtremeSpread!));

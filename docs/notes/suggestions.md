@@ -27,6 +27,12 @@ before ending a turn, and at least hourly while waiting on CI) and writes each n
   ("nothing is called proven that five shots cannot prove"), so it is Alan's call, not a wording change.
 - **Recommendation:** yes for extreme spread alone from three shots, shown with its range and the maker's-guarantee line; no for the
   rest. Needs Alan's yes. Reply 82-1 says what GroupLab does today and that it is written up.
+- **Alan's answer, 2026-12-12: yes to the recommendation.** Built the same day: from three shots extreme spread alone is quoted
+  (`GroupAnalysis.MinimumShotsForExtremeSpread`), with its interval, the sentence naming a maker's accuracy guarantee and section 9.1's
+  range at that count, on the computer's panel and report, the phone's result, the one-page report, the share card and the command
+  line; mean radius, sigma, CEP, the shape, Compare loads and the corrections keep five. Tests in `MarkingSessionTests` and
+  `ResultFiguresTests`; the guide's Six figures paragraph, STATISTICS.md 9.1, the README and the Features page say so. Reply 82-2
+  `post-after` nightly 269.
 
 ## Issue 81, 2026-12-11: pool several sheets from the phone's open targets (diagnostics note, nightly 264 on Android)
 

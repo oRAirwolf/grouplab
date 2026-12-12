@@ -61,6 +61,13 @@ public sealed partial class MainWindow
 
             if (all.DispersionWithheld is { } withheld)
             {
+                if (all.ExtremeSpread is { } fewSpread)
+                {
+                    // Suggestion 82: extreme spread alone from three shots, as the panel shows it.
+                    var few = Sized(fewSpread.Value, state.ShotDistanceInches);
+                    figures.Add(new ReportFigure("Extreme spread", few.Value, few.Beneath is { } under ? [under] : []));
+                }
+
                 summary.Add(withheld);
             }
             else

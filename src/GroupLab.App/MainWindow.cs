@@ -3204,7 +3204,7 @@ public sealed partial class MainWindow : Window
             double? distance = state.ShotDistanceInches;
 
             // Entry 189 section 3.3: without the distance there is no angle, and the panel says so once, with the way to give it.
-            if (distance is null && all.DispersionWithheld is null)
+            if (distance is null && all.ExtremeSpread is not null)
             {
                 statistics.Children.Add(Rowed(new StackPanel
                 {
@@ -3223,7 +3223,14 @@ public sealed partial class MainWindow : Window
 
             if (all.DispersionWithheld is { } withheld)
             {
-                // Entry 24 section 1: below the minimum there is no headline figure to misread, only what is missing.
+                // Entry 24 section 1: below the minimum there is no headline figure to misread, only what is missing. Suggestion 82: from
+                // three shots extreme spread alone, the figure a maker's guarantee uses, with the sentence saying why and how far it can be out.
+                if (all.ExtremeSpread is { } fewSpread)
+                {
+                    var few = Sized(fewSpread.Value, distance);
+                    statistics.Children.Add(Rowed(Kept("Extreme spread", few.Value, FigureDetails(fewSpread, reducedOrNull, f => f.ExtremeSpread, interval: true), beneath: few.Beneath)));
+                }
+
                 statistics.Children.Add(new TextBlock { Text = withheld, TextWrapping = TextWrapping.Wrap, FontWeight = FontWeight.SemiBold });
             }
             else
@@ -6607,6 +6614,11 @@ public sealed partial class MainWindow : Window
         sighterPanel.Children.Add(Line(sighters.CentreFromAim is { } centre ? CentreLine(AsDisplayed(centre)) : $"Center from aim: {sighters.CentreFromAimUnavailable}."));
         if (sighters.DispersionWithheld is { } withheld)
         {
+            if (sighters.ExtremeSpread is { } sighterSpread)
+            {
+                sighterPanel.Children.Add(Line("Extreme spread " + units.Length(sighterSpread.Value) + ", center to center."));
+            }
+
             sighterPanel.Children.Add(Line(withheld));
         }
 

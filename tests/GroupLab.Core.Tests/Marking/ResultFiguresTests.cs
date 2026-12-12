@@ -41,6 +41,25 @@ public class ResultFiguresTests
         Assert.Contains(sections[0].Figures, f => f.Key == "zero");
     }
 
+    /// <summary>
+    /// Suggestion 82: from three shots the extreme spread tile has its number and range, the mean radius and CEP tiles still say they are not
+    /// quoted below five, and the note under All figures is the sentence naming a maker's guarantee and the range at that count.
+    /// </summary>
+    [Fact]
+    public void FromThreeShotsOnlyExtremeSpreadHasANumber()
+    {
+        var (tiles, sections) = ResultFigures.Build(Group(3), UnitSettings.Imperial);
+        var spread = Assert.Single(tiles, t => t.Key == "extremeSpread");
+        Assert.EndsWith(" in", spread.Value, StringComparison.Ordinal);
+        Assert.NotNull(spread.Range);
+        Assert.Equal("not quoted below 5 shots", Assert.Single(tiles, t => t.Key == "meanRadius").Value);
+        Assert.Equal("not quoted below 5 shots", Assert.Single(tiles, t => t.Key == "cep50").Value);
+        Assert.Contains("maker's accuracy guarantee", sections[0].Note, StringComparison.Ordinal);
+
+        var (two, _) = ResultFigures.Build(Group(2), UnitSettings.Imperial);
+        Assert.Equal("not quoted below 5 shots", Assert.Single(two, t => t.Key == "extremeSpread").Value);
+    }
+
     /// <summary>The same figure as the desktop's: the mean radius tile is the shared analysis's own value, in the chosen unit.</summary>
     [Fact]
     public void TheNumbersAreTheSharedAnalysisOwn()

@@ -351,6 +351,8 @@ The most useful and least welcome output in the whole application.
 
 **The five-shot row is the one to put in front of a user.** A five-shot group locates the rifle's true dispersion somewhere between 0.675 and 1.916 times the measured value, a factor of 2.84. Two rifles whose five-shot groups differ by a factor of two are entirely consistent with being identical.
 
+**What the screen quotes below five** (suggestion 82, Alan, 2026-12-12). Five stays the floor for every dispersion figure, Compare loads and the corrections (`GroupAnalysis.MinimumShotsForDispersion`). The one exception is extreme spread, quoted alone from three shots (`GroupAnalysis.MinimumShotsForExtremeSpread`) because a maker's accuracy guarantee is stated as the extreme spread of a three-shot group and shooters measure against it. It is never shown bare: its interval comes from the range-statistic table of section 5, and beside it the screen says it is the only figure quoted at that count, that it is the figure a maker's guarantee uses, and this table's range at that count (from three shots, 0.599 to 2.874 times the measured value). That keeps R1: the number arrives with how little it can say.
+
 ### 9.2 How many shots to prove load A beats load B?
 
 Under the F test of section 8.1, the shots per load needed to detect a dispersion ratio `k` with 80 percent power at 5 percent two-sided:

@@ -1188,13 +1188,18 @@ public sealed class ResultView : UserControl, IOpenTarget
     /// </summary>
     internal static IReadOnlyList<(string Label, string Value, string Under, bool Headline)> Tiles(GroupFigures? figures, UnitSettings units, double? distanceInches)
     {
-        if (figures is null || figures.Shots == 0 || figures.MeanRadius is null)
+        if (figures is null || figures.Shots == 0 || (figures.MeanRadius is null && figures.ExtremeSpread is null))
         {
             return [];
         }
 
         string Angle(double inches) => units.Angle(inches, distanceInches) is { } angle ? $"{angle.ToString("0.00", CultureInfo.CurrentCulture)} {UnitSettings.Symbol(units.Angular)}" : "";
-        var shown = new List<(string, string, string, bool)> { ("Mean radius", units.Length(figures.MeanRadius.Value), Angle(figures.MeanRadius.Value), true) };
+        var shown = new List<(string, string, string, bool)>();
+        if (figures.MeanRadius is { } radius)
+        {
+            shown.Add(("Mean radius", units.Length(radius.Value), Angle(radius.Value), true));
+        }
+
         if (figures.ExtremeSpread is { } spread)
         {
             shown.Add(("Extreme spread", units.Length(spread.Value), Angle(spread.Value) is { Length: > 0 } a ? a : "center to center", false));
