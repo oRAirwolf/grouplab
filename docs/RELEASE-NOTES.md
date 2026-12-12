@@ -12,6 +12,20 @@ GroupLab 1.0 is ready to use and still in active development, so a new build arr
 
 ---
 
+## 1.0.0-nightly.270
+
+**2026-12-12**, commit `314dd21`. Nightly.
+
+**What you will notice**
+
+- From two shots, every group figure is now shown with its range beside it, and below five shots a plain warning says how little so few shots can tell; Compare loads and the zero corrections also work from two shots, and each comparison gives its p-value. (Suggestion 82) (suggested in a Discord post).
+
+From your reports and targets in this build: 1 change suggested in a Discord post.
+
+[Downloads for this build](https://github.com/oRAirwolf/grouplab/releases/tag/v1.0.0-nightly.270)
+
+---
+
 ## 1.0.0-nightly.269
 
 **2026-12-12**, commit `d8c2e87`. Nightly.
