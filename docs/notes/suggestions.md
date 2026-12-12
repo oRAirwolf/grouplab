@@ -12,6 +12,22 @@ it ships in. A suggestion that is really a bug goes to `docs/notes/error-reports
 Claude Code lists the open `suggestion` issues at the same points as the error reports (the start of a run, before each inbox entry,
 before ending a turn, and at least hourly while waiting on CI) and writes each new one here at once.
 
+## Issue 82, 2026-12-12: group figures such as extreme spread for 3-shot groups, with a warning (Discord feature-requests forum)
+
+- **Asked:** the poster agrees a 3-shot group says little, but makers' sub-MOA guarantees are stated on 3-shot groups and shooters
+  think in them; so calculate the group figures, extreme spread at least, for 3 shots and show a strong warning about how little they mean.
+- **Already done?** No, on purpose. Every group figure (extreme spread, mean radius, sigma, the shape) is held back below five shots
+  (`GroupAnalysis.MinimumShotsForDispersion`); with three or four the screen shows the shots, where they center against the aim, and
+  the sentence saying how wide the true group could be at that count (`GroupAnalysis.WithheldSentence`). The shot-to-zero and
+  correction cards also wait for five.
+- **Size:** small. Quote extreme spread alone from three shots, with the existing range sentence beside it and a line saying this is the
+  figure a maker's guarantee uses; the other figures, Compare loads and the corrections keep their five-shot floor. Its tests, the
+  guide's statistics paragraph and the Features page change with it.
+- **Fits:** partly. It meets shooters where they are and the warning is already written, but it softens the line STATISTICS.md holds
+  ("nothing is called proven that five shots cannot prove"), so it is Alan's call, not a wording change.
+- **Recommendation:** yes for extreme spread alone from three shots, shown with its range and the maker's-guarantee line; no for the
+  rest. Needs Alan's yes. Reply 82-1 says what GroupLab does today and that it is written up.
+
 ## Issue 81, 2026-12-11: pool several sheets from the phone's open targets (diagnostics note, nightly 264 on Android)
 
 - **Asked:** on the phone, a way to pool several sheets as on the computer; the person looked in Sessions for the computer's tick boxes

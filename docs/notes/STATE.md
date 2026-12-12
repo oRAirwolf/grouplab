@@ -9,32 +9,30 @@ him is mirrored in `docs/notes/panel.md` (local, not committed), and what needs 
 
 If something here disagrees with the logs, the logs are right and this file is out of date. Say so.
 
-**Last rewritten:** 2026-12-11, during Alan's queue of 2026-12-11 (items 1 to 3 pushed; 4 recorded).
+**Last rewritten:** 2026-12-12, after Alan's queue of 2026-12-11 (all four items done) and the restart of 11 December 23:31 UTC.
 
 ---
 
 ## In flight
 
-- **Apple turned down iPhone and iPad 1.0.258** (7 December, closes on launch; fixed, `Request126LaunchTests`) **and 1.0.259** (10
-  December, Guideline 2.3.10 only: the description named Android and others; no crash). Its bug fix offer was lost when the step put
-  261 into the same submission (1.0.261 waits for review; never cancel or withdraw it). app-store.py now sends no other platform and
-  stops a platform on any rejection until Alan's `rejection_read`; its line lands in external-status.md for for-alan.md (request 126).
+- **Apple turned down Mac 1.0.252 (11 December) and iPhone and iPad 1.0.261 (12 December)**; Apple's words are only in App Store
+  Connect, so the reasons are not known here. app-store.py stopped both platforms and submitted nothing; request 126 asks Alan to read
+  both messages, reply to Apple first where it offers a bug fix approval, and give `rejection_read` for a newer build. Never cancel or
+  withdraw a submission. Earlier: 1.0.258 closed on launch (fixed, `Request126LaunchTests`), 1.0.259 named Android (listing fixed).
 - **LLVM on for the iPhone and iPad** (question 120 (b), `GroupLabAppleLlvm`; RESTORE.md has the undo); see question 121.
 - **Google declined Play production on 2026-12-04** (applied 3 December): "more testing required", 14 more days of closed testing with
   real testers. Request 125: reapply no earlier than **2026-12-18** with 12 or more testers opted in throughout; answers drafted there;
   Alan posted request 118's Discord message on 5 December (118 closed). Add each Android-relevant fix to 125's last list as it ships.
   The opted-in count is only in Play Console. Site, README, ANDROID.md say Google asked for more testing; change them the day it approves.
-- **Error reports 75 to 78 shipped in nightlies 260 and 261**, replies posted. **Weekly tour audit** (`tour-audit.yml`, Mondays, a
-  `tour-audit` issue): the emulator's and simulator's pictures unproven. Nightly 265: the demo's three answers and HEIC (request 127).
-- **Suggestion 81 built** (Alan's yes): the phone's open targets have Pool these, Sessions Pool sheets; nightly 266, issue closed.
-- **Alan's queue of 2026-12-11** (in order, ahead of nothing but error reports): (1) **done**: the simulator app is built as a device
-  builds it (`GroupLabDeviceLike`), and the nightly starts it twice before building for a device (`ios/launch-like-device.sh`,
-  `IosLaunchCheckTests`); GroupLab Dev's simulator job flakes about one run in two, either build (a real tap or a sweep step);
-  ios-app 48815762841 is the clean run on main; (2) **done**: report 76's leftovers, reply 76-3 after nightly 267; (3) **two changes**: a scan's
-  align a sixth sooner and its blobs without a copy, byte-identical (PERFORMANCE.md); more is open; (4) research rows: two added, one waits on question 121.
+- **Alan's queue of 2026-12-11 is finished**: (1) the simulator app built as a device builds it, launched twice by the nightly before
+  anything goes to Apple (`ios/launch-like-device.sh`, `IosLaunchCheckTests`; GroupLab Dev's simulator job still flakes about one run
+  in two); (2) report 76's leftovers, reply 76-3 posted; (3) a scan's align 143 to 118 ms and the blobs without a copy, byte-identical
+  (PERFORMANCE.md); (4) research rows, one waiting on question 121. Nightly 268 (12 December) carries (3)'s second change.
+- **The restart of 11 December 23:31 UTC** left nothing half done (clean tree, nothing touched after 19:57 UTC; nightly 268 passed).
+- **Suggestion 82** (Discord, 12 December): extreme spread for 3-shot groups with a warning; assessed in suggestions.md (recommend
+  extreme spread alone, with its range sentence), reply 82-1 written; waits on Alan's yes.
 - **Question 121**: every iPhone assembly runs in Mono's interpreter (`MtouchInterpreter` starts with an implicit "all"); compiling
   the rest (`compile_all`) crashed at OpenCvSharp's `Mat.At<int>` (25 calls in 8 files to replace first); the branch is deleted.
-- **ios-app.yml was red from 10 December** (.NET SDK 10.0.405's hot reload library failed codesign); fixed by unsigning it first.
 
 ## The next three
 
@@ -53,19 +51,20 @@ If something here disagrees with the logs, the logs are right and this file is o
 - **Deferred on purpose**: the designer's canvas and automatic detection on a bought target; nine are recognized by fingerprint.
 - **A numbered release** (made by release.yml from a tag): only when Alan asks, after the eight checks in `docs/RELEASE-PLAN.md`.
 
-1. Apple's answer on 1.0.261 (request 126), Play production on or after 18 December (125), and Mac 1.0.252.
+1. Apple's messages on Mac 1.0.252 and iPhone 1.0.261 (request 126), then Play production on or after 18 December (125).
 2. Report 60's .338 fix is in nightly 250 (reply 60-5 follows it); what it still misses is in error-reports.md.
 3. Request 83, the M834 printing from the computer; request 50's sitting, when Alan has it.
 
 ## Blocked, and on what
 
-- **The Mac App Store**: 1.0.252 in App Review since 5 December; request 111 is possible now with Mac build 259.
+- **The App Store, both platforms**: stopped since the rejections of Mac 1.0.252 and iPhone 1.0.261, until Alan reads Apple's words
+  (126). Mac TestFlight build 263 is approved for Mac testers, so request 111 is possible now.
 - **Google Play production**: declined 2026-12-04; 14 more days of engaged testers, then Alan reapplies, no earlier than 2026-12-18 (125).
 - **The iPhone Duo's inner screen** waits on Xcode 27.2; **the M220 labels** (entry 380) on request 77's photos.
 - **The iOS GroupLab Dev upload**: request 61 (its App ID, profiles and record).
 - **The phones**: not reachable over adb since 2026-09-30 (requests 9 and 16).
 
-Open requests in `docs/notes/for-alan.md`: **29**; waiting on him: 127 (a HEIC photo on Windows), 126 (optional: build 258 and the next on his iPad), 125 (Play: keep 12+ testers, reapply on or after 18 December), 111 (the Mac TestFlight build on a real Mac), 105 (a screen reader sitting, later), 83, 70, 72, 74 to 77, 104 (104 the point blank card on the M220; 86 aim points through the other optics, for later; 83 the M834 from the computer; 77 M220 labels; 76 scale markers on real paper; 75 two reference files and a tape measure; 74 a kitchen table photo; 70 Fenix's report package; 67 TestFlight team distribution off; 59 TestFlight groups; 62 Firebase Test Lab; 56 printer scale; 50 the device sitting,
+Open requests in `docs/notes/for-alan.md`: **29**; waiting on him: 127 (a HEIC photo on Windows), 126 (Apple's two messages on Mac 1.0.252 and iPhone 1.0.261), 125 (Play: keep 12+ testers, reapply on or after 18 December), 111 (the Mac TestFlight build on a real Mac), 105 (a screen reader sitting, later), 83, 70, 72, 74 to 77, 104 (104 the point blank card on the M220; 86 aim points through the other optics, for later; 83 the M834 from the computer; 77 M220 labels; 76 scale markers on real paper; 75 two reference files and a tape measure; 74 a kitchen table photo; 70 Fenix's report package; 67 TestFlight team distribution off; 59 TestFlight groups; 62 Firebase Test Lab; 56 printer scale; 50 the device sitting,
 now with a look at the velocity card; 54, 57, 58 at the range; 46 backups on 4 October; 61 GroupLab Dev's Apple
 steps; then 33, 9, 16 and 20).
 
@@ -77,7 +76,8 @@ Three, in `docs/QUESTIONS-FOR-PLANNING.md` (120 answered (b), 2026-11-25; 118 an
 
 ## Builds and the site
 
-- **Last nightly:** 1.0.0-nightly.267 (2026-12-11, report 76's leftovers, the iPhone launch check's first night: passed); stores follow.
+- **Last nightly:** 1.0.0-nightly.268 (2026-12-12 04:56 UTC, the hole finder's blobs without a copy); the Store, Play and TestFlight
+  have it (TestFlight's Public Beta waits on beta review); the App Store does not, stopped on the rejections.
 - **The site** follows main by itself (website.yml), and now also after the Store's version and either screenshot job (entry 476).
 
 ## The inbox
