@@ -30,7 +30,7 @@ If something here disagrees with the logs, the logs are right and this file is o
   in two); (2) report 76's leftovers, reply 76-3 posted; (3) a scan's align 143 to 118 ms and the blobs without a copy, byte-identical
   (PERFORMANCE.md); (4) research rows, one waiting on question 121. Nightly 268 (12 December) carries (3)'s second change.
 - **Suggestion 82, changed by Alan 2026-12-12**: no minimum; every figure from two shots (shape and worst shot from three), Compare
-  and corrections from two, plain warning and ranges in view below five (`GroupAnalysis.FewShots`). Nightly 270; reply 82-3 after it.
+  and corrections from two, plain warning and ranges in view below five (`GroupAnalysis.FewShots`). In nightly 270; 82-3 posted.
 - **Question 121**: every iPhone assembly runs in Mono's interpreter (`MtouchInterpreter` starts with an implicit "all"); compiling
   the rest (`compile_all`) crashed at OpenCvSharp's `Mat.At<int>` (25 calls in 8 files to replace first); the branch is deleted.
 
@@ -76,8 +76,8 @@ Three, in `docs/QUESTIONS-FOR-PLANNING.md` (120 answered (b), 2026-11-25; 118 an
 
 ## Builds and the site
 
-- **Last nightly:** 1.0.0-nightly.268 (2026-12-12 04:56 UTC, the hole finder's blobs without a copy); the Store, Play and TestFlight
-  have it (TestFlight's Public Beta waits on beta review); the App Store has Mac 1.0.263 in review; iPhone waits on Apple's answer for 1.0.261.
+- **Last nightly:** 1.0.0-nightly.270 (2026-12-12 13:25 UTC, suggestion 82 as Alan changed it: every figure from two shots); the
+  stores follow by their workflows; the App Store has Mac 1.0.263 in review, iPhone waits on Apple's answer for 1.0.261.
 - **The site** follows main by itself (website.yml), and now also after the Store's version and either screenshot job (entry 476).
 
 ## The inbox
