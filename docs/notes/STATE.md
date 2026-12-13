@@ -9,7 +9,7 @@ him is mirrored in `docs/notes/panel.md` (local, not committed), and what needs 
 
 If something here disagrees with the logs, the logs are right and this file is out of date. Say so.
 
-**Last rewritten:** 2026-12-12, after Apple's words on request 126 and Alan's change to suggestion 82 (no minimum shot count).
+**Last rewritten:** 2026-12-13, after Alan's queue of 2026-12-13 (all four jobs pushed).
 
 ---
 
@@ -25,14 +25,16 @@ If something here disagrees with the logs, the logs are right and this file is o
   real testers. Request 125: reapply no earlier than **2026-12-18** with 12 or more testers opted in throughout; answers drafted there;
   Alan posted request 118's Discord message on 5 December (118 closed). Add each Android-relevant fix to 125's last list as it ships.
   The opted-in count is only in Play Console. Site, README, ANDROID.md say Google asked for more testing; change them the day it approves.
-- **Alan's queue of 2026-12-11 is finished**: (1) the simulator app built as a device builds it, launched twice by the nightly before
-  anything goes to Apple (`ios/launch-like-device.sh`, `IosLaunchCheckTests`; GroupLab Dev's simulator job still flakes about one run
-  in two); (2) report 76's leftovers, reply 76-3 posted; (3) a scan's align 143 to 118 ms and the blobs without a copy, byte-identical
-  (PERFORMANCE.md); (4) research rows, one waiting on question 121. Nightly 268 (12 December) carries (3)'s second change.
+- **Alan's queue of 2026-12-13 is pushed** (one commit each): (1) the scale from a printed grid on Mark it by hand, computer and phone
+  (`GridScale`), store grid targets go to Which target is this? with Mark it by hand first; (2) report 60's leftovers: set sheets 2 and
+  3 fitted by their markers (`LiveSheet.Fits`), fibers beside a marker found, 39 holes where 30, none lost over 772 readings, reply
+  60-6 waits for nightly 272; (3) `app.shown` on the first frame and the iPhone launch check reads it (the limit holds the warm second
+  start; the first must draw while open), Ballistics in the phone pictures (on main); (4) a picture's marker search kept, code places
+  cut side by side, byte-identical (PERFORMANCE.md). Proof still running: the ios-app run of the launch check's last change.
 - **Suggestion 82, changed by Alan 2026-12-12**: no minimum; every figure from two shots (shape and worst shot from three), Compare
   and corrections from two, plain warning and ranges in view below five (`GroupAnalysis.FewShots`). In nightly 270; 82-3 posted.
-- **Question 121**: every iPhone assembly runs in Mono's interpreter (`MtouchInterpreter` starts with an implicit "all"); compiling
-  the rest (`compile_all`) crashed at OpenCvSharp's `Mat.At<int>` (25 calls in 8 files to replace first); the branch is deleted.
+- **Question 121**: every iPhone assembly runs in Mono's interpreter (`MtouchInterpreter`, implicit "all"); `compile_all` crashed at
+  OpenCvSharp's `Mat.At<int>` (25 calls in 8 files to replace first).
 
 ## The next three
 
@@ -45,14 +47,14 @@ If something here disagrees with the logs, the logs are right and this file is o
 - **Synchronization** (Phase 7): built on every platform (entries 461 to 472), tested on a simulated cloud with three devices; a real
   cloud client over weeks needs Alan's two devices (PROOF-CHECKLIST.md, line 4 of entry 472's list).
 - **iOS** (Phase 8): on the App Store (entry 513), each nightly to App Review; device checks need a sitting (50), GroupLab Dev request 61.
-- **Performance** (Phase 9): a scan's align 143 to 118 ms (2026-12-11); a photograph's codes left (question 106 (b)); the scan's load already halved.
+- **Performance** (Phase 9): the photo's marker search once, cut-outs side by side (2026-12-13); the codes' reads left (question 106 (b)).
 - **Proof of the 31 "built, not proven" features**: docs/PROOF-CHECKLIST.md, one checklist of material; question 79 on five met.
 - **Stores**: Microsoft follows the nightlies (entry 369); Play's closed test is open (entry 490); Test Lab waits on request 62.
 - **Deferred on purpose**: the designer's canvas and automatic detection on a bought target; nine are recognized by fingerprint.
 - **A numbered release** (made by release.yml from a tag): only when Alan asks, after the eight checks in `docs/RELEASE-PLAN.md`.
 
 1. Apple's review of Mac 1.0.263 and its answer on iPhone 1.0.261 (126), then Play production on or after 18 December (125).
-2. Report 60's .338 fix is in nightly 250 (reply 60-5 follows it); what it still misses is in error-reports.md.
+2. The ios-app run proving the launch check (dispatched 2026-12-13); report 60's last misses (error-reports.md), one set-of-3 photo whose square-on views read nothing.
 3. Request 83, the M834 printing from the computer; request 50's sitting, when Alan has it.
 
 ## Blocked, and on what
@@ -87,7 +89,7 @@ they differ.
 
 **Holds:** none
 
-Inbox files are never committed, so CI sees an empty inbox and this line says none. Waiting locally: none.
+Inbox files are never committed, so CI sees an empty inbox and this line says none. Waiting locally: none. Schema version 7.
 
 ## Things that would surprise somebody who was not here yesterday
 
@@ -110,10 +112,8 @@ Inbox files are never committed, so CI sees an empty inbox and this line says no
   Cancel, Skip or "Another target" that is the page's way out (entry 472); `Entry472BackTests` fails on a new page Back was never pressed on.
 - **A Features sentence changed since the newest nightly fails the site build** (entry 421) unless one of its note phrases is still to
   come, or it carries `"reworded"` naming that nightly; a widened feature reads "Since nightly.N, changed in nightly.M".
-- **The database is schema version 7** (entry 495 added `pools`, listed by negated id): each upgrade's first open copies the database first.
 - **`docs/notes/external-status.md`** holds TestFlight's, the App Store version's and the Store's state, written by their workflows when it
   changes; read it at the start of a run (entries 335, 336 and 491).
-- **ssh to the server is allowed, standing** (2026-10-26, announced in panel.md); inbox files go to `C:\Dev\grouplab-trash\<date>\`.
 - **Any push to main cancels the running build and nightly**, and a push headed `[notes] ` then builds nothing, so the last commit of a
   push that should make a nightly must not be one.
 - **A failing site check holds back only its pages** (entry 387): whole-site checks still stop it; held pages keep grouplab.org's copy and
