@@ -12,6 +12,22 @@ GroupLab 1.0 is ready to use and still in active development, so a new build arr
 
 ---
 
+## 1.0.0-nightly.271
+
+**2026-12-13**, commit `84cd9a3`. Nightly.
+
+**What you will notice**
+
+- The calibers and shot distances you used lately are now one-tap buttons under the caliber and distance boxes, on the phone and the computer, so you no longer type them each time. (Suggestion 83) (suggested in a Discord post).
+- On the phone, a picture GroupLab cannot measure now offers Mark it by hand right on its card, to set the scale from a known length such as a printed grid, and a store-bought grid target is no longer taken for a GroupLab sheet whose codes would not read. (A Discord post, 2026-12-12).
+- A photo of a target GroupLab did not print, such as a store-bought sight-in target, no longer shows a red Retake score on the phone; it goes straight to Which target is this?, with Mark it by hand first. (A Discord post, 2026-12-12).
+
+From your reports and targets in this build: 1 change suggested in a Discord post.
+
+[Downloads for this build](https://github.com/oRAirwolf/grouplab/releases/tag/v1.0.0-nightly.271)
+
+---
+
 ## 1.0.0-nightly.270
 
 **2026-12-12**, commit `314dd21`. Nightly.
