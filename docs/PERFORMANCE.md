@@ -48,6 +48,39 @@ so a record of the emulator rather than a phone, and never a gate. Its figures a
 - **Responsiveness separately from speed.** A window that freezes for four seconds feels worse than one that works for six and says what it is doing. The interface table below records the freeze as its own figure for exactly that reason.
 - **Memory too**, since a 600 dpi colour scan is about 25 MB before anything is derived from it.
 
+## Alan's queue of 2026-12-13, item 4: the phone's reading of a photograph, the corner codes first, every result the same
+
+**Measured first** (timers in a scratch test, taken out after: twelve local photographs read as the phone reads them, `Identify` at the
+phone's 4,096 px and, where it names no sheet, the sheets sharing the markers' layout and the most alike, each three fresh runs, Release,
+this desktop): reading the codes square on is 156 to 534 ms on a GroupLab sheet, almost all of it the QR reader on each place, which
+question 106 keeps; a picture whose codes read nowhere spends seconds in the whole-picture reads, the reader's own fixed sequence, which
+cannot run on several threads. What was left to take without moving a byte was work done twice: **the marker search**, the same OpenCV
+search on the same pixels, ran again in every step that wanted the markers, up to four times on a store-bought target the phone opens
+(the codes' places, the check for no marker, the sheets sharing a layout, the most alike); and **the code cut-outs**, each its own managed
+warp, were made one after another.
+
+**Taken, two changes, which cannot move a byte:** a picture's markers are kept with it (`LiveSheet.PhotographMarkers`, keyed by the
+picture, the backend and a 64-bit digest of every pixel, under a millisecond on 12 megapixels) and given again, a picture whose pixels
+have changed searched afresh (`SheetsByMarkersTests`); the places are cut side by side, each into its own slot, in the order of the
+places. The codes are still read one at a time, every place of them.
+
+| median ms, three runs | before | after |
+|---|---|---|
+| the bench's photograph (`grouplab bench --area measurement`, S0.identify) | 461 | 447 |
+| reading the codes square on, the bench's photograph | 534 | 482 |
+| the same, a range photograph of a load sheet | 211 | 172 |
+| cutting out the places, those two | 85 and 51 | 59 and 40 |
+| looks like, after no sheet was named: five store-bought or unread pictures | 26 to 181 | 0 |
+| the same, the steep range photograph that reads no code | 412 | 59 |
+
+A store-bought target on the phone now searches for markers once where it searched three or four times; on the Android emulator a search
+is 590 to 1,000 ms (entry 514), so that is about one to three seconds a picture there, and nothing on a GroupLab sheet that reads.
+**Nothing moved:** every local picture (386, with its stated caliber or none) read by the old build and the new: the same 266 runs wrote
+a reading, 260 files, 2,695 holes among them, every one identical byte for byte; the bench's result fingerprints are unchanged.
+**Left alone:** the whole-picture reads on a picture whose codes read nowhere (one set-of-3 photograph takes 30 s in them), because a
+read cannot be made cheaper or shared out without changing what it reads; why the square-on views of that photograph read nothing is
+a reading question, not a speed one, and goes to the next look at report 60's photographs.
+
 ## Alan's queue of 2026-12-11, item 3: aligning a scan's bulls a sixth sooner, every result the same
 
 **Measured first** (`grouplab bench --gate`, Release, this desktop, 16 cores, then timers put into `Align` and taken out after): everything

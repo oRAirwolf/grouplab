@@ -984,6 +984,18 @@ the check is on drawn sheets. **Tests:** `GridScaleTests` (Core, 9), `GridScaleT
 suite's two failures were the new class's bench line, added, and the release notes behind main, brought in by the rebase). The user
 guide (section 1 and the phone's picture section) and its PDF, and the Features page's store-bought targets entry, say how.
 
+## Alan's queue of 2026-12-13, item 4: Phase 9, the phone's photo reading, the corner codes first
+
+Measured before and after in `docs/PERFORMANCE.md` (its newest section). **Taken, both exact:** a picture's marker search is kept with
+the picture and given again (keyed by the picture, the backend and a digest of every pixel), where it ran up to four times on a
+store-bought target the phone opens; and the code places are cut out side by side. **Measured:** the bench photograph's S0.identify 461
+to 447 ms, its square-on read 534 to 482 ms, and "looks like" after no sheet is named from 26 to 412 ms to 0 to 59 ms. On the
+emulator a marker search is 590 to 1,000 ms, so a store-bought target saves about one to three seconds there. **Identical:** all 386
+local pictures read by both builds, the same 260 readings and 2,695 holes byte for byte, and the bench's result fingerprints unchanged.
+**Not taken:** the QR reads themselves (question 106 keeps every place, and nothing reads codes on several threads). The 30 s one
+set-of-3 photograph spends in whole-picture reads is a reading question, noted for report 60's next look.
+`SheetsByMarkersTests.APicturesMarkersAreSearchedOnceAndAfreshWhenItsPixelsChange` holds the kept search.
+
 ## Alan's queue of 2026-12-13, item 2: error report 60's .338 leftovers
 
 **Measured first** (`grouplab analyze --calibre 0.338` on the tester's six .338 pages, each page also looked at by eye): 8, 8, 6, no

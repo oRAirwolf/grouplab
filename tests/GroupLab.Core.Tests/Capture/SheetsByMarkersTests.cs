@@ -47,6 +47,26 @@ public class SheetsByMarkersTests
         }
     }
 
+    /// <summary>
+    /// Phase 9, Alan's queue of 2026-12-13, item 4: a picture's markers are searched for once and the answer given again to each step that
+    /// asks, with the same backend; a picture whose pixels have changed since, or another backend, is searched afresh.
+    /// </summary>
+    [Fact]
+    public void APicturesMarkersAreSearchedOnceAndAfreshWhenItsPixelsChange()
+    {
+        var definition = BuiltIns.Load("GL-CF25-LTR.gltd.json");
+        var render = SceneRasterizer.Rasterize(SceneBuilder.Build(definition).Pages[0], 150);
+        var backend = new OpenCvSharpBackend();
+
+        var first = LiveSheet.PhotographMarkers(render, backend);
+        Assert.NotEmpty(first);
+        Assert.Same(first, LiveSheet.PhotographMarkers(render, backend));
+        Assert.NotSame(first, LiveSheet.PhotographMarkers(render, new OpenCvSharpBackend()));
+
+        Array.Fill(render.Pixels, (byte)255);
+        Assert.Empty(LiveSheet.PhotographMarkers(render, backend));
+    }
+
     [Fact]
     public void AmongSheetsSharingALayoutTheOneDrawnIsChosen()
     {

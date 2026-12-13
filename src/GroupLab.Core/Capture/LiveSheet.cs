@@ -58,6 +58,53 @@ public static class LiveSheet
     {
         ArgumentNullException.ThrowIfNull(image);
         ArgumentNullException.ThrowIfNull(backend);
+
+        // Phase 9 (Alan's queue of 2026-12-13, item 4): one picture's markers were searched for again by each step that wanted them, four
+        // times on a store-bought target the phone opens (the codes' places, the check for no marker, the sheets sharing a layout and the
+        // most alike). The search is the same on the same pixels with the same backend, so its answer is kept with the picture and given
+        // again; a picture whose pixels have changed since is searched afresh.
+        ulong print = Fingerprint(image.Pixels);
+        if (Searched.TryGetValue(image, out var kept) && ReferenceEquals(kept.Backend, backend) && kept.Print == print)
+        {
+            return kept.Markers;
+        }
+
+        var found = SearchMarkers(image, backend);
+        Searched.AddOrUpdate(image, new MarkerSearch(backend, print, found));
+        return found;
+    }
+
+    private sealed record MarkerSearch(IImagingBackend Backend, ulong Print, IReadOnlyList<DetectedMarker> Markers);
+
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<GrayImage, MarkerSearch> Searched = new();
+
+    /// <summary>A 64-bit digest of every pixel, so a kept search is given again only for the pixels it was made on.</summary>
+    internal static ulong Fingerprint(byte[] pixels)
+    {
+        var words = System.Runtime.InteropServices.MemoryMarshal.Cast<byte, ulong>(pixels);
+        ulong a = 0x9E3779B97F4A7C15, b = 0xC2B2AE3D27D4EB4F;
+        int i = 0;
+        for (; i + 1 < words.Length; i += 2)
+        {
+            a = ulong.RotateLeft(a ^ words[i], 23) * 0x9E3779B97F4A7C15;
+            b = ulong.RotateLeft(b ^ words[i + 1], 29) * 0xC2B2AE3D27D4EB4F;
+        }
+
+        for (; i < words.Length; i++)
+        {
+            a = ulong.RotateLeft(a ^ words[i], 23) * 0x9E3779B97F4A7C15;
+        }
+
+        for (int k = words.Length * 8; k < pixels.Length; k++)
+        {
+            b = ulong.RotateLeft(b ^ pixels[k], 29) * 0xC2B2AE3D27D4EB4F;
+        }
+
+        return a ^ ulong.RotateLeft(b, 31) ^ (ulong)pixels.LongLength;
+    }
+
+    private static IReadOnlyList<DetectedMarker> SearchMarkers(GrayImage image, IImagingBackend backend)
+    {
         double guess = 0.5 * Math.Max(image.Width, image.Height) / LongestPageDmm * 40;
         var found = backend.DetectMarkers(image, new MarkerDetectionOptions(MarkerFamily.AprilTag36h11, guess)).Markers;
         return found.Count > 0
@@ -183,7 +230,7 @@ public static class LiveSheet
     /// </summary>
     public static IReadOnlyList<CodeView> CodeViews(GrayImage image, IReadOnlyList<TargetDefinition> candidates, IImagingBackend backend)
     {
-        var views = new List<CodeView>();
+        var places = new List<(Homography ImageToView, int Size, PointD Centre, double Across)>();
         foreach (var (pageToImage, at, side, module) in CodePlaces(image, candidates, backend))
         {
             double margin = ViewMarginModules * module;
@@ -198,10 +245,14 @@ public static class LiveSheet
             }
 
             double across = Math.Sqrt(Squared(pageToImage.Apply(at), pageToImage.Apply(new PointD(at.X + side, at.Y))));
-            views.Add(new CodeView(backend.WarpPerspective(image, viewToImage.Inverse(), size, size), centre, across));
+            places.Add((viewToImage.Inverse(), size, centre, across));
         }
 
-        return views;
+        // Phase 9 (Alan's queue of 2026-12-13, item 4): each place is cut out by the managed warp on its own, so they are cut side by side, each
+        // into its own slot, and given in the order of the places. Only the cutting is; the codes are still read one at a time (entry 415).
+        var cut = new GrayImage[places.Count];
+        Parallel.For(0, places.Count, k => cut[k] = backend.WarpPerspective(image, places[k].ImageToView, places[k].Size, places[k].Size));
+        return places.Select((p, k) => new CodeView(cut[k], p.Centre, p.Across)).ToList();
     }
 
     /// <summary>
