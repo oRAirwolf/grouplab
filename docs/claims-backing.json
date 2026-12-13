@@ -7501,6 +7501,14 @@
    "kind": "code",
    "where": "mobile/GroupLab.Mobile/FeedbackView.cs feedback-by-hand, CapturePage.Present ByHand; src/GroupLab.Core/Registration/OpeningWords.cs ByHandOnRetake; ProblemSheetTests (Alan, 2026-12-12)"
   },
+  "A target GroupLab did not print has no markers to score, so it goes straight to Which target is this?, marking it by hand first; one GroupLab cannot measure offers Mark it by hand on its card.": {
+   "kind": "code",
+   "where": "mobile/GroupLab.Mobile/FeedbackView.cs feedback-by-hand, CapturePage.Present ByHand, PhoneAnalysis.NoMarkers; src/GroupLab.Core/Registration/OpeningWords.cs ByHandOnRetake; ProblemSheetTests (Alan, 2026-12-12)"
+  },
+  "A picture GroupLab cannot measure offers Mark it by hand on its card too: set the scale from a known length, such as a printed grid.": {
+   "kind": "code",
+   "where": "mobile/GroupLab.Mobile/FeedbackView.cs feedback-by-hand, CapturePage.Present ByHand, PhoneAnalysis.NoMarkers; src/GroupLab.Core/Registration/OpeningWords.cs ByHandOnRetake; ProblemSheetTests (Alan, 2026-12-12)"
+  },
   "### The picture check Every picture of a GroupLab sheet, taken or chosen, gets a score from 0 to 100 on a red, amber and green bar, and numbered notes on the picture itself: mostly what GroupLab corrected, sometimes what would help next time.": {
    "kind": "code",
    "where": "android/GroupLab.Android: CapturePage.cs, CaptureScreen.cs, FeedbackView.cs, ResultView.cs, FiguresView.cs, SessionsPage.cs, BallisticsPage.cs, TargetsPage.cs, PrinterCheckPage.cs, MainActivity.cs share intents; docs/PHONE-PARITY.md (entry 275 section 15); mobile/GroupLab.Mobile/PhoneAnalysis.cs NoMarkers, ProblemSheetTests (a picture with no GroupLab markers skips the check, 2026-12-12)"
