@@ -26,6 +26,12 @@ public static class OpeningWords
 
     public static IReadOnlyList<OpeningChoice> WhichChoices { get; } = [ByHand, StoreBought, GroupLabSheet];
 
+    /// <summary>
+    /// Mark it by hand on the phone's picture check where GroupLab cannot measure (Alan, 2026-12-12): a store-bought grid target taken for a
+    /// GroupLab sheet left marking by hand three screens deep, so it is on the Retake card itself.
+    /// </summary>
+    public static OpeningChoice ByHandOnRetake { get; } = new("Mark it by hand", "Set the scale from a known length, such as a printed grid.");
+
     public const string WhichFooter = "Find holes (Experimental) works on any of these once the scale is set.";
 
     /// <summary>What the status line says once the person has chosen to mark a target by hand.</summary>

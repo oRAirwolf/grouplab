@@ -1070,8 +1070,25 @@ public sealed class CapturePage : UserControl
                 PhoneAnalysis.Discard(result.Image);
                 DiagnosticLog.Info("phone.retake", ("score", check.Score));
                 Camera();
-            }, result.State.ViewQuarterTurns)
+            }, result.State.ViewQuarterTurns, result.Image is { } image ? () => _ = ByHand(check, image) : null)
             : WithResult(new ResultView(result, setup, units, ShowStart)));
+
+        // Alan, 2026-12-12: Mark it by hand straight from the Retake card; Back comes back to the card. A session saved for a picture
+        // GroupLab could not measure is forgotten, as taking it again forgets it.
+        async Task ByHand(GroupLab.Core.Capture.PictureVerdict check, WorkingImage image)
+        {
+            var card = Content;
+            DiagnosticLog.Info("phone.by-hand", ("from", "retake"), ("score", check.Score));
+            Content = await MarkingAPage.ByHand(image.Path, image.Metadata.Orientation, setup, units, marked =>
+            {
+                if (result.SessionId is { } id)
+                {
+                    PhoneAnalysis.Store().Delete(id);
+                }
+
+                ShowResult(new ResultView(marked, setup, units, ShowStart));
+            }, () => Content = card);
+        }
 
         Control WithResult(ResultView view)
         {

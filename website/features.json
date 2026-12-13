@@ -1674,7 +1674,7 @@
       "key": "picture-check",
       "group": "Photos and the phone",
       "name": "Every picture checked",
-      "sentence": "Every picture of a GroupLab sheet, taken or chosen, gets a score from 0 to 100 on a red, amber and green bar, with numbered notes on the picture saying what GroupLab corrected and what would help next time; it asks for another only when it cannot measure. A target GroupLab did not print has no markers to score, so it goes straight to Which target is this?, marking it by hand first.",
+      "sentence": "Every picture of a GroupLab sheet, taken or chosen, gets a score from 0 to 100 on a red, amber and green bar, with numbered notes on the picture saying what GroupLab corrected and what would help next time; it asks for another only when it cannot measure. A target GroupLab did not print has no markers to score, so it goes straight to Which target is this?, marking it by hand first; one GroupLab cannot measure offers Mark it by hand on its card.",
       "shot": null,
       "platforms": [
         "Android",
@@ -1682,7 +1682,7 @@
       ],
       "since": "next",
       "guide": "the-picture-check",
-      "note": ["checked", "A photo of a target GroupLab did not print"],
+      "note": ["checked", "A photo of a target GroupLab did not print", "On the phone, a picture GroupLab cannot measure now offers Mark it by hand"],
       "mobile": {
         "noPicture": "the check after a picture is photographed at the next sitting with the phone"
       }

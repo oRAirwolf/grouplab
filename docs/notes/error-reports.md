@@ -25,6 +25,14 @@ before anything else. The Mac's copy carries no LLVM, so a Mac report that looks
   that looks like a GroupLab sheet whose codes would not read keeps the check, since taking it again can help there. iPhone, iPad and
   Android share the change; the computer never showed the check. `PhoneAnalysis.NoMarkers`, `ProblemSheetTests`. First nightly after
   270. Alan answers the post himself, so no bot reply.
+- **More, the same day (Alan: the tester could not find where to set the scale):** the likeliest path is that the grid was taken for
+  a GroupLab sheet: two shapes located as square codes that read as nothing were enough, so the picture showed "GroupLab could not read
+  this sheet's codes" and Mark it by hand sat behind Not a GroupLab sheet?, Store-bought or hand-drawn, then Which target is this?.
+  Now, where no code reads at all, only GroupLab's own markers make a GroupLab sheet (`SheetLook.LooksLikeGroupLab`, phone and
+  computer), and every Retake card offers Mark it by hand with "Set the scale from a known length, such as a printed grid."
+  (`FeedbackView`, `OpeningWords.ByHandOnRetake`). Checked on Alan's 31 store-target photos (kitchen table, floor, packaging): none is
+  taken for a GroupLab sheet, as before; the post's own photo was not to hand, so the exact trigger is not proven.
+  `ProblemSheetTests.APrintedGridTargetOnATableIsNotTakenForAGroupLabSheet`, `SheetOpeningTests`.
 
 
 ## 81, 2026-12-11, nightly 264 on Android (diagnostics with a note): sheets cannot be pooled on the phone

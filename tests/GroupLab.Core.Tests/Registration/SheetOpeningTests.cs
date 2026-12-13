@@ -60,10 +60,16 @@ public class SheetOpeningTests
         Assert.Equal(OpeningOutcome.LooksLikeGroupLab, SheetOpening.Decide(none, false, () => markers));
         Assert.Equal(OpeningOutcome.NotGroupLab, SheetOpening.Decide(none, false, () => nothing));
 
-        // A maker's QR code read as anything, a web address, is not a GroupLab sheet; two that read as nothing, or one beside a marker, are.
+        // A maker's QR code read as anything, a web address, is not a GroupLab sheet; two more that read as nothing, or one beside a marker, are.
         Assert.False(new SheetLook(0, [box], 1).LooksLikeGroupLab);
         Assert.False(new SheetLook(0, [box], 0).LooksLikeGroupLab);
-        Assert.True(new SheetLook(0, [box, box], 0).LooksLikeGroupLab);
+        Assert.True(new SheetLook(0, [box, box, box], 1).LooksLikeGroupLab);
         Assert.True(new SheetLook(1, [box], 1).LooksLikeGroupLab);
+
+        // Alan, 2026-12-12: where no code read at all, looks alone do not make a GroupLab sheet; a store-bought grid's squares can look like
+        // codes. Two markers still do, since only GroupLab prints them.
+        Assert.False(new SheetLook(0, [box, box], 0).LooksLikeGroupLab);
+        Assert.False(new SheetLook(1, [box], 0).LooksLikeGroupLab);
+        Assert.True(new SheetLook(2, [], 0).LooksLikeGroupLab);
     }
 }

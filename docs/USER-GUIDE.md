@@ -1057,6 +1057,7 @@ names differ a little between versions):
 Every picture of a GroupLab sheet, taken or chosen, gets a score from 0 to 100 on a red, amber and green bar, and numbered notes on the
 picture itself: mostly what GroupLab corrected, sometimes what would help next time. Use it, or take it again. A picture of a target GroupLab
 did not print has no markers to score, so it skips the check and goes straight to **Which target is this?**, with **Mark it by hand** first.
+A picture GroupLab cannot measure offers **Mark it by hand** on its card too: set the scale from a known length, such as a printed grid.
 
 ### The result
 

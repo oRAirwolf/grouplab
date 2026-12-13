@@ -18,13 +18,13 @@ one that matters.
 
 | backing | claims |
 |---|---|
-| code | 2192 |
+| code | 2193 |
 | measured | 2581 |
 | decided | 1585 |
 | unbacked | 0 |
-| **total** | **6358** |
+| **total** | **6359** |
 
-**1739** of them were read one sentence at a time and their backing written against the sentence. The other **4619** are classified by a rule that says what their document is: a dated record, a specification the code implements, a generated page, or a research article backed by the evidence in its own front matter. A rule is not a reading, and a sentence a rule covers is only as checked as its document.
+**1740** of them were read one sentence at a time and their backing written against the sentence. The other **4619** are classified by a rule that says what their document is: a dated record, a specification the code implements, a generated page, or a research article backed by the evidence in its own front matter. A rule is not a reading, and a sentence a rule covers is only as checked as its document.
 
 ## The claims
 
@@ -4354,6 +4354,7 @@ one that matters.
 - *code* (mobile/GroupLab.Mobile/DiagnosticsOverlay.cs DiagnosticsOverlay.Lines, Camera and Reading; the camera heads' CameraSession and CaptureScreen.ShowDiagnostics; SettingsView's switch; entry 315 section 4): While a picture is read the same corner names the step being read, how long that step and the whole reading have taken, and on both screens the memory GroupLab is using and how warm the phone says it is.
 - *code* (mobile/GroupLab.Mobile/PhotoIntake.cs Reduced and Fetch, PhotoPages.UseReduced; tests/GroupLab.Mobile.Tests/PhotoIntakeTests.cs AReducedCopyIsSaidToBeOne (entry 292 section 1.4)): GroupLab always reads the whole photograph, and when an app hands over a smaller copy it says so before reading it and suggests another way.
 - *code* (android/GroupLab.Android: CapturePage.cs, CaptureScreen.cs, FeedbackView.cs, ResultView.cs, FiguresView.cs, SessionsPage.cs, BallisticsPage.cs, TargetsPage.cs, PrinterCheckPage.cs, MainActivity.cs share intents; docs/PHONE-PARITY.md (entry 275 section 15); mobile/GroupLab.Mobile/PhoneAnalysis.cs NoMarkers, ProblemSheetTests (a picture with no GroupLab markers skips the check, 2026-12-12)): ### The picture check Every picture of a GroupLab sheet, taken or chosen, gets a score from 0 to 100 on a red, amber and green bar, and numbered notes on the picture itself: mostly what GroupLab corrected, sometimes what would help next time.
+- *code* (mobile/GroupLab.Mobile/FeedbackView.cs feedback-by-hand, CapturePage.Present ByHand; src/GroupLab.Core/Registration/OpeningWords.cs ByHandOnRetake; ProblemSheetTests (Alan, 2026-12-12)): A picture GroupLab cannot measure offers **Mark it by hand** on its card too: set the scale from a known length, such as a printed grid.
 - *code* (android/GroupLab.Android (the phone section of the user guide, entry 275 section 15); docs/PHONE-PARITY.md): On a large screen, such as the Tab S8 Ultra or the Fold 7 opened, the result shows the sheet beside the numbers.
 - *code* (mobile/GroupLab.Mobile/ResultView.cs, the result's Arrange (suggestion 69, Alan's yes of 2026-12-05); Suggestion69PhoneOrderTests.OnAPhoneTheSheetAndFixHolesComeBeforeTheFigures): On a phone the sheet with its holes and **Fix holes** comes first, with the figures under it, so you can check what GroupLab found before you read the numbers.
 

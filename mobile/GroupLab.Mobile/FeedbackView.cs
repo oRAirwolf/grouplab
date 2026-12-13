@@ -12,12 +12,14 @@ namespace GroupLab.Mobile;
 /// NOTES-FROM-PLANNING.md entry 260, Feedback B: what GroupLab thought of the picture, before the result. The photograph large with each note's
 /// place outlined and numbered on it; beneath it the verdict word, the quality bar with its number and band word, the sentence that leads,
 /// the numbered notes, a line of what was fine, and "Take it again" beside "Use this picture". A picture GroupLab cannot measure offers only
-/// the retake as its main action; one it can offers using it, since most notes say what GroupLab already corrected.
+/// the retake as its main action; one it can offers using it, since most notes say what GroupLab already corrected. One it cannot measure
+/// also offers Mark it by hand on its card (Alan, 2026-12-12), so a sheet GroupLab did not print is one tap from its scale.
 /// </summary>
 internal sealed class FeedbackView : UserControl
 {
     /// <param name="turns">Quarter turns clockwise that show the picture upright, the marking's view (entry 281 section 1.7).</param>
-    public FeedbackView(PictureVerdict check, string? photo, Action use, Action again, int turns = 0)
+    /// <param name="byHand">Marking the picture by hand, offered where GroupLab cannot measure it; null where it cannot be offered.</param>
+    public FeedbackView(PictureVerdict check, string? photo, Action use, Action again, int turns = 0, Action? byHand = null)
     {
         ArgumentNullException.ThrowIfNull(check);
         var column = new StackPanel { Spacing = 12 };
@@ -27,7 +29,16 @@ internal sealed class FeedbackView : UserControl
         }
 
         var verdict = Screens.Title(check.Verdict);
-        column.Children.Add(Screens.Card(verdict, Bar(check.Score), Screens.Line(check.Lead)));
+        if (!check.CanMeasure && byHand is not null)
+        {
+            var choice = GroupLab.Core.Registration.OpeningWords.ByHandOnRetake;
+            column.Children.Add(Screens.Card(verdict, Bar(check.Score), Screens.Line(check.Lead),
+                Screens.Row(choice.Label, choice.Says, byHand, explain: false).Id("feedback-by-hand")));
+        }
+        else
+        {
+            column.Children.Add(Screens.Card(verdict, Bar(check.Score), Screens.Line(check.Lead)));
+        }
         if (check.Notes.Count > 0)
         {
             var notes = new StackPanel { Spacing = 8 };

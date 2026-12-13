@@ -42,12 +42,13 @@ public sealed record SheetLook(int Markers, IReadOnlyList<IReadOnlyList<PointD>>
 
     /// <summary>
     /// Whether the picture looks like a GroupLab sheet: two markers or more; or one marker and a located code; or two codes located that
-    /// read as nothing.
+    /// read as nothing. Where no code read at all, only the markers count (Alan, 2026-12-12): a store-bought grid target was taken for a
+    /// GroupLab sheet and its marking by hand sat three screens deep, and located codes that read as nothing are a resemblance, which a
+    /// printed grid can give. A marker decodes only against GroupLab's own code book, so two of them still make a GroupLab sheet.
     /// </summary>
     public bool LooksLikeGroupLab =>
         Markers >= LeastMarkers
-        || (Markers >= 1 && Codes.Count >= 1)
-        || Codes.Count - CodesRead >= LeastUnreadCodes;
+        || (CodesRead > 0 && ((Markers >= 1 && Codes.Count >= 1) || Codes.Count - CodesRead >= LeastUnreadCodes));
 
     /// <summary>
     /// Looks at a picture for a GroupLab sheet's marks: its markers, sized for a sheet across half the picture, double that and the far
