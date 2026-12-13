@@ -78,8 +78,8 @@ Three, in `docs/QUESTIONS-FOR-PLANNING.md` (120 answered (b), 2026-11-25; 118 an
 
 ## Builds and the site
 
-- **Last nightly:** 1.0.0-nightly.270 (2026-12-12 13:25 UTC, suggestion 82 as Alan changed it: every figure from two shots); the
-  stores follow by their workflows; the App Store has Mac 1.0.263 in review, iPhone waits on Apple's answer for 1.0.261.
+- **Last nightly:** 1.0.0-nightly.272 (2026-12-13 10:13 UTC, Alan's queue of 2026-12-13: the grid scale, report 60's set sheets, the
+  faster photo reading, the launch check); reply 60-6 posts after it; the stores follow by their workflows.
 - **The site** follows main by itself (website.yml), and now also after the Store's version and either screenshot job (entry 476).
 
 ## The inbox
