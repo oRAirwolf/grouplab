@@ -3193,7 +3193,19 @@
    "kind": "code",
    "where": "tests/GroupLab.App.Tests/Entry109Tests.cs SheetPictures, drawn from targets/GL-CF25-LTR-E, GL-CF25-LTR-C and the four GL-ZERO sheets; the pictures chosen by entry 256, C3 by entry 251"
   },
+  "Newest Coming in the next build Every picture checked Every picture of a GroupLab sheet, taken or chosen, gets a score from 0 to 100 on a red, amber and green bar, with numbered notes on the picture saying what GroupLab corrected and what would help next time; it asks for another only when it cannot measure.": {
+   "kind": "code",
+   "where": "src/GroupLab.Core/Capture/PictureCheck.cs Of and Band (the score, the 40 and 70 bands, retake only where it cannot measure), mobile/GroupLab.Mobile/FeedbackView.cs; held by PictureCheckTests (entry 260)"
+  },
+  "Coming in the next build Every picture checked Every picture of a GroupLab sheet, taken or chosen, gets a score from 0 to 100 on a red, amber and green bar, with numbered notes on the picture saying what GroupLab corrected and what would help next time; it asks for another only when it cannot measure.": {
+   "kind": "code",
+   "where": "src/GroupLab.Core/Capture/PictureCheck.cs Of and Band (the score, the 40 and 70 bands, retake only where it cannot measure), mobile/GroupLab.Mobile/FeedbackView.cs; held by PictureCheckTests (entry 260)"
+  },
   "Coming in the next build Every picture checked Every picture, taken or chosen, gets a score from 0 to 100 on a red, amber and green bar, with numbered notes on the picture saying what GroupLab corrected and what would help next time; it asks for another only when it cannot measure.": {
+   "kind": "code",
+   "where": "src/GroupLab.Core/Capture/PictureCheck.cs Of and Band (the score, the 40 and 70 bands, retake only where it cannot measure), mobile/GroupLab.Mobile/FeedbackView.cs; held by PictureCheckTests (entry 260)"
+  },
+  "Every picture checked Every picture of a GroupLab sheet, taken or chosen, gets a score from 0 to 100 on a red, amber and green bar, with numbered notes on the picture saying what GroupLab corrected and what would help next time; it asks for another only when it cannot measure.": {
    "kind": "code",
    "where": "src/GroupLab.Core/Capture/PictureCheck.cs Of and Band (the score, the 40 and 70 bands, retake only where it cannot measure), mobile/GroupLab.Mobile/FeedbackView.cs; held by PictureCheckTests (entry 260)"
   },
@@ -3625,6 +3637,10 @@
    "kind": "code",
    "where": "android/GroupLab.Android (the phone section of the user guide, entry 275 section 15); docs/PHONE-PARITY.md"
   },
+  "Every picture of a GroupLab sheet, taken or chosen, gets a score from 0 to 100 on a red, amber and green bar, and numbered notes on the picture itself: mostly what GroupLab corrected, sometimes what would help next time.": {
+   "kind": "code",
+   "where": "android/GroupLab.Android (the phone section of the user guide, entry 275 section 15); docs/PHONE-PARITY.md"
+  },
   "Every picture, taken or chosen, gets a score from 0 to 100 on a red, amber and green bar, and numbered notes on the picture itself: mostly what GroupLab corrected, sometimes what would help next time.": {
    "kind": "code",
    "where": "android/GroupLab.Android (the phone section of the user guide, entry 275 section 15); docs/PHONE-PARITY.md"
@@ -3714,6 +3730,10 @@
    "where": "NOTES-FROM-PLANNING.md entry 275, the consistency audit of 2026-09-28, sections 2, 7, 10 and 11, checked against docs/ANDROID.md section 3, .github/workflows/nightly.yml and the phase items"
   },
   "![The settings](figures/screens/current/settings-light-1400x900.png) ## 13.": {
+   "kind": "code",
+   "where": "android/GroupLab.Android: CapturePage.cs, CaptureScreen.cs, FeedbackView.cs, ResultView.cs, FiguresView.cs, SessionsPage.cs, BallisticsPage.cs, TargetsPage.cs, PrinterCheckPage.cs, MainActivity.cs share intents; docs/PHONE-PARITY.md (entry 275 section 15)"
+  },
+  "**The picture check.** Every picture of a GroupLab sheet, taken or chosen, gets a score from 0 to 100 on a red, amber and green bar, and numbered notes on the picture itself: mostly what GroupLab corrected, sometimes what would help next time.": {
    "kind": "code",
    "where": "android/GroupLab.Android: CapturePage.cs, CaptureScreen.cs, FeedbackView.cs, ResultView.cs, FiguresView.cs, SessionsPage.cs, BallisticsPage.cs, TargetsPage.cs, PrinterCheckPage.cs, MainActivity.cs share intents; docs/PHONE-PARITY.md (entry 275 section 15)"
   },
@@ -7417,6 +7437,10 @@
    "kind": "code",
    "where": "src/GroupLab.App/MainWindow.SetTab.cs DropSeveral, ReadCodes, ReadSet and ShowSetPool, src/GroupLab.App/SetTab.cs SetGroup and DropSorting; held by Entry423Tests.ThreeSheetsOfOneSetOpenOneTabPooledAsPoolTheChosen and TwoSetsMixedOpenATabEachAndAPictureAloneItsOwn (entry 423)"
   },
+  "The picture check Every picture of a GroupLab sheet, taken or chosen, gets a score from 0 to 100 on a red, amber and green bar, and numbered notes on the picture itself: mostly what GroupLab corrected, sometimes what would help next time.": {
+   "kind": "code",
+   "where": "android/GroupLab.Android: CapturePage.cs, CaptureScreen.cs, FeedbackView.cs, ResultView.cs, FiguresView.cs, SessionsPage.cs, BallisticsPage.cs, TargetsPage.cs, PrinterCheckPage.cs, MainActivity.cs share intents; docs/PHONE-PARITY.md (entry 275 section 15)"
+  },
   "The picture check Every picture, taken or chosen, gets a score from 0 to 100 on a red, amber and green bar, and numbered notes on the picture itself: mostly what GroupLab corrected, sometimes what would help next time.": {
    "kind": "code",
    "where": "android/GroupLab.Android: CapturePage.cs, CaptureScreen.cs, FeedbackView.cs, ResultView.cs, FiguresView.cs, SessionsPage.cs, BallisticsPage.cs, TargetsPage.cs, PrinterCheckPage.cs, MainActivity.cs share intents; docs/PHONE-PARITY.md (entry 275 section 15)"
@@ -7472,6 +7496,10 @@
   "### Quicker: drop them together Drag the scans or photographs of a set onto the window at once (or paste them together) and GroupLab reads each one's codes first.": {
    "kind": "code",
    "where": "src/GroupLab.App/MainWindow.SetTab.cs DropSeveral, ReadCodes, ReadSet and ShowSetPool, src/GroupLab.App/SetTab.cs SetGroup and DropSorting; held by Entry423Tests.ThreeSheetsOfOneSetOpenOneTabPooledAsPoolTheChosen and TwoSetsMixedOpenATabEachAndAPictureAloneItsOwn (entry 423)"
+  },
+  "### The picture check Every picture of a GroupLab sheet, taken or chosen, gets a score from 0 to 100 on a red, amber and green bar, and numbered notes on the picture itself: mostly what GroupLab corrected, sometimes what would help next time.": {
+   "kind": "code",
+   "where": "android/GroupLab.Android: CapturePage.cs, CaptureScreen.cs, FeedbackView.cs, ResultView.cs, FiguresView.cs, SessionsPage.cs, BallisticsPage.cs, TargetsPage.cs, PrinterCheckPage.cs, MainActivity.cs share intents; docs/PHONE-PARITY.md (entry 275 section 15); mobile/GroupLab.Mobile/PhoneAnalysis.cs NoMarkers, ProblemSheetTests (a picture with no GroupLab markers skips the check, 2026-12-12)"
   },
   "### The picture check Every picture, taken or chosen, gets a score from 0 to 100 on a red, amber and green bar, and numbered notes on the picture itself: mostly what GroupLab corrected, sometimes what would help next time.": {
    "kind": "code",

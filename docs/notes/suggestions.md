@@ -12,6 +12,20 @@ it ships in. A suggestion that is really a bug goes to `docs/notes/error-reports
 Claude Code lists the open `suggestion` issues at the same points as the error reports (the start of a run, before each inbox entry,
 before ending a turn, and at least hourly while waiting on CI) and writes each new one here at once.
 
+## Issue 83, 2026-12-12: the last few calibers, and distances, offered when the field is tapped (Discord feature-requests forum)
+
+- **Asked:** when the caliber field is tapped, show the last three or more calibers for one-tap choice instead of typing each time;
+  a follow-up from the same poster asks for the same for the distance.
+- **Already done?** Partly. On the phone, the question GroupLab asks for every new target ("Which caliber are you shooting?") shows
+  the last four calibers as buttons under the box (`CapturePage.OfferRecent`, `AppSettings.RecentCalibres`); they are not offered when
+  the person opens Change under Caliber and distance and taps into the caliber box, nor on the computer. The distance is kept from the
+  last target, or fixed for every new target in Settings, Shooting defaults; there is no list of recent distances.
+- **Size:** small. The same recent buttons under the caliber box wherever it is typed into on the phone, a recent list on the
+  computer's caliber box, and a recent-distances list kept and offered the same way; tests and the guide's caliber paragraph with it.
+- **Fits:** yes. It saves typing at the range and changes no figure; the caliber is still never filled in by itself (entry 376 B3).
+- **Recommendation:** yes, both. Needs Alan's yes. Reply 83-1 says what GroupLab does today and that it is written up.
+
+
 ## Issue 82, 2026-12-12: group figures such as extreme spread for 3-shot groups, with a warning (Discord feature-requests forum)
 
 - **Asked:** the poster agrees a 3-shot group says little, but makers' sub-MOA guarantees are stated on 3-shot groups and shooters

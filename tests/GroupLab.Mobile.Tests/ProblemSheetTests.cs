@@ -42,6 +42,8 @@ public class ProblemSheetTests
         var result = PhoneAnalysis.Run(copy, setup, UnitSettings.Imperial, null, CancellationToken.None);
         Assert.Equal(OpeningOutcome.NotGroupLab, result.Opening);
         Assert.Equal(OpeningWords.WhichSays, result.Failure);
+        // A Discord post, 2026-12-12: no red "Retake" in front of it, since there are no markers to score and taking it again changes nothing.
+        Assert.Null(result.Check);
 
         var window = new Avalonia.Controls.Window { Width = 390, Height = 844, FontSize = 16 };
         var view = new ResultView(result, setup, UnitSettings.Imperial, () => { });
@@ -89,6 +91,7 @@ public class ProblemSheetTests
         var setup = new ShotSetup(Calibre.Of(0.308), 3600);
         var result = PhoneAnalysis.Run(copy, setup, UnitSettings.Imperial, null, CancellationToken.None);
         Assert.Equal(OpeningOutcome.LooksLikeGroupLab, result.Opening);
+        Assert.False(result.Check!.CanMeasure);
 
         var window = new Avalonia.Controls.Window { Width = 390, Height = 844, FontSize = 16 };
         var view = new ResultView(result, setup, UnitSettings.Imperial, () => { });
@@ -109,5 +112,6 @@ public class ProblemSheetTests
 
         var again = PhoneAnalysis.Run(copy, setup, UnitSettings.Imperial, null, CancellationToken.None);
         Assert.Equal(OpeningOutcome.NotGroupLab, again.Opening);
+        Assert.Null(again.Check);
     }
 }

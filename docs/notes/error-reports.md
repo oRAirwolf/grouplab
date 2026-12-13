@@ -11,6 +11,22 @@ iPhone, iPad or Mac is read for anything it could cause (a crash inside compiled
 the computer's on the same picture, a start-up failure), and if one could, `GroupLabAppleLlvm` goes to false at once (docs/RESTORE.md)
 before anything else. The Mac's copy carries no LLVM, so a Mac report that looks like it points at something else.
 
+## Told to Alan directly, 2026-12-12, on an iPhone (a Discord post Alan relayed): a store-bought target came back as Retake
+
+- **What the person did:** photographed a store-bought sight-in target with an inch grid (four groups, none on a bull, ink circles, a
+  slight angle, a shadow). GroupLab showed "0 Retake" in red and "Take it again: GroupLab cannot measure this picture."
+- **Cause:** expected that it could not measure on its own: the sheet carries no GroupLab markers, so there is no scale. The fault was
+  the order of the screens. The phone already knows such a picture is not a GroupLab sheet and has a calm "Which target is this?" page
+  that says so and leads with Mark it by hand, but the picture's check came first and scored it as a failed GroupLab photo. The card
+  under it said "GroupLab could not read the square codes that name the sheet. Take it again with the whole sheet in view, or choose
+  which sheet it is.", with Take it again as the main button and Use it anyway beside it; only Use it anyway reached the right page.
+- **Fixed:** a picture with no GroupLab markers (and a store-bought target GroupLab recognizes) no longer gets the red check: it goes
+  straight to "Which target is this?" with Mark it by hand first, where a grid square typed as a known length sets the scale. A sheet
+  that looks like a GroupLab sheet whose codes would not read keeps the check, since taking it again can help there. iPhone, iPad and
+  Android share the change; the computer never showed the check. `PhoneAnalysis.NoMarkers`, `ProblemSheetTests`. First nightly after
+  270. Alan answers the post himself, so no bot reply.
+
+
 ## 81, 2026-12-11, nightly 264 on Android (diagnostics with a note): sheets cannot be pooled on the phone
 
 - **What the person did:** read several cell photos in Capture and looked for the computer's way to pool them; no error was recorded.

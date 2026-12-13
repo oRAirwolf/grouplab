@@ -43,6 +43,15 @@ internal sealed record ShotSetup(Calibre? Calibre, double? DistanceInches, strin
 /// </summary>
 internal static class PhoneAnalysis
 {
+    /// <summary>
+    /// The picture's check where a picture names no sheet: kept only where it looks like a GroupLab sheet whose codes would not read, since
+    /// taking it again can help that one. A target GroupLab did not print has no markers to score, so a red "Retake" told the person
+    /// nothing true (a Discord post, 2026-12-12: a store-bought sight-in target came back "0 Retake, GroupLab cannot measure this
+    /// picture"); it goes straight to "Which target is this?", which says it is not a GroupLab sheet and leads with marking it by hand.
+    /// </summary>
+    internal static GroupLab.Core.Capture.PictureVerdict? NoMarkers(GroupLab.Core.Registration.OpeningOutcome opening, GroupLab.Core.Capture.PictureVerdict unread) =>
+        opening == GroupLab.Core.Registration.OpeningOutcome.LooksLikeGroupLab ? unread : null;
+
     /// <summary>The SHA-256 of a picture, how "not a GroupLab sheet" is remembered for it (entry 356 section 7); null where it cannot be read.</summary>
     internal static string? PictureHash(string path)
     {
@@ -254,7 +263,7 @@ internal static class PhoneAnalysis
         if (definition is null)
         {
             token.ThrowIfCancellationRequested();
-            // Entry 260: every picture is checked, a picture that names no sheet included.
+            // Entry 260: every picture is checked, a picture that names no sheet included; only one that looks like a GroupLab sheet shows it (NoMarkers).
             var unread = GroupLab.Core.Capture.PictureCheck.Of(grey, null, null, codesRead, torch);
 
             // Entry 340 section 1: a target GroupLab did not print may be a store-bought one it knows, which is then marked with its bulls
@@ -288,7 +297,7 @@ internal static class PhoneAnalysis
             DiagnosticLog.Info("phone.opening", ("outcome", opening.ToString()));
             if (opening == GroupLab.Core.Registration.OpeningOutcome.NotGroupLab)
             {
-                return new PhoneResult(session.State, null, GroupLab.Core.Registration.OpeningWords.WhichSays, null, working, AskWhichSheet: true, Check: unread,
+                return new PhoneResult(session.State, null, GroupLab.Core.Registration.OpeningWords.WhichSays, null, working, AskWhichSheet: true, Check: NoMarkers(opening, unread),
                     LooksLike: looksLike, Recognized: seen, Opening: opening);
             }
 
@@ -297,7 +306,7 @@ internal static class PhoneAnalysis
                 identity?.DefinitionId is { } named
                     ? $"GroupLab read the square codes: they name {named}, which is not among its sheets, and the description of the sheet they carry could not be read. Choose which sheet it is."
                     : "GroupLab could not read the square codes that name the sheet. Choose which sheet it is, or take the picture again with the whole sheet in view, square on, in even light.",
-                null, working, AskWhichSheet: true, Check: unread, LooksLike: looksLike, Recognized: seen, Opening: opening,
+                null, working, AskWhichSheet: true, Check: NoMarkers(opening, unread), LooksLike: looksLike, Recognized: seen, Opening: opening,
                 Look: lookSeen, PictureHash: hash);
         }
 
