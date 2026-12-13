@@ -274,6 +274,10 @@
     "5f652ded2fad54bb55d28d32069569699ca3d228": {
       "why": "Suggestions 73, 74, 79 and 80: the commit left out its Reported-via trailer. 74 was asked in the Discord's feature-requests forum and 79 and 80 in diagnostics sent from GroupLab; 73 came as a screenshot through Apple's test service, which has no source word here.",
       "reported_via": "Discord, error report sent from GroupLab x2"
+    },
+    "bfb05e865a8f9e95de94c68c45da3d14d78673c3": {
+      "why": "Suggestion 83: the commit left out its Reported-via trailer; it was asked in the Discord's feature-requests forum.",
+      "reported_via": "Discord"
     }
   }
 }
