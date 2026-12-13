@@ -71,42 +71,52 @@ for start in first second; do
   # The app's own log for this start: when its first frame was drawn, and any crash record it wrote and carried on from.
   data=$(xcrun simctl get_app_container "$udid" org.grouplab.app data 2>/dev/null)
   logs="$data/Documents/logs"
-  verdict=$(python3 - "$logs" "$launched" "$shown_limit" <<'PY'
-import datetime, glob, json, os, sys
-logs, launched, limit = sys.argv[1], int(sys.argv[2]), float(sys.argv[3])
+  # The process this start made, as simctl printed it: a crash record is this start's only when it carries this process's number. The
+  # next start writes one for the start before it, which this check ended by terminating it (app.unclean), and that is not a crash.
+  pid=$(grep -o 'org.grouplab.app: [0-9]*' "$out/console-$start.log" | head -1 | sed 's/.*: //')
+  verdict=$(python3 - "$logs" "$launched" "$shown_limit" "${pid:-0}" <<'PY'
+import datetime, glob, json, os, re, sys
+logs, launched, limit, pid = sys.argv[1], int(sys.argv[2]), float(sys.argv[3]), sys.argv[4]
 def ms(stamp):
     return int(datetime.datetime.strptime(stamp, "%Y-%m-%dT%H:%M:%S.%fZ").replace(tzinfo=datetime.timezone.utc).timestamp() * 1000)
-shown = None
+# The first frame is timed from the app's own app.start line, not from the launch: on a busy runner the simulator took 24 s to start the
+# process (run 49080368871), and that is the simulator's time, not the app's.
+lines = []
 for path in sorted(glob.glob(os.path.join(logs, "grouplab-*.log"))):
     for line in open(path, encoding="utf-8", errors="replace"):
-        if " app.shown" in line:
+        if " app.start" in line or " app.shown" in line:
             try:
-                at = ms(line.split()[0])
+                lines.append((ms(line.split()[0]), " app.shown" in line))
             except ValueError:
                 continue
-            if at >= launched - 2000 and (shown is None or at < shown):
-                shown = at
+lines.sort()
+began = max((at for at, shown_line in lines if not shown_line and at >= launched - 2000), default=None)
+shown = None if began is None else min((at for at, shown_line in lines if shown_line and at >= began), default=None)
 crashes = []
 for path in glob.glob(os.path.join(logs, "crash-*.json")):
-    if os.path.getmtime(path) * 1000 >= launched - 2000:
+    name = os.path.basename(path)
+    if re.search(r"-" + re.escape(pid) + r"\.json$", name):
         try:
             record = json.load(open(path, encoding="utf-8"))
             first = (record.get("exceptions") or [{}])[0]
-            crashes.append(f"{os.path.basename(path)}: {first.get('type', '?')}: {str(first.get('message', ''))[:160]}")
+            crashes.append(f"{name}: {first.get('type', '?')}: {str(first.get('message', ''))[:160]}")
         except (OSError, ValueError):
-            crashes.append(os.path.basename(path))
+            crashes.append(name)
 problems = []
-if shown is None:
+if began is None:
+    problems.append("never started (no app.start in its log)")
+elif shown is None:
     problems.append("drew nothing (no app.shown in its log)")
-elif (shown - launched) / 1000 > limit:
-    problems.append(f"took {(shown - launched) / 1000:.1f} s to draw its first frame, over {limit:g} s")
+elif (shown - began) / 1000 > limit:
+    problems.append(f"took {(shown - began) / 1000:.1f} s from starting to draw its first frame, over {limit:g} s")
 problems += [f"wrote a crash record, {c}" for c in crashes]
-print("ok " + (f"{(shown - launched) / 1000:.1f}" if shown else "-") if not problems else "FAIL " + "; ".join(problems))
+words = f"{(shown - began) / 1000:.1f}" if shown else "-"
+print(("ok " + words + (f" (the simulator took {(began - launched) / 1000:.1f} s to start it)" if began else "")) if not problems else "FAIL " + "; ".join(problems))
 PY
 )
   echo "the $start start, its own log: $verdict"
   case "$verdict" in
-    ok*) shown_report="$shown_report $start ${verdict#ok } s;" ;;
+    ok*) shown_report="$shown_report $start ${verdict#ok };" ;;
     *) echo "::error::The device-like build's $start start: ${verdict#FAIL }"; failed="$failed $start-log" ;;
   esac
   xcrun simctl terminate "$udid" org.grouplab.app 2>/dev/null || true
