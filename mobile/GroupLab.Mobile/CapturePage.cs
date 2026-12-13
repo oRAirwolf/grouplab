@@ -45,6 +45,9 @@ public sealed class CapturePage : UserControl
 
     private readonly TextBox distance = Screens.Numeric(new() { MinHeight = Screens.Touch, PlaceholderText = "Distance" }).Id("capture-distance");
 
+    /// <summary>Suggestion 83: the recent distances under the distance box, moving with it.</summary>
+    private readonly RecentDistances distances;
+
     // Entry 407 section 6 (concept 6A): the paper and the backing, recorded only, in a fold under the caliber and distance, closed at first.
     private readonly ComboBox paper = new() { ItemsSource = TargetMaterial.Papers, PlaceholderText = "not said", HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Stretch, MinHeight = Screens.Touch };
     private readonly ComboBox backing = new() { ItemsSource = TargetMaterial.Backings, PlaceholderText = "not said", HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Stretch, MinHeight = Screens.Touch };
@@ -89,6 +92,37 @@ public sealed class CapturePage : UserControl
         // Entry 468 section 2.2: a fixed distance where one is chosen in Shooting defaults, else the last one used.
         var inches = Phone.Settings.LoadNewTargetDistance() ?? Phone.Settings.LoadShotSetup().DistanceInches;
         calibre.Text = "";
+        distances = new RecentDistances(distance, "capture-recent-distance");
+        // Suggestion 83 and entry 353: under Change the recent rows step aside while the keyboard is up, as the bar along the bottom does, so
+        // Take a picture and Done stay above it; they come back as it goes. The question's sheet scrolls, so there they stay.
+        void Keyboard(bool up)
+        {
+            if (Asking)
+            {
+                return;
+            }
+
+            if (up)
+            {
+                calibre.HideRecent();
+                distances.IsVisible = false;
+            }
+            else
+            {
+                OfferRecent();
+            }
+        }
+
+        AttachedToVisualTree += (_, _) => Shell.KeyboardChanged += Keyboard;
+        DetachedFromVisualTree += (_, _) => Shell.KeyboardChanged -= Keyboard;
+        // Suggestion 83: a recent caliber tapped in the question answers it, as its buttons always did; under Change it only fills the box.
+        calibre.Picked += _ =>
+        {
+            if (Asking)
+            {
+                Continue();
+            }
+        };
         distance.PlaceholderText = $"Distance in {UnitSettings.Symbol(units.Distance)}";
         distance.Text = inches is { } d ? UnitSettings.DistanceFromInches(d, units.Distance).ToString("0.#", CultureInfo.CurrentCulture) : "";
         // Entry 309 section 1: Home A. The caliber and distance as one row, remembered, with Change opening the two fields beneath it.
@@ -112,7 +146,7 @@ public sealed class CapturePage : UserControl
             materialInside.IsVisible = !materialInside.IsVisible;
             materialToggle.Content = TargetMaterial.FoldTitle + (materialInside.IsVisible ? " \u25BE" : " \u25B8");
         };
-        setupFields = Screens.Card(calibre, distance, materialToggle, materialInside);
+        setupFields = Screens.Card(calibre, distance, distances, materialToggle, materialInside);
         setupFields.IsVisible = false;
         change.Click += (_, _) =>
         {
@@ -122,6 +156,11 @@ public sealed class CapturePage : UserControl
             }
 
             setupFields.IsVisible = !setupFields.IsVisible;
+            if (setupFields.IsVisible)
+            {
+                OfferRecent();
+            }
+
             Summarize();
         };
         var setupRow = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), ColumnSpacing = 8 };
@@ -191,7 +230,6 @@ public sealed class CapturePage : UserControl
             Screens.Heading("Which caliber are you shooting?"),
             askPicture.Id("capture-ask-picture"),
             Screens.Dim("GroupLab asks for every new target, so the caliber is never left over from the last one. The distance may stay empty if you do not know it; both can be changed on the result."),
-            recent,
             askFields,
             askSaid,
             Screens.Primary("Continue", Continue).Id("capture-ask-continue"),
@@ -275,24 +313,15 @@ public sealed class CapturePage : UserControl
     /// <summary>Whether a caliber has been set for this target, on this page; never filled in from the last one (entry 376 item B3).</summary>
     private bool HasCalibre() => !string.IsNullOrWhiteSpace(calibre.Text);
 
-    /// <summary>The recent calibers as one-tap choices in the question: a tap fills the box and goes on (entry 376 item B3).</summary>
+    /// <summary>
+    /// The recent calibers and distances offered again, as kept now: one-tap choices under each box, in the question, where a caliber's
+    /// tap fills the box and goes on (entry 376 item B3), and under Change, where it only fills it (suggestion 83).
+    /// </summary>
     private void OfferRecent()
     {
-        recent.Children.Clear();
-        foreach (string used in Phone.Settings.LoadRecentCalibres())
-        {
-            recent.Children.Add(Screens.Choice(used, () =>
-            {
-                calibre.Text = used;
-                Continue();
-            }).Id("capture-recent-caliber"));
-        }
-
-        recent.IsVisible = recent.Children.Count > 0;
+        calibre.OfferRecent();
+        distances.Offer();
     }
-
-    /// <summary>The recent calibers' buttons, in the question sheet.</summary>
-    private readonly WrapPanel recent = new() { Orientation = Avalonia.Layout.Orientation.Horizontal, ItemSpacing = 8, LineSpacing = 8 };
 
     /// <summary>Entry 309 section 1.2: straight on where a caliber is set; otherwise the question first, then straight on.</summary>
     internal void AskFirst(Action then) => AskFirst(then, null, null);
@@ -388,7 +417,7 @@ public sealed class CapturePage : UserControl
     /// <summary>The two fields, into the question sheet or back onto the page.</summary>
     private void Move(Panel to)
     {
-        foreach (var field in new Control[] { calibre, distance })
+        foreach (var field in new Control[] { calibre, distance, distances })
         {
             (field.Parent as Panel)?.Children.Remove(field);
             to.Children.Add(field);

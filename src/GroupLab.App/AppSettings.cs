@@ -1018,22 +1018,71 @@ public sealed class AppSettingsStore(string path)
         };
 
         // Entry 376 item B3: the calibers used most recently, newest first, offered as one-tap choices and never filled in for the person.
-        if (!string.IsNullOrWhiteSpace(calibre))
-        {
-            string used = calibre.Trim();
-            var recent = new JsonArray();
-            foreach (string? earlier in new[] { used }.Concat((file["recentCalibres"] as JsonArray ?? []).Select(n => (string?)n))
-                .Where(c => !string.IsNullOrWhiteSpace(c)).DistinctBy(c => c!.ToUpperInvariant()).Take(RecentCalibres))
-            {
-                recent.Add(earlier);
-            }
-
-            file["recentCalibres"] = recent;
-        }
+        KeepCalibre(file, calibre);
+        KeepDistance(file, distanceInches);
     });
 
     /// <summary>How many recent calibers are kept to offer (entry 376 item B3).</summary>
     public const int RecentCalibres = 4;
+
+    /// <summary>How many recent shot distances are kept to offer (suggestion 83).</summary>
+    public const int RecentDistances = 4;
+
+    /// <summary>
+    /// Suggestion 83 (Alan's yes, 2026-12-12): a caliber set anywhere it is typed, on the computer as on the phone, joins the recent ones
+    /// offered; nothing is filled in by it.
+    /// </summary>
+    public bool RememberCalibre(string? calibre) => Save(file => KeepCalibre(file, calibre));
+
+    /// <summary>Suggestion 83: a shot distance set anywhere it is typed joins the recent ones offered, in inches.</summary>
+    public bool RememberDistance(double? inches) => Save(file => KeepDistance(file, inches));
+
+    /// <summary>The shot distances used most recently, newest first, in inches (suggestion 83).</summary>
+    public IReadOnlyList<double> LoadRecentDistances() => Read(file =>
+        (IReadOnlyList<double>)[.. (file["recentDistances"] as JsonArray ?? []).Where(n => n?.GetValueKind() == JsonValueKind.Number).Select(n => n!.GetValue<double>()).Where(d => d > 0)]) ?? [];
+
+    private static void KeepCalibre(JsonObject file, string? calibre)
+    {
+        if (string.IsNullOrWhiteSpace(calibre))
+        {
+            return;
+        }
+
+        var recent = new JsonArray();
+        foreach (string? earlier in new[] { calibre.Trim() }.Concat((file["recentCalibres"] as JsonArray ?? []).Select(n => (string?)n))
+            .Where(c => !string.IsNullOrWhiteSpace(c)).DistinctBy(c => c!.ToUpperInvariant()).Take(RecentCalibres))
+        {
+            recent.Add(earlier);
+        }
+
+        file["recentCalibres"] = recent;
+    }
+
+    /// <summary>A distance within a hundredth of an inch of one kept already is the same distance, moved to the front.</summary>
+    private static void KeepDistance(JsonObject file, double? inches)
+    {
+        if (inches is not { } used || used <= 0 || !double.IsFinite(used))
+        {
+            return;
+        }
+
+        var kept = new List<double> { Math.Round(used, 3) };
+        foreach (var n in file["recentDistances"] as JsonArray ?? [])
+        {
+            if (n?.GetValueKind() == JsonValueKind.Number && n.GetValue<double>() is var d && d > 0 && kept.All(k => Math.Abs(k - d) > 0.01) && kept.Count < RecentDistances)
+            {
+                kept.Add(d);
+            }
+        }
+
+        var recent = new JsonArray();
+        foreach (double d in kept)
+        {
+            recent.Add(d);
+        }
+
+        file["recentDistances"] = recent;
+    }
 
     /// <summary>The calibers used most recently, newest first (entry 376 item B3).</summary>
     public IReadOnlyList<string> LoadRecentCalibres() => Read(file =>

@@ -330,6 +330,9 @@ An answered item stays in the queue, marked DONE. Click it and its card says wha
 
 It sets the smallest hole GroupLab will accept, which matters most for small calibers, and it gives you the edge-to-edge figure. On one of the test scans it is the difference between nineteen holes found and twenty-four; on another it is the difference between missing the shot at the edge of the scan and finding it. A .22 hole in paper is much smaller than the bullet that made it, and without the caliber the detector has only the shape of a mark to go on.
 
+The calibers and shot distances you set most recently are buttons under the caliber and shot distance boxes, the phone's
+included; a click sets one, and nothing is set for you.
+
 ### Holes between bulls, and marks off the grid
 
 A hole that lands between two bulls, or beside the grid rather than on it, is kept, counted and offered to you. It is never dropped for being in the wrong place. Where GroupLab is not sure which bull a hole belongs to, it says so and the figures built on that assignment carry the doubt with them until you have settled it: **a figure that rests on a guess is marked as resting on a guess.**
@@ -978,7 +981,8 @@ still reads each one out by name, and a long press shows it. A wider screen, suc
 ### Capture
 
 Capture is the first screen: the GroupLab mark, as wide as the screen allows without the page scrolling, one row with the caliber
-and distance (**Change** types new ones; the distance is remembered from the last target, the caliber never is), **Take a picture**, **Choose a photo** and **Print a target** side by side, with **From another app** and **Paste a
+and distance (**Change** types new ones, with the calibers and distances you used lately as one-tap choices under the boxes, put away while the keyboard is
+up; the distance is remembered from the last target, the caliber never is), **Take a picture**, **Choose a photo** and **Print a target** side by side, with **From another app** and **Paste a
 picture** beneath, a **Getting started on your phone** card that opens this section, and grouplab.org and the version at the foot. For
 every new target GroupLab asks for the caliber in a sheet over the page, with the calibers you used lately as one-tap choices and none
 chosen for you, so a caliber is never left over from the last target: **Take a picture** asks before the camera opens, and **Choose a

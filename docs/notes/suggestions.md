@@ -24,6 +24,13 @@ before ending a turn, and at least hourly while waiting on CI) and writes each n
   computer's caliber box, and a recent-distances list kept and offered the same way; tests and the guide's caliber paragraph with it.
 - **Fits:** yes. It saves typing at the range and changes no figure; the caliber is still never filled in by itself (entry 376 B3).
 - **Recommendation:** yes, both. Needs Alan's yes. Reply 83-1 says what GroupLab does today and that it is written up.
+- **Alan's answer, 2026-12-12: yes to both.** Built the same day: the four calibers and four shot distances set most recently are kept
+  in the settings both platforms share (`AppSettingsStore.RememberCalibre`, `RememberDistance`, `LoadRecentDistances`) and offered as
+  buttons under every caliber and shot distance box: on the phone in the question and under Change (`CaliberBox.OfferRecent`,
+  `RecentDistances`) and in Import shots from a CSV file; on the computer under the panel's caliber and shot distance and in its CSV
+  import. A click fills or sets one; nothing is filled in by itself. Under Change on the phone the rows step aside while the keyboard
+  is up, as the bar does, because the start page had no height to spare above it (entry 353's Take a picture with the keyboard up). `Suggestion83Tests`, `Suggestion83PhoneTests`. Reply 83-2
+  `post-after` its nightly.
 
 
 ## Issue 82, 2026-12-12: group figures such as extreme spread for 3-shot groups, with a warning (Discord feature-requests forum)

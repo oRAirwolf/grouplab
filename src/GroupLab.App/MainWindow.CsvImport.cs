@@ -112,12 +112,25 @@ public sealed partial class MainWindow
         body.Children.Add(Row(Label("Measured from", origin), origin));
         Avalonia.Automation.AutomationProperties.SetName(distance, "Shot at, in yards, needed for mil or MOA");
         body.Children.Add(Row(new TextBlock { Text = "Shot at", Width = 110, VerticalAlignment = VerticalAlignment.Center }, distance, new TextBlock { Text = "yards, needed for mil or MOA", VerticalAlignment = VerticalAlignment.Center, Classes = { AppStyles.Secondary } }));
+        // Suggestion 83: the shot distances set most recently, in yards as this box is; a click fills it.
+        var recentYards = new WrapPanel { ItemSpacing = Tokens.Space8, LineSpacing = 4, Margin = new Thickness(110, 0, 0, 0) };
+        foreach (double inches in settingsStore.LoadRecentDistances())
+        {
+            string yardsText = (inches / 36).ToString("0.#", CultureInfo.InvariantCulture);
+            recentYards.Children.Add(Button(yardsText + " yd", () => distance.Text = yardsText));
+        }
+
+        if (recentYards.Children.Count > 0)
+        {
+            body.Children.Add(recentYards);
+        }
         body.Children.Add(Note("Each row is one shot. Rows without two numbers, such as a total line, are left out and counted."));
         body.Children.Add(problem);
         body.Children.Add(Row(
             Button("Import", () =>
             {
                 double? yards = double.TryParse(distance.Text, NumberStyles.Float, CultureInfo.InvariantCulture, out double y) && y > 0 ? y : null;
+                settingsStore.RememberDistance(yards * 36); // suggestion 83
                 if (unit.SelectedIndex < 0 || origin.SelectedIndex < 0)
                 {
                     problem.Text = unit.SelectedIndex < 0 ? "Choose the unit the numbers are in." : "Choose where the numbers are measured from.";

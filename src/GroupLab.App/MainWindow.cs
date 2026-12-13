@@ -532,6 +532,12 @@ public sealed partial class MainWindow : Window
     /// </summary>
     private readonly WrapPanel calibreOffers = new() { ItemSpacing = Tokens.Space8, LineSpacing = 4, IsVisible = false };
 
+    /// <summary>Suggestion 83 (Alan's yes, 2026-12-12): the calibers set most recently, under the caliber box; a click sets one.</summary>
+    private readonly WrapPanel recentCalibres = new() { ItemSpacing = Tokens.Space8, LineSpacing = 4, IsVisible = false, Name = "RecentCalibres" };
+
+    /// <summary>Suggestion 83: the shot distances set most recently, under the distance box, in the unit beside it; a click sets one.</summary>
+    private readonly WrapPanel recentDistances = new() { ItemSpacing = Tokens.Space8, LineSpacing = 4, IsVisible = false, Name = "RecentDistances" };
+
     /// <summary>
     /// Whether the person has answered the calibre question on this marking, NOTES-FROM-PLANNING.md entry 131 section 6.3. Setting a calibre
     /// answers it, and so does clearing it, because "no calibre" is a deliberate answer for somebody marking a photograph of something that
@@ -872,6 +878,7 @@ public sealed partial class MainWindow : Window
                         session.SetCalibre(null);
                         ShowNeeded();
                     })),
+                    recentCalibres,
                     calibreNote,
                     calibreOffers,
                 },
@@ -880,6 +887,7 @@ public sealed partial class MainWindow : Window
         // Highlighting or choosing a suggestion writes its text into the box, and the suggestions were made afresh on every change of
         // text, which threw the choice away before the box took it. They are made again only for text a person typed.
         // Entry 312 section 5: the box selects all of its text when it takes the focus, and a clear button inside it empties it.
+        OfferRecent();
         CaliberBoxes.SelectAllOnFocus(calibreBox);
         CaliberBoxes.Named(calibreBox, "Caliber");
         CaliberBoxes.Clear(calibreBox, 24);
@@ -920,13 +928,20 @@ public sealed partial class MainWindow : Window
         };
         shotDistance.LostFocus += (_, _) => CommitShotDistanceIfChanged();
         setup.Children.Add(Needed("Shot distance", distanceNeeded, "Gives every size as an angle, which compares groups shot at different distances.", distanceFrame,
-            Row(shotDistance, shotDistanceUnit, Button("Set", SetShotDistanceFromBox), Button("Not known", () =>
+            new StackPanel
             {
-                shotDistance.Text = "";
-                distanceNotKnown = true;
-                session.SetShotDistance(null);
-                ShowNeeded();
-            }))));
+                Children =
+                {
+                    Row(shotDistance, shotDistanceUnit, Button("Set", SetShotDistanceFromBox), Button("Not known", () =>
+                    {
+                        shotDistance.Text = "";
+                        distanceNotKnown = true;
+                        session.SetShotDistance(null);
+                        ShowNeeded();
+                    })),
+                    recentDistances,
+                },
+            }));
         setup.Children.Add(Needed("Rounds fired at the group, sighters not counted", roundsNeeded,
             "Settles whether a mark is missing or one too many.", roundsFrame,
             Row(roundsFired, Button("Set", SetRoundsFiredFromBox), Button("Not known", () =>
@@ -1490,6 +1505,8 @@ public sealed partial class MainWindow : Window
             var button = Button(choice.Name, () =>
             {
                 session.SetCalibre(choice);
+                settingsStore.RememberCalibre(choice.Name);
+                OfferRecent();
                 calibreBox.Text = choice.DiameterInches.ToString("0.###", CultureInfo.InvariantCulture);
                 CalibreAnswered();
                 Refresh();
@@ -1765,6 +1782,8 @@ public sealed partial class MainWindow : Window
         if (double.TryParse(shotDistance.Text, NumberStyles.Float, CultureInfo.InvariantCulture, out double d) && d > 0)
         {
             session.SetShotDistance(UnitSettings.DistanceToInches(d, unit));
+            settingsStore.RememberDistance(UnitSettings.DistanceToInches(d, unit));
+            OfferRecent();
         }
         else
         {
@@ -1788,7 +1807,56 @@ public sealed partial class MainWindow : Window
         {
             shotDistance.Text = UnitSettings.DistanceFromInches(inches, ChosenDistanceUnit()).ToString("0.###", CultureInfo.InvariantCulture);
         }
+
+        OfferRecent();
     }
+
+    /// <summary>
+    /// Suggestion 83 (Alan's yes, 2026-12-12): the recent calibers and shot distances offered again under their boxes, as kept now, the
+    /// phone's included, since both keep them in the same settings. A click sets one, as Set would; nothing is filled in by itself.
+    /// </summary>
+    private void OfferRecent()
+    {
+        recentCalibres.Children.Clear();
+        foreach (string used in settingsStore.LoadRecentCalibres())
+        {
+            recentCalibres.Children.Add(Button(used, () =>
+            {
+                bool was = choosingCalibre;
+                choosingCalibre = true;
+                try
+                {
+                    calibreBox.IsDropDownOpen = false;
+                    calibreBox.Text = used;
+                }
+                finally
+                {
+                    choosingCalibre = was;
+                }
+
+                SetCalibreFromBox();
+            }));
+        }
+
+        recentCalibres.IsVisible = recentCalibres.Children.Count > 0;
+        recentDistances.Children.Clear();
+        var unit = ChosenDistanceUnit();
+        foreach (double inches in settingsStore.LoadRecentDistances())
+        {
+            string number = UnitSettings.DistanceFromInches(inches, unit).ToString("0.###", CultureInfo.InvariantCulture);
+            recentDistances.Children.Add(Button($"{number} {UnitSettings.Symbol(unit)}", () =>
+            {
+                shotDistance.Text = number;
+                SetShotDistanceFromBox();
+            }));
+        }
+
+        recentDistances.IsVisible = recentDistances.Children.Count > 0;
+    }
+
+    /// <summary>The recent calibers and distances offered, as their buttons read, for the headless tests.</summary>
+    internal (IReadOnlyList<string> Calibres, IReadOnlyList<string> Distances) RecentOffered =>
+        ([.. recentCalibres.Children.OfType<Button>().Select(b => b.Content as string ?? "")], [.. recentDistances.Children.OfType<Button>().Select(b => b.Content as string ?? "")]);
 
     /// <summary>The centre's offset from the aim in the screen's units, with its angle when the shot distance is known.</summary>
     private string CentreLine(PointD centre)
@@ -2179,7 +2247,7 @@ public sealed partial class MainWindow : Window
         status.Text = "Reopened " + Path.GetFileName(path) + "." + (notes.Count > 0 ? " " + string.Join(" ", notes) : "");
     }
 
-    private void SetCalibreFromBox()
+    internal void SetCalibreFromBox()
     {
         // Entry 107 section 1: a diameter in inches, or in millimetres marked mm, and nothing else; anything else is refused with what to type.
         var calibre = Calibre.Parse(calibreBox.Text, out string? why);
@@ -2211,6 +2279,12 @@ public sealed partial class MainWindow : Window
         bool changed = calibre?.DiameterInches != session.State.Calibre?.DiameterInches;
         calibreConfirmed = true;
         session.SetCalibre(calibre);
+        if (calibre is not null)
+        {
+            // Suggestion 83: kept to offer again, here and on the phone.
+            settingsStore.RememberCalibre(calibreBox.Text);
+            OfferRecent();
+        }
         if (!changed || calibre is null || detectedState is null)
         {
             return;

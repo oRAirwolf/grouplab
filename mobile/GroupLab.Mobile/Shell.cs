@@ -521,7 +521,11 @@ public sealed class Shell : UserControl
     {
         keyboardUp = up;
         nav.IsVisible = !immersive && !up;
+        KeyboardChanged?.Invoke(up);
     }
+
+    /// <summary>The keyboard up or down, for a page that puts something away while it is up (suggestion 83).</summary>
+    internal static event Action<bool>? KeyboardChanged;
 
     internal void Show(Place place) => Show(place, null);
 

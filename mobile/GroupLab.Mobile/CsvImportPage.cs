@@ -114,6 +114,7 @@ internal sealed class CsvImportPage : UserControl
         if (guess.Unit.Value is CoordinateUnit.Moa or CoordinateUnit.Mil)
         {
             column.Children.Add(distance);
+            column.Children.Add(new RecentDistances(distance, "csv-recent-distance")); // suggestion 83
         }
 
         if (why is null && guess.FromGroupCentre.Value is { } fromCentre)
@@ -193,6 +194,7 @@ internal sealed class CsvImportPage : UserControl
     private void Import(IReadOnlyList<PointD> offsets, int skipped, bool fromCentre)
     {
         var state = ShotCsv.Marking(offsets, DistanceInches, fromCentre);
+        Phone.Settings.RememberDistance(DistanceInches); // suggestion 83
         long? id = PhoneAnalysis.Save(state, null, units, null);
         DiagnosticLog.Info("file.import", ("kind", "csv"), ("shots", offsets.Count), ("skipped", skipped));
         imported(new PhoneResult(state, null, null, id));
