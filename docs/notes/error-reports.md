@@ -337,6 +337,18 @@ before anything else. The Mac's copy carries no LLVM, so a Mac report that looks
   bottom edge on the 2026-10-13 sheets. Error report 60's first scan reads exactly as before, without a caliber, at .22 and at .338.
   WhiteBackerScanTests holds it; DotPatternScanTests and DotScreenScanTests still find every hole and nothing else. The user guide's scanning section now says to lay a dark sheet behind the target. **Status:** fixed in
   the next nightly; reply 60-5 waits for it (`post-after`).
+- **The leftovers, 2026-12-13 (Alan's queue, item 2):** one whole .338 page (the second sheet of the 15.0 grain set) never read: a
+  definition lists its first sheet's markers, and the second and third sheets of a set carry other ids, so on them no layout fitted,
+  nothing was read square on or cut out, and this page's codes did not read whole. The tile whose ids the found markers carry most of is
+  now fitted (`LiveSheet.Fits`, phone and computer), and the page reads square on with 8 of its 9 holes (the ninth is inside a marker,
+  which it tore away). And for a hole read from its fibers, a marker is kept clear of by its own square, not its quiet zone too: one
+  more hole beside a marker is found. **Measured:** the .338 pages give 39 holes where nightly 250 gave 30. The whole local bench, 772
+  runs (386 pictures, each with its stated caliber or none and again as a .338), the old and new builds: 510 readings identical, none
+  lost, and the 8 that changed are this page, that hole, and three range photographs of the second and third sheets of a set from 12
+  October, which now read at all (4, 9 and 14 holes) where before they were refused. **Still missed:** a hole inside a marker, one on
+  a bull's printed number, one at a diamond's tip with no white middle, one on the data code, a faint one on bare paper, and a torn pair
+  at bull 2 that may be two shots. `SheetsByMarkersTests` holds every sheet of a set named by its markers. Reply 60-6 waits for the
+  next nightly (`post-after: nightly 272`).
 
 ## 57, 2026-11-23, nightly 240 on a Mac (posted in the Discord's bug-reports forum, with screenshots and the three sessions)
 

@@ -447,11 +447,30 @@ public static class LiveSheet
         ArgumentNullException.ThrowIfNull(found);
         ArgumentNullException.ThrowIfNull(candidates);
         var fits = new List<(TargetDefinition, int, double)>();
+        var ids = found.Select(m => m.Id).ToHashSet();
         foreach (var candidate in candidates)
         {
-            if (candidate.Fiducials?.Markers is not { Count: > 0 } markers)
+            if (candidate.Fiducials?.Markers is not { Count: > 0 } listed)
             {
                 continue;
+            }
+
+            // Report 60's set of 3, 2026-12-13: a definition lists its first tile's markers, and the second and third sheets of a set carry
+            // other ids, so on them no layout fitted, nothing was read square on or cut out, and a page whose codes did not read whole was
+            // lost. The tile whose ids the found markers carry most of is the one fitted; the first where no other carries more.
+            var markers = listed;
+            if (candidate.Tiling is { } tiling && tiling.Cols * tiling.Rows > 1)
+            {
+                int most = listed.Count(m => ids.Contains(m.Id));
+                for (int tile = 1; tile < tiling.Cols * tiling.Rows; tile++)
+                {
+                    var expected = Registration.PageRegistration.ExpectedMarkers(candidate, tile);
+                    int carried = expected.Count(m => ids.Contains(m.Id));
+                    if (carried > most)
+                    {
+                        (markers, most) = (expected, carried);
+                    }
+                }
             }
 
             var byId = markers.GroupBy(m => m.Id).Where(g => g.Count() == 1).ToDictionary(g => g.Key, g => g.First());

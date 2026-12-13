@@ -669,8 +669,16 @@ public static partial class RenderDifferenceHoleDetector
         if (options.Scan && options.CalibreInches is { } fibreHole)
         {
             double slack = MovedPrintInches * 254;
+            // Report 60's leftovers, 2026-12-13: a marker is kept clear of by its own square, not its quiet zone as well. Two .338 holes beside
+            // a marker were refused because their fibers lay in its white quiet zone, where torn paper shows as it does anywhere; the slivers a
+            // registration error leaves round a marker gather on the marker itself, which stays refused.
+            double markerQuiet = definition.Fiducials?.QuietZone ?? 0;
             bool OnPrinting(PointD at) =>
-                zones.Any(z => at.X >= z.Left - slack && at.X <= z.Right + slack && at.Y >= z.Top - slack && at.Y <= z.Bottom + slack)
+                zones.Any(z =>
+                {
+                    double inset = z.Name.StartsWith("marker ", StringComparison.Ordinal) ? markerQuiet : 0;
+                    return at.X >= z.Left + inset - slack && at.X <= z.Right - inset + slack && at.Y >= z.Top + inset - slack && at.Y <= z.Bottom - inset + slack;
+                })
                 || printed.Words.Any(w => at.X >= w.Left - slack && at.X <= w.Right + slack && at.Y >= w.Top - slack && at.Y <= w.Bottom + slack);
             byte[]? colour = luminance is { } lit && lit.Width == width && lit.Height == height
                 ? [.. observed.Pixels.Select((v, i) => (byte)Math.Max(0, v - lit.Pixels[i]))]

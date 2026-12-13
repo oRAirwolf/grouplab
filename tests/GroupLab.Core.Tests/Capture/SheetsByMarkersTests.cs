@@ -26,6 +26,27 @@ public class SheetsByMarkersTests
         Assert.All(named, d => Assert.Subset(d.Fiducials!.Markers!.Select(m => (m.Id, m.X, m.Y)).ToHashSet(), layout));
     }
 
+    /// <summary>
+    /// Error report 60's leftovers, 2026-12-13: a definition lists its first sheet's markers, and the second and third sheets of a set carry
+    /// other ids, so on them no layout fitted, no code was read square on or cut out, and a page whose codes did not read whole was lost
+    /// (one of the tester's .338 pages, nine holes). Every sheet of a set is named by its markers now, and its codes are found from them.
+    /// </summary>
+    [Fact]
+    public void EverySheetOfASetIsNamedByItsMarkersAndItsCodesFoundFromThem()
+    {
+        var library = BuiltIns.Files.Select(BuiltIns.Load).ToList();
+        var definition = BuiltIns.Load("GL-CF9-T-C.gltd.json");
+        var backend = new OpenCvSharpBackend();
+        var pages = SceneBuilder.Build(definition).Pages;
+        Assert.Equal(3, pages.Count);
+        foreach (var page in pages)
+        {
+            var render = SceneRasterizer.Rasterize(page, 150);
+            Assert.Contains(LiveSheet.SheetsByMarkers(render, library, backend), d => d.Name == definition.Name);
+            Assert.NotEmpty(LiveSheet.CodeViews(render, [definition], backend));
+        }
+    }
+
     [Fact]
     public void AmongSheetsSharingALayoutTheOneDrawnIsChosen()
     {

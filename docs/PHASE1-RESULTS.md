@@ -984,6 +984,24 @@ the check is on drawn sheets. **Tests:** `GridScaleTests` (Core, 9), `GridScaleT
 suite's two failures were the new class's bench line, added, and the release notes behind main, brought in by the rebase). The user
 guide (section 1 and the phone's picture section) and its PDF, and the Features page's store-bought targets entry, say how.
 
+## Alan's queue of 2026-12-13, item 2: error report 60's .338 leftovers
+
+**Measured first** (`grouplab analyze --calibre 0.338` on the tester's six .338 pages, each page also looked at by eye): 8, 8, 6, no
+frame, 2 and 6 holes, 30 in all. **The page that never read:** its 25 markers fitted no layout, because a definition lists its first
+sheet's markers (GL-CF9-T-C: ids 0 to 63) and the second and third sheets of a set carry others, so nothing was read square on or cut
+out and the whole picture's codes did not read. Every set page beyond the first, on the phone and the computer, has depended on its codes
+reading whole. **Taken:** `LiveSheet.Fits` fits the tile whose ids the found markers carry most of (the listed markers where no other tile
+carries more, so a first sheet fits exactly as before); the page reads from its two codes square on, 8 of 9 holes. **And:** for a hole read
+from its torn fibers, a marker is kept clear of by its own square, not its quiet zone as well (`RenderDifferenceHoleDetector`, the
+fibers' `OnPrinting`): one more hole beside a marker is found. 39 holes where there were 30. **The bench** (memory's rule: every local
+picture with its stated caliber or none, and again forced to .338, old build against new, holes matched within 0.03 in): 386 pictures,
+772 runs, 510 readings identical, none lost; the changes are the page, the hole, and three range photographs of second and third sheets
+from 12 October that now read (4, 9 and 14 holes, looked at; the holes are the detector's ordinary reading of a steep photograph).
+**Left:** a hole inside a marker, on a bull's number, at a diamond's tip, on the data code, a faint one on bare paper, and a torn pair
+that may be two shots. A synthetic test for the marker change was tried and dropped: on a solidly printed sheet the specks beside a
+marker are taken away by the clearance from solid print first, so it shows only on a dotted print such as the tester's; the tester's page
+and the bench hold it. `SheetsByMarkersTests` gains every sheet of a set named by its markers, with codes found. Reply 60-6 is filed.
+
 ## Alan's queue of 2026-12-13, item 3: the iPhone's launch check sees more, and Ballistics among the phone's pictures
 
 **The launch check** (`ios/launch-like-device.sh`, run by the nightly before anything is built for a device, and by ios-app): staying
