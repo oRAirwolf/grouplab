@@ -1037,7 +1037,7 @@ record of the start the check had terminated (now only a record carrying this st
 delay in starting the process (now timed from `app.start` in the app's log), and the shared runner's speed, the same app drawing 2.6,
 31.5 and 2.7 s after starting on first starts and 2.2, 1.3 and 12.8 s on second ones. A late first frame is now a warning past 20 s,
 when a phone's system closes an app that shows nothing; a start fails when it never starts, draws nothing while open, or writes a
-crash record of its own, so the nightly's builds for Apple are not stopped by the runner. The Ballistics pictures are on main
+crash record of its own, so the nightly's builds for Apple are not stopped by the runner. **Passed** with it in ios-app run 49089649807: first frames 1.7 and 1.1 s after starting, no crash record. The Ballistics pictures are on main
 (`fold-ballistics-light.png` and `-dark.png`, android-emulator run 49080371936).
 
 ## Decision log

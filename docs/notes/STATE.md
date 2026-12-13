@@ -30,7 +30,7 @@ If something here disagrees with the logs, the logs are right and this file is o
   3 fitted by their markers (`LiveSheet.Fits`), fibers beside a marker found, 39 holes where 30, none lost over 772 readings, reply
   60-6 waits for nightly 272; (3) `app.shown` on the first frame and the iPhone launch check reads it (the limit holds the warm second
   start; the first must draw while open), Ballistics in the phone pictures (on main); (4) a picture's marker search kept, code places
-  cut side by side, byte-identical (PERFORMANCE.md). Proof still running: the ios-app run of the launch check's last change.
+  cut side by side, byte-identical (PERFORMANCE.md). The launch check passed in ios-app run 49089649807.
 - **Suggestion 82, changed by Alan 2026-12-12**: no minimum; every figure from two shots (shape and worst shot from three), Compare
   and corrections from two, plain warning and ranges in view below five (`GroupAnalysis.FewShots`). In nightly 270; 82-3 posted.
 - **Question 121**: every iPhone assembly runs in Mono's interpreter (`MtouchInterpreter`, implicit "all"); `compile_all` crashed at
@@ -54,7 +54,7 @@ If something here disagrees with the logs, the logs are right and this file is o
 - **A numbered release** (made by release.yml from a tag): only when Alan asks, after the eight checks in `docs/RELEASE-PLAN.md`.
 
 1. Apple's review of Mac 1.0.263 and its answer on iPhone 1.0.261 (126), then Play production on or after 18 December (125).
-2. The ios-app run proving the launch check (dispatched 2026-12-13); report 60's last misses (error-reports.md), one set-of-3 photo whose square-on views read nothing.
+2. Report 60's last misses (error-reports.md), one set-of-3 photo whose square-on views read nothing.
 3. Request 83, the M834 printing from the computer; request 50's sitting, when Alan has it.
 
 ## Blocked, and on what
