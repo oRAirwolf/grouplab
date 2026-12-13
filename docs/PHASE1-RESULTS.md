@@ -984,6 +984,24 @@ the check is on drawn sheets. **Tests:** `GridScaleTests` (Core, 9), `GridScaleT
 suite's two failures were the new class's bench line, added, and the release notes behind main, brought in by the rebase). The user
 guide (section 1 and the phone's picture section) and its PDF, and the Features page's store-bought targets entry, say how.
 
+## Alan's queue of 2026-12-13, item 3: the iPhone's launch check sees more, and Ballistics among the phone's pictures
+
+**The launch check** (`ios/launch-like-device.sh`, run by the nightly before anything is built for a device, and by ios-app): staying
+open for 40 seconds was all it asked of the device-like build, and two kinds of launch fault get past that. A phone's system closes an
+app that has drawn nothing for about 20 seconds, which a simulator never does, so a start that is slow on the runner's Mac is a start
+killed on an older iPhone; and an error the app catches is written as a crash record and the app carries on, so its process never ends to
+say so. The phone now logs `app.shown` at its first drawn frame (`Shell.FirstFrame`, once a run; Android logs it too), and after each of
+the two starts the check reads the app's own log in its container: a start fails when it drew nothing, when its first frame came later
+than `GROUPLAB_SHOWN_SECONDS` (10) after the launch, or when it wrote a crash record; the summary gives each start's time to its first
+frame. The verdict's reading was tried on made-up logs (on time, late, a crash record, nothing drawn). `IosLaunchCheckTests` gains one
+test. Nothing is sent to Apple by this; it only stops a build sooner. **Not covered, as before:** Mono's runtime is linked into a
+device's app and stays a library on the simulator.
+
+**Ballistics among the phone's pictures:** the emulator's screenshot walk (`scripts/scenarios/phone-screens.json`) opens Ballistics and
+photographs it, `scripts/android-screens.sh` publishes it as `fold-ballistics-light.png` and `-dark.png`, and the walk's own test checks
+it is pictured; until the emulator's next run takes them, SCREENSHOTS.md lists them as waiting and the Features page's Ballistics entry
+says so. The Mobile suite passes with both changes (352).
+
 ## Decision log
 
 One line per method choice where there was a real alternative: what was rejected, and why.

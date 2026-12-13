@@ -102,6 +102,9 @@ public sealed class Shell : UserControl
     public Shell()
     {
         Current = this;
+        // Alan's queue of 2026-12-13 item 3: the first frame drawn is logged once, so the iPhone's launch check can see how long a start took
+        // to show anything (a phone's system closes an app that shows nothing for about 20 seconds, which a simulator never does).
+        AttachedToVisualTree += FirstFrame;
         // Error report 70: a phone cannot select a line of text, so what a person may need to quote has a Copy beside it, which writes here.
         GroupLab.Core.Updates.TheOutsideWorld.WritesTheClipboard ??= Screens.WriteClipboard;
         Keyboard = KeyboardRoom.For(this);
@@ -479,6 +482,26 @@ public sealed class Shell : UserControl
             }
         });
         DiagnosticLog.Info("app.idle", ("shown", true));
+    }
+
+    private static bool shown;
+
+    private void FirstFrame(object? sender, VisualTreeAttachmentEventArgs e)
+    {
+        AttachedToVisualTree -= FirstFrame;
+        if (shown || TopLevel.GetTopLevel(this) is not { } top)
+        {
+            return;
+        }
+
+        top.RequestAnimationFrame(_ =>
+        {
+            if (!shown)
+            {
+                shown = true;
+                DiagnosticLog.Info("app.shown", ("place", Showing.ToString().ToLowerInvariant()));
+            }
+        });
     }
 
     /// <summary>

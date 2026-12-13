@@ -55,4 +55,21 @@ public class IosLaunchCheckTests
         // Linking Mono in on the simulator left its hot reload part wanted as a library, and the app could not start (ios-app 48788088511).
         Assert.DoesNotContain("_LibMonoLinkMode", app, StringComparison.Ordinal);
     }
+
+    /// <summary>
+    /// Alan's queue of 2026-12-13 item 3: staying open is not all a phone asks. The check also fails a start that drew nothing within its
+    /// limit (a phone's system closes an app that shows nothing for about 20 seconds; a simulator never does), and one where the app wrote
+    /// a crash record and carried on. The phone logs its first frame for it.
+    /// </summary>
+    [Fact]
+    public void EachStartMustDrawItsFirstFrameInTimeAndRecordNoErrorOfItsOwn()
+    {
+        string check = Text("ios", "launch-like-device.sh");
+        Assert.Contains("GROUPLAB_SHOWN_SECONDS:-10", check, StringComparison.Ordinal);
+        Assert.Contains("\" app.shown\"", check, StringComparison.Ordinal);
+        Assert.Contains("crash-*.json", check, StringComparison.Ordinal);
+        Assert.Contains("failed=\"$failed $start-log\"", check, StringComparison.Ordinal);
+        Assert.Contains("get_app_container \"$udid\" org.grouplab.app data", check, StringComparison.Ordinal);
+        Assert.Contains("DiagnosticLog.Info(\"app.shown\"", Text("mobile", "GroupLab.Mobile", "Shell.cs"), StringComparison.Ordinal);
+    }
 }

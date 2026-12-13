@@ -1,4 +1,4 @@
-{ "name": "the phone's published screenshots: before you start, capture, targets, scale markers, a store-bought target, settings, a result, pairing readings, the open targets, sessions, the figures and Compare loads with two loads", "stopOnFailure": false, "caliber": "6.5 Creedmoor", "distanceInches": 3600,
+{ "name": "the phone's published screenshots: before you start, capture, targets, scale markers, a store-bought target, ballistics, settings, a result, pairing readings, the open targets, sessions, the figures and Compare loads with two loads", "stopOnFailure": false, "caliber": "6.5 Creedmoor", "distanceInches": 3600,
   "steps": [
     { "do": "reset", "firstRun": "ask" },
     { "do": "sleep", "seconds": 2 },
@@ -26,6 +26,9 @@
     { "do": "type", "name": "fingerprint-height", "text": "18" },
     { "do": "sleep", "seconds": 1 },
     { "do": "screenshot", "name": "fingerprint" },
+    { "do": "open", "place": "ballistics" },
+    { "do": "sleep", "seconds": 2 },
+    { "do": "screenshot", "name": "ballistics" },
     { "do": "open", "place": "settings" },
     { "do": "sleep", "seconds": 2 },
     { "do": "screenshot", "name": "settings" },

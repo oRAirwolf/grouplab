@@ -7,6 +7,11 @@
 # a second, and fails when either ends by itself or leaves a crash report. Mono's runtime stays a separate library on the simulator,
 # which cannot start with it linked in; that third difference is the one this cannot cover.
 #
+# Queue item 3 of 2026-12-13: staying open is not all a phone asks. After each start this also reads the app's own log: a start fails
+# when it drew nothing within GROUPLAB_SHOWN_SECONDS (the app logs app.shown at its first frame; a phone's system closes an app that
+# shows nothing for about 20 seconds, which a simulator never does, so a start slow here is a start killed there), and when the app
+# caught an error and wrote a crash record, which it does and carries on, so the process never ends to say so.
+#
 # Usage: sh ios/launch-like-device.sh "<OpenCV frameworks>" "<OpenCV linker flags>"
 # Run from the repository's top on a Mac runner with Xcode 26 and the iOS workload; the workflows ios-app and nightly run it before
 # anything is signed, so a build that closes on launch never reaches Apple.
@@ -14,6 +19,7 @@ set -u
 frameworks="$1"
 flags="$2"
 seconds="${GROUPLAB_LAUNCH_SECONDS:-40}"
+shown_limit="${GROUPLAB_SHOWN_SECONDS:-10}"
 out="launch-like-device"
 mkdir -p "$out"
 summary() { [ -n "${GITHUB_STEP_SUMMARY:-}" ] && echo "$1" >> "$GITHUB_STEP_SUMMARY"; return 0; }
@@ -43,7 +49,9 @@ reports="$HOME/Library/Logs/DiagnosticReports"
 marker="$out/started"
 touch "$marker"
 failed=""
+shown_report=""
 for start in first second; do
+  launched=$(python3 -c 'import time; print(int(time.time() * 1000))')
   xcrun simctl launch --console-pty "$udid" org.grouplab.app > "$out/console-$start.log" 2>&1 &
   launcher=$!
   waited=0
@@ -60,6 +68,47 @@ for start in first second; do
     tail -40 "$out/console-$start.log"
     failed="$failed $start"
   fi
+  # The app's own log for this start: when its first frame was drawn, and any crash record it wrote and carried on from.
+  data=$(xcrun simctl get_app_container "$udid" org.grouplab.app data 2>/dev/null)
+  logs="$data/Documents/logs"
+  verdict=$(python3 - "$logs" "$launched" "$shown_limit" <<'PY'
+import datetime, glob, json, os, sys
+logs, launched, limit = sys.argv[1], int(sys.argv[2]), float(sys.argv[3])
+def ms(stamp):
+    return int(datetime.datetime.strptime(stamp, "%Y-%m-%dT%H:%M:%S.%fZ").replace(tzinfo=datetime.timezone.utc).timestamp() * 1000)
+shown = None
+for path in sorted(glob.glob(os.path.join(logs, "grouplab-*.log"))):
+    for line in open(path, encoding="utf-8", errors="replace"):
+        if " app.shown" in line:
+            try:
+                at = ms(line.split()[0])
+            except ValueError:
+                continue
+            if at >= launched - 2000 and (shown is None or at < shown):
+                shown = at
+crashes = []
+for path in glob.glob(os.path.join(logs, "crash-*.json")):
+    if os.path.getmtime(path) * 1000 >= launched - 2000:
+        try:
+            record = json.load(open(path, encoding="utf-8"))
+            first = (record.get("exceptions") or [{}])[0]
+            crashes.append(f"{os.path.basename(path)}: {first.get('type', '?')}: {str(first.get('message', ''))[:160]}")
+        except (OSError, ValueError):
+            crashes.append(os.path.basename(path))
+problems = []
+if shown is None:
+    problems.append("drew nothing (no app.shown in its log)")
+elif (shown - launched) / 1000 > limit:
+    problems.append(f"took {(shown - launched) / 1000:.1f} s to draw its first frame, over {limit:g} s")
+problems += [f"wrote a crash record, {c}" for c in crashes]
+print("ok " + (f"{(shown - launched) / 1000:.1f}" if shown else "-") if not problems else "FAIL " + "; ".join(problems))
+PY
+)
+  echo "the $start start, its own log: $verdict"
+  case "$verdict" in
+    ok*) shown_report="$shown_report $start ${verdict#ok } s;" ;;
+    *) echo "::error::The device-like build's $start start: ${verdict#FAIL }"; failed="$failed $start-log" ;;
+  esac
   xcrun simctl terminate "$udid" org.grouplab.app 2>/dev/null || true
   wait "$launcher" 2>/dev/null || true
   sleep 2
@@ -77,4 +126,4 @@ if [ -n "$failed" ]; then
   summary "### iOS launch check FAILED:$failed. Built for the simulator as a device builds it (managed static registrar, LLVM, $llvm LLVM object files), it did not stay open; nothing is sent to Apple."
   exit 1
 fi
-summary "### iOS launch check: built for the simulator as a device builds it (managed static registrar, LLVM, $llvm LLVM object files), started twice and stayed open $seconds s each time, no crash report."
+summary "### iOS launch check: built for the simulator as a device builds it (managed static registrar, LLVM, $llvm LLVM object files), started twice and stayed open $seconds s each time, no crash report; first frame drawn:$shown_report none of its own crash records."
