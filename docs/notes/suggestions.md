@@ -12,6 +12,16 @@ it ships in. A suggestion that is really a bug goes to `docs/notes/error-reports
 Claude Code lists the open `suggestion` issues at the same points as the error reports (the start of a run, before each inbox entry,
 before ending a turn, and at least hourly while waiting on CI) and writes each new one here at once.
 
+## Issue 84, 2026-12-13: Fudd buster mode takes a while to understand (diagnostics note, nightly 271 on Android)
+
+- **Asked:** nothing directly. The person likes that Fudd buster mode answers the five shot group myth, and says it takes a while to
+  understand.
+- **Already done?** The page exists on the phone and the computer with one set of words (entry 281 section 2).
+- **Size:** small if it is only words: a two sentence summary at the top saying what the page shows before the three sections.
+- **Fits:** yes; the page exists to persuade, and a page that has to be studied first persuades fewer people.
+- **Recommendation:** ask Alan whether a short summary line at the top is wanted; the words are his and Unholy's, so nothing is
+  changed without his yes. Not urgent.
+
 ## Issue 83, 2026-12-12: the last few calibers, and distances, offered when the field is tapped (Discord feature-requests forum)
 
 - **Asked:** when the caliber field is tapped, show the last three or more calibers for one-tap choice instead of typing each time;

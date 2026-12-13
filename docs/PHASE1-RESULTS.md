@@ -966,6 +966,24 @@ bench's fingerprints and the Core suite are unchanged. docs/PERFORMANCE.md has t
 change:** the hole finder's blobs are found without copying the 32 megapixel picture first (OpenCV leaves it as it was, which
 `FilledBlobsTests` holds): the marks step 41 to 34 ms, the same 74 markings identical byte for byte.
 
+## Alan's queue of 2026-12-13, item 1: store-bought targets, the scale from a printed grid
+
+**Built:** at the scale of Mark it by hand, a printed grid gives the scale: the two ends set where grid lines cross, along one line and
+several squares apart, then how many squares apart they are (a whole number) and one square's size. The scale is an ordinary length,
+the count times the size (`GridScale`, in Core, the same words on both platforms), so it saves and opens as any length does; counting
+several squares makes a tap's error a smaller share of it. On the phone, **Use a printed grid** sits under the main button at the scale
+(`MarkingAPage`), turning the one length box into two, and **Use a known length instead** goes back, keeping the ends set. On the
+computer, the length tool's box has a second row, **Or, on a printed grid**, with the two numbers and **Use a printed grid**
+(`MainWindow.AskLength`), and the tool's status line says how. Which target is this?'s Mark it by hand now names a printed grid's
+squares among the true lengths. **Checked:** the Redfield style sight-in Champion sells (one diamond on an inch grid, and the five
+diamond kind), Champion's quarter inch grid with its red center square and numbered edges, and the packs of solid squares with white
+crosses, each drawn as a phone photographs it (on a table, a little off square, a shadow over one side), go straight to Which target is
+this? with no red check and Mark it by hand first (`GridScalePhoneTests`, 4 cases). No such store target was to hand to photograph, so
+the check is on drawn sheets. **Tests:** `GridScaleTests` (Core, 9), `GridScaleTests` (App), `GridScalePhoneTests` (5); four
+`MarkingScreenTests` now find the length row by its button, since the grid row sits beside it. The Core and App suites pass (the Core
+suite's two failures were the new class's bench line, added, and the release notes behind main, brought in by the rebase). The user
+guide (section 1 and the phone's picture section) and its PDF, and the Features page's store-bought targets entry, say how.
+
 ## Decision log
 
 One line per method choice where there was a real alternative: what was rejected, and why.

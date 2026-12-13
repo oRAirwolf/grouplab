@@ -2937,7 +2937,7 @@ public sealed partial class MainWindow : Window
     private string ToolStatus(MarkingTool tool) => tool switch
     {
         MarkingTool.Pan => "Drag to move the image, click a mark to select it. Zoom with the wheel or the buttons.",
-        MarkingTool.Length => "Tap two points a known distance apart. The line is drawn as you make it; drag either end onto its mark, then enter the distance. The ends stay draggable afterwards.",
+        MarkingTool.Length => "Tap two points a known distance apart. The line is drawn as you make it; drag either end onto its mark, then enter the distance. The ends stay draggable afterwards. " + GroupLab.Core.Marking.GridScale.Taps,
         MarkingTool.Rectangle => "Tap four corners of a known rectangle, top left first and around, then enter its size. Drag any corner onto its mark. This removes perspective.",
         MarkingTool.Aim => "Tap the point of aim.",
         MarkingTool.Impact => "Press on each impact, drag it to where it belongs, and let go to set it. It snaps to the hole under it, never onto a detected sheet's printed target, and on a sheet of bulls it is assigned to its nearest bull. Turn off Snap to holes, or hold Alt as you click, to put it exactly where you click.",
@@ -2965,6 +2965,29 @@ public sealed partial class MainWindow : Window
                 canvas.ClearAwaiting();
                 session.SetScale(reference);
                 SetTool(MarkingTool.Aim);
+            }
+        })));
+
+        // Alan's queue of 2026-12-13 item 1: the ends on a printed grid, how many squares apart and one square's size.
+        var squares = new TextBox { Width = 60, PlaceholderText = GroupLab.Core.Marking.GridScale.SquaresLabel };
+        var squareSize = new TextBox { Width = 80, Text = "1" };
+        Avalonia.Automation.AutomationProperties.SetName(squares, GroupLab.Core.Marking.GridScale.SquaresLabel);
+        Avalonia.Automation.AutomationProperties.SetName(squareSize, GroupLab.Core.Marking.GridScale.SizeLabel(unit));
+        scaleInputs.Children.Add(new TextBlock { Text = $"Or, on a printed grid: {GroupLab.Core.Marking.GridScale.SquaresLabel.ToLowerInvariant()}, then {GroupLab.Core.Marking.GridScale.SizeLabel(unit).ToLowerInvariant()}:", TextWrapping = TextWrapping.Wrap });
+        scaleInputs.Children.Add(Row(squares, squareSize, Button(GroupLab.Core.Marking.GridScale.Choice, () =>
+        {
+            if (canvas.AwaitingTaps is { Count: 2 } ends && double.TryParse(squares.Text, NumberStyles.Float, CultureInfo.InvariantCulture, out double count)
+                && double.TryParse(squareSize.Text, NumberStyles.Float, CultureInfo.InvariantCulture, out double size)
+                && GroupLab.Core.Marking.GridScale.Reference(ends[0], ends[1], count, size, unit) is { } gridScale)
+            {
+                canvas.ClearAwaiting();
+                session.SetScale(gridScale);
+                DiagnosticLog.Info("scale.grid", ("squares", count));
+                SetTool(MarkingTool.Aim);
+            }
+            else
+            {
+                status.Text = GroupLab.Core.Marking.GridScale.Needs;
             }
         })));
 

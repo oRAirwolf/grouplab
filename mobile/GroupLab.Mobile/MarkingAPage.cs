@@ -44,6 +44,12 @@ internal sealed class MarkingAPage : UserControl
     private readonly TextBlock title = Screens.Title("");
     private readonly TextBlock words = Screens.Line("");
     private readonly TextBox length = Screens.Numeric(new() { MinHeight = Screens.Touch });
+
+    /// <summary>Alan's queue of 2026-12-13 item 1: a printed grid as the scale, how many squares apart the ends are and one square's size.</summary>
+    private readonly TextBox squares = Screens.Numeric(new() { MinHeight = Screens.Touch }).Id("marking-grid-squares");
+    private readonly TextBox squareSize = Screens.Numeric(new() { MinHeight = Screens.Touch }).Id("marking-grid-size");
+    private readonly Button gridChoice = Screens.Choice(GridScale.Choice, () => { }).Id("marking-grid");
+    private bool grid;
     private readonly Button main = Screens.Primary("", () => { });
     private readonly Button undo = Screens.Choice("Undo", () => { });
     private readonly Button next = Screens.Choice("", () => { });
@@ -128,6 +134,11 @@ internal sealed class MarkingAPage : UserControl
         }
         viewer.Moved += Show;
         length.PlaceholderText = $"The length between the two ends, in {UnitSettings.Symbol(units.Linear)}";
+        squares.PlaceholderText = GridScale.SquaresLabel;
+        squareSize.PlaceholderText = GridScale.SizeLabel(units.Linear);
+        Avalonia.Automation.AutomationProperties.SetName(squares, GridScale.SquaresLabel);
+        Avalonia.Automation.AutomationProperties.SetName(squareSize, GridScale.SizeLabel(units.Linear));
+        gridChoice.Click += (_, _) => UseGrid(!grid);
         main.Click += (_, _) => Press();
         undo.Click += (_, _) => Undo();
         next.Click += (_, _) => Next();
@@ -137,7 +148,7 @@ internal sealed class MarkingAPage : UserControl
         intro.Text = said ?? "";
         intro.IsVisible = said is not null;
 
-        var buttons = new StackPanel { Spacing = 8, Children = { statedSays, statedUse, main, findHoles, template, storeWarning, checkScale } };
+        var buttons = new StackPanel { Spacing = 8, Children = { statedSays, statedUse, main, gridChoice, findHoles, template, storeWarning, checkScale } };
         // Suggestion 79: Undo and the step's Next (Done on the last) stay at the bottom of the screen, as on Fix holes.
         var closing = new Grid { ColumnDefinitions = new ColumnDefinitions("*,*"), ColumnSpacing = 8, Children = { undo, next } };
         Grid.SetColumn(next, 1);
@@ -150,6 +161,8 @@ internal sealed class MarkingAPage : UserControl
         column.Children.Add(words);
         column.Children.Add(viewer);
         column.Children.Add(length);
+        column.Children.Add(squares);
+        column.Children.Add(squareSize);
         column.Children.Add(buttons);
         column.Children.Add(Screens.Choice("Cancel", cancel).LeavesPage());
         Content = Screens.Pinned(new ScrollViewer { Content = column }, closing);
@@ -174,7 +187,10 @@ internal sealed class MarkingAPage : UserControl
     {
         viewer.RingInches = step == Step.Holes ? session.State.Calibre?.DiameterInches : null;
         statedSays.IsVisible = statedUse.IsVisible = statedOffer is not null && step == Step.Scale && ends.Count == 0;
-        length.IsVisible = step == Step.Scale && ends.Count == 2;
+        length.IsVisible = step == Step.Scale && ends.Count == 2 && !grid;
+        squares.IsVisible = squareSize.IsVisible = step == Step.Scale && ends.Count == 2 && grid;
+        gridChoice.IsVisible = step == Step.Scale;
+        gridChoice.Content = Label(grid ? GridScale.Back : GridScale.Choice);
         template.IsVisible = step == Step.Holes && session.State.Bulls.Count >= 2;
 
         // Entry 318 section 2: experimental, so in GroupLab Dev only, at the holes, where the scale is known.
@@ -188,8 +204,8 @@ internal sealed class MarkingAPage : UserControl
             case Step.Scale:
                 title.Text = "1. The scale";
                 words.Text = ends.Count < 2
-                    ? "Put the crosshair on one end of a length you know, a ruler's mark or the target's printed size, and set it; then the other end."
-                    : "Type how long it is, then go on to the aim point.";
+                    ? grid ? GridScale.Says : "Put the crosshair on one end of a length you know, a ruler's mark or the target's printed size, and set it; then the other end."
+                    : grid ? "Type how many squares apart the two ends are and one square's size, then go on to the aim point." : "Type how long it is, then go on to the aim point.";
                 SetMain(ends.Count < 2 ? $"Set end {ends.Count + 1} of 2" : "Set end 2 again", ends.Count < 2);
                 next.Content = Label("Next: the aim point");
                 next.IsEnabled = ends.Count == 2;
@@ -284,6 +300,19 @@ internal sealed class MarkingAPage : UserControl
     {
         switch (step)
         {
+            case Step.Scale when grid:
+                if (!double.TryParse(squares.Text, NumberStyles.Float, CultureInfo.CurrentCulture, out double count)
+                    || !double.TryParse(squareSize.Text, NumberStyles.Float, CultureInfo.CurrentCulture, out double size)
+                    || GridScale.Reference(ends[0], ends[1], count, size, units.Linear) is not { } gridScale)
+                {
+                    words.Text = GridScale.Needs;
+                    return;
+                }
+
+                session.SetScale(gridScale);
+                DiagnosticLog.Info("scale.grid", ("squares", count));
+                step = Step.Aim;
+                break;
             case Step.Scale:
                 if (!double.TryParse(length.Text, NumberStyles.Float, CultureInfo.CurrentCulture, out double value) || value <= 0)
                 {
@@ -307,6 +336,27 @@ internal sealed class MarkingAPage : UserControl
         }
 
         Show();
+    }
+
+    /// <summary>Alan's queue of 2026-12-13 item 1: the scale from a printed grid, or back to a known length. The ends already set are kept.</summary>
+    internal void UseGrid(bool on)
+    {
+        grid = on;
+        Show();
+    }
+
+    /// <summary>Types the grid's numbers, for a test.</summary>
+    internal void TypeGrid(string count, string size)
+    {
+        squares.Text = count;
+        squareSize.Text = size;
+    }
+
+    /// <summary>Puts the crosshair on a point of the picture and presses the main button, for a test.</summary>
+    internal void SetAt(PointD at)
+    {
+        viewer.CentreOn(at);
+        Press();
     }
 
     /// <summary>Entry 481 part E: the scan's own stated resolution accepted as the scale, then on to the aim point as after a length.</summary>

@@ -265,10 +265,13 @@ choose or open is always brought fully into view.
 ### When a picture names no sheet
 
 A picture of a target GroupLab did not print is not a mistake: GroupLab asks **Which target is this?**
-in the middle of the window, with **Mark it by hand** (1) first (one true length: the sheet's size, a ring, or a ruler in the picture),
+in the middle of the window, with **Mark it by hand** (1) first (one true length: the sheet's size, a ring, a ruler, or a printed grid's squares),
 **It is a store-bought target** (2), and **It is a GroupLab sheet** (3). After **Mark it by hand**, **Set the scale** leads the
 right column until a scale is set: **A length I know: tap its two ends**, **The sheet's printed size: tap its four corners**, or **Find
-the paper's edges for me**, and then the length or the size to type, in the same place. A picture that has a GroupLab sheet's corner squares or codes, but whose
+the paper's edges for me**, and then the length or the size to type, in the same place. On a store-bought target with a printed grid,
+tap two places where grid lines cross, along one line and several squares apart, then under **Or, on a printed grid** type how many
+squares apart they are and one square's size, and choose **Use a printed grid**: the scale is the squares times the size, and the further
+apart the two crossings, the truer it is. A picture that has a GroupLab sheet's corner squares or codes, but whose
 codes would not read, says so in the middle of the window instead: the picture with its corner codes outlined, what got done and what did
 not, and **Choose the sheet** first, then **Try again, reading harder** and **Mark it by hand**; under a line, **Not a GroupLab sheet?**
 for a store-bought or hand-drawn target, which GroupLab remembers for that picture; and **Show what went wrong**. **Try again, reading
@@ -1005,7 +1008,9 @@ canceled, and **Store-bought or hand-drawn** for a target GroupLab did not print
 which it remembers for that picture. A picture with no GroupLab marks at all asks **Which target is this?** instead, calmly, with **Mark it
 by hand** first; on the phone it fills the screen, and **Back** from a store-bought target or from marking by hand comes back to it, saying first
 when the picture still has no scale. Adding a store-bought target there saves a file for the project and does not give this picture a
-scale; **Mark it by hand** does, with a length you know, such as the target's printed size, typed in.
+scale; **Mark it by hand** does, with a length you know, such as the target's printed size, typed in. On a printed grid, choose **Use a
+printed grid** at the scale, set the crosshair where two grid lines cross and then on another crossing along the same line, several
+squares away, and type how many squares apart they are and one square's size; **Use a known length instead** goes back.
 
 ![Capture on the phone, with the caliber and distance row, Take a picture, Choose a photo, Print a target and the five places along the bottom](figures/screens/phone/fold-capture-light.png)
 

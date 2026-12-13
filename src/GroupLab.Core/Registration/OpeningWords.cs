@@ -18,7 +18,7 @@ public static class OpeningWords
 
     public const string WhichSays = "It is not a GroupLab sheet and not one of the store-bought targets GroupLab knows, so it needs one thing from you: its scale.";
 
-    public static OpeningChoice ByHand { get; } = new("Mark it by hand", "Give one true length: the sheet's size, a ring, or a ruler in the picture.");
+    public static OpeningChoice ByHand { get; } = new("Mark it by hand", "Give one true length: the sheet's size, a ring, a ruler, or a printed grid's squares.");
 
     public static OpeningChoice StoreBought { get; } = new("It is a store-bought target", "Pick it from the library, or add it so it is known next time.");
 

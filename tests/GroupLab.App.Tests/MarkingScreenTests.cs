@@ -33,6 +33,12 @@ public static class TestApplication
 /// </summary>
 public class MarkingScreenTests
 {
+    /// <summary>The length row under the scale; a printed grid's row sits beneath it (Alan's queue of 2026-12-13 item 1).</summary>
+    private static Button LengthButton(MainWindow window) =>
+        window.ScaleInputs.GetLogicalDescendants().OfType<Button>().Single(b => b.Content as string == "Use this length");
+
+    private static TextBox LengthBox(MainWindow window) => ((Panel)LengthButton(window).Parent!).Children.OfType<TextBox>().Single();
+
     /// <summary>A light 800 by 600 target with three dark holes, written where the test can open it.</summary>
     private static string SyntheticTarget(IReadOnlyList<(int X, int Y)> holes)
     {
@@ -93,8 +99,8 @@ public class MarkingScreenTests
             Tap(new PointD(100, 100));
             Tap(new PointD(300, 100));
             Assert.Contains(window.ScaleInputs.GetLogicalDescendants().OfType<TextBlock>(), t => (t.Text ?? "").Contains("cm:", StringComparison.Ordinal));
-            window.ScaleInputs.GetLogicalDescendants().OfType<TextBox>().Single().Text = "5.08";
-            window.ScaleInputs.GetLogicalDescendants().OfType<Button>().Single().RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            LengthBox(window).Text = "5.08";
+            LengthButton(window).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             Assert.Equal(2, Assert.IsType<LengthReference>(window.Session.State.Scale).Inches, 12);
 
             canvas.Tool = MarkingTool.Impact;
@@ -880,8 +886,8 @@ public class MarkingScreenTests
             Assert.Empty(canvas.PendingTaps);
             Assert.True(Near(canvas.AwaitingTaps[1], new PointD(320, 100)), $"end at {canvas.AwaitingTaps[1]}");
 
-            window.ScaleInputs.GetLogicalDescendants().OfType<TextBox>().Single().Text = "2.2";
-            window.ScaleInputs.GetLogicalDescendants().OfType<Button>().Single().RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            LengthBox(window).Text = "2.2";
+            LengthButton(window).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             var used = Assert.IsType<LengthReference>(window.Session.State.Scale);
             Assert.True(Near(used.B, new PointD(320, 100)), $"B at {used.B}");
             Assert.Empty(canvas.AwaitingTaps);

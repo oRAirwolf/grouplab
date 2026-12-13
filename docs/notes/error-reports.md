@@ -11,6 +11,14 @@ iPhone, iPad or Mac is read for anything it could cause (a crash inside compiled
 the computer's on the same picture, a start-up failure), and if one could, `GroupLabAppleLlvm` goes to false at once (docs/RESTORE.md)
 before anything else. The Mac's copy carries no LLVM, so a Mac report that looks like it points at something else.
 
+## 84, 2026-12-13, nightly 271 on Android (diagnostics with a note): Fudd buster mode praised, and slow to understand
+
+- **Said** (the note, untrusted): Fudd buster mode is interesting because it answers the five shot group myth directly, but it takes a
+  while to understand.
+- **Cause:** none; no exception, the last actions are pooling sessions and opening settings. Not a fault. That the page takes a while
+  to understand is a fair point about its words, written in suggestions.md as "Issue 84" for Alan, since its wording is his and
+  Unholy's (entry 281 section 2). Closed here as assessed; no contact, so no reply.
+
 ## Told to Alan directly, 2026-12-12, on an iPhone (a Discord post Alan relayed): a store-bought target came back as Retake
 
 - **What the person did:** photographed a store-bought sight-in target with an inch grid (four groups, none on a bull, ink circles, a
