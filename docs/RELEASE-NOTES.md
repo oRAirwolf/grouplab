@@ -12,6 +12,26 @@ GroupLab 1.0 is ready to use and still in active development, so a new build arr
 
 ---
 
+## 1.0.0-nightly.272
+
+**2026-12-13**, commit `35b4937`. Nightly.
+
+**What you will notice**
+
+- Marking a store-bought target by hand can now take its scale from its printed grid: set two places where grid lines cross, several squares apart, then type how many squares apart they are and the size of one square. (Alan's queue of 2026-12-13, item 1).
+- The second and third sheets of a printed set are now recognized from their corner markers, so a page whose codes are hard to read no longer fails, and a hole just beside a printed marker on a white-backed scan is now found. (Error report 60) (found from a Discord post).
+- The phone reads a photo of a target a little sooner, about one to three seconds sooner for a store-bought target, with exactly the same results. (Alan's queue of 2026-12-13, item 4).
+
+**Under the hood**
+
+- The phone now notes when its first screen is drawn, and an iPhone build that takes too long to show it, or records an error while starting, is stopped before it is sent to Apple. (Alan's queue of 2026-12-13, item 3).
+
+From your reports and targets in this build: 1 fix from 1 error report.
+
+[Downloads for this build](https://github.com/oRAirwolf/grouplab/releases/tag/v1.0.0-nightly.272)
+
+---
+
 ## 1.0.0-nightly.271
 
 **2026-12-13**, commit `84cd9a3`. Nightly.
