@@ -1031,6 +1031,14 @@ device's app and stays a library on the simulator.
 photographs it, `scripts/android-screens.sh` publishes it as `fold-ballistics-light.png` and `-dark.png`, and the walk's own test checks
 it is pictured; until the emulator's next run takes them, SCREENSHOTS.md lists them as waiting and the Features page's Ballistics entry
 says so. The Mobile suite passes with both changes (352).
+**Proved on the runner, and the check corrected three times the same day.** ios-app runs 49080368871, 49084121982 and 49087534921 built
+the device-like app and started it twice each; it drew on every start and stayed open. What failed was the check: the next start's
+record of the start the check had terminated (now only a record carrying this start's process number counts), the simulator's own
+delay in starting the process (now timed from `app.start` in the app's log), and the shared runner's speed, the same app drawing 2.6,
+31.5 and 2.7 s after starting on first starts and 2.2, 1.3 and 12.8 s on second ones. A late first frame is now a warning past 20 s,
+when a phone's system closes an app that shows nothing; a start fails when it never starts, draws nothing while open, or writes a
+crash record of its own, so the nightly's builds for Apple are not stopped by the runner. The Ballistics pictures are on main
+(`fold-ballistics-light.png` and `-dark.png`, android-emulator run 49080371936).
 
 ## Decision log
 

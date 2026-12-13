@@ -57,15 +57,17 @@ public class IosLaunchCheckTests
     }
 
     /// <summary>
-    /// Alan's queue of 2026-12-13 item 3: staying open is not all a phone asks. The check also fails a start that drew nothing within its
-    /// limit (a phone's system closes an app that shows nothing for about 20 seconds; a simulator never does), and one where the app wrote
-    /// a crash record and carried on. The phone logs its first frame for it.
+    /// Alan's queue of 2026-12-13 item 3: staying open is not all a phone asks. The check also fails a start that drew nothing while it
+    /// stayed open, and one where the app wrote a crash record of its own and carried on; a first frame later than a phone allows (its
+    /// system closes an app that shows nothing for about 20 seconds) is a warning, because the shared runner's own speed varies tenfold.
+    /// The phone logs its first frame for it.
     /// </summary>
     [Fact]
-    public void EachStartMustDrawItsFirstFrameInTimeAndRecordNoErrorOfItsOwn()
+    public void EachStartMustDrawItsFirstFrameAndRecordNoErrorOfItsOwn()
     {
         string check = Text("ios", "launch-like-device.sh");
-        Assert.Contains("GROUPLAB_SHOWN_SECONDS:-10", check, StringComparison.Ordinal);
+        Assert.Contains("GROUPLAB_SHOWN_SECONDS:-20", check, StringComparison.Ordinal);
+        Assert.Contains("drew nothing (no app.shown in its log)", check, StringComparison.Ordinal);
         Assert.Contains("\" app.shown\"", check, StringComparison.Ordinal);
         Assert.Contains("crash-*.json", check, StringComparison.Ordinal);
         Assert.Contains("failed=\"$failed $start-log\"", check, StringComparison.Ordinal);

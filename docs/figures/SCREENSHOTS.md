@@ -101,12 +101,8 @@ nightly that carries the C3 grids and Shots Needed to Zero (entry 253 section 3)
 | `tab-targets-landscape-dark.png` | /features/ |
 | `tab-targets-landscape-light.png` | /features/ |
 
-Added to the emulator's list on 2026-12-13 (Alan's queue, item 3), the phone's Ballistics place, not taken yet:
-
-- `fold-ballistics-light.png` waits for the emulator's first run.
-- `fold-ballistics-dark.png` waits for the emulator's first run.
-
-The Features page's Ballistics entry shows them once they are there.
+Added to the emulator's list on 2026-12-13 (Alan's queue, item 3), the phone's Ballistics place: `fold-ballistics-light.png` and
+`fold-ballistics-dark.png`, taken the same day (android-emulator run 49080371936) and shown in the Features page's Ballistics entry.
 
 ## The Features page: each entry's own picture (entry 256)
 

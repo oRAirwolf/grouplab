@@ -19,7 +19,7 @@ set -u
 frameworks="$1"
 flags="$2"
 seconds="${GROUPLAB_LAUNCH_SECONDS:-40}"
-shown_limit="${GROUPLAB_SHOWN_SECONDS:-10}"
+shown_limit="${GROUPLAB_SHOWN_SECONDS:-20}"
 out="launch-like-device"
 mkdir -p "$out"
 summary() { [ -n "${GITHUB_STEP_SUMMARY:-}" ] && echo "$1" >> "$GITHUB_STEP_SUMMARY"; return 0; }
@@ -74,12 +74,12 @@ for start in first second; do
   # The process this start made, as simctl printed it: a crash record is this start's only when it carries this process's number. The
   # next start writes one for the start before it, which this check ended by terminating it (app.unclean), and that is not a crash.
   pid=$(grep -o 'org.grouplab.app: [0-9]*' "$out/console-$start.log" | head -1 | sed 's/.*: //')
-  # The first start of a fresh install draws on a cold simulator: its first frame came 2.6 s after app.start in run 49080368871 and 31.5 s
-  # in run 49084121982, the same app, whose second start drew in 1.3 s. So the first start must draw while it stays open, and the limit
-  # holds the second.
-  limit=$shown_limit
-  [ "$start" = first ] && limit=$seconds
-  verdict=$(python3 - "$logs" "$launched" "$limit" "${pid:-0}" <<'PY'
+  # A start fails when it never started, drew nothing while it stayed open, or wrote a crash record of its own. How long its first frame
+  # took is said, and a warning past the limit (20 s, when a phone's system closes an app that shows nothing): on the shared runner the
+  # same app's first frame came 2.6, 31.5 and 2.7 s after app.start on a first start and 2.2, 1.3 and 12.8 s on a second, the simulator
+  # took up to 56 s to start the process (runs 49080368871, 49084121982, 49087534921), and a check that guessed at the runner would
+  # stop the nightly's builds for Apple for nothing.
+  verdict=$(python3 - "$logs" "$launched" "$shown_limit" "${pid:-0}" <<'PY'
 import datetime, glob, json, os, re, sys
 logs, launched, limit, pid = sys.argv[1], int(sys.argv[2]), float(sys.argv[3]), sys.argv[4]
 def ms(stamp):
@@ -112,16 +112,16 @@ if began is None:
     problems.append("never started (no app.start in its log)")
 elif shown is None:
     problems.append("drew nothing (no app.shown in its log)")
-elif (shown - began) / 1000 > limit:
-    problems.append(f"took {(shown - began) / 1000:.1f} s from starting to draw its first frame, over {limit:g} s")
 problems += [f"wrote a crash record, {c}" for c in crashes]
-words = f"{(shown - began) / 1000:.1f}" if shown else "-"
-print(("ok " + words + (f" (the simulator took {(began - launched) / 1000:.1f} s to start it)" if began else "")) if not problems else "FAIL " + "; ".join(problems))
+words = f"{(shown - began) / 1000:.1f} s" if shown else "-"
+slow = f"; slow: over {limit:g} s" if shown and (shown - began) / 1000 > limit else ""
+print(("ok " + words + (f" (the simulator took {(began - launched) / 1000:.1f} s to start it){slow}" if began else "")) if not problems else "FAIL " + "; ".join(problems))
 PY
 )
   echo "the $start start, its own log: $verdict"
   case "$verdict" in
-    ok*) shown_report="$shown_report $start ${verdict#ok };" ;;
+    ok*) shown_report="$shown_report $start ${verdict#ok };"
+         case "$verdict" in *slow:*) echo "::warning::The device-like build's $start start drew its first frame late: ${verdict#ok }" ;; esac ;;
     *) echo "::error::The device-like build's $start start: ${verdict#FAIL }"; failed="$failed $start-log" ;;
   esac
   xcrun simctl terminate "$udid" org.grouplab.app 2>/dev/null || true
