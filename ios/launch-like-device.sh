@@ -74,7 +74,12 @@ for start in first second; do
   # The process this start made, as simctl printed it: a crash record is this start's only when it carries this process's number. The
   # next start writes one for the start before it, which this check ended by terminating it (app.unclean), and that is not a crash.
   pid=$(grep -o 'org.grouplab.app: [0-9]*' "$out/console-$start.log" | head -1 | sed 's/.*: //')
-  verdict=$(python3 - "$logs" "$launched" "$shown_limit" "${pid:-0}" <<'PY'
+  # The first start of a fresh install draws on a cold simulator: its first frame came 2.6 s after app.start in run 49080368871 and 31.5 s
+  # in run 49084121982, the same app, whose second start drew in 1.3 s. So the first start must draw while it stays open, and the limit
+  # holds the second.
+  limit=$shown_limit
+  [ "$start" = first ] && limit=$seconds
+  verdict=$(python3 - "$logs" "$launched" "$limit" "${pid:-0}" <<'PY'
 import datetime, glob, json, os, re, sys
 logs, launched, limit, pid = sys.argv[1], int(sys.argv[2]), float(sys.argv[3]), sys.argv[4]
 def ms(stamp):
