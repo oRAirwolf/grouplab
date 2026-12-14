@@ -320,11 +320,11 @@ public sealed class FingerprintSession : IDisposable
         }
 
         using var whole = new Mat(Height, Width, MatType.CV_8UC1);
-        whole.SetArray(grey.Pixels);
+        MatMemory.Write(whole, grey.Pixels);
         using var crop = new Mat(whole, new Rect(x0, y0, size, size)).Clone();
         using var strength = new Mat();
         Cv2.CornerMinEigenVal(crop, strength, 5, 3);
-        strength.GetArray(out float[] values);
+        var values = MatMemory.Floats(strength);
         var sorted = (float[])values.Clone();
         Array.Sort(sorted);
         double typical = sorted[sorted.Length / 2];

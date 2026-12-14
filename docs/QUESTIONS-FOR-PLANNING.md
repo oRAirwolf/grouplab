@@ -37,6 +37,11 @@ simulator reads a picture in 20 to 37 s.
   picture read several times sooner, as Android's compiled build is; risk: code the interpreter forgave and the compiler does not (a
   launch crash like 1.0.258's, which the launch check now catches before Apple sees it).
 
+**2026-12-14, Alan's queue, item 3: the replacements are made** (PHASE1-RESULTS.md has the detail): every generic Mat accessor in the
+code the phones compile, 21 `At<T>` and 13 `GetArray` or `SetArray` calls in six files, goes through `MatMemory`, which copies the Mat's
+memory with .NET's own non-generic `Marshal.Copy` and reads single elements from its address; every result checked identical byte for byte,
+and `MatMemoryTests` fails on a generic accessor coming back. The experiment is run again; its result is recorded here.
+
 **The first experiment crashed** (ios-app 48806217781, `compile_all`, 2026-12-11): the app started, the self-test photographed every
 screen, and the first picture read ended in a segmentation fault in `OpenCvSharpBackend.FilledBlobs`, at OpenCvSharp's `Mat.At<int>`, a
 generic method returning a reference, called from compiled code into the interpreted OpenCvSharp. GroupLab calls `At`, `Get` or `Set`

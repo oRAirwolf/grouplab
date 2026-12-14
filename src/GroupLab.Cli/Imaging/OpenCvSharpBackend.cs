@@ -154,7 +154,7 @@ public sealed class OpenCvSharpBackend : IImagingBackend
     /// </summary>
     private static Point2f[][] RefineSubPixel(Mat input, Point2f[][] corners, int window, float relative)
     {
-        input.GetArray(out byte[] pixels);
+        var pixels = MatMemory.Bytes(input);
         var image = new GrayImage(input.Width, input.Height, pixels);
         var refined = new Point2f[corners.Length][];
         for (int m = 0; m < corners.Length; m++)
@@ -280,8 +280,8 @@ public sealed class OpenCvSharpBackend : IImagingBackend
             throw new InvalidOperationException("OpenCV found no homography.");
         }
 
-        h.GetArray(out double[] values);
-        mask.GetArray(out byte[] inliers);
+        var values = MatMemory.Doubles(h);
+        var inliers = MatMemory.Bytes(mask);
         bool[] use = [.. inliers.Select(b => b != 0)];
 
         // Entry 101: RANSAC chooses the inliers, which the record shows is the same on every platform; the final fit over them is managed,
@@ -307,7 +307,7 @@ public sealed class OpenCvSharpBackend : IImagingBackend
         // Entry 392 section 2: a close of a 0 and 1 image is done in managed code from this same element's rows, which gives OpenCV's
         // answer to the byte in a fraction of the time; Phase 9 (2026-10-20) does the same for an open, and entry 484 section 2 for a grey
         // image. An element of another shape goes to OpenCV as before.
-        kernel.GetArray(out byte[] element);
+        var element = MatMemory.Bytes(kernel);
         if (BinaryMorphology.HalfWidths(element, kernel.Cols, kernel.Rows) is { } halfWidths)
         {
             bool close = operation == MorphologyOperation.Close;
@@ -336,11 +336,12 @@ public sealed class OpenCvSharpBackend : IImagingBackend
         using var centroids = new Mat();
         int count = Cv2.ConnectedComponentsWithStats(filled, labels, stats, centroids, PixelConnectivity.Connectivity8);
         var blobs = new List<ImageBlob>(Math.Max(0, count - 1));
+        var stat = MatMemory.Reader(stats);
         for (int i = 1; i < count; i++)
         {
-            int left = stats.At<int>(i, (int)ConnectedComponentsTypes.Left), top = stats.At<int>(i, (int)ConnectedComponentsTypes.Top);
-            int width = stats.At<int>(i, (int)ConnectedComponentsTypes.Width), height = stats.At<int>(i, (int)ConnectedComponentsTypes.Height);
-            int area = stats.At<int>(i, (int)ConnectedComponentsTypes.Area);
+            int left = stat.Int(i, (int)ConnectedComponentsTypes.Left), top = stat.Int(i, (int)ConnectedComponentsTypes.Top);
+            int width = stat.Int(i, (int)ConnectedComponentsTypes.Width), height = stat.Int(i, (int)ConnectedComponentsTypes.Height);
+            int area = stat.Int(i, (int)ConnectedComponentsTypes.Area);
             using var region = new Mat(labels, new Rect(left, top, width, height));
             using var mask = new Mat();
             Cv2.InRange(region, new Scalar(i), new Scalar(i), mask);

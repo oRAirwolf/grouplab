@@ -305,6 +305,7 @@ public static class ScaleMarkerFinder
         Cv2.GaussianBlur(smooth, smooth, new Size(5, 7), 0);
 
         // Steps across the strip, each 2 mm of its length averaged, with their sign.
+        var strip32 = MatMemory.Reader(smooth);
         int per = (int)(Group / Along), groups = cols / per;
         var profiles = new double[groups][];
         double most = 0;
@@ -316,7 +317,7 @@ public static class ScaleMarkerFinder
                 double sum = 0;
                 for (int c = g * per; c < (g + 1) * per; c++)
                 {
-                    sum += smooth.At<float>(r + 1, c) - smooth.At<float>(r - 1, c);
+                    sum += strip32.Float(r + 1, c) - strip32.Float(r - 1, c);
                 }
 
                 profile[r] = sum / per;
@@ -407,12 +408,12 @@ public static class ScaleMarkerFinder
             double line = edge.A + (edge.B * (t0 + (c * Along)));
             for (int r = Row(line + 0.8); r <= Row(line + 3); r++)
             {
-                outside += smooth.At<float>(r, c) / (Row(line + 3) - Row(line + 0.8) + 1);
+                outside += strip32.Float(r, c) / (Row(line + 3) - Row(line + 0.8) + 1);
             }
 
             for (int r = Row(Reach - 4); r < rows; r++)
             {
-                beyond += smooth.At<float>(r, c) / (rows - Row(Reach - 4));
+                beyond += strip32.Float(r, c) / (rows - Row(Reach - 4));
             }
         }
 
@@ -557,7 +558,7 @@ public static class ScaleMarkerFinder
     private static double SampleMat(Mat m, double x, double y)
     {
         int xi = Math.Clamp((int)Math.Round(x), 0, m.Width - 1), yi = Math.Clamp((int)Math.Round(y), 0, m.Height - 1);
-        return m.At<byte>(yi, xi);
+        return MatMemory.Reader(m).Byte(yi, xi);
     }
 
     private static CardSighting? CardAt(GrayImage grey, IReadOnlyList<DetectedMarker>? markers, Action<string>? trace, double most, int low, int high)

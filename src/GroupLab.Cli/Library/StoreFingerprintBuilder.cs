@@ -225,15 +225,17 @@ public static class StoreFingerprintBuilder
         using var centroids = new Mat();
         int n = Cv2.ConnectedComponentsWithStats(red, labels, stats, centroids);
         var bulls = new List<PointD>();
+        var stat = MatMemory.Reader(stats);
+        var centre = MatMemory.Reader(centroids);
         for (int i = 1; i < n; i++)
         {
-            int bw = stats.At<int>(i, 2), bh = stats.At<int>(i, 3), area = stats.At<int>(i, 4);
+            int bw = stat.Int(i, 2), bh = stat.Int(i, 3), area = stat.Int(i, 4);
             if (area < 0.1 * 0.1 * dpi * dpi || Math.Max(bw, bh) > 1.6 * Math.Min(bw, bh) || area < 0.35 * bw * bh)
             {
                 continue;
             }
 
-            double cx = centroids.At<double>(i, 0), cy = centroids.At<double>(i, 1);
+            double cx = centre.Double(i, 0), cy = centre.Double(i, 1);
 
             // Repair pasters sit in the sheet's corners and edges; an aim point is at least an inch inside the printing.
             double ix = cx / dpi, iy = cy / dpi;

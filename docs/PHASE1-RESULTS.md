@@ -1067,6 +1067,21 @@ phantoms' 0.42 to 0.49, so the fix waits for a measured rule over the detection 
 codes read on the 0.6x and 3x lenses; no photo, cause not found. The guided camera's Ready leaving out the markers read is entry 291's
 design (`SecondSittingTests.FewMarkersReadInTheStreamIsNotHoldSteadier`), not the cause.
 
+## Alan's queue of 2026-12-14, item 3: question 121, the phones' imaging code reads a Mat without OpenCvSharp's generic calls
+
+**What crashed** (question 121, ios-app 48806217781): with GroupLab's own code compiled ahead of time on the iPhone and OpenCvSharp left in
+Mono's interpreter, the first picture read ended in a segmentation fault at `Mat.At<int>` in `OpenCvSharpBackend.FilledBlobs`, a generic
+method returning a reference, called from compiled code into the interpreted assembly. **Replaced:** every generic Mat accessor in the
+code the phones compile, 21 `At<T>` calls and 13 `GetArray` or `SetArray` calls in six files (`OpenCvSharpBackend`,
+`OpenCvFingerprintBackend`, `StoreTargetOutline`, `StoreFingerprintBuilder`, `ScaleMarkerFinder`, `FingerprintSession`), now go through
+`MatMemory` (`src/GroupLab.Cli/Imaging/MatMemory.cs`): whole arrays copied with .NET's own `Marshal.Copy`, single elements read from the
+Mat's address and row stride taken once (`MatReader`), neither of them generic and neither calling into OpenCvSharp beyond its address
+and size. **Identical:** the store-bought target code (outline corners at full precision, the scale-marker sighting, the codes, the
+fingerprint and its bulls) on 73 pictures, the 48 store-bought target photographs and scans and 25 submissions, old build against new,
+byte for byte; the GroupLab sheets' readings are inside item 1's bench below, whose baseline is the old build. `MatMemoryTests` holds
+each reader to OpenCvSharp's own accessor element for element, a region of a larger Mat included, and fails on any generic accessor in a
+file the phone project compiles. **Then:** the compile-all iPhone build again (ios-app, `compile_all`), recorded in question 121.
+
 ## Decision log
 
 One line per method choice where there was a real alternative: what was rejected, and why.

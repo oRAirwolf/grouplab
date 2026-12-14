@@ -114,9 +114,10 @@ public sealed class OpenCvFingerprintBackend : IFingerprintBackend
     private static double[] Values(Mat h)
     {
         var r = new double[9];
+        var read = MatMemory.Reader(h);
         for (int i = 0; i < 9; i++)
         {
-            r[i] = h.At<double>(i / 3, i % 3);
+            r[i] = read.Double(i / 3, i % 3);
         }
 
         return r;

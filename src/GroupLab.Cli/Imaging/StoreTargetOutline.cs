@@ -257,14 +257,8 @@ public static class StoreTargetOutline
             Cv2.GaussianBlur(bgr, blurred, new Size(9, 9), 2.0);
             using var labMat = new Mat();
             Cv2.CvtColor(blurred, labMat, ColorConversionCodes.BGR2Lab);
-            labMat.GetArray(out Vec3b[] labPixels);
-            lab = new byte[3 * n];
-            for (int i = 0; i < n; i++)
-            {
-                lab[3 * i] = labPixels[i].Item0;
-                lab[(3 * i) + 1] = labPixels[i].Item1;
-                lab[(3 * i) + 2] = labPixels[i].Item2;
-            }
+            // Question 121: the three channels interleaved, read straight from the Mat's memory.
+            lab = MatMemory.Bytes(labMat);
 
             var channels = Cv2.Split(labMat);
             for (int c = 0; c < 3; c++)
@@ -276,8 +270,8 @@ public static class StoreTargetOutline
                 using var y = new Mat();
                 Cv2.Sobel(f, x, MatType.CV_32F, 1, 0, 3, 0.125);
                 Cv2.Sobel(f, y, MatType.CV_32F, 0, 1, 3, 0.125);
-                x.GetArray(out gx[c]);
-                y.GetArray(out gy[c]);
+                gx[c] = MatMemory.Floats(x);
+                gy[c] = MatMemory.Floats(y);
                 channels[c].Dispose();
             }
 
@@ -396,8 +390,8 @@ public static class StoreTargetOutline
     {
         using var dx = new Mat(h, w, MatType.CV_16SC1);
         using var dy = new Mat(h, w, MatType.CV_16SC1);
-        dx.SetArray(gradients.Dx);
-        dy.SetArray(gradients.Dy);
+        MatMemory.Write(dx, gradients.Dx);
+        MatMemory.Write(dy, gradients.Dy);
         using var thin = new Mat();
         double t = gradients.Threshold * Gradients.Scale;
         Cv2.Canny(dx, dy, thin, 0.35 * t, 0.7 * t, true);
@@ -644,16 +638,17 @@ public static class StoreTargetOutline
         // dark bull does not leave a hole that reaches the edge.
         using (var m = new Mat(h, w, MatType.CV_8UC1))
         {
-            m.SetArray(mask);
+            MatMemory.Write(m, mask);
             // The largest piece alone, before the closing, so the closing cannot join the target to something beside it.
             using var labels = new Mat();
             using var stats = new Mat();
             using var centroids = new Mat();
             int count = Cv2.ConnectedComponentsWithStats(m, labels, stats, centroids, PixelConnectivity.Connectivity8);
             int largest = 0, area = 0;
+            var stat = MatMemory.Reader(stats);
             for (int label = 1; label < count; label++)
             {
-                int size = stats.At<int>(label, (int)ConnectedComponentsTypes.Area);
+                int size = stat.Int(label, (int)ConnectedComponentsTypes.Area);
                 if (size > area)
                 {
                     (largest, area) = (label, size);
@@ -669,7 +664,7 @@ public static class StoreTargetOutline
             int r = Math.Max(3, (int)(0.03 * Math.Min(w, h)));
             using var kernel = Cv2.GetStructuringElement(MorphShapes.Rect, new Size((2 * r) + 1, (2 * r) + 1));
             Cv2.MorphologyEx(m, m, MorphTypes.Close, kernel);
-            m.GetArray(out mask);
+            mask = MatMemory.Bytes(m);
         }
 
         var quad = SheetOutline.Find(new GrayImage(w, h, mask), out string? reason);
@@ -687,7 +682,7 @@ public static class StoreTargetOutline
         // Not four clean sides, as where only the printing stands out and the paper does not: the smallest rectangle round it, the artwork's
         // extent, for the snap to carry out to the paper's edge.
         using var region = new Mat(h, w, MatType.CV_8UC1);
-        region.SetArray(mask);
+        MatMemory.Write(region, mask);
         using var nonZero = new Mat();
         Cv2.FindNonZero(region, nonZero);
         if (nonZero.Rows < 0.1 * w * h)
@@ -695,7 +690,7 @@ public static class StoreTargetOutline
             return null;
         }
 
-        nonZero.GetArray(out Point[] inside);
+        var inside = MatMemory.Points(nonZero);
         var box = Cv2.MinAreaRect(inside).Points();
         why = "the artwork's extent, its paper not clear of what it lies on";
         return Order([.. box.Select(p => new PointD(p.X, p.Y))]);
@@ -1145,6 +1140,8 @@ public static class StoreTargetOutline
     {
         using var lab = new Mat();
         Cv2.CvtColor(colour, lab, ColorConversionCodes.BGR2Lab);
+        var read = MatMemory.Reader(lab);
+        int labWidth = lab.Width, labHeight = lab.Height;
         var lines = new (PointD Point, PointD Direction)[4];
         for (int side = 0; side < 4; side++)
         {
@@ -1167,7 +1164,7 @@ public static class StoreTargetOutline
                     var sum = new double[3];
                     for (int along = -2; along <= 2 && inside; along++)
                     {
-                        var v = Sample(lab, at.X + (o * normal.X) + (along * spacing * direction.X), at.Y + (o * normal.Y) + (along * spacing * direction.Y));
+                        var v = Sample(read, labWidth, labHeight, at.X + (o * normal.X) + (along * spacing * direction.X), at.Y + (o * normal.Y) + (along * spacing * direction.Y));
                         inside = v is not null;
                         for (int c = 0; c < 3 && inside; c++)
                         {
@@ -1231,24 +1228,21 @@ public static class StoreTargetOutline
         return Enumerable.Range(0, 4).Select(i => Intersect(lines[(i + 3) % 4], lines[i])).ToArray();
     }
 
-    private static double[]? Sample(Mat lab, double x, double y)
+    private static double[]? Sample(MatReader lab, int width, int height, double x, double y)
     {
         int x0 = (int)Math.Floor(x), y0 = (int)Math.Floor(y);
-        if (x0 < 0 || y0 < 0 || x0 >= lab.Width - 1 || y0 >= lab.Height - 1)
+        if (x0 < 0 || y0 < 0 || x0 >= width - 1 || y0 >= height - 1)
         {
             return null;
         }
 
         double fx = x - x0, fy = y - y0;
-        var p00 = lab.At<Vec3b>(y0, x0);
-        var p10 = lab.At<Vec3b>(y0, x0 + 1);
-        var p01 = lab.At<Vec3b>(y0 + 1, x0);
-        var p11 = lab.At<Vec3b>(y0 + 1, x0 + 1);
         var result = new double[3];
         for (int c = 0; c < 3; c++)
         {
-            double top = p00[c] + ((p10[c] - p00[c]) * fx);
-            double bottom = p01[c] + ((p11[c] - p01[c]) * fx);
+            byte p00 = lab.Byte(y0, x0, c), p10 = lab.Byte(y0, x0 + 1, c), p01 = lab.Byte(y0 + 1, x0, c), p11 = lab.Byte(y0 + 1, x0 + 1, c);
+            double top = p00 + ((p10 - p00) * fx);
+            double bottom = p01 + ((p11 - p01) * fx);
             result[c] = top + ((bottom - top) * fy);
         }
 
