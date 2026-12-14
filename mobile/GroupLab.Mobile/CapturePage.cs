@@ -5,6 +5,7 @@ using Avalonia.Threading;
 using Avalonia.VisualTree;
 using GroupLab.App;
 using GroupLab.App.Diagnostics;
+using GroupLab.App.Theme;
 using GroupLab.Core.Gltd.Model;
 using GroupLab.Core.Marking;
 
@@ -240,8 +241,14 @@ public sealed class CapturePage : UserControl
         ask.Child = new ScrollViewer { Content = askInside, HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled };
         ask.IsVisible = false;
         ask.VerticalAlignment = Avalonia.Layout.VerticalAlignment.Bottom;
-        ask.Margin = new Avalonia.Thickness(8);
-        home = new Grid { Children = { start, ask } };
+        ask.Margin = new Avalonia.Thickness(Tokens.Space12);
+        // Report 87, Alan's answer A: the page under the question dimmed, and a tap on it taken and doing nothing, so Continue and Cancel
+        // are the only ways out; the card keeps its place at the bottom, above the keyboard when typing.
+        ask.Classes.Add(PhoneStyles.Question);
+        askBackdrop.Background = new Avalonia.Media.SolidColorBrush(Tokens.Scrim);
+        askBackdrop[!IsVisibleProperty] = ask[!IsVisibleProperty];
+        askBackdrop.Id("capture-ask-backdrop");
+        home = new Grid { Children = { start, askBackdrop, ask } };
         Content = home;
         start.LayoutUpdated += (_, _) => FitLogo(logo, (ScrollViewer)start);
     }
@@ -275,6 +282,9 @@ public sealed class CapturePage : UserControl
 
     /// <summary>The start with the question sheet over it.</summary>
     private readonly Grid home;
+
+    /// <summary>Report 87: the dimming between the start and the question, which takes every tap that misses the card.</summary>
+    private readonly Border askBackdrop = new();
 
     private static Button Link(string words, Action chosen, string? spoken = null)
     {

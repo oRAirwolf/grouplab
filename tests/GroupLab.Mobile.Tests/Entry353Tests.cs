@@ -54,6 +54,9 @@ public class Entry353Tests
     /// <summary>A finger's tap on the middle of <paramref name="control"/>: down, the layout pass a real screen runs, then up at the same point.</summary>
     private static void Tap(Window window, Control control)
     {
+        // A tap is hit tested against the frame last drawn, which a busy run can leave behind the layout (report 87's tests found it).
+        Avalonia.Headless.AvaloniaHeadlessPlatform.ForceRenderTimerTick();
+        Dispatcher.UIThread.RunJobs();
         var at = control.TranslatePoint(new Point(control.Bounds.Width / 2, control.Bounds.Height / 2), window)!.Value;
         window.MouseDown(at, MouseButton.Left);
         Settle();

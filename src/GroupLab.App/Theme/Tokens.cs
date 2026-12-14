@@ -441,6 +441,12 @@ public static class Tokens
     /// <summary>The dimming behind a screen that asks one question over the whole window, entry 165's first run question.</summary>
     public static Color Scrim { get; } = Color.FromArgb(160, 0, 0, 0);
 
+    /// <summary>
+    /// Report 87, Alan's answer A: the shadow under the phone's caliber question, so the card stands off the dimmed page in the dark theme
+    /// as well as the light, as the canvas draws it (8 down, 32 blurred, black at 60 percent).
+    /// </summary>
+    public static BoxShadows QuestionShadow { get; } = new(new BoxShadow { OffsetY = 8, Blur = 32, Color = Color.FromArgb(153, 0, 0, 0) });
+
     public static Color MarkLabelText { get; } = Hex(0xe6e8ea);
 
     private static Color Hex(uint rgb) => Color.FromRgb((byte)(rgb >> 16), (byte)(rgb >> 8), (byte)rgb);

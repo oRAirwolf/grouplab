@@ -24,6 +24,12 @@ internal static class PhoneStyles
     /// <summary>Entry 463: a card that warns (the sync folder cannot be reached), in the amber of the canvas.</summary>
     public const string Warn = "warn";
 
+    /// <summary>
+    /// Report 87, Alan's answer A: a card that asks a question over the page, edged in the field border and lifted on a shadow so it cannot
+    /// be taken for part of the page under it.
+    /// </summary>
+    public const string Question = "question";
+
     /// <summary>Entry 463: a small tag on a row that differs.</summary>
     public const string Pill = "pill";
 
@@ -123,6 +129,7 @@ internal static class PhoneStyles
         Rule(x => x.OfType<Border>().Class(SyncBar), (Border.BackgroundProperty, Brush(p.Amber))),
         Rule(x => x.OfType<Border>().Class(Card), (Border.BackgroundProperty, Brush(p.Panel)), (Border.BorderBrushProperty, Brush(p.Line)),
             (Border.BorderThicknessProperty, new Thickness(1)), (Border.CornerRadiusProperty, new CornerRadius(CardRadius)), (Border.PaddingProperty, new Thickness(Tokens.Space16, Tokens.Space12))),
+        Rule(x => x.OfType<Border>().Class(Card).Class(Question), (Border.BorderBrushProperty, Brush(p.FieldBorder)), (Border.BoxShadowProperty, Tokens.QuestionShadow)),
         Rule(x => x.OfType<Border>().Class(Card).Class(Warn), (Border.BackgroundProperty, Brush(p.AmberTint)), (Border.BorderBrushProperty, Brush(p.Amber))),
 
         // A button a thumb hits: a pill, the desktop's colors, the body size.

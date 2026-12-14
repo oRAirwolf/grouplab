@@ -45,6 +45,11 @@ before anything else. The Mac's copy carries no LLVM, so a Mac report that looks
 - **Proposed:** a dimmed backdrop over the page that takes taps (a tap on it does nothing, or cancels; Alan's choice), and the card
   centered when the keyboard is down. Both change the look, so they wait for Alan: DESIGN NEEDED line in for-alan.md. No contact, so no
   reply.
+- **Fixed** (Alan's answer A, 2026-12-14, as drawn on the canvas): the page under the question is dimmed (the scrim the computer's
+  questions use), and a tap on the dimming is taken and does nothing, so Continue and Cancel are the only ways out; the card is edged in
+  the field border on a shadow and stays at the bottom, above the keyboard when typing. `Report87Tests` holds it: a tap where Take a
+  picture shows through lands on the dimming and the question stays up, and after Cancel the same tap reaches the button again. Ships in
+  the first nightly after this commit; issue 87 closes with it.
 
 ## 85, 2026-12-13, nightly 272 on Android (diagnostics with a note): a sheet whose codes were not read
 
