@@ -12,6 +12,20 @@ GroupLab 1.0 is ready to use and still in active development, so a new build arr
 
 ---
 
+## 1.0.0-nightly.273
+
+**2026-12-14**, commit `d043d3d`. Nightly.
+
+**What you will notice**
+
+- Fudd buster mode now opens with two plain sentences saying what the page shows before its numbers start, on the phone and the computer. (Issue 84) (suggested in an error report sent from GroupLab).
+
+From your reports and targets in this build: 1 change suggested in an error report sent from GroupLab.
+
+[Downloads for this build](https://github.com/oRAirwolf/grouplab/releases/tag/v1.0.0-nightly.273)
+
+---
+
 ## 1.0.0-nightly.272
 
 **2026-12-13**, commit `35b4937`. Nightly.
