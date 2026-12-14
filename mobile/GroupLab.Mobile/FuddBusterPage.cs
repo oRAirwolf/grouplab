@@ -20,6 +20,7 @@ internal sealed class FuddBusterPage : UserControl
         var column = new StackPanel { Spacing = 12 };
         column.Children.Add(Screens.Title(FuddBusterWords.Title));
         column.Children.Add(Screens.Dim(FuddBusterWords.Credit));
+        column.Children.Add(Screens.Line(FuddBusterWords.Summary));
         var shots = Shots(state);
         if (FuddBuster.Of(shots, state.Rifle, state.ShotDistanceInches) is not { } lesson)
         {

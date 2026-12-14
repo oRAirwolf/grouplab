@@ -21,6 +21,8 @@ before ending a turn, and at least hourly while waiting on CI) and writes each n
 - **Fits:** yes; the page exists to persuade, and a page that has to be studied first persuades fewer people.
 - **Recommendation:** ask Alan whether a short summary line at the top is wanted; the words are his and Unholy's, so nothing is
   changed without his yes. Not urgent.
+- **Alan, 2026-12-14:** yes to a short summary at the top. Two sentences drafted in for-alan.md request 128 for him to check; the page
+  (`FuddBusterWords`, phone and computer) is not changed until he approves the words.
 
 ## Issue 83, 2026-12-12: the last few calibers, and distances, offered when the field is tapped (Discord feature-requests forum)
 

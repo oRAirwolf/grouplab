@@ -510,7 +510,7 @@ The full CEP table and the fitted ellipse are in Advanced, one more click away, 
 
 ### Fudd buster mode
 
-Fudd buster mode, Unholy's idea and his name for it, sits beside it from twenty shots: a window that shows, with your own shots, the tightest and the widest three-shot groups among them, what averaging three-shot or five-shot groups would have said against every shot, and the zero chased five shots at a time, with how far each correction was from where the rifle shoots.
+Fudd buster mode, Unholy's idea and his name for it, sits beside it from twenty shots: a window that shows, with your own shots, the tightest and the widest three-shot groups among them, what averaging three-shot or five-shot groups would have said against every shot, and the zero chased five shots at a time, with how far each correction was from where the rifle shoots. Two sentences at the top say what it shows before the numbers start.
 
 ### Shots Needed to Zero
 

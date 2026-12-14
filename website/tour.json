@@ -116,7 +116,7 @@
     ],
     [
      "Setup, at the top of the panel",
-     "Caliber, shot distance and rounds fired come first, each saying in a line what it unlocks. One that matters and is still empty is outlined and says needed, until you answer it or say not known. Rifle and barrel are one list, with the barrel on now first, then the load. The paper and the backing wait at the bottom in a closed fold, For the hole size studies, which records them only, changes no detection and is remembered for the next sheet."
+     "Caliber, shot distance and rounds fired come first, each saying in a line what it unlocks, and once you have used some, the calibers and distances you used lately wait under their boxes as one-tap choices. One that matters and is still empty is outlined and says needed, until you answer it or say not known. Rifle and barrel are one list, with the barrel on now first, then the load. The paper and the backing wait at the bottom in a closed fold, For the hole size studies, which records them only, changes no detection and is remembered for the next sheet."
     ],
     [
      "The count at the top",
@@ -830,8 +830,27 @@
     ]
    ],
    "mobile": {
-    "pending": true,
-    "words": "On the phone since nightly 119, as a fifth tab: the dope for your rifle and load, the trajectory, and the chance of a hit with a result's group. The phone's pictures now come from the Android emulator, and this screen is not yet among the ones it takes."
+    "shot": "fold-ballistics",
+    "caption": "Ballistics on a phone-sized screen, its fifth tab, before a rifle and a load are chosen: the solver says what it needs first.",
+    "parts": [
+     [
+      "Rifle, Load and Air",
+      "The three buttons at the top. Each opens its own page: the rifle and the load to work from, and the air, with the temperature and altitude shown on the button."
+     ],
+     [
+      "Dope, Trajectory, Hit chance and Point blank",
+      "The four views, the chosen one in amber: the dope for your rifle and load, the path of the bullet, the chance of a hit with a result's group, and how far you can hold dead on."
+     ],
+     [
+      "What the solver needs",
+      "The card under the views. Here it says the solver needs a rifle and a load, and to open Rifle or Load above to enter them."
+     ]
+    ],
+    "steps": [
+     "Open the Ballistics tab at the bottom.",
+     "Tap Rifle and Load and choose or enter them; tap Air to set the conditions.",
+     "Choose Dope, Trajectory, Hit chance or Point blank, and read the view under the buttons."
+    ]
    }
   },
   "settings": {
@@ -854,7 +873,7 @@
     ],
     [
      "Shooting defaults",
-     "What a new target starts with: the last distance or always one you choose, rounds fired asked for, one a bull or not known, and the last rifle and load or none. The caliber is still asked for every target."
+     "What a new target starts with: the last distance or always one you choose, rounds fired asked for, one a bull or not known, and the last rifle and load or none. The caliber is still asked for every target, with the calibers and distances you used lately offered as one-tap choices under their boxes."
     ],
     [
      "Printers and paper",
@@ -1224,7 +1243,7 @@
    "parts": [
     [
      "The caliber and the distance",
-     "One row, remembered from the last target, with Change to type new ones: the caliber sizes the holes, and the distance turns sizes into angles. The first time, Take a picture asks for the caliber in a sheet over the page, then goes on."
+     "One row, remembered from the last target, with Change to type new ones or tap one you used lately: the caliber sizes the holes, and the distance turns sizes into angles. The first time, Take a picture asks for the caliber in a sheet over the page, then goes on."
     ],
     [
      "Take a picture",

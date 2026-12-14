@@ -9,7 +9,7 @@ him is mirrored in `docs/notes/panel.md` (local, not committed), and what needs 
 
 If something here disagrees with the logs, the logs are right and this file is out of date. Say so.
 
-**Last rewritten:** 2026-12-13, after Alan's queue of 2026-12-13 (all four jobs pushed).
+**Last rewritten:** 2026-12-14, after entry 528 (the 13 December audit), issue 84's summary and reports 85 to 88.
 
 ---
 
@@ -25,16 +25,13 @@ If something here disagrees with the logs, the logs are right and this file is o
   real testers. Request 125: reapply no earlier than **2026-12-18** with 12 or more testers opted in throughout; answers drafted there;
   Alan posted request 118's Discord message on 5 December (118 closed). Add each Android-relevant fix to 125's last list as it ships.
   The opted-in count is only in Play Console. Site, README, ANDROID.md say Google asked for more testing; change them the day it approves.
-- **Alan's queue of 2026-12-13 is pushed** (one commit each): (1) the scale from a printed grid on Mark it by hand, computer and phone
-  (`GridScale`), store grid targets go to Which target is this? with Mark it by hand first; (2) report 60's leftovers: set sheets 2 and
-  3 fitted by their markers (`LiveSheet.Fits`), fibers beside a marker found, 39 holes where 30, none lost over 772 readings, reply
-  60-6 waits for nightly 272; (3) `app.shown` on the first frame and the iPhone launch check reads it (the limit holds the warm second
-  start; the first must draw while open), Ballistics in the phone pictures (on main); (4) a picture's marker search kept, code places
-  cut side by side, byte-identical (PERFORMANCE.md). The launch check passed in ios-app run 49089649807.
-- **Suggestion 82, changed by Alan 2026-12-12**: no minimum; every figure from two shots (shape and worst shot from three), Compare
-  and corrections from two, plain warning and ranges in view below five (`GroupAnalysis.FewShots`). In nightly 270; 82-3 posted.
-- **Question 121**: every iPhone assembly runs in Mono's interpreter (`MtouchInterpreter`, implicit "all"); `compile_all` crashed at
-  OpenCvSharp's `Mat.At<int>` (25 calls in 8 files to replace first).
+- **Alan's queue of 2026-12-13** is in nightly 272 (grid scale `GridScale`, report 60's set sheets, `app.shown` and the iPhone
+  launch check, the faster marker search); reply 60-6 posts after it.
+- **Entry 528 and issue 84** (2026-12-14): the audit's six findings fixed; Fudd buster mode's two sentences (request 128, approved)
+  built on both screens, in the next nightly. **Reports 86 and 88**: phantom holes in a grayscale print's gray under the torch, two
+  photos at publishable consent in the private archive; the fix needs a rule measured on the bench (real 5.56 holes in gray read
+  0.59 to 0.68 of paper, the phantoms 0.42 to 0.49). **87**: DESIGN NEEDED for the caliber question's backdrop. **85**: no photo.
+- **Question 121**: every iPhone assembly runs in Mono's interpreter; `compile_all` crashed at OpenCvSharp's `Mat.At<int>`.
 
 ## The next three
 
@@ -46,15 +43,15 @@ If something here disagrees with the logs, the logs are right and this file is o
 - **Velocity regression** (Phase 5): on both screens, with a session's own conditions (entry 416); the phone's picture waits on 50.
 - **Synchronization** (Phase 7): built on every platform (entries 461 to 472), tested on a simulated cloud with three devices; a real
   cloud client over weeks needs Alan's two devices (PROOF-CHECKLIST.md, line 4 of entry 472's list).
-- **iOS** (Phase 8): on the App Store (entry 513), each nightly to App Review; device checks need a sitting (50), GroupLab Dev request 61.
+- **iOS** (Phase 8): on the App Store (entry 513), one review at a time; device checks need a sitting (50), GroupLab Dev request 61.
 - **Performance** (Phase 9): the photo's marker search once, cut-outs side by side (2026-12-13); the codes' reads left (question 106 (b)).
 - **Proof of the 31 "built, not proven" features**: docs/PROOF-CHECKLIST.md, one checklist of material; question 79 on five met.
 - **Stores**: Microsoft follows the nightlies (entry 369); Play's closed test is open (entry 490); Test Lab waits on request 62.
 - **Deferred on purpose**: the designer's canvas and automatic detection on a bought target; nine are recognized by fingerprint.
 - **A numbered release** (made by release.yml from a tag): only when Alan asks, after the eight checks in `docs/RELEASE-PLAN.md`.
 
-1. Apple's review of Mac 1.0.263 and its answer on iPhone 1.0.261 (126), then Play production on or after 18 December (125).
-2. Report 60's last misses (error-reports.md), one set-of-3 photo whose square-on views read nothing.
+1. Reports 86 and 88: refuse the phantom marks in printed gray, measured over every local picture (the bench's stress run).
+2. Apple's review of Mac 1.0.263 and its answer on iPhone 1.0.261 (126), then Play production on or after 18 December (125).
 3. Request 83, the M834 printing from the computer; request 50's sitting, when Alan has it.
 
 ## Blocked, and on what
@@ -66,7 +63,7 @@ If something here disagrees with the logs, the logs are right and this file is o
 - **The iOS GroupLab Dev upload**: request 61 (its App ID, profiles and record).
 - **The phones**: not reachable over adb since 2026-09-30 (requests 9 and 16).
 
-Open requests in `docs/notes/for-alan.md`: **29**; waiting on him: 127 (a HEIC photo on Windows), 126 (only if Apple writes again on iPhone 1.0.261), 125 (Play: keep 12+ testers, reapply on or after 18 December), 111 (the Mac TestFlight build on a real Mac), 105 (a screen reader sitting, later), 83, 70, 72, 74 to 77, 104 (104 the point blank card on the M220; 86 aim points through the other optics, for later; 83 the M834 from the computer; 77 M220 labels; 76 scale markers on real paper; 75 two reference files and a tape measure; 74 a kitchen table photo; 70 Fenix's report package; 67 TestFlight team distribution off; 59 TestFlight groups; 62 Firebase Test Lab; 56 printer scale; 50 the device sitting,
+Open requests in `docs/notes/for-alan.md`: **29**, and a DESIGN NEEDED line for report 87; waiting on him: 127 (a HEIC photo on Windows), 126 (only if Apple writes again on iPhone 1.0.261), 125 (Play: keep 12+ testers, reapply on or after 18 December), 111 (the Mac TestFlight build on a real Mac), 105 (a screen reader sitting, later), 83, 70, 72, 74 to 77, 104 (104 the point blank card on the M220; 86 aim points through the other optics, for later; 83 the M834 from the computer; 77 M220 labels; 76 scale markers on real paper; 75 two reference files and a tape measure; 74 a kitchen table photo; 70 Fenix's report package; 67 TestFlight team distribution off; 59 TestFlight groups; 62 Firebase Test Lab; 56 printer scale; 50 the device sitting,
 now with a look at the velocity card; 54, 57, 58 at the range; 46 backups on 4 October; 61 GroupLab Dev's Apple
 steps; then 33, 9, 16 and 20).
 

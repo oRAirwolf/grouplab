@@ -43,6 +43,7 @@ public sealed partial class MainWindow
         var body = new StackPanel { Margin = Tokens.SectionPadding, Spacing = Tokens.Space8 };
         body.Children.Add(new TextBlock { Text = FuddBusterWords.Title, Classes = { AppStyles.Section } });
         body.Children.Add(Note(FuddBusterWords.Credit));
+        body.Children.Add(new TextBlock { Text = FuddBusterWords.Summary, TextWrapping = Avalonia.Media.TextWrapping.Wrap });
         void Section(string heading, IEnumerable<string> lines, Control? extra = null)
         {
             body.Children.Add(FieldLabel(heading));

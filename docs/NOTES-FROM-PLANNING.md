@@ -26,6 +26,124 @@ only written record of why much of this project is the way it is.
 
 ---
 
+## 2026-12-13, entry 528: consistency audit, 2026-12-13
+
+**Status: actioned 2026-12-14. Every section done; nothing waits.** 1: the tour's Ballistics page has its phone side (`fold-ballistics`, a caption, three parts, three steps), and the site build now fails a page still waiting for a phone picture when `fold-<page>` exists. 2: the tour's Shooting defaults, Capture and the computer's marking Setup name the recent calibers and distances. 3: `open-anyhow` says where HEIC opens, with Windows not yet tried with a real iPhone photo (request 127), reworded at nightly 272. 4: the four PHONE-PARITY.md rows brought up to nightly 272. 5: the README's store clause, its backing, STATE, and the old sentence retired in RETIRED-WORDING.json. 6: request 111 names Mac build 263. Done alongside, at Alan's word: issue 84's two sentences on Fudd buster mode (request 128) and reports 85 to 88 assessed.
+
+From the planning session's scheduled consistency audit (entry 267 section 2b), run 2026-12-13 about 16:50 UTC. Read only: README.md
+(GitHub's copy, the same as the local clone at be131ca1; GitHub's main is at 3f8c1a26, three workflow commits ahead: screens, the Store
+submission of nightly 272 and a TestFlight note); the live grouplab.org pages (home, /download/, /features/, /tour/, /tour/ballistics/,
+/tour/settings/, /tour/capture/, /shoot-a-target/, /guides/, /releases/, /support/ and /android-test/); and from the local clone
+website/features.json, website/tour.json, website/build.py, docs/RELEASE-NOTES.md (nightlies 264 to 272), docs/notes/STATE.md,
+for-alan.md, docs/PLATFORM-SUPPORT.md, docs/PHONE-PARITY.md, docs/ANDROID.md, docs/USER-GUIDE.md, docs/TESTING-GUIDE.md,
+NOTES-FROM-PLANNING.md (entry 527) and the commits since entry 527; external-status.md from GitHub. The open `consistency` issue (6)
+lists only the README's shields.io badge answering 408, so nothing here repeats it. Six findings, all small. Nothing here needs Alan.
+
+Checked and in agreement, so not findings: the README, download page, releases page and tour all name nightly 272; the App Store card
+(1.0.257), the Mac App Store card (1.0.263 waiting for review) and the Microsoft Store card (1.0.270) match external-status.md; the
+Play wording (declined 4 December, applies again no earlier than 18 December, no date promised) agrees across /download/,
+/android-test/, PLATFORM-SUPPORT.md, the README and ANDROID.md; the running total "27 fixes from 34 error reports and 18 changes people
+suggested" is the same on the releases page and in the README; entry 527's fixes are live (no "a day or so behind" anywhere public,
+`pool-set` names Rename); suggestion 82 (every figure from two shots) is said the same way in the README, the Features card
+`six-figures` and the guide; nightlies 271 and 272 (store-bought targets straight to Which target is this?, the printed grid scale,
+recent calibers and distances) are on the Features cards `picture-check`, `store-targets` and `shooting-defaults` and in the guide; no
+page says a lawyer is reviewing anything; "What GroupLab is not" is gone; Justin is named nowhere public; Thanks names Unholy, Jylee,
+Fenix and Quack; the donor pack lists 9 PDFs and the page shows 9.
+
+### 1. The tour says the phone's Ballistics is not yet pictured, but the phone pictures now have it
+
+- **Where:** website/tour.json lines 833 to 836 (`ballistics`, `mobile`), live at https://grouplab.org/tour/ (the Ballistics card
+  reads "On the phone; not yet pictured there", from website/build.py line 3005) and https://grouplab.org/tour/ballistics/ (Mobile
+  side: "The phone's pictures now come from the Android emulator, and this screen is not yet among the ones it takes.").
+- **What is true:** the emulator has taken the phone's Ballistics pictures since run 49080371936 (commit 35b4937f, "Features shows
+  fold-ballistics"); docs/figures/screens/phone/fold-ballistics-dark.png and fold-ballistics-light.png exist, and the live Features page
+  shows fold-ballistics-dark.webp. The commit changed features.json's `ballistics` card to `"shot": "fold-ballistics"` but left the
+  tour's entry as `"pending": true`.
+- **What it should say:** give the tour's `ballistics` mobile side `"shot": "fold-ballistics"` with a caption (for example "Ballistics
+  on a phone-sized screen: the dope, the trajectory and the chance of a hit"), drop `pending` and the "not yet among the ones it takes"
+  words, and give it the three parts and two to five steps the tour check asks of a Mobile side. A check that a tour page is not
+  `pending` when its picture exists in docs/figures/screens/phone/ would keep this from coming back.
+
+### 2. The tour does not know about the recent calibers and distances (suggestion 83, nightly 271)
+
+- **Where:** website/tour.json line 857 (`settings`, the Shooting defaults part), live at https://grouplab.org/tour/settings/:
+  "What a new target starts with: the last distance or always one you choose, rounds fired asked for, one a bull or not known, and the
+  last rifle and load or none. The caliber is still asked for every target." And line 1227 (`capture`, The caliber and the distance),
+  live at https://grouplab.org/tour/capture/: "One row, remembered from the last target, with Change to type new ones".
+- **What is true:** from nightly 271 the calibers and shot distances used lately are one-tap buttons under every caliber and distance
+  box, on the phone (the question, Change, CSV import) and the computer (commit bfb05e86, `CaliberBox.OfferRecent`,
+  `RecentDistances`). The Features card `shooting-defaults` and the guide were updated in that commit; the tour was not.
+- **What it should say:** Shooting defaults: add "with the calibers and distances you used lately offered as one-tap choices under
+  their boxes" after "The caliber is still asked for every target", in the same words as the `shooting-defaults` card. Capture: "with
+  Change to type new ones or tap one you used lately". If the computer's marking screen Setup part (the `marking` entry, "Caliber, shot
+  distance and rounds fired come first") is pictured with the buttons, one clause there too.
+
+### 3. HEIC photos open on every platform now, but the Features page does not say so anywhere
+
+- **Where:** website/features.json line 615 (`open-anyhow`, "Open by dropping or pasting"), live at https://grouplab.org/features/.
+  The word HEIC does not appear on the live Features page at all.
+- **What it says:** "A target opens by dropping its picture on the window or pasting it, a screenshot or an image copied from a
+  browser included; ...". The card's own `note` list carries "HEIC photos from an iPhone now open" and "HEIC photos from an iPhone now
+  open on Windows and Linux", so the release notes are matched to it, but the sentence a reader sees says nothing.
+- **What is true:** from nightly 264 a Mac opens HEIC, and from nightly 265 Windows (once Microsoft's HEIF Image Extensions and HEVC
+  Video Extensions are installed, with Get the extensions and Try again) and Linux (with the system's libheif) open it too
+  (docs/RELEASE-NOTES.md lines 135 and 150; docs/USER-GUIDE.md line 211). The phones read HEIC already. An iPhone owner who wants to
+  know whether the computer takes their photos would look on the Features page.
+- **What it should say:** one clause in `open-anyhow` (or `any-photo-app`), for example "An iPhone's HEIC photos open too: on the
+  phone, on a Mac, on Windows once Microsoft's two free or low-cost extensions are installed, which GroupLab offers to fetch, and on
+  Linux with the system's libheif." Mark it `reworded` with the next build. Windows is built and not yet checked with a real iPhone
+  photo (request 127), so either say "not yet tried with a real iPhone photo on Windows" or hold the Windows clause until 127 is
+  answered, whichever CLAIMS.md asks.
+
+### 4. PHONE-PARITY.md has not kept up with the phone since nightly 266
+
+- **Where:** docs/PHONE-PARITY.md line 75 (`pool-set`), line 33 (`other-targets`), line 35 (`problem-dialog`) and line 86
+  (`shooting-defaults`), on GitHub.
+- **What they say:** the `pool-set` row stops at nightly 255 (error report 68). The `other-targets` and `problem-dialog` rows stop at
+  nightly 251. The `shooting-defaults` row lists the distance, the paper and the camera, nothing about recent calibers or distances.
+- **What is true:** nightly 266 (suggestion 81, commit ade1ab48): the phone's open targets have Pool these and Sessions has Pool
+  sheets. Nightly 267 (error report 76's leftovers, commit 944c478d): a pooled set is renamed on the phone, and its name shows in its tab
+  and Compare. Nightly 271 (commits 40ad4a4d and 274b4809): a photo with no GroupLab markers goes straight to Which target is this?
+  with Mark it by hand first, and every Retake card offers Mark it by hand. Nightly 272 (commit b1ff6c7c, `GridScale`): Mark it by hand
+  takes its scale from a printed grid. Nightly 271 (commit bfb05e86): recent calibers and distances as one-tap buttons. None of those
+  commits touched PHONE-PARITY.md. The site build only checks that every feature has a row, so it cannot see this.
+- **What it should say:** one clause on each row, in the file's own style: `pool-set` "suggestion 81: Pool these on the open targets
+  and Pool sheets in Sessions (nightly 266); report 76: Rename a session renames a pool, and its name leads its tab and Compare (nightly
+  267)"; `other-targets` "the scale from a printed grid on Mark it by hand (`GridScale`, nightly 272)"; `problem-dialog` "a picture
+  with no GroupLab markers goes straight to Which target is this?, and every Retake card offers Mark it by hand (`PhoneAnalysis.NoMarkers`,
+  nightly 271)"; `shooting-defaults` "the recent calibers and distances under their boxes (suggestion 83, nightly 271)".
+
+### 5. The README still says every nightly goes to each store
+
+- **Where:** README.md line 366 (Status, "Before the first numbered release"), on GitHub: "since then every nightly that passes its
+  checks goes to each store by itself, as each store accepts it." Also, internal only, docs/notes/STATE.md line 49: "iOS (Phase 8): on
+  the App Store (entry 513), each nightly to App Review".
+- **What is true:** since the change of 6 December, a nightly goes to App Review only when no review is open on that platform, one
+  review at a time, and the builds in between are never sent; after a rejection nothing goes to Apple on that platform until Alan says
+  so (today iPhone and iPad wait on Apple's answer about 1.0.261, and Mac build 272 waits behind 1.0.263). Google Play production refuses
+  every build until Google allows it. Entry 527 retired the same claim from the Features card, the guides and PLATFORM-SUPPORT.md;
+  this sentence was missed.
+- **Evidence:** external-status.md on GitHub, "The App Store version, 2026-12-13 15:03 UTC": "App Store, Mac: version 1.0.263 (build
+  263) is waiting for review; build 272 waits until the review ends." and the 1.0.261 REJECTED line; "Google Play production,
+  2026-12-13 03:07 UTC": "blocked: Google refused it".
+- **What it should say:** CLAIMS.md line 418 holds the sentence as Alan's decision of entry 513, so change only the clause, for example
+  "since then the nightlies that pass their checks go to each store by themselves: the Microsoft Store and Google Play's tests take
+  every one, and Apple one review at a time." STATE.md line 49: "one review at a time" in place of "each nightly". If `consistency.py`
+  can, add "every nightly that passes its checks goes to each store" to the retired wording.
+
+### 6. for-alan.md names the older Mac tester build for request 111
+
+- **Where:** docs/notes/for-alan.md line 1, request 111: "possible now: Apple approved Mac build 259 for the Mac testers group on 10
+  December".
+- **What is true:** Apple has since approved Mac build 263 for Mac testers (external-status.md on GitHub, "TestFlight, 2026-12-13 15:03
+  UTC": "Apple approved Mac build 263 for Mac testers, who can install it"). The friend would get 263, with the cleaned listing and the
+  fixes since 259.
+- **What it should say:** "possible now with Mac build 263, which Apple approved for the Mac testers group", the rest unchanged. The
+  public link itself is never written anywhere (question 116).
+
+When done: the README, the site, the tour check and the Features check pass, STATE and the log updated, and one plain line in
+for-alan.md saying what was done. Nothing here needs Alan.
+
 ## 2026-12-10, entry 527: consistency audit, 2026-12-10
 
 **Status: actioned 2026-12-10. Every section done; nothing waits.** 1: the App Store's pace reworded on the Features card (`app-store`, reworded), the README's Status line, the user and testing guides, the download page's Apple card and, clause by clause only, PLATFORM-SUPPORT.md's Minimums row and Apple mobile sentence (the README regenerated by `platform-support.py`); "follows the nightlies a day or so behind" is retired wording now, so `consistency.py` reports it if it comes back. 2: `pool-set` names Rename and F2 for a pooled set on the computer; the guide says the name is not yet in its tab or Compare and the phone cannot rename one. 3: the guide's phone tour paragraph says the tour steps aside for a question over its step; the computer's "never over it" still holds at every combination, with "waits at the bottom" covering the known cases. 4: requests 111 (possible now with Mac build 259) and 126 (1.0.259 in review since 8 December), and STATE's Mac line.

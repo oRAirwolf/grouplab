@@ -199,6 +199,12 @@ public static class FuddBusterWords
 
     public const string Credit = "Unholy's idea.";
 
+    /// <summary>
+    /// What the page shows, before its three sections: Alan's yes of 2026-12-14 to issue 84, whose sender found the page slow to understand,
+    /// in the words of request 128 as he approved them. The same on the phone and in the desktop's window.
+    /// </summary>
+    public const string Summary = "This page uses your own shots to show why groups of three or five can mislead. Every shot came from one rifle and one load, so the differences below are luck alone: how much small groups vary, what averaging them would say, and how far chasing the zero with each one would have moved your sights.";
+
     public const string SameRifle = "These shots came from the same gun, with the same ammunition, on the same range trip.";
 
     /// <summary>Section 1: the tightest and the widest three shots drawn from the group.</summary>

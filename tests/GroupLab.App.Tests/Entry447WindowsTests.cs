@@ -110,6 +110,23 @@ public class Entry447WindowsTests
         window.Close();
     }
 
+    /// <summary>Issue 84 and request 128 (Alan's yes, 2026-12-14): the two sentences saying what the page shows come before its three sections.</summary>
+    [AvaloniaFact]
+    public void FuddBusterSaysWhatItShowsBeforeItsSections()
+    {
+        var window = NewWindow();
+        Assert.Null(window.ImportShots(ShotCsv.Read(Rows(25)), 0, 1, CoordinateUnit.Inch, upIsPositive: true, 3600));
+        Settle();
+        _ = window.OpenFuddBuster(window.Session.State);
+        Settle();
+        var words = window.FuddBusterWindow!.GetLogicalDescendants().OfType<TextBlock>().Select(t => t.Text ?? "").ToList();
+        int summary = words.IndexOf(GroupLab.Core.Statistics.FuddBusterWords.Summary);
+        Assert.True(summary >= 0, "the summary is on the page");
+        Assert.True(summary < words.FindIndex(w => w.StartsWith("Three shots from the same rifle", StringComparison.Ordinal)), "the summary comes first");
+        window.FuddBusterWindow!.Close();
+        window.Close();
+    }
+
     [AvaloniaFact]
     public void TheGroupToolsTabRound()
     {

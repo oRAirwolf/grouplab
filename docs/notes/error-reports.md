@@ -11,6 +11,53 @@ iPhone, iPad or Mac is read for anything it could cause (a crash inside compiled
 the computer's on the same picture, a start-up failure), and if one could, `GroupLabAppleLlvm` goes to false at once (docs/RESTORE.md)
 before anything else. The Mac's copy carries no LLVM, so a Mac report that looks like it points at something else.
 
+## 88 and 86, 2026-12-14, nightly 272 on Android (diagnostics with notes, and three photos sent with Send to GroupLab): phantom holes on grayscale laser prints
+
+- **Said** (the notes, untrusted): GroupLab finds holes that are not there on sheets printed in grayscale on a laser printer and
+  photographed with the phone, "see bull 9", in the bottom right, and it happens fairly often with these sheets; a camera's resolution
+  cannot be raised the way a scanner's can.
+- **Material:** the log and three photos sent at publishable consent (references 4f31be39, a4fcc2be and 6e7630e2, in the private
+  archive); a 2 MOA C bull set of three in 8.6 Blackout and a 2 MOA E bull set in 5.56, shot at 50 yd, printed in grayscale, photographed
+  with the torch on, curled a little. The same tester as report 60 by the sheets.
+- **Reproduced:** the computer reads all three exactly as the phone did (8, 7 and 10 holes), and the caliber named makes no difference
+  (.224 and .338 give the same holes). The first photo was read as .224 though its label says 8.6 BLK; a caliber typed or tapped wrongly,
+  harmless here.
+- **Cause:** in two of the three photos, two of the holes in bull 9's gray area are not holes: the paper there is untouched, and the
+  marks are 0.47 to 0.56 in across, two to five holes' area, flagged as possibly two holes. What the finder takes for them is the
+  gray tone's printed dot pattern, which on this printer is uneven in bands, and in the photo with the torch on reads lighter in patches
+  of the size of a large hole. Bull 9 sits on the side of the sheet nearest the light in both photos. Report 60's dot-pattern rule
+  (`halftone` step) was made on 150 dpi scans and refuses nothing here: its step reads 0 ms. Separately, the torn-fiber .338 holes over a
+  white backer are still missed (report 60's known case): about four across the three photos (bull 2's cluster on sheet 1, bull 5 and
+  the hole by bull 3's marker on sheet 2, and one left of bull 1 on the 5.56 sheet).
+- **Fix proposed, not yet made:** refuse a mark inside a printed gray area whose middle is barely lighter than the gray around it, where
+  a real hole shows the backer or the paper's white; measured over every local scan and photo first, with the two phantoms of each photo
+  as the cases to remove and no real hole lost (the detection bench's stress run). Next detection work after this run's entries. Until
+  then, N (not a hole) on a phantom removes it. No contact was given, so no reply.
+
+## 87, 2026-12-14, nightly 272 on Android (diagnostics with a note): the caliber question is easy to mistake for part of the page
+
+- **Said** (the note, untrusted): in the dark theme, the "Which caliber are you shooting?" card sits at the bottom of the screen with
+  little to set it apart, its button at the bottom is easy to miss, and the buttons on the page behind it can still be pressed while it is
+  up. The person asks for it to be centered, with a stronger border, so it is plainly a question that must be answered.
+- **Cause:** as described. The card is laid over the start page, aligned to the bottom (so it sits just above the keyboard when typing,
+  entry 328), with the page's own card border and no dimmed backdrop, and nothing stops a tap reaching the page around it. Since nightly
+  271 it also carries the recent calibers and distances, so Continue sits lower and may need a scroll with the keyboard up.
+- **Proposed:** a dimmed backdrop over the page that takes taps (a tap on it does nothing, or cancels; Alan's choice), and the card
+  centered when the keyboard is down. Both change the look, so they wait for Alan: DESIGN NEEDED line in for-alan.md. No contact, so no
+  reply.
+
+## 85, 2026-12-13, nightly 272 on Android (diagnostics with a note): a sheet whose codes were not read
+
+- **Said** (the note, untrusted): GroupLab struggles to read the codes on a photo that looks quite good.
+- **What the log shows:** a different phone from reports 86 to 88. Two photos, neither naming the sheet: the first taken by the guided
+  camera by itself on the 0.6x wide lens with the torch off, the live view reading 6 of 26 markers and no codes; the second taken by hand
+  at 3x, the sheet filling the frame, 12 of 26 markers and no codes, and its reading took 30 seconds. Both went to Retake with "could not
+  read the square codes". The zoom was changed by hand several times.
+- **Cause:** not found without the picture, and none was sent. The live view reading few markers is not itself the fault (entry 291: the
+  stream reads far fewer than the photo); what the photos read is not in the log. The likeliest causes are the wide lens's lower
+  resolution at the sheet's edges and the 3x lens being closer than it can focus, but neither is shown. No contact, so no reply; if it
+  comes again with a photo, it is measured then.
+
 ## 84, 2026-12-13, nightly 271 on Android (diagnostics with a note): Fudd buster mode praised, and slow to understand
 
 - **Said** (the note, untrusted): Fudd buster mode is interesting because it answers the five shot group myth directly, but it takes a

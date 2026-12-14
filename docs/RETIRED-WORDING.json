@@ -536,7 +536,8 @@
         "docs/store/LISTING.md"
       ]
     },
-    {"phrase": "follows the nightlies a day or so behind", "why": "entry 527 finding 1: since entry 513's change of 6 December a nightly goes to App Review only when no review is open, one at a time, so the App Store copy is often several builds behind", "allowedIn": ["docs/RETIRED-WORDING.json", "docs/RELEASE-NOTES.md", "docs/claims-backing.json", "docs/CLAIMS.md"]}
+    {"phrase": "follows the nightlies a day or so behind", "why": "entry 527 finding 1: since entry 513's change of 6 December a nightly goes to App Review only when no review is open, one at a time, so the App Store copy is often several builds behind", "allowedIn": ["docs/RETIRED-WORDING.json", "docs/RELEASE-NOTES.md", "docs/claims-backing.json", "docs/CLAIMS.md"]},
+    {"phrase": "every nightly that passes its checks goes to each store", "why": "entry 528 finding 5: Apple takes one review at a time and the builds in between are never sent, and Google Play production refuses every build until Google allows it", "allowedIn": ["docs/RETIRED-WORDING.json", "docs/RELEASE-NOTES.md", "docs/claims-backing.json", "docs/CLAIMS.md"]}
   ],
   "settled": []
 }

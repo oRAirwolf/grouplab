@@ -1040,6 +1040,33 @@ when a phone's system closes an app that shows nothing; a start fails when it ne
 crash record of its own, so the nightly's builds for Apple are not stopped by the runner. **Passed** with it in ios-app run 49089649807: first frames 1.7 and 1.1 s after starting, no crash record. The Ballistics pictures are on main
 (`fold-ballistics-light.png` and `-dark.png`, android-emulator run 49080371936).
 
+## Entry 528: the 13 December consistency audit, with issue 84's summary and reports 85 to 88 (2026-12-14)
+
+**The audit's six findings.** (1) The tour's Ballistics page gets its phone side from the emulator's `fold-ballistics` picture, which
+shows the screen before a rifle and load are chosen: the caption says so, the parts are Rifle, Load and Air, the four views, and what the
+solver needs, with three steps. `website/build.py`'s tour check now fails a page whose Mobile side is still `pending` when
+`docs/figures/screens/phone/fold-<page>` exists, so this cannot come back. (2) The recent calibers and distances (suggestion 83) are
+named on the tour's Shooting defaults, Capture's caliber row and the computer's marking Setup, where `MainWindow.OfferRecent` shows them.
+(3) The Features card `open-anyhow` says where HEIC opens (phone, Mac, Linux with libheif, Windows with Microsoft's two extensions,
+fetched from GroupLab), and that Windows is not yet tried with a real iPhone photo (request 127); `reworded` at nightly 272. (4)
+PHONE-PARITY.md's `pool-set`, `other-targets`, `problem-dialog` and `shooting-defaults` rows carry nightlies 266 to 272. (5) The
+README's Status clause says the Microsoft Store and Google Play's tests take every nightly and Apple one review at a time; its backing
+in claims-backing.json is updated and "every nightly that passes its checks goes to each store" is retired wording. (6) Request 111 names
+Mac build 263. Three sentences new to the site are backed; claims, consistency and the site build pass.
+
+**Issue 84, at Alan's word (request 128, approved the same day):** `FuddBusterWords.Summary`, two sentences under the title and credit,
+before the three sections, on the phone (`FuddBusterPage`) and the computer (`MainWindow.FuddBuster`); the user guide says so.
+`Issue84PhoneTests` and `Entry447WindowsTests.FuddBusterSaysWhatItShowsBeforeItsSections`.
+
+**Reports 85 to 88** (error-reports.md), all nightly 272 on Android. 86 and 88: two phantom holes in bull 9's gray area in two of the
+three photos sent (references 4f31be39 and 6e7630e2), read the same by `grouplab analyze` at .224 and .338; they are the grayscale
+print's uneven dot pattern under the torch, and report 60's dot-pattern rule does not reach a photo. A rule that a mark in gray must
+reach near the paper's level would also refuse the real 5.56 holes in the gray rings, which read 0.59 to 0.68 of it against the
+phantoms' 0.42 to 0.49, so the fix waits for a measured rule over the detection bench. About four torn-edge .338 holes are still missed
+(report 60's case). 87: the caliber question has no backdrop and the page behind takes taps; a DESIGN NEEDED line for Alan. 85: no
+codes read on the 0.6x and 3x lenses; no photo, cause not found. The guided camera's Ready leaving out the markers read is entry 291's
+design (`SecondSittingTests.FewMarkersReadInTheStreamIsNotHoldSteadier`), not the cause.
+
 ## Decision log
 
 One line per method choice where there was a real alternative: what was rejected, and why.

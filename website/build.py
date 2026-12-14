@@ -2966,6 +2966,9 @@ def tour_problems() -> list:
         # Entry 275: a stop the phone has but has not been photographed on says so in words, until the next device sitting.
         if mobile.get("pending") and not mobile.get("words"):
             found.append(f"website/tour.json: {key}'s Mobile side is on the phone with its picture to come, and does not say what the phone does")
+        # Entry 528 section 1: a page still waiting for its phone picture after the emulator has taken one says what is no longer true.
+        if mobile.get("pending") and phone_themes(f"fold-{key}"):
+            found.append(f"website/tour.json: {key}'s Mobile side waits for a picture, and fold-{key} is in docs/figures/screens/phone: use it")
         if not mobile.get("shot") and mobile.get("only") != "desktop" and not mobile.get("pending"):
             found.append(f"website/tour.json: {key} has no Mobile side: a phone screenshot, or \"only\": \"desktop\" with its words")
         if mobile.get("shot") and not phone_themes(mobile["shot"]):

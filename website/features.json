@@ -615,7 +615,7 @@
       "key": "open-anyhow",
       "group": "Reading a target",
       "name": "Open by dropping or pasting",
-      "sentence": "A target opens by dropping its picture on the window or pasting it, a screenshot or an image copied from a browser included; dropped onto a tab that already holds a target, it opens in a new tab beside it rather than replacing it.",
+      "sentence": "A target opens by dropping its picture on the window or pasting it, a screenshot or an image copied from a browser included; dropped onto a tab that already holds a target, it opens in a new tab beside it rather than replacing it. An iPhone's HEIC photos open too: on the phone, on a Mac, on Linux with the system's libheif, and on Windows once Microsoft's HEIF and HEVC extensions are installed, which GroupLab offers to fetch; on Windows this is not yet checked with a real iPhone photo.",
       "shot": "marking",
       "platforms": [
         "Windows",
@@ -625,6 +625,7 @@
         "iPhone and iPad"
       ],
       "since": "0.2.0-nightly.71",
+      "reworded": "1.0.0-nightly.272",
       "mobile": {
         "noPicture": "sharing a picture into GroupLab and pasting one are photographed at the next sitting with the phone"
       },

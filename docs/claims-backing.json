@@ -277,11 +277,19 @@
    "kind": "decided",
    "where": "README.md Before you install: the macOS builds are signed and notarized, the Store and Android builds are signed, and only the Windows and Linux direct downloads are unsigned (entry 459 section 5)"
   },
-  "A trajectory for one rifle and load, a dope table at whatever spacing you ask for, the chance of a hit from your own measured precision, and Point blank, the range you can hold dead on.": {
+  "An iPhone&#x27;s HEIC photos open too: on the phone, on a Mac, on Linux with the system&#x27;s libheif, and on Windows once Microsoft&#x27;s HEIF and HEVC extensions are installed, which GroupLab offers to fetch; on Windows this is not yet checked with a real iPhone photo.": {
+   "kind": "code",
+   "where": "src/GroupLab.Core/Imaging/HeicPictures.cs (IsHeic, Transforms, ForWindows: Get the extensions and Try again) and src/GroupLab.App/MainWindow.DropAndPaste.cs (suggestion 74, nightlies 264 and 265); Suggestion74HeicTests.WindowsReadsAHeicUprightWithItsExtensions; not yet tried with a real iPhone photo on Windows (request 127)"
+  },
+  "The four views, the chosen one in amber: the dope for your rifle and load, the path of the bullet, the chance of a hit with a result's group, and how far you can hold dead on.": {
+   "kind": "code",
+   "where": "mobile/GroupLab.Mobile/BallisticsPage.cs, the four views Dope, Trajectory, Hit chance and Point blank; docs/figures/screens/phone/fold-ballistics-dark.png (entry 528 section 1)"
+  },
+  "Ballistics A trajectory for one rifle and load, a dope table at whatever spacing you ask for, the chance of a hit from your own measured precision, and Point blank, the range you can hold dead on.": {
    "kind": "code",
    "where": "src/GroupLab.Core/Ballistics/PointBlank.cs and mobile/GroupLab.Mobile/BallisticsPage.cs, the Point blank view (entry 459 section 11)"
   },
-  "On the phone; not yet pictured there Ballistics A trajectory for one rifle and load, a dope table at whatever spacing you ask for, the chance of a hit from your own measured precision, and Point blank, the range you can hold dead on.": {
+  "A trajectory for one rifle and load, a dope table at whatever spacing you ask for, the chance of a hit from your own measured precision, and Point blank, the range you can hold dead on.": {
    "kind": "code",
    "where": "src/GroupLab.Core/Ballistics/PointBlank.cs and mobile/GroupLab.Mobile/BallisticsPage.cs, the Point blank view (entry 459 section 11)"
   },
@@ -8569,9 +8577,9 @@
    "kind": "decided",
    "where": "Alan, entry 513, 2026-11-23: every new build goes to every store automatically after its nightly passes its checks, each store accepting it in turn; App Store review one at a time per platform; iPhone and iPad 1.0.242 (build 242) and the Mac 1.0 (build 240) submitted 2026-11-23, not yet approved"
   },
-  "GroupLab 1.0 went to the App Store and the Microsoft Store from nightly builds on Alan's word on 2026-11-17, not from a numbered release; since then every nightly that passes its checks goes to each store by itself, as each store accepts it.": {
+  "GroupLab 1.0 went to the App Store and the Microsoft Store from nightly builds on Alan's word on 2026-11-17, not from a numbered release; since then the nightlies that pass their checks go to each store by themselves: the Microsoft Store and Google Play's tests take every one, and Apple one review at a time.": {
    "kind": "decided",
-   "where": "Alan, entry 513, 2026-11-23: every new build goes to every store automatically after its nightly passes its checks, each store accepting it in turn; App Store review one at a time per platform; iPhone and iPad 1.0.242 (build 242) and the Mac 1.0 (build 240) submitted 2026-11-23, not yet approved"
+   "where": "Alan, entry 513, 2026-11-23: every new build goes to every store automatically after its nightly passes its checks, each store accepting it in turn; App Store review one at a time per platform; iPhone and iPad 1.0.242 (build 242) and the Mac 1.0 (build 240) submitted 2026-11-23, not yet approved; the change of 6 December (entry 527): Apple one review at a time, the builds in between never sent, and nothing after a rejection until Alan says"
   },
   "Version 1.0 was released on the App Store on 17 November 2026; the newest nightly that passes its checks goes to Apple whenever no review is open, and each version is released automatically once Apple approves it, one review at a time, so the App Store copy follows the nightlies by the days a review takes.": {
    "kind": "decided",
