@@ -24,12 +24,12 @@ Written by scripts/status-note.py from the testflight and store status workflows
 <!-- /status:app-store -->
 
 <!-- status:store -->
-## The Microsoft Store, 2026-12-13 21:36 UTC
+## The Microsoft Store, 2026-12-14 14:05 UTC
 
 - Microsoft Entra gave the Store API a token: HTTP 200.
 - The Store login works: the Store API answered 200 and the product is named GroupLab. Nothing was submitted.
 - Published in the Store: yes.
-- The Store carries package version 1.0.272.0.
+- The Store carries package version 1.0.273.0.
 - No submission is waiting on Microsoft.
 <!-- /status:store -->
 
