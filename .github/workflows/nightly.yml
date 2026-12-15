@@ -583,7 +583,7 @@ jobs:
       # it (its registrar and LLVM) and started twice as a person would; if it ends by itself or leaves a crash report the job stops here,
       # so the build never reaches TestFlight or App Review (ios/launch-like-device.sh). The nightly's other platforms are not held.
       - name: Launch check, built as a device builds it
-        timeout-minutes: 45
+        timeout-minutes: 60
         run: sh ios/launch-like-device.sh "${{ steps.opencv.outputs.frameworks }}" "${{ steps.opencv.outputs.flags }}"
 
       - uses: actions/upload-artifact@v4

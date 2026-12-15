@@ -9,7 +9,7 @@ him is mirrored in `docs/notes/panel.md` (local, not committed), and what needs 
 
 If something here disagrees with the logs, the logs are right and this file is out of date. Say so.
 
-**Last rewritten:** 2026-12-15, after Alan's queue of 14 December.
+**Last rewritten:** 2026-12-15, after question 121's answer.
 
 ---
 
@@ -19,7 +19,7 @@ If something here disagrees with the logs, the logs are right and this file is o
   1.0.272 is waiting for review (build 273 waits behind it); Mac 1.0.263 is still waiting for review (in since 12 December). Never
   cancel or withdraw a submission. On 12 December Alan removed China mainland (174 countries or regions now) and answered the new age
   rating questions (`docs/store/LISTING.md`, RESTORE.md).
-- **LLVM on for the iPhone and iPad** (question 120 (b), `GroupLabAppleLlvm`; RESTORE.md has the undo); see question 121.
+- **LLVM on for the iPhone and iPad** (question 120 (b), `GroupLabAppleLlvm`; RESTORE.md has the undo).
 - **Google declined Play production on 2026-12-04** (applied 3 December): "more testing required", 14 more days of closed testing with
   real testers. Request 125: reapply no earlier than **2026-12-18** with 12 or more testers opted in throughout; answers drafted there;
   Alan posted request 118's Discord message on 5 December (118 closed). Add each Android-relevant fix to 125's last list as it ships.
@@ -32,7 +32,9 @@ If something here disagrees with the logs, the logs are right and this file is o
   bench, no hole lost); 2 the torn .338 holes measured and left (a looser rescue invents as many as it finds); 3 question 121's Mat
   reads by `MatMemory`; 4 an enlarged cut-out kept within 8,000 px (431 pictures identified identically, one photo 418 s to 105);
   5 `ios/same-compiled.sh`, and the launch check proven on 1.0.258's fault (ios-app 49421296858).
-- **Question 121**: the `compile_all` trial with the generic Mat reads gone is ios-app 49436418511; its result goes in the question.
+- **Question 121 (b), 2026-12-14**: iPhone and iPad builds from 275 compile GroupLab's own code ahead of time (`GroupLabCompileAll`)
+  and `scripts/app-store.py` keeps them from App Review (`docs/store/apple/compile-all.json`) until Alan tries one (request 129) and
+  says "build N is fine", which sets `tried`; until then 274 is the newest iPhone build that can reach App Review.
 
 ## The next three
 
@@ -65,15 +67,14 @@ If something here disagrees with the logs, the logs are right and this file is o
 - **The iOS GroupLab Dev upload**: request 61 (its App ID, profiles and record).
 - **The phones**: not reachable over adb since 2026-09-30 (requests 9 and 16).
 
-Open requests in `docs/notes/for-alan.md`: **29**, and a DESIGN NEEDED line for report 87; waiting on him: 127 (a HEIC photo on Windows), 126 (only if Apple writes again), 125 (Play: keep 12+ testers, reapply on or after 18 December), 111 (the Mac TestFlight build on a real Mac), 105 (a screen reader sitting, later), 83, 70, 72, 74 to 77, 104 (104 the point blank card on the M220; 86 aim points through the other optics, for later; 83 the M834 from the computer; 77 M220 labels; 76 scale markers on real paper; 75 two reference files and a tape measure; 74 a kitchen table photo; 70 Fenix's report package; 67 TestFlight team distribution off; 59 TestFlight groups; 62 Firebase Test Lab; 56 printer scale; 50 the device sitting,
+Open requests in `docs/notes/for-alan.md`: **30**, and a DESIGN NEEDED line for report 87; waiting on him: 129 (iPhone build 275 or later from TestFlight on a device), 127 (a HEIC photo on Windows), 126 (only if Apple writes again), 125 (Play: keep 12+ testers, reapply on or after 18 December), 111 (the Mac TestFlight build on a real Mac), 105 (a screen reader sitting, later), 83, 70, 72, 74 to 77, 104 (104 the point blank card on the M220; 86 aim points through the other optics, for later; 83 the M834 from the computer; 77 M220 labels; 76 scale markers on real paper; 75 two reference files and a tape measure; 74 a kitchen table photo; 70 Fenix's report package; 67 TestFlight team distribution off; 59 TestFlight groups; 62 Firebase Test Lab; 56 printer scale; 50 the device sitting,
 now with a look at the velocity card; 54, 57, 58 at the range; 46 backups on 4 October; 61 GroupLab Dev's Apple
 steps; then 33, 9, 16 and 20).
 
 ## Open questions
 
-Three, in `docs/QUESTIONS-FOR-PLANNING.md` (120 answered (b), 2026-11-25; 118 answered (a); 119 withdrawn):
-- **121** compile GroupLab's code ahead of time on iPhone (the experiment's figures go there); **67** the printer check page as grid style 4 (with
-  Alan); **51** which hole center to report, waits on request 9
+Two, in `docs/QUESTIONS-FOR-PLANNING.md` (121 answered (b), 2026-12-14; 120 answered (b); 118 answered (a); 119 withdrawn):
+- **67** the printer check page as grid style 4 (with Alan); **51** which hole center to report, waits on request 9
 
 ## Builds and the site
 

@@ -96,7 +96,7 @@ public class IosLaunchCheckTests
         string workflow = Text(".github", "workflows", "ios-app.yml");
         int check = workflow.IndexOf("run: sh ios/launch-like-device.sh", StringComparison.Ordinal);
         Assert.True(workflow.IndexOf("run: sh ios/same-compiled.sh", StringComparison.Ordinal) > check, "ios-app compares after the launch check's build");
-        const string all = "${{ inputs.compile_all == true && 'true' || 'false' }}";
+        const string all = "${{ inputs.compile_all == false && 'false' || 'true' }}";
         Assert.Contains("GROUPLAB_COMPILE_ALL: " + all, workflow, StringComparison.Ordinal);
         Assert.Contains("-r ios-arm64 -p:GroupLabCompileAll=" + all, workflow, StringComparison.Ordinal);
         Assert.Contains("-p:GroupLabCompileAll=\"$compile_all\"", Text("ios", "launch-like-device.sh"), StringComparison.Ordinal);

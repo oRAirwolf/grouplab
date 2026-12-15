@@ -37,6 +37,8 @@ Age rating, category, privacy answers and export compliance are the app's and it
 down is said in a line for docs/notes/for-alan.md; Apple's words are in App Store Connect, which the API does not give.
 
 STORE_SUBMISSIONS_PAUSED (a repository variable set to true, or a file of that name at the top of the repository) stops everything here.
+Question 121 (b), 2026-12-14: an iPhone and iPad build that compiles GroupLab's own code ahead of time (docs/store/apple/compile-all.json
+says which) is never submitted until Alan has tried one from TestFlight on a real device; the newest build without it can still go in.
 
     python3 scripts/app-store.py --run [--dry-run]   one step for each platform; --dry-run reads only and says what it would do
     python3 scripts/app-store.py --inspect           what App Store Connect holds for each platform, read only, no words of the listing
@@ -51,6 +53,7 @@ from __future__ import annotations
 
 import hashlib
 import importlib.util
+import json
 import os
 import re
 import sys
@@ -94,6 +97,9 @@ CHECKED = ("description", "keywords", "promotionalText", "whatsNew")
 PROMOTIONAL = "Measure your shot groups from a photo or scan of a printed target. Free and open source."
 DESCRIPTIONS = {"IOS": "ios-description.txt", "MAC_OS": "mac-description.txt"}
 REJECTION_READ = "APP_STORE_REJECTION_READ"
+# Question 121, answered (b) by Alan on 2026-12-14: iPhone and iPad builds that compile GroupLab's own code ahead of time stay on TestFlight,
+# kept from App Review, until he has tried one on a real device and said it is fine (the file says which builds, and his word).
+COMPILE_ALL = STORE_FILES / "compile-all.json"
 
 
 @dataclass
@@ -189,13 +195,36 @@ def paused() -> bool:
     return os.environ.get(PAUSE, "").strip().lower() in ("true", "1", "yes") or (REPO / PAUSE).exists()
 
 
+def compile_all_hold() -> dict:
+    """Question 121: which iPhone and iPad builds compile GroupLab's own code ahead of time, and whether Alan has tried one yet."""
+    return json.loads(COMPILE_ALL.read_text(encoding="utf-8")) if COMPILE_ALL.is_file() else {}
+
+
+def kept_for_a_try(platform: str, number: int, hold: dict) -> bool:
+    """Question 121: whether this build waits on TestFlight for Alan's try on a real iPhone or iPad before it may go to App Review."""
+    start, through = hold.get("compiled_from"), hold.get("compiled_through")
+    return (platform == "IOS" and start is not None and hold.get("tried") is None and number >= start
+            and (through is None or number <= through))
+
+
 def newest(versions: list[Version], states: set[str]) -> Version | None:
     return next((v for v in sorted(versions, key=lambda v: v.created, reverse=True) if v.state in states), None)
 
 
-def step(store: Connect, platform: str, notes: str, dry_run: bool = False, read: tuple[str, str] | None = None
-         ) -> tuple[list[str], str | None]:
+def step(store: Connect, platform: str, notes: str, dry_run: bool = False, read: tuple[str, str] | None = None,
+         hold: dict | None = None) -> tuple[list[str], str | None]:
     """One step for one platform. Returns the lines for the summary and, where Alan should know, the line for docs/notes/for-alan.md."""
+    kept: list[int] = []
+    lines, alan = _step(store, platform, notes, dry_run, read, compile_all_hold() if hold is None else hold, kept)
+    if kept:
+        lines.append(f"App Store, {PLATFORMS[platform]}: build {kept[0]}{f' and {len(kept) - 1} older' if len(kept) > 1 else ''} stay on "
+                     "TestFlight only: they compile GroupLab's own code ahead of time, and none goes to App Review until Alan has tried one "
+                     f"on a real iPhone or iPad and said it is fine (question 121, {COMPILE_ALL.name}).")
+    return lines, alan
+
+
+def _step(store: Connect, platform: str, notes: str, dry_run: bool, read: tuple[str, str] | None, hold: dict, kept: list[int]
+          ) -> tuple[list[str], str | None]:
     name = f"App Store, {PLATFORMS[platform]}"
     would = "would be " if dry_run else ""
     app = store.app(BUNDLE_ID)
@@ -211,6 +240,8 @@ def step(store: Connect, platform: str, notes: str, dry_run: bool = False, read:
     busy = newest(versions, BUSY)
     ready = sorted((b for b in store.builds(app, platform) if b.processing == "VALID" and not b.expired and b.number in published(notes)),
                    key=lambda b: b.number, reverse=True)
+    kept += [b.number for b in ready if kept_for_a_try(platform, b.number, hold)]
+    ready = [b for b in ready if b.number not in kept]
     candidate = ready[0] if ready else None
     if busy:
         waiting = f"; build {candidate.number} waits until the review ends" if candidate and candidate.number != busy.build else ""
@@ -809,6 +840,31 @@ def self_test() -> int:
     lines, alan = step(p, "IOS", notes)
     expect("nothing newer than the live build: nothing written", p.writes == before and alan is None and "nothing newer" in lines[0], lines)
     expect("inspect prints no listing words or contact", not any("GroupLab measures" in l or "+1 000" in l for l in inspect(world(), notes)))
+    # Question 121 (b): a build that compiles GroupLab's own code ahead of time waits on TestFlight for Alan's try on a real device.
+    real = compile_all_hold()
+    expect("the committed hold names where the compiled builds start", isinstance(real.get("compiled_from"), int)
+           and "tried" in real and "compiled_through" in real, real)
+    hold = {"compiled_from": 244, "compiled_through": None, "tried": None}
+    p = world()
+    lines, _ = step(p, "IOS", notes2, hold=hold)
+    made = p.versions_["IOS"][-1]
+    expect("a compiled build is kept from App Review and the older one goes in", made.build == 242 and p.submitted == [made.id]
+           and any("build 244 stay on TestFlight only" in l for l in lines), lines)
+    made.state = "READY_FOR_DISTRIBUTION"
+    before = p.writes
+    lines, _ = step(p, "IOS", notes2, hold=hold)
+    expect("with only compiled builds newer, nothing is submitted", p.writes == before and "nothing newer" in lines[0]
+           and "question 121" in lines[-1], lines)
+    lines, _ = step(p, "IOS", notes2, hold=dict(hold, tried=244))
+    expect("Alan's try lifts the hold", p.versions_["IOS"][-1].build == 244 and "question 121" not in " ".join(lines), lines)
+    p = world()
+    p.builds_["MAC_OS"].insert(0, Build("m244", 244, "1.0.244", "VALID"))
+    lines, _ = step(p, "MAC_OS", notes2, hold=hold)
+    expect("the Mac is not held", p.versions_["MAC_OS"][-1].build == 244, lines)
+    p = world()
+    p.builds_["IOS"].insert(0, Build("b245", 245, "1.0.245", "VALID"))
+    lines, _ = step(p, "IOS", notes3, hold=dict(hold, compiled_through=244))
+    expect("a build after the switch went off again is not held", p.versions_["IOS"][-1].build == 245, lines)
 
     for f in failures:
         print("FAIL " + f)

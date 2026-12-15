@@ -40,9 +40,12 @@
     <!--
       Found 2026-12-11 (question 121): the SDK reads this list as starting with an implicit "all", so naming OpenCvSharp alone leaves every
       assembly in the interpreter, GroupLab's own included, and the device build's LLVM output holds only .NET's core library and the shared
-      generic code. -all,OpenCvSharp would compile everything else ahead of time, as this comment's first paragraph meant. It is an
-      experiment only, behind GroupLabCompileAll (ios-app.yml's compile_all), until question 121 is answered; nothing shipped uses it.
+      generic code. -all,OpenCvSharp compiles everything else ahead of time, as this comment's first paragraph meant.
+      Question 121, answered (b) by Alan on 2026-12-14: on for every iPhone and iPad build, held to TestFlight (scripts/app-store.py reads
+      docs/store/apple/compile-all.json) until he has tried one on a real device. -p:GroupLabCompileAll=false builds one the old way, and
+      false on the next line turns it off for every build (docs/RESTORE.md has the undo).
     -->
+    <GroupLabCompileAll Condition="'$(GroupLabCompileAll)' == ''">true</GroupLabCompileAll>
     <MtouchInterpreter Condition="'$(GroupLabCompileAll)' == 'true'">-all,OpenCvSharp</MtouchInterpreter>
     <!--
       Question 120, answered (b) by Alan on 2026-11-24: a device's Release build (the iPhone and iPad package) is compiled ahead of time

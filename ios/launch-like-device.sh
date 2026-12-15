@@ -25,8 +25,9 @@ mkdir -p "$out"
 summary() { [ -n "${GITHUB_STEP_SUMMARY:-}" ] && echo "$1" >> "$GITHUB_STEP_SUMMARY"; return 0; }
 
 # Alan's queue of 2026-12-14, item 5: a run that compiles GroupLab's own code ahead of time (ios-app's compile_all, question 121) starts
-# that build here too, since a launch crash that only compiled code has is the one this check exists for.
-compile_all="${GROUPLAB_COMPILE_ALL:-false}"
+# that build here too, since a launch crash that only compiled code has is the one this check exists for. Question 121 (b), 2026-12-14:
+# every build now compiles it, so that is the default here, as it is in the project; GROUPLAB_COMPILE_ALL=false checks the old build.
+compile_all="${GROUPLAB_COMPILE_ALL:-true}"
 dotnet build ios/GroupLab.iOS --configuration Release -r iossimulator-arm64 -p:GroupLabDeviceLike=true -p:GroupLabCompileAll="$compile_all" \
   -p:GroupLabOpenCvFrameworks="$frameworks" -p:GroupLabOpenCvLinkerFlags="$flags" \
   -bl:"$out/build.binlog" -v:minimal -clp:ErrorsOnly > "$out/build.log" 2>&1 \

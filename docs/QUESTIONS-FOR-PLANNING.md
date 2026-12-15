@@ -23,7 +23,15 @@ number is never reused and a question is never lost:
 
 ## 2026-12-11, question 121: compile GroupLab's own code ahead of time on the iPhone and iPad?
 
-**Status: open.** Found during Alan's queue of 2026-12-11, item 1. The iPhone project says (`ios/GroupLab.iOS/GroupLab.iOS.csproj`, the
+**Status: answered 2026-12-14, (b), held to TestFlight first.** Alan: turn on compiling everything but OpenCvSharp ahead of time for
+the iPhone and iPad, but no build with it reaches App Review until he has tried one on a real iPhone or iPad from TestFlight and said it is
+fine. Done: `GroupLabCompileAll` defaults to true in `ios/GroupLab.iOS/GroupLab.iOS.csproj` (ios-app's `compile_all` and the launch check
+follow it), from nightly 275; `scripts/app-store.py` keeps every iPhone and iPad build listed in `docs/store/apple/compile-all.json` from
+App Review while its `tried` is empty, and the newest build without it (274) can still go in. Request 129 in `for-alan.md` says which
+TestFlight build to install and what to check; his "build N is fine" sets `tried` to N. If it is not fine, the switch goes off and
+`compiled_through` is set (RESTORE.md has the undo).
+
+Found during Alan's queue of 2026-12-11, item 1. The iPhone project says (`ios/GroupLab.iOS/GroupLab.iOS.csproj`, the
 comment above `MtouchInterpreter`) that only OpenCvSharp runs in Mono's interpreter and "everything else stays compiled ahead of time".
 The SDK's own source (dotnet/macios release/10.0.1xx, `Application.IsInterpreted`) reads the list as starting with an implicit "all":
 `OpenCvSharp` interprets every assembly, and only `-all,OpenCvSharp` interprets OpenCvSharp alone. The device build's LLVM evidence

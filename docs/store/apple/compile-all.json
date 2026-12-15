@@ -1,0 +1,6 @@
+{
+  "why": "Question 121, answered (b) by Alan on 2026-12-14: every iPhone and iPad build from compiled_from on compiles GroupLab's own code ahead of time (everything but OpenCvSharp). Such a build goes to TestFlight as usual, but scripts/app-store.py submits none to App Review until Alan has tried one on a real iPhone or iPad from TestFlight and said it is fine. Then tried is set to that build's number and the hold lifts. If the switch is turned off again, compiled_through is set to the last build that had it, and the builds after it go through.",
+  "compiled_from": 275,
+  "compiled_through": null,
+  "tried": null
+}
