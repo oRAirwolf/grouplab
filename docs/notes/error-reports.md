@@ -43,6 +43,13 @@ before anything else. The Mac's copy carries no LLVM, so a Mac report that looks
   a bull's printed center dot; 3 new: a real torn pair now found, and on one photo's black diamond edge a pair of marks where before
   there were two others, phantoms both before and after. `DotPatternScanTests` and `DotScreenScanTests` now hold the photo reading too.
   **Status:** fixed in the next nightly. The torn .338 holes are still missed; they are item 2 of the same queue.
+- **The torn .338 holes, 2026-12-14 (Alan's queue, item 2), not changed:** they are not holes the fiber reading misses but ragged marks
+  the compactness rule refuses (bull 3's second hole on sheet 1, hull solidity 0.52, 1.6 holes across; bull 2's cluster, 0.37), and the
+  torn-hole rescue keeps a ragged mark only within 1.5 holes of a bull's middle. Every ragged mark inside a cell over every local picture,
+  each with its stated caliber and every photo again as a .338 (412 readings), was listed: loosening the distance would keep 39 more, and
+  cropped, 19 are holes (the backer or a fiber ring showing through) and 20 are not (diamond tips, printed ring lines, markers,
+  handwriting, printed gray). An invented hole is worse than a missed one, so nothing was changed; the next try needs a sign of the backer
+  showing through, which the 19 have and the 20 lack. Reading fibers on photographs as on scans found none of these three photos' misses.
 
 ## 87, 2026-12-14, nightly 272 on Android (diagnostics with a note): the caliber question is easy to mistake for part of the page
 

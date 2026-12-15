@@ -1101,6 +1101,22 @@ looked at, every one printed gray, a printed diamond or a bull's printed center 
 either way. `DotPatternScanTests` and `DotScreenScanTests` read their sheets as photographs too: the bands and the fine screen are now
 refused as the print. **Not changed:** the torn .338 holes over a white backer in the same photos (item 2).
 
+## Alan's queue of 2026-12-14, item 2: report 60's last misses, measured and left
+
+**The torn .338 holes in reports 86 and 88's photos** are not fiber-only holes: reading fibers on photographs as on scans (inside a
+bull's cell only, since a photo's paper edge and staple tears read as fibers too) found none of them. They are ragged marks the
+compactness rule refuses (`DIAG`: bull 3's second hole on the first photo, hull solidity 0.52 and 1.6 holes across; bull 2's cluster,
+0.37), and `TornHole.Rescues` keeps a ragged mark only within 1.5 holes of a bull's middle. **Measured:** every ragged mark inside a cell
+on every local picture read with its stated caliber, and every photograph again as a .338, 412 readings: lifting the distance limit
+would keep 39 more marks; cropped, 19 are holes (the backer, the board or a scan's fiber ring showing through) and 20 are not (diamond
+tips and edges, printed ring lines, markers, handwriting, printed gray). An invented hole is worse than a missed one, so nothing was
+changed. What would separate them is a sign of the backer showing through, which the 19 have and the 20 lack; not built in this run.
+**The set-of-3 photograph whose square-on views read nothing** no longer exists: over all 198 local photographs (a scratch sweep of
+`SheetIdentification.Identify` with its detail), the 8 whose square-on views read no code are five 20 September range photographs with
+GroupLab sheets cut off at the picture's edges, and three 4 October photographs of the 5 by 5 C bull sheet from far off, which the
+whole picture names. Every set-of-3 photograph reads square on since 13 December's tile fit (`LiveSheet.Fits`). The time those five
+range photographs spent is item 4's.
+
 ## Decision log
 
 One line per method choice where there was a real alternative: what was rejected, and why.
