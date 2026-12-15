@@ -33,6 +33,16 @@ before anything else. The Mac's copy carries no LLVM, so a Mac report that looks
   a real hole shows the backer or the paper's white; measured over every local scan and photo first, with the two phantoms of each photo
   as the cases to remove and no real hole lost (the detection bench's stress run). Next detection work after this run's entries. Until
   then, N (not a hole) on a phantom removes it. No contact was given, so no reply.
+- **Fixed, 2026-12-14 (Alan's queue, item 1):** a mark on printed gray is now refused as that print, in any picture, when nothing in it
+  is unlike the same print round it: its smoothed tone stays within the print's own range, its fine texture is the print's, it has no
+  stretch smoother than the print's smoothest, and it is not both lighter and darker than every part of it, as a hole's torn edge is.
+  The print round it must be at least 0.3 of the mark's own size, so a hole across thin printed lines (a zero sheet's grid) is judged by
+  its own look and kept. **Measured:** the three photos read 6, 7 and 8 holes (8, 7 and 10 before), each phantom gone and every hole kept.
+  The whole local bench, 862 runs (431 pictures, each with its stated caliber or none and again as a .338), the old build against the
+  new: of 596 readings, 531 identical byte for byte; 147 holes gone, every one looked at and every one printed gray, a printed diamond or
+  a bull's printed center dot; 3 new: a real torn pair now found, and on one photo's black diamond edge a pair of marks where before
+  there were two others, phantoms both before and after. `DotPatternScanTests` and `DotScreenScanTests` now hold the photo reading too.
+  **Status:** fixed in the next nightly. The torn .338 holes are still missed; they are item 2 of the same queue.
 
 ## 87, 2026-12-14, nightly 272 on Android (diagnostics with a note): the caliber question is easy to mistake for part of the page
 

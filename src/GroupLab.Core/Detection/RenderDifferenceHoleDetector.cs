@@ -448,6 +448,7 @@ public static partial class RenderDifferenceHoleDetector
         // NOTES-FROM-PLANNING.md entry 83 section 2: every size is converted at the blob's own scale. One scale for the whole image read holes
         // on the near side of an oblique photograph up to 30 percent large, which is what the oversize flags on those frames were.
         double largestSquareInches = Math.PI * Math.Pow(options.MaximumDiameterInches / 2, 2);
+        GrayImage? plainSmooth = null;
         var holes = new List<RenderDifferenceHole>();
         var rejected = new List<RejectedBlob>();
         var elongatedBlobs = new List<(ImageBlob Blob, BlobMoments Moments, double AreaInches, double MarkAreaInches, double Hx, double Hy, double DiameterInches, double Solidity, double Closure, double? CalibreHoles)>();
@@ -538,6 +539,12 @@ public static partial class RenderDifferenceHoleDetector
                 && BrightestTenth(smooth, paper, block, blob) / smoothPaper < HoleReachesPaper
                 && !(darkPrint is not null && darkPrint.Through(blob));
 
+            // Error reports 86 and 88: a mark on printed gray that has nothing in it the same print around it lacks is that print, read lighter or
+            // darker in bands under the light. Judged only where nothing else refused the mark, and on the picture smoothed once, when first needed.
+            bool plainPrint = shape is null && zone is null && !printedDot && !notPaperWhite && !pastThePrint && words is null && nearTheGrid && !movedPrint
+                && PrintShare(expected, blob) >= 0.5
+                && IsPlainPrint(observed, plainSmooth ??= Smoothed(observed, Math.Max(1, (int)Math.Round(PlainPrintSmoothInches * dpi))), expected, paper, block, blob, ppi);
+
             string? why = shape
                 ?? (zone is not null ? $"inside {zone.Name}"
                 : printedDot ? PrintedDot
@@ -546,11 +553,12 @@ public static partial class RenderDifferenceHoleDetector
                 : words is not null ? $"the sheet's own printed words, \"{words}\""
                 : !nearTheGrid ? OutsideTheGrid.TooFarOut
                 : movedPrint ? MovedPrint
+                : plainPrint ? PlainPrint
                 : null);
 
             // Entry 291 section 7 item 4: a mark large enough that it may be a hole joined to what lies beside it is kept aside, whatever its
             // shape made of it, and looked at again once the size of a single hole is known.
-            if (!tooSmall && zone is null && !printedDot && !notPaperWhite && !pastThePrint && words is null && nearTheGrid && !movedPrint && diameterIn >= options.JoinedDiameters * options.SmallestHoleInches)
+            if (!tooSmall && zone is null && !printedDot && !notPaperWhite && !pastThePrint && words is null && nearTheGrid && !movedPrint && !plainPrint && diameterIn >= options.JoinedDiameters * options.SmallestHoleInches)
             {
                 large.Add((blob, hx, hy, ppi, markAreaIn));
             }

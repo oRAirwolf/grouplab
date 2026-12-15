@@ -133,12 +133,19 @@ public class DotPatternScanTests
         Assert.Equal(holes.Count, result.Holes.Count);
     }
 
+    /// <summary>
+    /// Nightly 243 took the bands for holes, and until error reports 86 and 88 a photograph of the same print still did (54 marks here, none
+    /// of them a hole), because the scan's rule does not judge a photograph. A mark on the print with nothing in it that the same print around
+    /// it lacks is now refused as that print in any picture, so read as a photograph this sheet marks nothing that is not a hole. Its holes,
+    /// drawn into a scan's 150 dpi speckle, are found by the scan's rule above; a photograph's reading did not find them before either.
+    /// </summary>
     [Fact]
-    public void WithoutTheScanCheckTheDotsAreTakenForHoles()
+    public void ReadAsAPhotographTheBandsAreRefusedAsThePrint()
     {
-        // What nightly 243 did with the same picture, and what a photograph of it is still judged by.
         var (value, luminance, truth, render, holes) = Sheet(dots: true);
-        Assert.True(Detect(value, luminance, truth, render, scan: false).Holes.Count > holes.Count);
+        var result = Detect(value, luminance, truth, render, scan: false);
+        Assert.Contains(result.Rejected, r => r.Reason == RenderDifferenceHoleDetector.PlainPrint);
+        Assert.All(result.Holes, h => Assert.Contains(holes, hole => Inches(truth, h.X, h.Y, hole) <= 0.04));
     }
 
     [Fact]

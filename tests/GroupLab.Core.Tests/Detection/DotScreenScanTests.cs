@@ -113,11 +113,18 @@ public class DotScreenScanTests
         Assert.Equal(holes.Count, result.Holes.Count);
     }
 
+    /// <summary>
+    /// Without the scan's rule the fine screen made more than ten false holes. Since error reports 86 and 88 a photograph's reading refuses a
+    /// mark on the print that has nothing in it the same print around it lacks, so read as a photograph the screen gives the holes alone.
+    /// </summary>
     [Fact]
-    public void WithoutTheScanCheckTheFineScreenMadeFalseHoles()
+    public void ReadAsAPhotographTheFineScreenIsRefusedAsThePrint()
     {
         var (value, truth, render, holes) = Sheet(0.4, 141);
-        Assert.True(Detect(value, truth, render, scan: false).Holes.Count > holes.Count + 10);
+        var result = Detect(value, truth, render, scan: false);
+        Assert.Contains(result.Rejected, r => r.Reason == RenderDifferenceHoleDetector.PlainPrint);
+        Assert.True(Found(result, truth, holes) == holes.Count && result.Holes.Count == holes.Count,
+            $"{Found(result, truth, holes)} of {holes.Count} holes found, {result.Holes.Count} marks");
     }
 
     [Fact]

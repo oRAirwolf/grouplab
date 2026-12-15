@@ -9,7 +9,7 @@ him is mirrored in `docs/notes/panel.md` (local, not committed), and what needs 
 
 If something here disagrees with the logs, the logs are right and this file is out of date. Say so.
 
-**Last rewritten:** 2026-12-14, after entry 528 (the 13 December audit), issue 84's summary and reports 85 to 88.
+**Last rewritten:** 2026-12-14, during Alan's queue of 14 December (items 1 and 3 done).
 
 ---
 
@@ -27,9 +27,10 @@ If something here disagrees with the logs, the logs are right and this file is o
 - **Alan's queue of 2026-12-13** is in nightly 272 (grid scale `GridScale`, report 60's set sheets, `app.shown` and the iPhone
   launch check, the faster marker search); reply 60-6 posts after it.
 - **Entry 528 and issue 84** (2026-12-14): the audit's six findings fixed; Fudd buster mode's two sentences (request 128, approved)
-  built on both screens, in the next nightly. **Reports 86 and 88**: phantom holes in a grayscale print's gray under the torch, two
-  photos at publishable consent in the private archive; the fix needs a rule measured on the bench (real 5.56 holes in gray read
-  0.59 to 0.68 of paper, the phantoms 0.42 to 0.49). **87**: DESIGN NEEDED for the caliber question's backdrop. **85**: no photo.
+  built on both screens, in the next nightly. **87**: DESIGN NEEDED for the caliber question's backdrop. **85**: no photo.
+- **Alan's queue of 2026-12-14**: 1 (reports 86 and 88, a mark on printed gray like the gray round it refused, `PlainPrint`; 147
+  phantoms gone over the bench, no hole lost) and 3 (question 121's generic Mat reads replaced by `MatMemory`) done, in the next
+  nightly; 2 (torn .338 holes), 4 (codes' reads) and 5 (AOT launch crashes) in progress.
 - **Question 121**: every iPhone assembly runs in Mono's interpreter; `compile_all` crashed at OpenCvSharp's `Mat.At<int>`.
 
 ## The next three

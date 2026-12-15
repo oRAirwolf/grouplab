@@ -1082,6 +1082,25 @@ byte for byte; the GroupLab sheets' readings are inside item 1's bench below, wh
 each reader to OpenCvSharp's own accessor element for element, a region of a larger Mat included, and fails on any generic accessor in a
 file the phone project compiles. **Then:** the compile-all iPhone build again (ios-app, `compile_all`), recorded in question 121.
 
+## Alan's queue of 2026-12-14, item 1: error reports 86 and 88, the phantom holes on printed gray refused
+
+**Cause** (error-reports.md, 88 and 86): on grayscale laser prints photographed with the torch on, the gray's dot pattern reads lighter in
+bands the size of a large hole, and two such patches in bull 9 of two of the three photos were taken for holes. Report 60's dot-pattern
+rule judges scans only, so nothing refused them. **Built:** a mark lying on printed gray (half its pixels or more on print) and refused by
+nothing else is judged by the same print round it, out to half the mark's size on every side (`RenderDifferenceHoleDetector.IsPlainPrint`,
+`PlainPrint`): it is that print when its tone, smoothed over 0.01 in, stays within the print's own 1st to 99th percentile for at least
+half its pixels; its fine texture (each pixel against its 0.006 in neighborhood) is 0.5 to 1.7 times the print's; under 0.22 of it is
+smoother than the print's smoothest tenth; and it is not both lighter and darker than all of the print in more than 1.5% of its pixels,
+which a hole's torn edge over the backer is. The print round it must be at least 0.3 of the mark's own size, or a hole across thin
+printed lines is judged by the lines' few leftovers (`ZeroGridC3Tests`' grid crossing, 0.09 to 0.15). A refused mark takes no part in
+the joined-hole look either. **Measured:** the three photos read 6, 7 and 8 holes where they read 8, 7 and 10, each phantom gone and
+every hole kept. The whole local bench, 862 runs (431 pictures, each with its stated caliber or none and again as a .338), old build
+against new: of 596 readings, 531 identical byte for byte and 65 changed; 147 holes gone at about 100 places, every one cropped and
+looked at, every one printed gray, a printed diamond or a bull's printed center dot; 3 new: a real torn pair found on a 10 October photo
+(a refused mark had been joined with it), and on one photo's black diamond edge a pair where an old build had two other marks, phantoms
+either way. `DotPatternScanTests` and `DotScreenScanTests` read their sheets as photographs too: the bands and the fine screen are now
+refused as the print. **Not changed:** the torn .338 holes over a white backer in the same photos (item 2).
+
 ## Decision log
 
 One line per method choice where there was a real alternative: what was rejected, and why.
