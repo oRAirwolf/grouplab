@@ -40,7 +40,12 @@ simulator reads a picture in 20 to 37 s.
 **2026-12-14, Alan's queue, item 3: the replacements are made** (PHASE1-RESULTS.md has the detail): every generic Mat accessor in the
 code the phones compile, 21 `At<T>` and 13 `GetArray` or `SetArray` calls in six files, goes through `MatMemory`, which copies the Mat's
 memory with .NET's own non-generic `Marshal.Copy` and reads single elements from its address; every result checked identical byte for byte,
-and `MatMemoryTests` fails on a generic accessor coming back. The experiment is run again; its result is recorded here.
+and `MatMemoryTests` fails on a generic accessor coming back. **The experiment again passed** (ios-app 49436418511, `compile_all`, main at
+d7dc9015): the app started, every screen was photographed, every self-test check passed, and every number compared with the computer's
+was identical (largest difference 0.000000), the sample read to the same 25 shots. The self-test took 5 min 10 s where the interpreted
+build's took 9 min 26 s (ios-app 49270618992), the simulator build 27 min where it took 5. The launch check now starts a `compile_all`
+build too, and the nightly checks that the simulator compiles what the device does (item 5 of the same queue). **Recommendation now:**
+(b), as a TestFlight build on a real iPhone or iPad before it reaches the App Store; the switch stays off until Alan says so.
 
 **The first experiment crashed** (ios-app 48806217781, `compile_all`, 2026-12-11): the app started, the self-test photographed every
 screen, and the first picture read ended in a segmentation fault in `OpenCvSharpBackend.FilledBlobs`, at OpenCvSharp's `Mat.At<int>`, a
