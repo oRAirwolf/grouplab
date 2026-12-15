@@ -447,7 +447,7 @@ From your reports and targets in this build: 1 change suggested in a Discord pos
 
 - Compare loads can now be exported as a PDF or as a picture of the same page, on the computer and the phone: each load's group, its figures and their ranges, what the difference means and the tests, with GroupLab and grouplab.org small at the foot, ready to post. (Suggestion 61).
 
-[Downloads for this build](https://github.com/oRAirwolf/grouplab/releases/tag/v1.0.0-nightly.245)
+**This build's release no longer exists on GitHub**, so there is nothing to download from it. The entry stays as the record of what the build was.
 
 ---
 
