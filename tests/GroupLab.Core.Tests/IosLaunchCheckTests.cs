@@ -74,4 +74,36 @@ public class IosLaunchCheckTests
         Assert.Contains("get_app_container \"$udid\" org.grouplab.app data", check, StringComparison.Ordinal);
         Assert.Contains("DiagnosticLog.Info(\"app.shown\"", Text("mobile", "GroupLab.Mobile", "Shell.cs"), StringComparison.Ordinal);
     }
+
+    /// <summary>
+    /// Alan's queue of 2026-12-14, item 5: the simulator's checks catch a crash that only compiled code has only if the simulator's build
+    /// compiles the same code ahead of time as the device's. The nightly compares the two before anything is signed, ios-app compares them
+    /// in its device job, and a run that compiles GroupLab's own code ahead of time (compile_all) builds the device and the launch check
+    /// that way too.
+    /// </summary>
+    [Fact]
+    public void TheSimulatorsChecksRunTheCodeTheDeviceCompiles()
+    {
+        string nightly = Text(".github", "workflows", "nightly.yml");
+        int ios = nightly.IndexOf("\n  ios:\n", StringComparison.Ordinal);
+        string job = nightly[ios..nightly.IndexOf("\n  ios-dev:\n", StringComparison.Ordinal)];
+        int device = job.IndexOf("- name: Build for a device\n", StringComparison.Ordinal);
+        int same = job.IndexOf("run: sh ios/same-compiled.sh", StringComparison.Ordinal);
+        int send = job.IndexOf("- name: Sign and send to TestFlight", StringComparison.Ordinal);
+        Assert.True(device > 0 && same > device && send > same, "the nightly compares what was compiled after the device build and before anything is signed");
+        Assert.DoesNotContain("continue-on-error", job[device..send], StringComparison.Ordinal);
+
+        string workflow = Text(".github", "workflows", "ios-app.yml");
+        int check = workflow.IndexOf("run: sh ios/launch-like-device.sh", StringComparison.Ordinal);
+        Assert.True(workflow.IndexOf("run: sh ios/same-compiled.sh", StringComparison.Ordinal) > check, "ios-app compares after the launch check's build");
+        const string all = "${{ inputs.compile_all == true && 'true' || 'false' }}";
+        Assert.Contains("GROUPLAB_COMPILE_ALL: " + all, workflow, StringComparison.Ordinal);
+        Assert.Contains("-r ios-arm64 -p:GroupLabCompileAll=" + all, workflow, StringComparison.Ordinal);
+        Assert.Contains("-p:GroupLabCompileAll=\"$compile_all\"", Text("ios", "launch-like-device.sh"), StringComparison.Ordinal);
+
+        // The device's code compiled for the simulator too: a name only the device compiled fails the run.
+        string script = Text("ios", "same-compiled.sh");
+        Assert.Contains("comm -23 \"$out/device.txt\" \"$out/simulator.txt\"", script, StringComparison.Ordinal);
+        Assert.Contains("exit 1", script[script.IndexOf("if [ -n \"$only_device\" ]", StringComparison.Ordinal)..], StringComparison.Ordinal);
+    }
 }

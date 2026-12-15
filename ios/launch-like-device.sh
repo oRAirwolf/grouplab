@@ -24,14 +24,17 @@ out="launch-like-device"
 mkdir -p "$out"
 summary() { [ -n "${GITHUB_STEP_SUMMARY:-}" ] && echo "$1" >> "$GITHUB_STEP_SUMMARY"; return 0; }
 
-dotnet build ios/GroupLab.iOS --configuration Release -r iossimulator-arm64 -p:GroupLabDeviceLike=true \
+# Alan's queue of 2026-12-14, item 5: a run that compiles GroupLab's own code ahead of time (ios-app's compile_all, question 121) starts
+# that build here too, since a launch crash that only compiled code has is the one this check exists for.
+compile_all="${GROUPLAB_COMPILE_ALL:-false}"
+dotnet build ios/GroupLab.iOS --configuration Release -r iossimulator-arm64 -p:GroupLabDeviceLike=true -p:GroupLabCompileAll="$compile_all" \
   -p:GroupLabOpenCvFrameworks="$frameworks" -p:GroupLabOpenCvLinkerFlags="$flags" \
   -bl:"$out/build.binlog" -v:minimal -clp:ErrorsOnly > "$out/build.log" 2>&1 \
   || { grep -E "error" "$out/build.log" | head -60; echo "STOP: the device-like simulator build failed, its errors above"; exit 1; }
 app=$(find ios/GroupLab.iOS/bin/Release -path '*iossimulator-arm64*' -name 'GroupLab.iOS.app' -type d | head -1)
 [ -n "$app" ] || { echo "STOP: the device-like simulator build made no application"; exit 1; }
 llvm=$(find ios/GroupLab.iOS/obj -path '*iossimulator-arm64*' -name '*.llvm.o' 2>/dev/null | wc -l | tr -d ' ')
-echo "device-like simulator build: $(du -sh "$app" | cut -f1), LLVM object files: $llvm"
+echo "device-like simulator build: $(du -sh "$app" | cut -f1), LLVM object files: $llvm, everything but OpenCvSharp compiled: $compile_all"
 
 udid=$(xcrun simctl list devices available -j | python3 -c '
 import json, sys

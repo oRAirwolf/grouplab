@@ -1117,6 +1117,24 @@ GroupLab sheets cut off at the picture's edges, and three 4 October photographs 
 whole picture names. Every set-of-3 photograph reads square on since 13 December's tile fit (`LiveSheet.Fits`). The time those five
 range photographs spent is item 4's.
 
+## Alan's queue of 2026-12-14, item 5: catching a launch crash that only compiled code has, before Apple does
+
+**Where the gap was.** The simulator already builds GroupLab as a device does (entry of 2026-12-11: the SDK compiles iossimulator-arm64
+ahead of time in the device's mode, and `GroupLabDeviceLike` gives it the device's registrar and LLVM), and the self-test, the sweep and
+`ios/launch-like-device.sh` run that build. What nothing held was that the two builds compile the same code: a setting that compiled an
+assembly for the device and not the simulator (`MtouchInterpreter`, `GroupLabCompileAll`, a new assembly, an SDK change) would leave a
+crash in it to a phone. **Built:** `ios/same-compiled.sh` lists the assemblies Mono's LLVM compiled for each (its `*.llvm.o` files) and
+fails when the device compiles one the simulator does not; the nightly runs it after the device build and before anything is signed or
+sent, ios-app after the launch check. Both compile two today (.NET's core library and the shared generic code), so it passes as things
+are. A `compile_all` run of ios-app (question 121) now builds the device and the launch check's simulator app with GroupLab's own code
+compiled too, so its launch check starts the build being tried. `IosLaunchCheckTests.TheSimulatorsChecksRunTheCodeTheDeviceCompiles`
+holds the order and the settings. **Proved on 1.0.258's fault:** a throwaway branch (`ios/launch-check-258`, ec17cdaa, never merged)
+put back the one change 1.0.258 made to every launch, the pop-up list started as the app opens; ios-app 49421296858 failed it twice
+over: the launch check's first start drew nothing (`drew nothing (no app.shown in its log)`), and the phone sweep found none of the
+result screen's buttons, while the self-test alone passed. Main's last run passed both. So the launch check as it stands would have
+stopped 1.0.258 before Apple, and the pop-up list is confirmed as the likeliest cause. **Not covered, as before:** Mono's runtime is
+linked into a device's app and stays a library on the simulator.
+
 ## Decision log
 
 One line per method choice where there was a real alternative: what was rejected, and why.

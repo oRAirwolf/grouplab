@@ -473,7 +473,7 @@ jobs:
       # Unsigned until the signing secrets exist (request 55): this proves the device build compiles and links, and uploads nothing.
       - name: Build for a device, unsigned
         run: |
-          dotnet build ios/GroupLab.iOS --configuration Release -r ios-arm64 \
+          dotnet build ios/GroupLab.iOS --configuration Release -r ios-arm64 -p:GroupLabCompileAll=${{ inputs.compile_all == true && 'true' || 'false' }} \
             -p:GroupLabOpenCvFrameworks="${{ steps.opencv.outputs.frameworks }}" -p:GroupLabOpenCvLinkerFlags="${{ steps.opencv.outputs.flags }}" \
             -p:EnableCodeSigning=false -bl:build-device.binlog -flp:"LogFile=$RUNNER_TEMP/build-device-detail.log;Verbosity=detailed" \
             -v:minimal -clp:ErrorsOnly > build-device.log 2>&1 || { grep -E "error" build-device.log | head -60; exit 1; }
@@ -499,7 +499,14 @@ jobs:
       # started twice as a person would (ios/launch-like-device.sh).
       - name: Launch check, built as a device builds it
         timeout-minutes: 45
+        env:
+          GROUPLAB_COMPILE_ALL: ${{ inputs.compile_all == true && 'true' || 'false' }}
         run: sh ios/launch-like-device.sh "${{ steps.opencv.outputs.frameworks }}" "${{ steps.opencv.outputs.flags }}"
+
+      # Alan's queue of 2026-12-14, item 5: the device build above and the launch check's simulator build compile the same code ahead of
+      # time, or the simulator's checks cannot see a crash that only compiled code has (ios/same-compiled.sh).
+      - name: The simulator compiles what the device compiles
+        run: sh ios/same-compiled.sh
 
       - uses: actions/upload-artifact@v4
         if: always()

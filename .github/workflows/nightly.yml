@@ -615,6 +615,11 @@ jobs:
           fi
           echo "### iOS: built for a device, $(du -sh "$app" | cut -f1), version $VERSION." >> "$GITHUB_STEP_SUMMARY"
 
+      # Alan's queue of 2026-12-14, item 5: the launch check's simulator build compiled the same code ahead of time as this device build, or
+      # the launch check could not see a crash that only compiled code has; nothing is signed or sent when it did not (ios/same-compiled.sh).
+      - name: The simulator compiles what the device compiles
+        run: sh ios/same-compiled.sh
+
       # Entry 292 section 2.3: the application and its share extension are each signed with their own App Store profile. The properties the
       # signed publish is given are built by scripts/ios-signing.py --properties, and this dry run proves with made-up values that MSBuild
       # gives each project its own, so the signed path is checked every night whether or not the secrets exist.
