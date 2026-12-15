@@ -1135,6 +1135,14 @@ result screen's buttons, while the self-test alone passed. Main's last run passe
 stopped 1.0.258 before Apple, and the pop-up list is confirmed as the likeliest cause. **Not covered, as before:** Mono's runtime is
 linked into a device's app and stays a library on the simulator.
 
+## Alan's queue of 2026-12-14, item 4: Phase 9, the codes' reads
+
+The reads themselves are OpenCV's fixed work on every place (question 106 (b) keeps them all) and nothing in them could be taken without
+changing what is read (docs/PERFORMANCE.md has the figures). What was taken: an enlarged cut-out is read only while it stays within
+the 8,000 px the whole picture keeps to (`SheetIdentification.WithinWorkingSide`), since a cut-out round a code placed by a stretched
+fit can be the whole picture: one range photograph spent 348 of its 410 s identifying in two such reads, at up to 16,000 px.
+**Identical:** all 431 local pictures named, with every step's counts, the same by the old and new builds; that photograph 418 s to 105.
+
 ## Decision log
 
 One line per method choice where there was a real alternative: what was rejected, and why.

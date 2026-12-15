@@ -48,6 +48,23 @@ so a record of the emulator rather than a phone, and never a gate. Its figures a
 - **Responsiveness separately from speed.** A window that freezes for four seconds feels worse than one that works for six and says what it is doing. The interface table below records the freeze as its own figure for exactly that reason.
 - **Memory too**, since a 600 dpi colour scan is about 25 MB before anything is derived from it.
 
+## Alan's queue of 2026-12-14, item 4: the codes' reads, a cut-out read no larger than the whole picture is
+
+**Measured first** (scratch timers, taken out after; Release, this desktop): on five range photographs of GroupLab sheets, the marker
+search is 126 to 481 ms a photo and each place read square on costs WeChat's reader 46 ms on average, the second reader's decode 7,
+its search 8 and its multi-decode 6; cutting the places out about 34 ms a photo. Where WeChat finds a code and the second reader cannot
+decode it, WeChat's own text was never a GroupLab frame (7 of 7, its byte payload mangled), so it gives no shortcut; making the two
+readers once instead of for each read saves 0.2 ms in 100. What question 106 keeps, a read of every place by both readers, is OpenCV's
+own fixed work and was left. **Found:** where the markers place a code by a fit stretched far past them, the cut-out round it is
+clipped to the picture and can be the whole picture. A range photograph of a blank sheet with two GroupLab sheets cut off at its edges
+spent 381 of its 410 s identifying in "cut out where the markers put them and enlarged", two of its 14 cut-outs being the whole 4,000
+by 3,000 picture read at 2, 3 and 4 times, 174 s each, none of them reading anything. **Taken:** a cut-out is enlarged only while its
+longest side stays within the 8,000 px the whole picture's own resolutions keep to (`SheetIdentification.WithinWorkingSide`); a code in
+a cut-out that large is large enough for the whole picture's reading. **Nothing moved:** every local picture, 431, identified by the old
+build and the new (a scratch sweep printing the sheet named and every step's counts): all identical; their time in identification,
+six at once, 2,642 s before and 2,320 after; that photograph 418 s to 105, another 81 to 78, a far photograph of an E bull sheet 41 to
+28. `SheetIdentificationTests.ACutOutIsEnlargedOnlyWithinTheWorkingSide` holds the limit.
+
 ## Alan's queue of 2026-12-13, item 4: the phone's reading of a photograph, the corner codes first, every result the same
 
 **Measured first** (timers in a scratch test, taken out after: twelve local photographs read as the phone reads them, `Identify` at the

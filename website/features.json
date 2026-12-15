@@ -10,6 +10,7 @@
   ],
   "checkedFrom": "0.2.0-nightly.113",
   "notFeatures": [
+    "A photo with GroupLab sheets cut off at its edges no longer takes minutes to read",
     "On a photograph of a sheet printed in grayscale, GroupLab no longer takes the printer's uneven gray for holes",
     "On the phone, Cancel on marking by hand from the choices for a picture GroupLab could not read",
     "The volunteer pack now says to lay a sheet of dark paper behind the target",

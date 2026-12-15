@@ -19,6 +19,20 @@ public class SheetIdentificationTests
 
     private static string Id(TargetDefinition definition) => GltdBinary.Encode(definition).Encoding!.DefinitionId;
 
+    /// <summary>
+    /// Phase 9, Alan's queue of 2026-12-14 item 4: a cut-out is read enlarged only while it stays within the working side the whole
+    /// picture keeps to. A range photograph's two "cut-outs" were the whole 4,000 by 3,000 picture, read at up to 16,000 px for 174 s each;
+    /// every local picture is named exactly as before without those reads.
+    /// </summary>
+    [Fact]
+    public void ACutOutIsEnlargedOnlyWithinTheWorkingSide()
+    {
+        var whole = new GrayImage(4000, 3000, new byte[4000 * 3000]);
+        var code = new GrayImage(1100, 1100, new byte[1100 * 1100]);
+        Assert.Equal([2.0], SheetIdentification.CropScales.Where(s => SheetIdentification.WithinWorkingSide(whole, s)));
+        Assert.Equal(SheetIdentification.CropScales, SheetIdentification.CropScales.Where(s => SheetIdentification.WithinWorkingSide(code, s)));
+    }
+
     private static byte[] Frame(string file, byte tile = 0) => GltdBinary.ReplicatedFrame(GltdBinary.Encode(BuiltIns.Load(file)).Encoding!, tile);
 
     [Theory]

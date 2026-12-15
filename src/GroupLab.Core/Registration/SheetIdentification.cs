@@ -172,7 +172,7 @@ public static partial class SheetIdentification
             if (match.Codes is { Count: > 1 } all && frames.Count < all.Count)
             {
                 var more = Capture.LiveSheet.CodeCrops(image, [match], backend)
-                    .Select(crop => CropScales.Select(s =>
+                    .Select(crop => CropScales.Where(s => WithinWorkingSide(crop, s)).Select(s =>
                     {
                         cancellation.ThrowIfCancellationRequested();
                         return backend.ReadCutOut(crop, s);
@@ -204,7 +204,7 @@ public static partial class SheetIdentification
         long cutBegan = System.Diagnostics.Stopwatch.GetTimestamp();
         foreach (var crop in Capture.LiveSheet.CodeCrops(image, candidates, backend))
         {
-            foreach (double scale in CropScales)
+            foreach (double scale in CropScales.Where(s => WithinWorkingSide(crop, s)))
             {
                 // Entry 313 section 1.1: checked before each enlargement too, the slowest reading there is.
                 cancellation.ThrowIfCancellationRequested();
@@ -251,6 +251,16 @@ public static partial class SheetIdentification
 
     /// <summary>The enlargements a code cut out of the picture is read at, in order: a phone picture's module of about 3 pixels read at three times.</summary>
     public static IReadOnlyList<double> CropScales { get; } = [2.0, 3.0, 4.0];
+
+    /// <summary>
+    /// Phase 9 (Alan's queue of 2026-12-14, item 4): a cut-out is read enlarged only while the enlargement stays within
+    /// <see cref="MaximumWorkingSide"/>, the limit the whole picture's resolutions already keep to. Where the markers place a code by a fit
+    /// stretched far past them, the cut-out round it is clipped to the picture and can be the whole picture: on a range photograph of a
+    /// blank sheet with two GroupLab sheets cut off at its edges, two such cut-outs, 4,000 by 3,000, were read at 8,000 to 16,000 px for 174
+    /// s each, 348 of the picture's 410, and read nothing. A code a cut-out that large holds is already large enough for the whole picture's
+    /// own reading.
+    /// </summary>
+    internal static bool WithinWorkingSide(GrayImage crop, double scale) => Math.Max(crop.Width, crop.Height) * scale <= MaximumWorkingSide;
 
     /// <summary>
     /// Every readable definition under the directories, subdirectories included so frozen definitions are found, in path order so the choice

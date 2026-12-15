@@ -9,7 +9,7 @@ him is mirrored in `docs/notes/panel.md` (local, not committed), and what needs 
 
 If something here disagrees with the logs, the logs are right and this file is out of date. Say so.
 
-**Last rewritten:** 2026-12-14, during Alan's queue of 14 December (items 1 and 3 done).
+**Last rewritten:** 2026-12-15, after Alan's queue of 14 December.
 
 ---
 
@@ -28,10 +28,11 @@ If something here disagrees with the logs, the logs are right and this file is o
   launch check, the faster marker search); reply 60-6 posts after it.
 - **Entry 528 and issue 84** (2026-12-14): the audit's six findings fixed; Fudd buster mode's two sentences (request 128, approved)
   built on both screens, in the next nightly. **87**: DESIGN NEEDED for the caliber question's backdrop. **85**: no photo.
-- **Alan's queue of 2026-12-14**: 1 (reports 86 and 88, a mark on printed gray like the gray round it refused, `PlainPrint`; 147
-  phantoms gone over the bench, no hole lost) and 3 (question 121's generic Mat reads replaced by `MatMemory`) done, in the next
-  nightly; 2 (torn .338 holes), 4 (codes' reads) and 5 (AOT launch crashes) in progress.
-- **Question 121**: every iPhone assembly runs in Mono's interpreter; `compile_all` crashed at OpenCvSharp's `Mat.At<int>`.
+- **Alan's queue of 2026-12-14**, every item done, in the next nightly: 1 reports 86 and 88 (`PlainPrint`, 147 phantoms gone over the
+  bench, no hole lost); 2 the torn .338 holes measured and left (a looser rescue invents as many as it finds); 3 question 121's Mat
+  reads by `MatMemory`; 4 an enlarged cut-out kept within 8,000 px (431 pictures identified identically, one photo 418 s to 105);
+  5 `ios/same-compiled.sh`, and the launch check proven on 1.0.258's fault (ios-app 49421296858).
+- **Question 121**: the `compile_all` trial with the generic Mat reads gone is ios-app 49436418511; its result goes in the question.
 
 ## The next three
 
@@ -44,13 +45,14 @@ If something here disagrees with the logs, the logs are right and this file is o
 - **Synchronization** (Phase 7): built on every platform (entries 461 to 472), tested on a simulated cloud with three devices; a real
   cloud client over weeks needs Alan's two devices (PROOF-CHECKLIST.md, line 4 of entry 472's list).
 - **iOS** (Phase 8): on the App Store (entry 513), one review at a time; device checks need a sitting (50), GroupLab Dev request 61.
-- **Performance** (Phase 9): the photo's marker search once, cut-outs side by side (2026-12-13); the codes' reads left (question 106 (b)).
+- **Performance** (Phase 9): the photo's marker search once, cut-outs side by side (2026-12-13); cut-outs within 8,000 px (2026-12-14);
+  each place's reads are OpenCV's fixed work (question 106 (b)).
 - **Proof of the 31 "built, not proven" features**: docs/PROOF-CHECKLIST.md, one checklist of material; question 79 on five met.
 - **Stores**: Microsoft follows the nightlies (entry 369); Play's closed test is open (entry 490); Test Lab waits on request 62.
 - **Deferred on purpose**: the designer's canvas and automatic detection on a bought target; nine are recognized by fingerprint.
 - **A numbered release** (made by release.yml from a tag): only when Alan asks, after the eight checks in `docs/RELEASE-PLAN.md`.
 
-1. Reports 86 and 88: refuse the phantom marks in printed gray, measured over every local picture (the bench's stress run).
+1. The torn .338 holes over a white backer (report 60): a sign of the backer showing through, measured on the 39 ragged marks listed.
 2. Apple's reviews of iPhone 1.0.272 and Mac 1.0.263 (126), then Play production on or after 18 December (125).
 3. Request 83, the M834 printing from the computer; request 50's sitting, when Alan has it.
 
