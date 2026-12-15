@@ -78,8 +78,8 @@ Two, in `docs/QUESTIONS-FOR-PLANNING.md` (121 answered (b), 2026-12-14; 120 answ
 
 ## Builds and the site
 
-- **Last nightly:** 1.0.0-nightly.272 (2026-12-13 10:13 UTC, Alan's queue of 2026-12-13: the grid scale, report 60's set sheets, the
-  faster photo reading, the launch check); reply 60-6 posts after it; the stores follow by their workflows.
+- **Last nightly:** 1.0.0-nightly.275 (2026-12-15, the first iPhone build compiled ahead of time, on TestFlight and held from App
+  Review, question 121); 273 and 274 carried the 14 December queue; reply 60-6 posts after 272; the stores follow by their workflows.
 - **The site** follows main by itself (website.yml), and now also after the Store's version and either screenshot job (entry 476).
 
 ## The inbox
