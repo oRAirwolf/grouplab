@@ -12,6 +12,18 @@ GroupLab 1.0 is ready to use and still in active development, so a new build arr
 
 ---
 
+## 1.0.0-nightly.275
+
+**2026-12-15**, commit `ca0793a`. Nightly.
+
+**What you will notice**
+
+- On iPhone and iPad, GroupLab's own code now runs compiled ahead of time, so reading a photo should take much less time; these builds go to testers first and reach the App Store only after a check on a real device.
+
+[Downloads for this build](https://github.com/oRAirwolf/grouplab/releases/tag/v1.0.0-nightly.275)
+
+---
+
 ## 1.0.0-nightly.274
 
 **2026-12-15**, commit `f0f1c43`. Nightly.
