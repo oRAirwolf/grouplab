@@ -12,6 +12,26 @@ GroupLab 1.0 is ready to use and still in active development, so a new build arr
 
 ---
 
+## 1.0.0-nightly.274
+
+**2026-12-15**, commit `f0f1c43`. Nightly.
+
+**What you will notice**
+
+- On a photograph of a sheet printed in grayscale, GroupLab no longer takes the printer's uneven gray for holes; a mark is now set aside when nothing in it differs from the gray around it (found from an error report sent from GroupLab).
+- On the phone, the caliber question now dims the page behind it and ignores taps there, with a stronger edge and a shadow, so it cannot be mistaken for part of the page (found from an error report sent from GroupLab).
+- A photo with GroupLab sheets cut off at its edges no longer takes minutes to read, because GroupLab no longer enlarges the whole picture several times over looking for a single code. (Alan's queue of 14 December, 4).
+
+**Under the hood**
+
+- The phone now reads the picture library's numbers by copying them directly, taking out what crashed a trial iPhone build; every picture reads exactly as before. (Alan's queue of 14 December, 3).
+
+From your reports and targets in this build: 2 fixes from 2 error reports.
+
+[Downloads for this build](https://github.com/oRAirwolf/grouplab/releases/tag/v1.0.0-nightly.274)
+
+---
+
 ## 1.0.0-nightly.273
 
 **2026-12-14**, commit `d043d3d`. Nightly.
