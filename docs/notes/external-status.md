@@ -10,13 +10,13 @@ Written by scripts/status-note.py from the testflight and store status workflows
 <!-- /status:testflight -->
 
 <!-- status:app-store -->
-## The App Store version, 2026-12-18 17:16 UTC
+## The App Store version, 2026-12-18 23:56 UTC
 
 - App Store version 1.0.274 (build 274): released on the App Store.
 - The App Store page: https://apps.apple.com/app/id6817635137
 - App Store, iPhone and iPad: nothing newer to submit; on the App Store: version 1.0.274.
 - App Store, iPhone and iPad: build 275 stay on TestFlight only: they compile GroupLab's own code ahead of time, and none goes to App Review until Alan has tried one on a real iPhone or iPad and said it is fine (question 121, compile-all.json).
-- App Store, Mac: version 1.0.275 (build 275) is waiting for review.
+- App Store, Mac: nothing newer to submit; on the App Store: version 1.0.275.
 <!-- /status:app-store -->
 
 <!-- status:store -->
