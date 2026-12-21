@@ -1,6 +1,6 @@
 {
   "about": "Written by scripts/screens-stamp.py when these pictures were rendered: the newest nightly then, and each screen's source files' hash.",
-  "afterNightly": 273,
+  "afterNightly": 275,
   "screens": {
     "analysis": "3b1ce07a76d9ee7eeb0862f4a7d7ad406c8bdec311fadb39ae9dfe917a00cd3c",
     "analysis-open": "1e10824a603a931ba2b95e24a366fb2ce64ca23a0ca6906dba44f411453fb0c7",
@@ -13,7 +13,7 @@
     "demo-tour": "66a23c3fd6b40ba4f0347413b40ffa34e546fe800ee28bb91fd6efa1a00a12a8",
     "equipment": "242899d476923b10237be8b8fb91b2b35b3e5172895c3e8307a7a89b51550d45",
     "equipment-scope": "b5ebb022c0768fd164a90c570dec90514a79be3cdfa498a72569fa4b8def8e0a",
-    "fingerprint": "84125faeac583d45b29fa66f279c1439a850b96ba7f137b649df7e079c243927",
+    "fingerprint": "8f8f4efe2323bacc86e0d126169dfcea23b8030111166b3280c991d4537b5a85",
     "firstrun": "9a778208d5515e1927ac750d9ba612a8f29cf101fec91dab10cd96478698cdbd",
     "groups": "66c6cb99a50e7b89f5b2dfd57854219e60cb89ea16995d8545069a3317df090d",
     "keyboard": "6875a35f19541abcff16caedad584fe510402e44d325267e16d510506c6ecaff",
