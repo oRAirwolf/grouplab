@@ -9,19 +9,19 @@
       87,
       27
     ],
-    "2026-12-23, GroupLab 5x5 Load Development with Load Block, Letter, 6 ARC, 6 ARC, Dominus K, 100 yd, 25, 0.435 in (0.363 to 0.544)": [
+    "2026-12-23, GroupLab 5x5 Load Development with Load Block, Letter, 6 ARC, 6 ARC, Dominus K, 100 yd, 25, 0.42 MOA (0.35 to 0.52)": [
       109,
       523,
       1187,
       19
     ],
-    "2026-12-23, GroupLab 5x5 Load Development with Load Block, Letter, 6 ARC, 6 ARC, Magnus S, 100 yd, 25, 0.428 in (0.357 to 0.534)": [
+    "2026-12-23, GroupLab 5x5 Load Development with Load Block, Letter, 6 ARC, 6 ARC, Magnus S, 100 yd, 25, 0.41 MOA (0.34 to 0.51)": [
       109,
       491,
       1187,
       19
     ],
-    "2026-12-23, GroupLab 5x5 Load Development, Letter, Test rifle, Test load, 41.7 gr, 100 yd, 24, 0.133 in (0.111 to 0.167)": [
+    "2026-12-23, GroupLab 5x5 Load Development, Letter, Test rifle, Test load, 41.7 gr, 100 yd, 24, 0.13 MOA (0.11 to 0.16)": [
       109,
       459,
       1096,
@@ -170,6 +170,48 @@
       858,
       34,
       34
+    ],
+    "Sort by date, sorted now, largest or newest first": [
+      113,
+      434,
+      96,
+      15
+    ],
+    "Sort by distance": [
+      944,
+      434,
+      76,
+      15
+    ],
+    "Sort by load": [
+      794,
+      434,
+      150,
+      15
+    ],
+    "Sort by mean radius, interval": [
+      1076,
+      434,
+      220,
+      15
+    ],
+    "Sort by rifle": [
+      644,
+      434,
+      150,
+      15
+    ],
+    "Sort by sheet": [
+      209,
+      434,
+      435,
+      15
+    ],
+    "Sort by shots": [
+      1020,
+      434,
+      56,
+      15
     ],
     "StatusLine": [
       69,
