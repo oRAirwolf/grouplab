@@ -12,6 +12,23 @@ GroupLab 1.0 is ready to use and still in active development, so a new build arr
 
 ---
 
+## 1.0.0-nightly.276
+
+**2026-12-23**, commit `6838e20`. Nightly.
+
+**What you will notice**
+
+- A hole that runs into a printed edge, a marker or the aim dot is now found, where its joined outline used to get it refused.
+- When one hole is missed and one mark is false on a full sheet, GroupLab now leaves the good shots at their own bulls and tells you which bull has no hole and which has two, instead of moving shots along and blaming the zero.
+- GroupLab now finds a hole whose torn edges reach far out, and on a photo it takes fewer staples, creases, shadow edges and pen strokes for shots by mistake (found from an error report sent from GroupLab).
+- Finding the holes on a photo takes less time, about half as long on a sheet with diamond bulls, and finds the same holes.
+
+From your reports and targets in this build: 1 fix from 1 error report.
+
+[Downloads for this build](https://github.com/oRAirwolf/grouplab/releases/tag/v1.0.0-nightly.276)
+
+---
+
 ## 1.0.0-nightly.275
 
 **2026-12-15**, commit `ca0793a`. Nightly.
