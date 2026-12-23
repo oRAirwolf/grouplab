@@ -9,7 +9,7 @@ him is mirrored in `docs/notes/panel.md` (local, not committed), and what needs 
 
 If something here disagrees with the logs, the logs are right and this file is out of date. Say so.
 
-**Last rewritten:** 2026-12-23, after Alan's queue of 2026-12-23 (the weekend targets, entries 529 and 530, items a to d), all done.
+**Last rewritten:** 2026-12-23, after Alan's second queue that day: the wishes from the public GitHub issues he chose, and the phone's tabs.
 
 ---
 
@@ -30,7 +30,8 @@ If something here disagrees with the logs, the logs are right and this file is o
   next bull (`ShotAssignment.RefuseChain`, question 122), all in nightly 276. The photo is `LoadBlockOnOsbTests`.
 - **Report 92, closed** (89 again): the baseline that counts is the server's `private/learning/baseline.jsonl`, moved to 6 on 2026-12-23. The next
   loop is the proof. It will also flag the weekend photo once, a false alarm explained in error-reports.md.
-- **Waiting on Alan's look:** the phone's Capture and Result as tabs (issues 90 and 91, DESIGN NEEDED). **85**: no photo, cause not found.
+- **Built 2026-12-23, first nightly after 276:** public issues 3, 4, 5 and 2 (points 4 and 5), and Capture and Result as tabs (90, 91). Replies on
+  the public issues are posted by Code only once that nightly is out (request 130, b); then 90 and 91 close. **85**: no photo, cause not found.
 
 ## The next three
 
@@ -62,7 +63,7 @@ If something here disagrees with the logs, the logs are right and this file is o
 - **The iOS GroupLab Dev upload**: request 61 (its App ID, profiles and record).
 - **The phones**: not reachable over adb since 2026-09-30 (requests 9 and 16).
 
-Open requests in `docs/notes/for-alan.md`: **30**, and one DESIGN NEEDED line (issues 90 and 91); waiting on him: 129 (an iPhone build from TestFlight on a device), 130 (how to answer the public GitHub posts), 127 (a HEIC photo on Windows), 125 (only when Google writes), 111 (GroupLab on a real Mac, build 275), 105 (a screen reader sitting, later), 83, 70, 72, 74 to 77, 104 (104 the point blank card on the M220; 86 aim points through the other optics, for later; 83 the M834 from the computer; 77 M220 labels; 76 scale markers on real paper; 75 two reference files and a tape measure; 74 a kitchen table photo; 70 Fenix's report package; 67 TestFlight team distribution off; 59 TestFlight groups; 62 Firebase Test Lab; 56 printer scale; 50 the device sitting,
+Open requests in `docs/notes/for-alan.md`: **29**; waiting on him: 129 (an iPhone build from TestFlight on a device), 127 (a HEIC photo on Windows), 125 (only when Google writes), 111 (GroupLab on a real Mac, build 275), 105 (a screen reader sitting, later), 83, 70, 72, 74 to 77, 104 (104 the point blank card on the M220; 86 aim points through the other optics, for later; 83 the M834 from the computer; 77 M220 labels; 76 scale markers on real paper; 75 two reference files and a tape measure; 74 a kitchen table photo; 70 Fenix's report package; 67 TestFlight team distribution off; 59 TestFlight groups; 62 Firebase Test Lab; 56 printer scale; 50 the device sitting,
 now with a look at the velocity card; 54, 57, 58 at the range; 46 backups on 4 October; 61 GroupLab Dev's Apple
 steps; then 33, 9, 16 and 20).
 
@@ -86,7 +87,7 @@ they differ.
 
 **Holds:** none
 
-Inbox files are never committed, so CI sees an empty inbox and this line says none. Waiting locally: none. Schema version 7.
+Inbox files are never committed, so CI sees an empty inbox and this line says none. Waiting locally: none. Schema version 8.
 
 ## Things that would surprise somebody who was not here yesterday
 
@@ -111,7 +112,7 @@ Inbox files are never committed, so CI sees an empty inbox and this line says no
   come, or it carries `"reworded"` naming that nightly; a widened feature reads "Since nightly.N, changed in nightly.M".
 - **`docs/notes/external-status.md`** holds TestFlight's, the App Store version's and the Store's state, written by their workflows when it
   changes; read it at the start of a run (entries 335, 336 and 491).
-- **The public repository's own issues** (2 to 5) are listed by `run-start.py`; nothing is posted there until request 130 is answered.
+- **The public repository's own issues** (2 to 5) are listed by `run-start.py`; Code answers there, after the nightly with the fix.
 - **Any push to main cancels the running build and nightly**, and a push headed `[notes] ` then builds nothing, so the last commit of a
   push that should make a nightly must not be one.
 - **A failing site check holds back only its pages** (entry 387): whole-site checks still stop it; held pages keep grouplab.org's copy and

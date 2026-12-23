@@ -239,8 +239,14 @@ public class ResultScreenTests
         Dispatcher.UIThread.RunJobs();
         var buttons = capture.GetVisualDescendants().OfType<Button>().ToDictionary(Words, b => b);
         Assert.True(buttons["Result"].IsEffectivelyEnabled);
-        Assert.Contains(PhoneStyles.Primary, buttons["Result"].Classes);
-        Assert.DoesNotContain(PhoneStyles.Primary, buttons["Capture"].Classes);
+        // Issues 90 and 91: a tab, not a button: no fill on either, the one showing in amber over a thick amber line, the other plain.
+        Assert.Contains(PhoneStyles.On, buttons["Result"].Classes);
+        Assert.DoesNotContain(PhoneStyles.On, buttons["Capture"].Classes);
+        foreach (string tab in new[] { "Capture", "Result" })
+        {
+            Assert.Contains(PhoneStyles.Tab, buttons[tab].Classes);
+            Assert.DoesNotContain(PhoneStyles.Primary, buttons[tab].Classes);
+        }
         window.Close();
     }
 

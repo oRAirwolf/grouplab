@@ -9103,6 +9103,24 @@
    "surface": "^docs/TOUR-AUDIT\\.md$",
    "kind": "code",
    "where": "entry 526 (2026-12-10) and the code it describes: tests/tour-matrix.json (the combinations), tests/Shared/TourAudit.cs (the checks), Entry526ComputerTourTests and Entry526PhoneTourTests (the walks, every combination passing on 2026-12-10), .github/workflows/tour-audit.yml, scripts/android-tour.sh and scripts/tour-audit.py; the fixes in src/GroupLab.App/MainWindow.Demo.cs, DemoCardPlacement.cs and mobile/GroupLab.Mobile/PhoneDemo.cs; the DESIGN NEEDED line in docs/notes/for-alan.md"
+  },
+  {
+   "surface": "^site:download/",
+   "match": "Version [0-9.]+ is [a-z ]+ at Apple|has been in the Mac App Store since 18 December 2026; later builds reach it one review at a time",
+   "kind": "code",
+   "where": "website/build.py (mac_store_card): the Mac's App Store version and the one in review, read from docs/notes/external-status.md, which the testflight workflow writes from scripts/app-store.py (entry 530)."
+  },
+  {
+   "surface": "^docs/USER-GUIDE\\.md$|^site:guides/user-guide/",
+   "match": "Hide not counted",
+   "kind": "code",
+   "where": "src/GroupLab.Core/Reporting/SessionReport.cs (PlotMarks.HideLeftOut, HideLeftOutWords); src/GroupLab.App/CompositePlot.cs; mobile/GroupLab.Mobile/FiguresView.cs; held by PublicIssuesTests and PublicIssuesPhoneTests (GitHub issue 4, Alan's yes of 2026-12-23)"
+  },
+  {
+   "surface": "^docs/USER-GUIDE\\.md$|^site:guides/user-guide/",
+   "match": "Price per shot",
+   "kind": "code",
+   "where": "src/GroupLab.Core/Marking/Records.cs (Load.PricePerShot, BatchNumber) and EquipmentForm.cs; mobile/GroupLab.Mobile/BallisticsPage.cs LoadForm; held by EquipmentFormTests, SessionStoreTests and PublicIssuesPhoneTests (GitHub issue 2 point 5, Alan's yes of 2026-12-23)"
   }
  ]
 }

@@ -25,12 +25,15 @@ before ending a turn, and at least hourly while waiting on CI) and writes each n
 - **Fits:** yes. Two people hit it separately within two days, and the look rules keep the filled orange for the one main action on a page.
 - **Recommendation:** yes. Draw them as tabs: no fill, the one showing in orange words with a thick orange line under it, the other in
   plain words, one thin line across under both. That is how the phone's bottom bar already treats where you are (tint, not a filled
-  button). The look is Alan's: DESIGN NEEDED line in for-alan.md. Nothing is built. Neither report left a contact, so no replies.
+  button). Neither report left a contact, so no replies.
+- **Alan, 2026-12-23:** yes, as recommended, on Android and iPhone. Built the same day.
 
 ## GitHub issues 2 to 5 on the public repository, 2026-10-31 to 2026-11-15 (entry 529 finding 8): fourteen wishes, never listed here before
 
 These were posted on `oRAirwolf/grouplab` itself, not the Discord, so the check of open issues never saw them; it now lists that
-repository's issues too. **No reply has been posted on any of them; how to answer there is Alan's choice** (for-alan.md request 130).
+repository's issues too. **Alan, 2026-12-23 (request 130, b):** Code posts the replies itself, each after the nightly
+that carries its fix. **Yes, and built the same day:** issue 3, issue 4, issue 5's sorting, and issue 2's points 4 and 5 (the two fields, no
+chart). The rest later.
 
 **Issue 2 (2026-10-31), ten points:**
 

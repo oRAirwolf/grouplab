@@ -1000,8 +1000,8 @@ picture by itself once everything holds; in **Manual** you press the shutter whe
 says **Move back** only when some of the printing runs out of the picture, **Move closer** when the sheet's codes would be too small to
 read, and **Hold steadier** only when a shake has smeared the picture. The level in the middle is a crosshair with a dot that drifts
 toward the raised side like a bubble; when the phone is flat over a table, or upright and straight on to a sheet on its backer, the whole
-crosshair turns green, and the word under it says which, **Looking down** or **Upright**. **Capture** and **Result**, above the page,
-take you to the start of Capture or to the last result in one press, the one showing in the highlight color, and the camera has its own
+crosshair turns green, and the word under it says which, **Looking down** or **Upright**. **Capture** and **Result**, the two tabs above the page,
+take you to the start of Capture or to the last result in one press, the one showing in orange with a thick orange line under it, and the camera has its own
 **Result** button. While a picture
 is read, the line under it names the step it is on, and **Cancel** stops it at once, at any step: Capture shows again with the picture
 kept, to **Read it again**, **Choose which sheet it is** or **Forget it**. A reading that has not finished after a minute stops by itself,

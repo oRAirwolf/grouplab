@@ -465,7 +465,7 @@ public sealed class CapturePage : UserControl
     private Control? lastResult;
 
     /// <summary>
-    /// Entry 281 section 1.3: Capture and the result as two buttons always in view above the page, so the camera and the last result are
+    /// Entry 281 section 1.3: Capture and the result as two tabs always in view above the page, so the camera and the last result are
     /// each one press away and the result never hides the way back to the camera behind a scroll. The page under them scrolls on its own.
     /// </summary>
     private DockPanel WithBar(Control page, bool onResult)
@@ -485,14 +485,18 @@ public sealed class CapturePage : UserControl
                 Content = WithBar(shown, true);
             }
         }).Id("capture-show-result");
-        // Entry 291 section 2.3: the one showing looks selected, in the primary color, and never greyed out as if it could not be pressed.
+        // Issues 90 and 91: drawn as tabs, since the one showing in the main button's color read as something to press. Entry 291 section 2.3
+        // still holds: it looks selected, and is never greyed out as if it could not be pressed.
         result.IsEnabled = lastResult is not null;
-        (onResult ? result : camera).Classes.Add(PhoneStyles.Primary);
+        camera.Classes.Add(PhoneStyles.Tab);
+        result.Classes.Add(PhoneStyles.Tab);
+        (onResult ? result : camera).Classes.Add(PhoneStyles.On);
         Avalonia.Automation.AutomationProperties.SetHelpText(onResult ? result : camera, "Showing now");
-        var bar = new Grid { ColumnDefinitions = new ColumnDefinitions("*,*"), ColumnSpacing = 8, Margin = new Avalonia.Thickness(12, 8, 12, 4) };
+        var tabs = new Grid { ColumnDefinitions = new ColumnDefinitions("*,*") };
         Grid.SetColumn(result, 1);
-        bar.Children.Add(camera);
-        bar.Children.Add(result);
+        tabs.Children.Add(camera);
+        tabs.Children.Add(result);
+        var bar = new Border { Child = tabs, Margin = new Avalonia.Thickness(12, 4, 12, 4), Classes = { PhoneStyles.TabBar } };
         var dock = new DockPanel();
         DockPanel.SetDock(bar, Dock.Top);
         dock.Children.Add(bar);

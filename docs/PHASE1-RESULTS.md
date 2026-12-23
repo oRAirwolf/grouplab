@@ -578,6 +578,11 @@ Request 130 answered (b): Code posts the replies, each after the nightly that ca
    the whole-database JSON, left out a load's bullet, brass, powder, charge, primer, lengths and notes, a rifle's kind, maker, cartridge,
    scope, stock and notes, and a barrel's date and notes. Nobody lost anything: no screen writes it, only the bench, and Export everything
    (`DataExport`), synchronization and the daily copies always had them. It now carries every field, as SESSION-SCHEMA.md says it does. Tests: `SessionStoreTests.EveryEquipmentFieldSurvivesTheDatabaseAndTheExport`, `EquipmentFormTests`.
+6. **Issues 90 and 91, the phone's tabs.** Capture and Result are drawn as tabs on Android and iPhone: no fill, the one showing in orange
+   words over a 3 px orange line, the other plain, one hairline under both (`PhoneStyles.Tab`, `CapturePage.WithBar`). Looked at in dark
+   and light, rendered. Same names, ids and touch height, so a screen reader and the scripts find them as before.
+
+Request 130 answered (b): Code posts the replies on the public repository's issues 2 to 5 itself, each after the nightly that carries its fix.
 
 ## Decision log
 

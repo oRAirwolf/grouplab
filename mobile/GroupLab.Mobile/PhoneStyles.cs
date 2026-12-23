@@ -55,6 +55,12 @@ internal static class PhoneStyles
     public const string NavLabel = "nav-label";
     public const string NavIconsOnly = "nav-icons-only";
     public const string On = "on";
+
+    /// <summary>Issues 90 and 91 (Alan's yes, 2026-12-23): one of a page's tabs, and the line they stand on.</summary>
+    public const string Tab = "tab", TabBar = "tab-bar";
+
+    /// <summary>How thick the line under the tab showing is, in device independent pixels.</summary>
+    public const double TabLine = 3;
     public const string Row = "row";
     public const string Primary = AppStyles.Primary;
 
@@ -179,6 +185,15 @@ internal static class PhoneStyles
         Rule(x => x.OfType<TextBlock>().Class(TileValue), (TextBlock.FontFamilyProperty, Tokens.Mono), (TextBlock.FontSizeProperty, Tokens.ValueSize),
             (TextBlock.ForegroundProperty, Brush(p.Text))),
         Rule(x => x.OfType<Border>().Class(TileHeadline).Descendant().OfType<TextBlock>().Class(TileValue), (TextBlock.ForegroundProperty, Brush(p.Amber))),
+
+        // A page's tabs, Capture and Result: no fill, so they are never taken for something to press like Done beside them. The one showing
+        // is in amber words with a thick amber line under it, the other plain, and one hairline runs under both.
+        Rule(x => x.OfType<Border>().Class(TabBar), (Border.BorderBrushProperty, Brush(p.Line)), (Border.BorderThicknessProperty, new Thickness(0, 0, 0, 1))),
+        Rule(x => x.OfType<Button>().Class(Tab), (TemplatedControl.BackgroundProperty, Tokens.Clear), (TemplatedControl.BorderBrushProperty, Tokens.Clear),
+            (TemplatedControl.BorderThicknessProperty, new Thickness(0, 0, 0, TabLine)), (TemplatedControl.CornerRadiusProperty, new CornerRadius(0)),
+            (TemplatedControl.ForegroundProperty, Brush(p.Text)), (Layoutable.MarginProperty, new Thickness(0))),
+        Rule(x => x.OfType<Button>().Class(Tab).Class(On), (TemplatedControl.ForegroundProperty, Brush(p.Amber)), (TemplatedControl.BorderBrushProperty, Brush(p.Amber)),
+            (TemplatedControl.FontWeightProperty, FontWeight.SemiBold)),
 
         // The bottom bar: the panel's surface under a hairline, each place an icon over its name, the current one in an amber pill.
         Rule(x => x.OfType<Border>().Class(Nav), (Border.BackgroundProperty, Brush(p.Panel)), (Border.BorderBrushProperty, Brush(p.Line)),
