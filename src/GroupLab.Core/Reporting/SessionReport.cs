@@ -42,10 +42,15 @@ public sealed record ReportPlot(
 /// <param name="Cep99">Entry 227 section 3: CEP 99, off until chosen.</param>
 /// <param name="CustomPercent">Entry 227 section 3.2: a circle for any percent from 1 to 99.9, set under Advanced; none until one is typed.</param>
 /// <param name="VelocityBand">Entry 323 section 2: the band velocity alone would make, on wherever there is a result to draw it from.</param>
-public sealed record PlotMarks(bool Cep50, bool Cep90, bool Cep95, bool Spread, bool Cep99 = false, double? CustomPercent = null, bool VelocityBand = true)
+/// <param name="HideLeftOut">GitHub issue 4 (Alan's yes, 2026-12-23): the shots left out of the count are not drawn on the screen's plot, whose
+/// key then counts them; off until chosen. The report always draws them, because it explains each one.</param>
+public sealed record PlotMarks(bool Cep50, bool Cep90, bool Cep95, bool Spread, bool Cep99 = false, double? CustomPercent = null, bool VelocityBand = true, bool HideLeftOut = false)
 {
     /// <summary>CEP 50 and 90 and the extreme spread on, CEP 95 and 99 off, no percent of one's own.</summary>
     public static PlotMarks Default { get; } = new(true, true, false, true);
+
+    /// <summary>The words of the switch that hides the shots left out of the count, on the computer and the phone, with how many there are.</summary>
+    public static string HideLeftOutWords(int count) => $"Hide not counted ({count})";
 
     /// <summary>The percents a custom circle may be: above 0 and below 100, to one decimal, 1 to 99.9.</summary>
     public const double LeastPercent = 1, MostPercent = 99.9;

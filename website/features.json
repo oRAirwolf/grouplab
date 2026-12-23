@@ -795,7 +795,7 @@
         "iPhone and iPad"
       ],
       "since": "0.2.0-nightly.111",
-      "note": ["The analysis screen can now draw and list CEP 99", "the plot's key sits in a compact box under the plot"],
+      "note": ["The analysis screen can now draw and list CEP 99", "the plot's key sits in a compact box under the plot", "Shots you left out of the count can now be hidden"],
       "tour": "analysis-open",
       "guide": "the-full-cep-table-and-the-fitted-ellipse",
       "article": "cep-explained",

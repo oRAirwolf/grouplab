@@ -556,6 +556,11 @@ Request 130 answered (b): Code posts the replies, each after the nightly that ca
    puts the size on the paper first. The other form is the row's tooltip. On the phone the rows follow the chips above the figures. Tests:
    `Entry228Tests`, `ResultFiguresTests.BullByBullIsInTheUnitOfTheOtherFigures`.
 
+2. **Issue 4, the shots left out of the count hidden.** Under the plot, **Hide not counted (N)**, on the computer and among the phone's chips,
+   offered only where a shot is left out, off until chosen and remembered (`PlotMarks.HideLeftOut`). The key then says "N not counted,
+   hidden", the plot is framed without them, and one picked in the Shots list is drawn while it is picked. The figures, the sheet's own
+   picture and the report are as before. Tests: `PublicIssuesTests`, `PublicIssuesPhoneTests`.
+
 ## Decision log
 
 One line per method choice where there was a real alternative: what was rejected, and why.

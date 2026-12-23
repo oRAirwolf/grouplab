@@ -124,7 +124,13 @@ internal sealed class CompositePlot : Control
     internal IReadOnlyList<int> PooledSheets => Shots.Select(s => s.Sheet).OfType<int>().Distinct().Order().ToList() is { Count: > 1 } sheets ? sheets : [];
 
     /// <summary>The shots drawn: all of them, or one sheet's.</summary>
-    private IEnumerable<PlotShot> Visible => OnlySheet is { } only ? Shots.Where(s => s.Sheet == only) : Shots;
+    private IEnumerable<PlotShot> Visible => OnlySheet is { } only ? Drawn.Where(s => s.Sheet == only) : Drawn;
+
+    /// <summary>
+    /// GitHub issue 4: every shot, or with <see cref="PlotMarks.HideLeftOut"/> only the counted ones and any left out shot that is picked, so
+    /// one picked in the Shots list can still be found. The plot is framed on these, so a hidden flyer no longer shrinks the group.
+    /// </summary>
+    private IEnumerable<PlotShot> Drawn => Shown.HideLeftOut ? Shots.Where(s => !s.Excluded || Selected.Contains(s.Id)) : Shots;
 
     /// <summary>A pooled set's shot in its sheet's colour, the colours Compare gives its loads; null on a single sheet.</summary>
     private Color? SheetColour(PlotShot shot)
@@ -740,7 +746,7 @@ internal sealed class CompositePlot : Control
     /// </summary>
     private List<KeyEntry> Key()
     {
-        int kept = Shots.Count(s => !s.Excluded), excluded = Shots.Count - kept;
+        int kept = Shots.Count(s => !s.Excluded), excluded = Drawn.Count(s => s.Excluded), hidden = Shots.Count - kept - excluded;
         var entries = new List<KeyEntry>
         {
             CalibreInches is { } calibre && ShowOutlines
@@ -772,6 +778,12 @@ internal sealed class CompositePlot : Control
         if (excluded > 0)
         {
             entries.Add(new KeyEntry($"{excluded} excluded, drawn hollow", (c, p) => Marks.Ring(c, new SolidColorBrush(inks.Ring), p, 3.5, Stroke, Marks.Dashed)));
+        }
+
+        // GitHub issue 4: hidden shots are always counted here, so nobody forgets them.
+        if (hidden > 0)
+        {
+            entries.Add(new KeyEntry($"{hidden} not counted, hidden", (c, p) => Marks.Ring(c, new SolidColorBrush(inks.Ring, OutlineOpacity), p, 3.5, Stroke, Marks.Dashed)));
         }
 
         if (Shown.Spread && SpreadPair is { } pair)
@@ -1062,6 +1074,11 @@ internal sealed class CompositePlot : Control
     /// <summary>The rings' stroke at a scale in pixels per inch: <see cref="BullRingInches"/> on the page, within its pixel bounds.</summary>
     internal static double RingStroke(double scale) => Math.Clamp(BullRingInches * scale, BullStroke, BullStrokeMost);
 
+    /// <summary>The scale in pixels per inch, and the shots drawn, for the headless tests.</summary>
+    internal double ScaleNow => Frame(DataRect).Scale;
+
+    internal IReadOnlyList<PlotShot> DrawnNow => [.. Visible];
+
     /// <summary>The rings' stroke as drawn now, for the tests.</summary>
     internal double RingStrokeNow => RingStroke(Frame(DataRect).Scale);
 
@@ -1073,12 +1090,13 @@ internal sealed class CompositePlot : Control
     {
         double half = (CalibreInches ?? 0) / 2;
         double minX = 0, maxX = 0, minY = 0, maxY = 0;
-        if (Shots.Count > 0)
+        var framed = Drawn.ToList();
+        if (framed.Count > 0)
         {
-            minX = Shots.Min(s => s.Offset.X) - half;
-            maxX = Shots.Max(s => s.Offset.X) + half;
-            minY = Shots.Min(s => s.Offset.Y) - half;
-            maxY = Shots.Max(s => s.Offset.Y) + half;
+            minX = framed.Min(s => s.Offset.X) - half;
+            maxX = framed.Max(s => s.Offset.X) + half;
+            minY = framed.Min(s => s.Offset.Y) - half;
+            maxY = framed.Max(s => s.Offset.Y) + half;
         }
 
         if (WholeTarget && Discs.Count > 0)

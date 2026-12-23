@@ -170,6 +170,13 @@ internal sealed class FiguresView : UserControl
             Toggle("Velocity band", marks.VelocityBand, (m, v) => m with { VelocityBand = v });
         }
 
+        // GitHub issue 4: the shots left out of the count hidden on the plot, offered where there are any; the plot's key counts them.
+        int leftOut = state.Shots.Count(s => s.IsShot && s.Exclusion is not null && !GroupAnalysis.OnSighter(state, s));
+        if (leftOut > 0)
+        {
+            Toggle(PlotMarks.HideLeftOutWords(leftOut), marks.HideLeftOut, (m, v) => m with { HideLeftOut = v });
+        }
+
         chips.Children.Add(Chip("Sheet", plot.WholeTarget, () =>
         {
             plot.WholeTarget = !plot.WholeTarget;

@@ -331,6 +331,9 @@ public sealed partial class MainWindow : Window
 
     private readonly CheckBox spreadBox = new() { Content = "Extreme spread", MinHeight = 44 };
 
+    /// <summary>GitHub issue 4: hides the shots left out of the count on the plot; shown where there are any, with how many.</summary>
+    private readonly CheckBox hideLeftOutBox = new() { MinHeight = 44, IsVisible = false };
+
     /// <summary>Entry 323 section 2: the velocity band's switch, in the key beside CEP and Extreme spread, shown only where there is a band.</summary>
     private readonly CheckBox velocityBandBox = new() { Content = "Velocity band", MinHeight = 44, IsVisible = false };
 
@@ -1219,7 +1222,7 @@ public sealed partial class MainWindow : Window
         // Entry 280 section 2: Shots A, Share A, the aim points and Zero from this group, the phone's row 10 in the desktop's layout.
         BuildGroupTools(shotsColumn, figures);
         outlinesBox.MinHeight = 44;
-        outlinesToggle.Child = new WrapPanel { Orientation = Orientation.Horizontal, Children = { groupView, wholeView, outlinesBox, cep50Box, cep90Box, cep95Box, cep99Box, spreadBox, velocityBandBox } };
+        outlinesToggle.Child = new WrapPanel { Orientation = Orientation.Horizontal, Children = { groupView, wholeView, outlinesBox, cep50Box, cep90Box, cep95Box, cep99Box, spreadBox, velocityBandBox, hideLeftOutBox } };
         bool wholeChosen = settingsStore.LoadPlotWholeTarget();
         plot.WholeTarget = wholeChosen;
         (groupView.IsChecked, wholeView.IsChecked) = (!wholeChosen, wholeChosen);
@@ -1235,13 +1238,13 @@ public sealed partial class MainWindow : Window
         };
         var shown = settingsStore.LoadPlotMarks();
         plot.Shown = shown;
-        (cep50Box.IsChecked, cep90Box.IsChecked, cep95Box.IsChecked, cep99Box.IsChecked, spreadBox.IsChecked, velocityBandBox.IsChecked) = (shown.Cep50, shown.Cep90, shown.Cep95, shown.Cep99, shown.Spread, shown.VelocityBand);
+        (cep50Box.IsChecked, cep90Box.IsChecked, cep95Box.IsChecked, cep99Box.IsChecked, spreadBox.IsChecked, velocityBandBox.IsChecked, hideLeftOutBox.IsChecked) = (shown.Cep50, shown.Cep90, shown.Cep95, shown.Cep99, shown.Spread, shown.VelocityBand, shown.HideLeftOut);
         cepPercentBox.Text = shown.CustomPercent?.ToString("0.#", CultureInfo.CurrentCulture) ?? "";
-        foreach (var box in new[] { cep50Box, cep90Box, cep95Box, cep99Box, spreadBox, velocityBandBox })
+        foreach (var box in new[] { cep50Box, cep90Box, cep95Box, cep99Box, spreadBox, velocityBandBox, hideLeftOutBox })
         {
             box.IsCheckedChanged += (_, _) =>
             {
-                plot.Shown = plot.Shown with { Cep50 = cep50Box.IsChecked == true, Cep90 = cep90Box.IsChecked == true, Cep95 = cep95Box.IsChecked == true, Cep99 = cep99Box.IsChecked == true, Spread = spreadBox.IsChecked == true, VelocityBand = velocityBandBox.IsChecked == true };
+                plot.Shown = plot.Shown with { Cep50 = cep50Box.IsChecked == true, Cep90 = cep90Box.IsChecked == true, Cep95 = cep95Box.IsChecked == true, Cep99 = cep99Box.IsChecked == true, Spread = spreadBox.IsChecked == true, VelocityBand = velocityBandBox.IsChecked == true, HideLeftOut = hideLeftOutBox.IsChecked == true };
                 settingsStore.SavePlotMarks(plot.Shown);
                 if (box == cep99Box)
                 {
@@ -3668,6 +3671,9 @@ public sealed partial class MainWindow : Window
         var plotted = plot.Show(state, plotDefinition, units, ShotLabel, BullLabel);
         ShowVelocity(state);
         outlinesBox.IsVisible = state.Calibre is not null;
+        int leftOut = plotted.Count(p => p.Excluded);
+        hideLeftOutBox.IsVisible = leftOut > 0;
+        hideLeftOutBox.Content = PlotMarks.HideLeftOutWords(leftOut);
         plotSelection.RemoveWhere(id => plotted.All(p => p.Id != id));
         if (canvas.Selected is { } selected && !plotSelection.Contains(selected))
         {
@@ -4675,6 +4681,9 @@ public sealed partial class MainWindow : Window
 
     /// <summary>The composite plot's four mark toggles, CEP 50, CEP 90, CEP 95 and the extreme spread, for the headless tests.</summary>
     internal IReadOnlyList<CheckBox> PlotToggles => [cep50Box, cep90Box, cep95Box, spreadBox];
+
+    /// <summary>GitHub issue 4's switch, for the headless tests.</summary>
+    internal CheckBox HideLeftOutBox => hideLeftOutBox;
 
     /// <summary>Entry 227 section 3: the CEP 99 toggle and the figure rows, for the headless tests.</summary>
     internal CheckBox Cep99Toggle => cep99Box;
