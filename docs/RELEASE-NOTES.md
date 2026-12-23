@@ -445,7 +445,7 @@ From your reports and targets in this build: 1 fix from 1 error report.
 
 - On iPhone and iPad, GroupLab is now built with the faster compiler Android got on 24 November, which there halved the time to read a scan with the same results; the iPhone's own figures come from the next device test.
 
-[Downloads for this build](https://github.com/oRAirwolf/grouplab/releases/tag/v1.0.0-nightly.247)
+**This build's release no longer exists on GitHub**, so there is nothing to download from it. The entry stays as the record of what the build was.
 
 ---
 
