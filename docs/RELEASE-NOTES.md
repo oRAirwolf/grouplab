@@ -32,11 +32,11 @@ GroupLab 1.0 is ready to use and still in active development, so a new build arr
 
 - On a photograph of a sheet printed in grayscale, GroupLab no longer takes the printer's uneven gray for holes; a mark is now set aside when nothing in it differs from the gray around it (found from an error report sent from GroupLab).
 - On the phone, the caliber question now dims the page behind it and ignores taps there, with a stronger edge and a shadow, so it cannot be mistaken for part of the page (found from an error report sent from GroupLab).
-- A photo with GroupLab sheets cut off at its edges no longer takes minutes to read, because GroupLab no longer enlarges the whole picture several times over looking for a single code. (Alan's queue of 14 December, 4).
+- A photo with GroupLab sheets cut off at its edges no longer takes minutes to read, because GroupLab no longer enlarges the whole picture several times over looking for a single code.
 
 **Under the hood**
 
-- The phone now reads the picture library's numbers by copying them directly, taking out what crashed a trial iPhone build; every picture reads exactly as before. (Alan's queue of 14 December, 3).
+- The phone now reads the picture library's numbers by copying them directly, taking out what crashed a trial iPhone build; every picture reads exactly as before.
 
 From your reports and targets in this build: 2 fixes from 2 error reports.
 
@@ -64,13 +64,13 @@ From your reports and targets in this build: 1 change suggested in an error repo
 
 **What you will notice**
 
-- Marking a store-bought target by hand can now take its scale from its printed grid: set two places where grid lines cross, several squares apart, then type how many squares apart they are and the size of one square. (Alan's queue of 2026-12-13, item 1).
+- Marking a store-bought target by hand can now take its scale from its printed grid: set two places where grid lines cross, several squares apart, then type how many squares apart they are and the size of one square.
 - The second and third sheets of a printed set are now recognized from their corner markers, so a page whose codes are hard to read no longer fails, and a hole just beside a printed marker on a white-backed scan is now found. (Error report 60) (found from a Discord post).
-- The phone reads a photo of a target a little sooner, about one to three seconds sooner for a store-bought target, with exactly the same results. (Alan's queue of 2026-12-13, item 4).
+- The phone reads a photo of a target a little sooner, about one to three seconds sooner for a store-bought target, with exactly the same results.
 
 **Under the hood**
 
-- The phone now notes when its first screen is drawn, and an iPhone build that takes too long to show it, or records an error while starting, is stopped before it is sent to Apple. (Alan's queue of 2026-12-13, item 3).
+- The phone now notes when its first screen is drawn, and an iPhone build that takes too long to show it, or records an error while starting, is stopped before it is sent to Apple.
 
 From your reports and targets in this build: 1 fix from 1 error report.
 
@@ -128,7 +128,7 @@ From your reports and targets in this build: 1 change suggested in a Discord pos
 
 **Under the hood**
 
-- Finding the holes on a scan is a few milliseconds quicker again, with every result exactly the same. (Phase 9).
+- Finding the holes on a scan is a few milliseconds quicker again, with every result exactly the same.
 
 [Downloads for this build](https://github.com/oRAirwolf/grouplab/releases/tag/v1.0.0-nightly.268)
 
@@ -146,7 +146,7 @@ From your reports and targets in this build: 1 change suggested in a Discord pos
 
 - Behind the scenes, notes on how the iPhone and iPad app runs its code were corrected; nothing that is sent to phones changes.
 - Behind the scenes, a test switch measures whether the iPhone and iPad app could run faster; nothing that is sent to phones changes.
-- Finding the holes on a 600 dpi scan is a little quicker, about a tenth, with every result exactly the same. (Phase 9).
+- Finding the holes on a 600 dpi scan is a little quicker, about a tenth, with every result exactly the same.
 - Behind the scenes, the iPhone and iPad simulator checks build again after a .NET update stopped them, so every new build is started and tested on the simulator before it is sent.
 - Behind the scenes, the iPhone and iPad simulator checks build again after a .NET update stopped them, so every new build is started and tested on the simulator before it is sent.
 - Behind the scenes, the iPhone and iPad simulator checks build again after a .NET update stopped them, so every new build is started and tested on the simulator before it is sent.
@@ -457,13 +457,13 @@ From your reports and targets in this build: 1 fix from 1 error report.
 
 - Pool the chosen in Session records now pools any sheets you tick, such as a loose sheet with the sheets of a set or sheets of different designs, each shot measured about its own bull; sheets shot at different distances or with different calibers are still kept apart. (Error report 57) (suggested in a Discord post).
 - On the phone, Compare loads under Sessions now has Pool the chosen, which pools the sessions you tick into one group the same way as on the computer. (Error report 57).
-- On the phone, a session name typed on a sheet's page under Targets now prints in the square at the bottom right of its load block, as it does from the computer. (Alan's queue of 24 November, part 1).
+- On the phone, a session name typed on a sheet's page under Targets now prints in the square at the bottom right of its load block, as it does from the computer.
 - On the phone, the result of a saved session now has Delete this session, which asks first and names any pooled set that uses the sheet; that pooled set keeps its other sheets.
-- On Android, reading a photo or a scan now takes about half as long in GroupLab's tests, and finding the holes about a third as long, with the same results as before. (Alan's queue of 24 November, part 3).
+- On Android, reading a photo or a scan now takes about half as long in GroupLab's tests, and finding the holes about a third as long, with the same results as before.
 
 **Under the hood**
 
-- The phone's log now says how long each step of finding the holes took, with a check that shows a reading's result did not change. (Alan's queue of 24 November, part 3).
+- The phone's log now says how long each step of finding the holes took, with a check that shows a reading's result did not change.
 
 From your reports and targets in this build: 1 change suggested in a Discord post.
 
@@ -751,13 +751,13 @@ From your reports and targets in this build: 2 fixes from 2 error reports.
 
 **What you will notice**
 
-- GroupLab is now version 1.0: it is ready to use and still in active development, and suggestions and error reports are always welcome through Settings, Help and problems, Report a problem. (Entry 488)
-- Settings, the update messages and the release notes now name each build the way a person reads it, such as GroupLab 1.0, build 226, with the exact version still shown for reports. (Entry 488, 1)
-- The iPhone and iPad build now carries Apple's privacy manifest, which the App Store asks for, declaring the same data as its privacy answers. (Entry 489, 2)
+- GroupLab is now version 1.0: it is ready to use and still in active development, and suggestions and error reports are always welcome through Settings, Help and problems, Report a problem.
+- Settings, the update messages and the release notes now name each build the way a person reads it, such as GroupLab 1.0, build 226, with the exact version still shown for reports.
+- The iPhone and iPad build now carries Apple's privacy manifest, which the App Store asks for, declaring the same data as its privacy answers.
 
 **Under the hood**
 
-- Testers who join GroupLab's closed test on Google Play now get each nightly build too, with that build's own notes. (Entry 487, 1)
+- Testers who join GroupLab's closed test on Google Play now get each nightly build too, with that build's own notes.
 - Several changes that nobody using the application will notice: the project's own records, pictures for the stores, and a safer nightly backup.
 
 These notes were written afterwards, from this build's own commits, because the build was first published with a short note saying they could not be written in time.
@@ -995,7 +995,7 @@ From your reports and targets in this build: 2 fixes from 2 error reports.
 - Several copies of one page dropped or chosen together are now asked about once: pool them as one group, or keep a tab each.
 - The window for importing shot coordinates now names each of its choices for a screen reader, and Fudd buster can be read down from the keyboard.
 - The shot you select now stands out further in the dark themes: its magenta is purer, and further from every other color on the plot.
-- Reading a 600 dpi scan is faster again: finding the holes takes about a fifth less time, and finds exactly the same holes. (Phase 9).
+- Reading a 600 dpi scan is faster again: finding the holes takes about a fifth less time, and finds exactly the same holes.
 
 **This build's release no longer exists on GitHub**, so there is nothing to download from it. The entry stays as the record of what the build was.
 
@@ -1075,7 +1075,7 @@ From your reports and targets in this build: 2 fixes from 2 error reports.
 
 **Under the hood**
 
-- A target GroupLab sends now says whether it went by itself or because you pressed Send, one word and nothing personal, so the notes can say where the targets behind a detection change came from. (Entry 458)
+- A target GroupLab sends now says whether it went by itself or because you pressed Send, one word and nothing personal, so the notes can say where the targets behind a detection change came from.
 - The development build's scripted test now notes any moment the screen stops answering, to find a rare stall on the iPhone simulator.
 
 From your reports and targets in this build: 1 fix from 5 error reports.

@@ -39,6 +39,7 @@ NOTES = REPO / "docs" / "RELEASE-NOTES.md"
 PLATFORMS = REPO / "docs" / "PLATFORM-SUPPORT.md"
 FEATURES = REPO / "website" / "features.json"
 RETIRED = REPO / "docs" / "RETIRED-WORDING.json"
+EXTERNAL = REPO / "docs" / "notes" / "external-status.md"
 TEXT = {".md", ".json", ".py", ".html", ".yml", ".txt", ".cs"}
 
 
@@ -165,6 +166,14 @@ def fetch(url: str) -> int | None:
     return None
 
 
+def mac_card(download: str, status: str) -> list[str]:
+    """Whether the live download page's Mac App Store card says what external-status.md does, where that names a released Mac version."""
+    live = re.search(r"App Store, Mac: nothing newer to submit; on the App Store: version (\d+\.\d+(?:\.\d+)?)\.", status)
+    if live and f"GroupLab is in the Mac App Store, version {live.group(1)}" not in " ".join(download.split()):
+        return [f"grouplab.org/download/ does not say GroupLab is in the Mac App Store, version {live.group(1)}, which external-status.md says it is"]
+    return []
+
+
 def online() -> list[str]:
     found = []
     try:
@@ -174,6 +183,14 @@ def online() -> list[str]:
             found.append(f"grouplab.org/releases/ does not yet name {newest()}, the newest nightly in the release notes")
     except (urllib.error.URLError, TimeoutError, OSError) as e:
         found.append(f"grouplab.org/releases/ could not be read: {type(e).__name__}")
+    # Entry 530 finding 1: a store's change that never reached the site. The Mac card said "Not in the Mac App Store yet" for days after Apple
+    # released it, because nothing asked for a publish.
+    try:
+        request = urllib.request.Request("https://grouplab.org/download/", headers={"User-Agent": "Mozilla/5.0 (GroupLab consistency check)"})
+        download = urllib.request.urlopen(request, timeout=20).read().decode("utf-8", "replace")
+        found += mac_card(download, EXTERNAL.read_text(encoding="utf-8"))
+    except (urllib.error.URLError, TimeoutError, OSError) as e:
+        found.append(f"grouplab.org/download/ could not be read: {type(e).__name__}")
     links = sorted(set(re.findall(r"\((https?://[^)\s]+)\)", README.read_text(encoding="utf-8"))))
     for url in links:
         status = fetch(url)

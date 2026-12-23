@@ -47,6 +47,17 @@ public partial class PlainReleaseNotesTests
             .Select(l => l.Trim())
             .Where(l => l.StartsWith("- ", StringComparison.Ordinal));
 
+    /// <summary>
+    /// Entry 529 finding 8: a reference only this project understands, an entry, a request, one of Alan's queues or a phase of the plan, ends
+    /// no published line. The generator takes them off (REFERENCE in scripts/release-notes.py); "(Alan's queue of 14 December, 4)" got through.
+    /// </summary>
+    [Fact]
+    public void NoPublishedLineEndsInAProjectReference()
+    {
+        var ending = new Regex(@"\((?:Entr(?:y|ies)|Requests?|Questions?|Phases?|Alan's queue)\b[^)]*\)\.?$", RegexOptions.IgnoreCase);
+        Assert.Empty(Entries().SelectMany(e => Body(e.Value).Where(l => ending.IsMatch(l)).Select(l => e.Key + ": " + l)));
+    }
+
     /// <summary>The sentence entry 145 exists to remove, and the shape of the count that replaced the rest of a build.</summary>
     [Fact]
     public void NoBuildSaysNothingChanged()

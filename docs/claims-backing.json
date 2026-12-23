@@ -5,6 +5,66 @@
   "A rule is not a reading, and docs/CLAIMS.md counts the two apart."
  ],
  "backed": {
+  "Android Join the Android test GroupLab is not yet listed publicly on Google Play: Google asked for 14 more days of closed testing with testers who use the app.": {
+   "kind": "decided",
+   "where": "Alan applied for Google Play production again on 23 December 2026 (request 125), after Google's answer of 2026-12-04 declining the first application (request 119) and asking for 14 more days of closed testing; docs/notes/for-alan.md request 125 and docs/notes/external-status.md."
+  },
+  "GroupLab applied again on 23 December 2026 and waits for Google's answer; the closed test stays open meanwhile, and no date is promised.": {
+   "kind": "decided",
+   "where": "Alan applied for Google Play production again on 23 December 2026 (request 125), after Google's answer of 2026-12-04 declining the first application (request 119) and asking for 14 more days of closed testing; docs/notes/for-alan.md request 125 and docs/notes/external-status.md."
+  },
+  "GroupLab is not yet on Google Play for everyone: Google asked for 14 more days of closed testing with testers who use the app.": {
+   "kind": "decided",
+   "where": "Alan applied for Google Play production again on 23 December 2026 (request 125), after Google's answer of 2026-12-04 declining the first application (request 119) and asking for 14 more days of closed testing; docs/notes/for-alan.md request 125 and docs/notes/external-status.md."
+  },
+  "GroupLab has been in the Mac App Store since 18 December 2026, when version 1.0.275 arrived there, and later builds reach it one review at a time.": {
+   "kind": "measured",
+   "where": "docs/notes/external-status.md, 2026-12-18 23:56 UTC: 'App Store, Mac: nothing newer to submit; on the App Store: version 1.0.275'; one review at a time is scripts/app-store.py (entry 513); the store copy's updater is off (docs/MAC-APP-STORE.md)."
+  },
+  "Google declined production access on 4 December 2026 and asked for 14 more days of closed testing with testers who use the app.": {
+   "kind": "decided",
+   "where": "Alan applied for Google Play production again on 23 December 2026 (request 125), after Google's answer of 2026-12-04 declining the first application (request 119) and asking for 14 more days of closed testing; docs/notes/for-alan.md request 125 and docs/notes/external-status.md."
+  },
+  "Until Google approves it, GroupLab is on Google Play only through the closed test.": {
+   "kind": "decided",
+   "where": "Alan applied for Google Play production again on 23 December 2026 (request 125), after Google's answer of 2026-12-04 declining the first application (request 119) and asking for 14 more days of closed testing; docs/notes/for-alan.md request 125 and docs/notes/external-status.md."
+  },
+  "Version 1.0 was released on the App Store on 17 November 2026.": {
+   "kind": "decided",
+   "where": "docs/store/apple/compile-all.json (compiled_from 275, tried null; question 121, answered 2026-12-14) and scripts/app-store.py, which holds such a build from App Review; released 17 November 2026, entry 513."
+  },
+  "On a Mac, GroupLab is also in the Mac App Store , which updates that copy itself.": {
+   "kind": "measured",
+   "where": "docs/notes/external-status.md, 2026-12-18 23:56 UTC: 'App Store, Mac: nothing newer to submit; on the App Store: version 1.0.275'; one review at a time is scripts/app-store.py (entry 513); the store copy's updater is off (docs/MAC-APP-STORE.md)."
+  },
+  "C On what you already own Windows, macOS, Linux and Android, iPhone and iPad from the App Store, and the Mac from the Mac App Store too.": {
+   "kind": "measured",
+   "where": "docs/notes/external-status.md, 2026-12-18 23:56 UTC: 'App Store, Mac: nothing newer to submit; on the App Store: version 1.0.275'; one review at a time is scripts/app-store.py (entry 513); the store copy's updater is off (docs/MAC-APP-STORE.md)."
+  },
+  "Toggles under the plot turn CEP 50, 90, 95 and 99, the extreme spread, the velocity band and the caliber outlines on and off, and Group or Whole target frames the group alone or the entire bull; GroupLab remembers both.": {
+   "kind": "code",
+   "where": "src/GroupLab.App/MainWindow.cs (outlinesToggle: groupView, wholeView, outlinesBox, cep50Box, cep90Box, cep95Box, cep99Box, spreadBox, velocityBandBox)."
+  },
+  "No 4x6 label printer has been tested yet, so until one has printed GroupLab's check page this should work but is not proven; the Phomemo M834 has printed the check page true both ways, and the M220 its scale labels.": {
+   "kind": "measured",
+   "where": "request 85, 2026-10-10: the Phomemo M834 printed the printer check page true both ways to 0.05 percent, the M220 printed scale labels, and no 4x6 label printer has been tried; website/features.json label-targets."
+  },
+  "On Windows, macOS, Linux and Android, on iPhone and iPad from the App Store, and on a Mac from the Mac App Store too.": {
+   "kind": "measured",
+   "where": "docs/notes/external-status.md, 2026-12-18 23:56 UTC: 'App Store, Mac: nothing newer to submit; on the App Store: version 1.0.275'; one review at a time is scripts/app-store.py (entry 513); the store copy's updater is off (docs/MAC-APP-STORE.md)."
+  },
+  "Production access was applied for on 2026-12-03 (request 119); Google declined it on 2026-12-04 and asked for 14 more days of closed testing with testers who use the app.": {
+   "kind": "decided",
+   "where": "Alan applied for Google Play production again on 23 December 2026 (request 125), after Google's answer of 2026-12-04 declining the first application (request 119) and asking for 14 more days of closed testing; docs/notes/for-alan.md request 125 and docs/notes/external-status.md."
+  },
+  "GroupLab applied again on 23 December 2026 and waits for Google's answer (request 125); the closed test stays open meanwhile, and no date is promised.": {
+   "kind": "decided",
+   "where": "Alan applied for Google Play production again on 23 December 2026 (request 125), after Google's answer of 2026-12-04 declining the first application (request 119) and asking for 14 more days of closed testing; docs/notes/for-alan.md request 125 and docs/notes/external-status.md."
+  },
+  "On a Mac, GroupLab is also in [the Mac App Store](https://apps.apple.com/app/id6817635137), which updates that copy itself.": {
+   "kind": "measured",
+   "where": "docs/notes/external-status.md, 2026-12-18 23:56 UTC: 'App Store, Mac: nothing newer to submit; on the App Store: version 1.0.275'; one review at a time is scripts/app-store.py (entry 513); the store copy's updater is off (docs/MAC-APP-STORE.md)."
+  },
   "The result of a 25 shot sheet on a phone-sized screen, scrolled down to its figures.": {
    "kind": "measured",
    "where": "docs/figures/screens/phone/fold-figures-light.png and -dark (entry 523 section 2), taken by scripts/android-screens.sh from scripts/scenarios/phone-screens.json: the sample sheet's result scrolled to result-figures"

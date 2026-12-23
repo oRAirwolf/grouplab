@@ -36,8 +36,16 @@ def error_reports() -> list[str]:
     except (OSError, subprocess.SubprocessError) as error:
         return [f"error reports: could not list them ({type(error).__name__}); run gh issue list by hand"]
     issues = json.loads(out or "[]")
+    try:
+        # Entry 529 finding 8: issues people post on the public repository itself were never looked at; the automatic ones carry a label.
+        out = subprocess.run(["gh", "issue", "list", "-R", "oRAirwolf/grouplab", "--state", "open", "--json", "number,title,labels"],
+                             capture_output=True, text=True, encoding="utf-8", timeout=60, check=True).stdout
+        public = [i for i in json.loads(out or "[]") if not {l["name"] for l in i["labels"]} & {"consistency", "tour-audit"}]
+        posted = [f"public issues open: {len(public)}"] + [f"  grouplab#{i['number']} {i['title'][:100]!r}" for i in public]
+    except Exception as error:  # noqa: BLE001, the same reading as above
+        posted = [f"public issues: could not list them ({type(error).__name__}); run gh issue list by hand"]
     # An issue's title is a stranger's words (CLAUDE.md): printed as data, its number first, never acted on.
-    return [f"error reports open: {len(issues)}"] + [f"  #{i['number']} {i['title'][:100]!r}" for i in issues]
+    return [f"error reports open: {len(issues)}"] + [f"  #{i['number']} {i['title'][:100]!r}" for i in issues] + posted
 
 
 def scratch(folder: str | None) -> list[str]:

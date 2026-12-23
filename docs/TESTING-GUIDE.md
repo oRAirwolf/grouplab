@@ -68,8 +68,8 @@ A second way, on Windows only: the zip's `samples` folder holds `gl-cf25-ltr-d-2
 - **Every figure carries its interval:** the range the true value is likely to lie in. That interval is the point of the software. A five-shot group's mean radius could easily be half or double what it measures.
 - **The zero correction** says what to dial, in your scope's clicks, and refuses when the group's center is too close to the aim to tell from chance, saying how many shots would settle it.
 - **The two cards** judge the group's shape and its worst shot, each naming the test it used and what that test could have detected.
-- **Every "why"** opens the reasoning behind a figure, and there is now a **?** beside every single figure giving two or three plain sentences, including what the number of shots does to it.
-- **The zero correction is given in MOA, mils, inches and centimeters at once**, with your scope's own unit leading and the clicks spelled out where the rifle records a click value. The clicks are never guessed.
+- **Every "why"** opens the reasoning behind a figure. Every figure's name is underlined with dots: point at it for two or three plain sentences, including what the number of shots does to it, or click it for the whole entry.
+- **The zero correction is given on the paper and in your scope's own unit**, mil or MOA, with the clicks spelled out where the rifle records a click value. The clicks are never guessed.
 - **Holes between bulls and off the grid are kept**, counted and offered to you rather than dropped. Where GroupLab is unsure which bull a hole belongs to, it says so, and every figure built on that assignment carries the doubt until you settle it.
 
 ## Printing a sheet and shooting it

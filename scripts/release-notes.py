@@ -313,7 +313,8 @@ _spelling.loader.exec_module(AMERICAN)
 # The reference a trailer ends with, "(Entry 130, 2b.2)" or "(Entries 126 and 127)". It stays in the commit, where it is useful, and comes
 # off the text a reader sees, entry 187 section 8.2: an entry number means nothing to anybody outside this project.
 # Entry 373 section 10: a request or question number is as internal as an entry number; an issue number is public and stays.
-REFERENCE = re.compile(r"\s*\((?:[Ee]ntr(?:y|ies)|[Rr]equests?|[Qq]uestions?)\b[^)]*\)(?=\.?\s*$)")
+# Entry 529 finding 8: so is one of Alan's direct queues, "(Alan's queue of 14 December, 4)", and a phase of the plan, "(Phase 9)".
+REFERENCE = re.compile(r"\s*\((?:[Ee]ntr(?:y|ies)|[Rr]equests?|[Qq]uestions?|Phases?|Alan's queue)\b[^)]*\)(?=\.?\s*$)")
 
 
 # NOTES-FROM-PLANNING.md entry 458: where a fix's report came from, and how many targets people sent went into a change, so the notes show
@@ -457,7 +458,7 @@ def total_line(fixes, reports, updates, targets, suggested=0, asked=0, asked_by=
 
 def reader_text(note):
     """A note as a reader sees it: the reference in brackets at its end taken off, the full stop kept."""
-    text = REFERENCE.sub("", note.strip()).rstrip()
+    text = re.sub(r"\.\.$", ".", REFERENCE.sub("", note.strip()).rstrip())
     return text if text.endswith((".", "!", "?")) else text + "."
 
 

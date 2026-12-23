@@ -2,7 +2,7 @@
 
 **Photograph any target, and GroupLab measures the group and tells you honestly what its size is worth. Print a GroupLab sheet, and it does all of it by itself.**
 
-Free and open source under GPL-3.0: no account, no ads, no paid tier. On Windows, macOS, Linux and Android, and on iPhone and iPad from the App Store.
+Free and open source under GPL-3.0: no account, no ads, no paid tier. On Windows, macOS, Linux and Android, on iPhone and iPad from the App Store, and on a Mac from the Mac App Store too.
 
 **GroupLab 1.0 is ready to use and still in active development.** New versions arrive often, and suggestions and error reports are always welcome: Settings, Help and problems, Report a problem sends one straight from GroupLab, or say it on the [Discord](https://grouplab.org/discord).
 
@@ -100,7 +100,7 @@ color, large solid areas print as a lighter tint, and GroupLab finds the color f
 | Platform | Download |
 |---|---|
 | **Windows** | [Installer](https://github.com/oRAirwolf/grouplab/releases/download/nightly/grouplab-setup-win-x64.exe) · [Zip](https://github.com/oRAirwolf/grouplab/releases/download/nightly/grouplab-win-x64.zip) · [Microsoft Store](https://apps.microsoft.com/detail/9NWJCXBKZNPZ), which gets every nightly once Microsoft has certified it, usually a day or so later, and updates itself |
-| **macOS** | [Apple silicon](https://github.com/oRAirwolf/grouplab/releases/download/nightly/grouplab-macos-arm64.tar.gz) · [Intel](https://github.com/oRAirwolf/grouplab/releases/download/nightly/grouplab-macos-x64.tar.gz) |
+| **macOS** | [Apple silicon](https://github.com/oRAirwolf/grouplab/releases/download/nightly/grouplab-macos-arm64.tar.gz) · [Intel](https://github.com/oRAirwolf/grouplab/releases/download/nightly/grouplab-macos-x64.tar.gz) · [Mac App Store](https://apps.apple.com/app/id6817635137), which updates itself |
 | **iPhone and iPad** | [The App Store](https://apps.apple.com/app/id6817635137) |
 | **Linux** | [Tarball](https://github.com/oRAirwolf/grouplab/releases/download/nightly/grouplab-linux-x64.tar.gz) |
 | **Android** | [GroupLab Dev](https://github.com/oRAirwolf/grouplab/releases/download/nightly/grouplab-android-dev.apk) · [APK](https://github.com/oRAirwolf/grouplab/releases/download/nightly/grouplab-android.apk) · Google Play closed test, open to anyone: [how to join](https://grouplab.org/android-test/) ([the testers group](https://groups.google.com/g/grouplab-testers), then [opt in](https://play.google.com/apps/testing/org.grouplab.app)) · [internal test](https://play.google.com/apps/internaltest/4701684356677501640), by invitation |
@@ -169,7 +169,7 @@ What the newest builds changed that you would notice, from their release notes.
 
 - On a photograph of a sheet printed in grayscale, GroupLab no longer takes the printer's uneven gray for holes; a mark is now set aside when nothing in it differs from the gray around it (found from an error report sent from GroupLab).
 - On the phone, the caliber question now dims the page behind it and ignores taps there, with a stronger edge and a shadow, so it cannot be mistaken for part of the page (found from an error report sent from GroupLab).
-- A photo with GroupLab sheets cut off at its edges no longer takes minutes to read, because GroupLab no longer enlarges the whole picture several times over looking for a single code. (Alan's queue of 14 December, 4).
+- A photo with GroupLab sheets cut off at its edges no longer takes minutes to read, because GroupLab no longer enlarges the whole picture several times over looking for a single code.
 
 **1.0.0-nightly.273**, 2026-12-14
 
@@ -193,7 +193,7 @@ Since nightly 206: 29 fixes from 36 error reports and 19 changes people suggeste
 
 **Linux builds are published and are worth trying.** The download is a self-contained 64-bit tarball, so it runs on most desktop distributions without anything else being installed alongside it. The test suite runs on Linux on every build. Hands-on testing has not started yet. Linux can be tested here on virtual machines under VMware Workstation, and there is no bare metal Linux machine, but the real reason is that the application is still under heavy development, with features, layouts, appearance and internal workings changing daily. Testing a moving target on a second platform would mostly produce findings that are obsolete a week later.
 
-**macOS builds are published, and the Apple silicon build has been run on two Macs.** Two testers have run it. The first ran nightly 93 on a MacBook Pro with an M5 Max, under macOS 27, natively rather than under Rosetta. macOS blocked the first launch of that unsigned build, and a Terminal command cleared it; builds from nightly 135 on are signed and notarized by Apple. Opening, detecting and analyzing the published sample, saving a session, printing a target to PDF, quitting with Command Q and sending the diagnostics report all worked, and text was sharp on the Retina display. Command shortcuts such as Command Z did not work, and pinch zoom had not been built on any platform; both are fixed in builds after nightly 94, and neither fix has been checked on a Mac yet. The second ran nightly 190 on a Mac with Apple silicon, opened flatbed scans, marked holes with the Impact and Select tools, dropped several scans in at once and pooled sheets in Session records. Since then the second tester has used it steadily, sending reports every few builds since nightly 236. **The Intel build has never been run on a Mac.** The tests run on macOS on every build. The Mac build is signed and notarized, and is sent to the Mac App Store. GroupLab's own updater does not install a Mac download, and the developer still does not own a Mac.
+**macOS builds are published, and the Apple silicon build has been run on two Macs.** Two testers have run it. The first ran nightly 93 on a MacBook Pro with an M5 Max, under macOS 27, natively rather than under Rosetta. macOS blocked the first launch of that unsigned build, and a Terminal command cleared it; builds from nightly 135 on are signed and notarized by Apple. Opening, detecting and analyzing the published sample, saving a session, printing a target to PDF, quitting with Command Q and sending the diagnostics report all worked, and text was sharp on the Retina display. Command shortcuts such as Command Z did not work, and pinch zoom had not been built on any platform; both are fixed in builds after nightly 94, and neither fix has been checked on a Mac yet. The second ran nightly 190 on a Mac with Apple silicon, opened flatbed scans, marked holes with the Impact and Select tools, dropped several scans in at once and pooled sheets in Session records. Since then the second tester has used it steadily, sending reports every few builds since nightly 236. **The Intel build has never been run on a Mac.** The tests run on macOS on every build. The Mac build is signed and notarized, and is sent to the Mac App Store. GroupLab has been in the Mac App Store since 18 December 2026, when version 1.0.275 arrived there, and later builds reach it one review at a time. GroupLab's own updater does not install a Mac download, and the developer still does not own a Mac.
 
 ### Minimums
 
@@ -222,7 +222,7 @@ Where the figures come from:
 
 ### What happens once the application settles
 
-**Android is built and in testing**, because that is the mobile platform in daily use here. Every nightly carries a signed APK, it runs on a Galaxy Z Fold 7 and a Galaxy Tab S8 Ultra, and Google Play's closed test is open: anyone can join by joining the GroupLab testers group, https://groups.google.com/g/grouplab-testers, then opting in at https://play.google.com/apps/testing/org.grouplab.app, and installing from https://play.google.com/store/apps/details?id=org.grouplab.app; https://grouplab.org/android-test/ has the three steps. Google declined production access on 4 December 2026 and asked for 14 more days of closed testing with testers who use the app, so GroupLab applies again no earlier than 18 December 2026; until Google approves it, GroupLab is on Google Play only through the closed test, and no date for a public listing is promised. It photographs or opens a sheet in Guided or Manual mode and checks every picture, reads it with the same engine as the desktop, shows every figure the desktop does with a tap to say what each means, takes how you shot the sheet, works out Shots Needed to Zero, compares loads, gives the dope, the chance of a hit and Point blank, prints targets and keeps sessions; it also marks any target by hand, under a fixed crosshair. `docs/PHONE-PARITY.md` lists what the phone does, feature by feature. `docs/ANDROID.md` has the plan and what each stage found. Hands-on Linux testing follows, on virtual machines. More macOS testing depends on somebody with a Mac running the signed builds.
+**Android is built and in testing**, because that is the mobile platform in daily use here. Every nightly carries a signed APK, it runs on a Galaxy Z Fold 7 and a Galaxy Tab S8 Ultra, and Google Play's closed test is open: anyone can join by joining the GroupLab testers group, https://groups.google.com/g/grouplab-testers, then opting in at https://play.google.com/apps/testing/org.grouplab.app, and installing from https://play.google.com/store/apps/details?id=org.grouplab.app; https://grouplab.org/android-test/ has the three steps. Google declined production access on 4 December 2026 and asked for 14 more days of closed testing with testers who use the app. GroupLab applied again on 23 December 2026 and waits for Google's answer; the closed test stays open meanwhile, and no date is promised. Until Google approves it, GroupLab is on Google Play only through the closed test. It photographs or opens a sheet in Guided or Manual mode and checks every picture, reads it with the same engine as the desktop, shows every figure the desktop does with a tap to say what each means, takes how you shot the sheet, works out Shots Needed to Zero, compares loads, gives the dope, the chance of a hit and Point blank, prints targets and keeps sessions; it also marks any target by hand, under a fixed crosshair. `docs/PHONE-PARITY.md` lists what the phone does, feature by feature. `docs/ANDROID.md` has the plan and what each stage found. Hands-on Linux testing follows, on virtual machines. More macOS testing depends on somebody with a Mac running the signed builds.
 
 ### Running the macOS build
 
@@ -240,7 +240,7 @@ The one-off 25 dollar Google Play developer fee has been paid. A signed Windows 
 
 ### Apple mobile
 
-GroupLab for iPhone and iPad is on the App Store. It is tested on an iPad Mini, sixth generation, and built and signed on GitHub's Mac machines, because the developer still does not own a Mac and does not need one for this. Version 1.0 was released on the App Store on 17 November 2026; the newest nightly that passes its checks goes to Apple whenever no review is open, and each version is released automatically once Apple approves it, one review at a time, so the App Store copy follows the nightlies by the days a review takes. The plan is docs/IOS-PLAN.md. On the iPhone Duo, GroupLab runs, but its inner screen shows GroupLab in an iPhone-sized window until a fix in Microsoft's iOS tools lets it be built with Apple's newest tools; the Duo has been checked only in GroupLab's own tests, because nobody on the project has one.
+GroupLab for iPhone and iPad is on the App Store. It is tested on an iPad Mini, sixth generation, and built and signed on GitHub's Mac machines, because the developer still does not own a Mac and does not need one for this. Version 1.0 was released on the App Store on 17 November 2026. A nightly that passes its checks goes to Apple when no review is open; one that changes how the iPhone build is made is tried on a real device first. Each version is released automatically once Apple approves it, one review at a time, so the App Store copy follows the nightlies by the days a review takes, or longer while a build waits to be tried. The plan is docs/IOS-PLAN.md. On the iPhone Duo, GroupLab runs, but its inner screen shows GroupLab in an iPhone-sized window until a fix in Microsoft's iOS tools lets it be built with Apple's newest tools; the Duo has been checked only in GroupLab's own tests, because nobody on the project has one.
 
 ### Other Linux builds
 
@@ -264,7 +264,7 @@ A report is useful even when the answer is that it crashed on startup. "It opene
 
 Free, GPL-3.0, no account, no ads, no paid tier.
 
-**<https://grouplab.org>** is the website: what GroupLab is, how to use it, and where to download it. The same builds are linked below.
+**<https://grouplab.org>** is the website: what GroupLab is, how to use it, and where to download it. The same builds are linked above, under Download.
 
 A shooter fires five rounds, measures three quarters of an inch between the two widest holes, and concludes the rifle shoots three quarters of an inch. Then they change one thing, fire five more, measure six tenths, and conclude the change worked.
 
@@ -357,7 +357,7 @@ Since the phone was brought level with the desktop (entries 258 and 259):
 - On the phone, the camera's level works upright at a sheet left on its backer as well as flat over a table, names which under the
   crosshair, and follows the sheet's own angle once its markers are read; Guided takes the picture in either position.
 
-What is not finished yet: finding holes by itself on blank paper (Find holes (Experimental) proposes them once the scale is set, for you to check, but its gate still needs a photograph of plain paper with real holes at a known scale), and the newest iOS builds on the App Store (the App Store copy follows the nightlies one review at a time, and the download page says which version it has), and the Mac copy in the Mac App Store (not there yet; a version is waiting for Apple's review, and the download page says which).
+What is not finished yet: finding holes by itself on blank paper (Find holes (Experimental) proposes them once the scale is set, for you to check, but its gate still needs a photograph of plain paper with real holes at a known scale), and the newest iOS builds on the App Store (the App Store copy follows the nightlies one review at a time, and the download page says which version it has).
 
 #### Before the first numbered release
 

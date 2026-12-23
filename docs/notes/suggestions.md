@@ -12,6 +12,55 @@ it ships in. A suggestion that is really a bug goes to `docs/notes/error-reports
 Claude Code lists the open `suggestion` issues at the same points as the error reports (the start of a run, before each inbox entry,
 before ending a turn, and at least hourly while waiting on CI) and writes each new one here at once.
 
+## Issues 90 and 91, 2026-12-19 and 2026-12-20: the phone's Capture and Result look like buttons, not tabs (diagnostics note, nightly 275 on Android; a screenshot sent through Apple's test service, build 275, unsupported iOS 18)
+
+- **Asked:** both say the same of the pair at the top of the Capture place once a target has been read: the one showing is a round,
+  filled orange button, exactly like Take a picture, Done and Add a hole here, so it reads as something to press rather than as where you
+  are. On Fix holes the screenshot shows three such orange buttons at once (Result, Add a hole here, Done). One asks for tabs shaped like
+  a folder's.
+- **Already done?** No. The pair is two of the ordinary buttons side by side, and the one showing gets the main button's color
+  (`CapturePage.WithBar`), chosen in entry 291 section 2.3 so that it would look selected and not switched off.
+- **Size:** small. One place draws the pair on every phone and tablet; a selected-tab style, its test, and new pictures for the tour,
+  the guide and the guided demo's pages that show it.
+- **Fits:** yes. Two people hit it separately within two days, and the look rules keep the filled orange for the one main action on a page.
+- **Recommendation:** yes. Draw them as tabs: no fill, the one showing in orange words with a thick orange line under it, the other in
+  plain words, one thin line across under both. That is how the phone's bottom bar already treats where you are (tint, not a filled
+  button). The look is Alan's: DESIGN NEEDED line in for-alan.md. Nothing is built. Neither report left a contact, so no replies.
+
+## GitHub issues 2 to 5 on the public repository, 2026-10-31 to 2026-11-15 (entry 529 finding 8): fourteen wishes, never listed here before
+
+These were posted on `oRAirwolf/grouplab` itself, not the Discord, so the check of open issues never saw them; it now lists that
+repository's issues too. **No reply has been posted on any of them; how to answer there is Alan's choice** (for-alan.md request 130).
+
+**Issue 2 (2026-10-31), ten points:**
+
+1. **Mean radius over several sessions of one load.** Done since: Pool the chosen takes any sheets (since nightly 246), on the phone too.
+2. **Filter and sort loads under Equipment**, such as one rifle's loads by mean radius, at least 20 shots. Not there. Medium. Fits;
+   the interval must be shown beside the figure, or the list ranks luck. Recommend: yes, later.
+3. **A rifle's own accuracy from chosen sessions, by load, year, scope.** Partly: Pool the chosen does it for sessions ticked by hand; there are
+   no saved filters. Medium. Recommend: with point 2, one piece of work.
+4. **Session list figures in MOA, mils or at 100 m, so distances compare.** Not there: the list follows the length unit. Small. Fits
+   well. Recommend: yes, with issue 3 below.
+5. **Price per shot and batch number on a load, and a chart of them.** Not there. The two fields are small, the chart medium. Recommend:
+   the fields yes, the chart later.
+6. **The pointer moves unevenly when marking on Windows.** A bug report, not a wish; not reproduced, no version or picture given.
+   The magnetic snap pulls a mark to a hole and may be what they feel; it was reworked in November. Recommend: ask which build.
+7. **Take the bulls' order as the shot order.** Not by default. Small. Recommend: ask Alan, as a wrong order gives a wrong
+   first-to-last reading and nothing on screen would show it.
+8. **Computer targets and equipment on iPhone.** Done since: synchronization covers sheets, sessions and equipment.
+9. **Whether sigma is better than mean radius.** A question; the guide and the research page on it answer it.
+10. **A default caliber and distance.** Done since: Settings, Shooting defaults, and the last four of each under their boxes (nightly 271).
+
+**Issue 3 (2026-11-15): the bull by bull table should follow the unit setting** (MOA chosen, the table stays in inches). Small, and it
+reads as a fault more than a wish. Recommend: yes, first of these.
+
+**Issue 4 (2026-11-15): a way to hide the shots that are not counted**, not just dash their outline; a checkbox in the bottom row is
+suggested. Small, one more overlay switch. Recommend: yes, off by default, with the count of hidden shots shown so nobody forgets them.
+
+**Issue 5 (2026-11-15): Session records' columns cut the date off, cannot be resized and do not sort.** The cut date is fixed since
+2026-11-21 (error report 54: the date and mean radius columns fit their widest text). Resizing and sorting are not there. Small to medium.
+Recommend: sorting by a column yes, resizing no while the columns fit by themselves.
+
 ## Issue 84, 2026-12-13: Fudd buster mode takes a while to understand (diagnostics note, nightly 271 on Android)
 
 - **Asked:** nothing directly. The person likes that Fudd buster mode answers the five shot group myth, and says it takes a while to

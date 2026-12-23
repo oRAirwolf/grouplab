@@ -120,6 +120,24 @@ public partial class WebsiteWorkflowTests
     }
 
     /// <summary>
+    /// Entry 530 finding 1: the lines external-status.md really gained when Mac 1.0.275 was submitted and released (commits 624dd88c and
+    /// baba5ec5), and when an iPhone version was, each ask for a publish; a line no page quotes does not.
+    /// </summary>
+    [Theory]
+    [InlineData("+- App Store, Mac: build 275 submitted for App Review as version 1.0.275, released by itself once approved.", true)]
+    [InlineData("+- App Store, Mac: nothing newer to submit; on the App Store: version 1.0.275.", true)]
+    [InlineData("+- App Store version 1.0.274 (build 274): released on the App Store.", true)]
+    [InlineData("-- App Store, Mac: version 1.0.263 (build 263) is waiting for review; build 275 waits until the review ends.", false)]
+    [InlineData("+- Both groups have build 275.", false)]
+    public void AChangedStoreLineAsksForAPublish(string line, bool asks)
+    {
+        string yaml = File.ReadAllText(Repo.PathTo(".github", "workflows", "testflight.yml"));
+        var pattern = System.Text.RegularExpressions.Regex.Match(yaml, @"grep -qE '([^']+)' && version_changed=yes");
+        Assert.True(pattern.Success, "testflight.yml no longer looks for the store lines that ask for a publish");
+        Assert.Equal(asks, System.Text.RegularExpressions.Regex.IsMatch(line, pattern.Groups[1].Value));
+    }
+
+    /// <summary>
     /// Nothing else may write to the <c>site</c> release either. Entry 128 section 3.6 asks specifically about the nightly's cleanup step,
     /// and the answer is in the shape of the pattern it matches: a version tag, which <c>site</c> is not.
     /// </summary>

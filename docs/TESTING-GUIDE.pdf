@@ -169,7 +169,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> /XObject << /Im0 14 0 R >> >> /Contents 9 0 R >>
 endobj
 9 0 obj
-<< /Length 3562 >>
+<< /Length 3601 >>
 stream
 q
 0.141732 0 0 -0.141732 0 792 cm
@@ -207,8 +207,8 @@ BT /F1 71 Tf 1 0 0 -1 395 4823 Tm (-) Tj ET
 BT /F1 71 Tf 1 0 0 -1 494 4823 Tm (The two cards judge the group's shape and its worst shot, each naming the test it used and what that test) Tj ET
 BT /F1 71 Tf 1 0 0 -1 494 4911 Tm (could have detected.) Tj ET
 BT /F1 71 Tf 1 0 0 -1 395 5013 Tm (-) Tj ET
-BT /F1 71 Tf 1 0 0 -1 494 5013 Tm (Every "why" opens the reasoning behind a figure, and there is now a ? beside every single figure giving two) Tj ET
-BT /F1 71 Tf 1 0 0 -1 494 5101 Tm (or three plain sentences, including what the number of shots does to it.) Tj ET
+BT /F1 71 Tf 1 0 0 -1 494 5013 Tm (Every "why" opens the reasoning behind a figure. Every figure's name is underlined with dots: point at it for) Tj ET
+BT /F1 71 Tf 1 0 0 -1 494 5101 Tm (two or three plain sentences, including what the number of shots does to it, or click it for the whole entry.) Tj ET
 BT /F1 56 Tf 1 0 0 -1 3656 5398 Tm (page 3 of 5) Tj ET
 Q
 endstream
@@ -217,14 +217,14 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 11 0 R >>
 endobj
 11 0 obj
-<< /Length 7141 >>
+<< /Length 7116 >>
 stream
 q
 0.141732 0 0 -0.141732 0 792 cm
 0.27451 0.27451 0.27451 rg
 BT /F1 71 Tf 1 0 0 -1 395 452 Tm (-) Tj ET
-BT /F1 71 Tf 1 0 0 -1 494 452 Tm (The zero correction is given in MOA, mils, inches and centimeters at once, with your scope's own unit leading) Tj ET
-BT /F1 71 Tf 1 0 0 -1 494 540 Tm (and the clicks spelled out where the rifle records a click value. The clicks are never guessed.) Tj ET
+BT /F1 71 Tf 1 0 0 -1 494 452 Tm (The zero correction is given on the paper and in your scope's own unit, mil or MOA, with the clicks spelled out) Tj ET
+BT /F1 71 Tf 1 0 0 -1 494 540 Tm (where the rifle records a click value. The clicks are never guessed.) Tj ET
 BT /F1 71 Tf 1 0 0 -1 395 642 Tm (-) Tj ET
 BT /F1 71 Tf 1 0 0 -1 494 642 Tm (Holes between bulls and off the grid are kept, counted and offered to you rather than dropped. Where) Tj ET
 BT /F1 71 Tf 1 0 0 -1 494 730 Tm (GroupLab is unsure which bull a hole belongs to, it says so, and every figure built on that assignment carries) Tj ET
@@ -1448,25 +1448,25 @@ xref
 0000007389 00000 n 
 0000013903 00000 n 
 0000014056 00000 n 
-0000017670 00000 n 
-0000017798 00000 n 
-0000024992 00000 n 
-0000025120 00000 n 
-0000027014 00000 n 
-0000291852 00000 n 
-0000291926 00000 n 
-0000292052 00000 n 
-0000292172 00000 n 
-0000292293 00000 n 
-0000292466 00000 n 
-0000292590 00000 n 
-0000292716 00000 n 
-0000292857 00000 n 
-0000292992 00000 n 
-0000293135 00000 n 
-0000293266 00000 n 
+0000017709 00000 n 
+0000017837 00000 n 
+0000025006 00000 n 
+0000025134 00000 n 
+0000027028 00000 n 
+0000291866 00000 n 
+0000291940 00000 n 
+0000292066 00000 n 
+0000292186 00000 n 
+0000292307 00000 n 
+0000292480 00000 n 
+0000292604 00000 n 
+0000292730 00000 n 
+0000292871 00000 n 
+0000293006 00000 n 
+0000293149 00000 n 
+0000293280 00000 n 
 trailer
 << /Size 27 /Root 1 0 R >>
 startxref
-293397
+293411
 %%EOF

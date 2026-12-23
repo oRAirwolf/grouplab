@@ -296,7 +296,7 @@
     ],
     [
      "The key, under the plot",
-     "In a compact box directly under the plot, in two columns where it fits, so it never covers a shot: what each mark means, listing only what is shown: the shots, the red extreme spread line, the green CEP circles (50 dotted, 90 solid, 95 dashed), the green lines through the group center and the blue lines through where you aimed, and, where the session has chronograph readings, the amber velocity band. A shot you pick is ringed, with a cross through it, in a magenta nothing else uses, over everything else. Toggles beside the plot turn CEP 50, 90 and 95, the extreme spread and the velocity band on and off, and Group or Whole target frames the group alone or the entire bull; GroupLab remembers both. The wheel or a pinch zooms, dragging empty paper moves the view, and a double click fits it again."
+     "In a compact box directly under the plot, in two columns where it fits, so it never covers a shot: what each mark means, listing only what is shown: the shots, the red extreme spread line, the green CEP circles (50 dotted, 90 solid, 95 dashed), the green lines through the group center and the blue lines through where you aimed, and, where the session has chronograph readings, the amber velocity band. A shot you pick is ringed, with a cross through it, in a magenta nothing else uses, over everything else. Toggles under the plot turn CEP 50, 90, 95 and 99, the extreme spread, the velocity band and the caliber outlines on and off, and Group or Whole target frames the group alone or the entire bull; GroupLab remembers both. The wheel or a pinch zooms, dragging empty paper moves the view, and a double click fits it again."
     ],
     [
      "Zero correction",
@@ -526,7 +526,7 @@
     ],
     [
      "The tick boxes",
-     "Choose two or more sessions to compare."
+     "Choose sessions to compare, to pool into one group, or to delete together."
     ],
     [
      "The columns",
@@ -535,6 +535,14 @@
     [
      "Compare the chosen",
      "Takes the ticked sessions to the compare screen."
+    ],
+    [
+     "Pool the chosen",
+     "Pools the ticked sessions into one group."
+    ],
+    [
+     "Delete the chosen",
+     "Deletes the ticked sessions together, after asking."
     ],
     [
      "A row",
@@ -582,7 +590,19 @@
      ],
      [
       "A row",
-      "Tap it to open that result again."
+      "Tap it to open that result again. Hold it for a menu with Open and Delete, which asks first."
+     ],
+     [
+      "Rename a session",
+      "Gives a session or a pooled set a name of your own."
+     ],
+     [
+      "Compare loads and Pool sheets",
+      "With two or more saved: tick sessions to put side by side, or to pool into one group."
+     ],
+     [
+      "Delete several",
+      "Tick the sessions to delete together; it asks first."
      ]
     ],
     "steps": [
@@ -613,6 +633,10 @@
     [
      "The sentence underneath",
      "The conclusion in plain words, and never one the verdict below disagrees with. Here: every one of these overlaps every other, so these shots do not tell them apart by this figure; where they group is another matter, in the card below."
+    ],
+    [
+     "The p-values",
+     "Each test gives its p-value, with a line saying what a p-value is: the chance of seeing a difference at least that large if the loads really shot alike. Compare loads works from two shots."
     ],
     [
      "Sigma, with the range each could really be",
@@ -1014,7 +1038,7 @@
     ],
     [
      "Label targets and thermal printers",
-     "Six-bull labels on 4x6, A6 and 100 by 150 mm, in sets of five that pool, and a printer check label. With a thermal printer chosen under Print on, the preview shows every dot as it will print, in black only. No label printer has been tested yet: until one prints GroupLab's check page, it should work but is not proven."
+     "Six-bull labels on 4x6, A6 and 100 by 150 mm, in sets of five that pool, and a printer check label. With a thermal printer chosen under Print on, the preview shows every dot as it will print, in black only. No 4x6 label printer has been tested yet, so until one has printed GroupLab's check page this should work but is not proven; the Phomemo M834 has printed the check page true both ways, and the M220 its scale labels."
     ],
     [
      "Open to print, Save PDF and Print",
@@ -1243,7 +1267,7 @@
    "parts": [
     [
      "The caliber and the distance",
-     "One row, remembered from the last target, with Change to type new ones or tap one you used lately: the caliber sizes the holes, and the distance turns sizes into angles. The first time, Take a picture asks for the caliber in a sheet over the page, then goes on."
+     "One row, with Change to type new ones or tap one you used lately: the caliber sizes the holes, and the distance turns sizes into angles. The distance is remembered from the last target; the caliber is asked for every new one, with the ones you used lately as one-tap choices. Take a picture asks before the camera opens, and Choose a photo asks once the photo is chosen, with the photo shown."
     ],
     [
      "Take a picture",

@@ -75,7 +75,7 @@ Every click GroupLab gives is corrected by the factor, the turret reading being 
 
 The download page, grouplab.org/download/, has every build. On Windows, the Microsoft Store carries GroupLab too
 and gets every nightly once Microsoft has certified it, usually a day or so later, and updates itself ([Get it from
-Microsoft](https://apps.microsoft.com/detail/9NWJCXBKZNPZ)); the installer and the zip there are the newest build the moment it is made. On an iPhone or iPad, GroupLab is on [the App Store](https://apps.apple.com/app/id6817635137). Requires iOS 26 or later. GroupLab also installs on iOS 18 to 25, without support, from the nightlies (from build 236) and from the App Store (from version 1.0.242, released by Apple on 2026-11-23). On a device below iOS 26, GroupLab first shows one screen saying so, before the first questions: it asks you to turn on "I understand there is no support and no guarantee on this version" before "Try GroupLab anyway" works, and "Not now" stops the start. Settings, General, Software Update installs iOS 26 for free. The newest nightly that passes its checks goes to Apple whenever no review is open and is released automatically once Apple approves it, so the App Store copy follows the nightlies by the days a review takes.
+Microsoft](https://apps.microsoft.com/detail/9NWJCXBKZNPZ)); the installer and the zip there are the newest build the moment it is made. On an iPhone or iPad, GroupLab is on [the App Store](https://apps.apple.com/app/id6817635137). Requires iOS 26 or later. GroupLab also installs on iOS 18 to 25, without support, from the nightlies (from build 236) and from the App Store (from version 1.0.242, released by Apple on 2026-11-23). On a device below iOS 26, GroupLab first shows one screen saying so, before the first questions: it asks you to turn on "I understand there is no support and no guarantee on this version" before "Try GroupLab anyway" works, and "Not now" stops the start. Settings, General, Software Update installs iOS 26 for free. A nightly that passes its checks goes to Apple when no review is open; one that changes how the iPhone build is made is tried on a real device first. It is released automatically once Apple approves it, so the App Store copy follows the nightlies by the days a review takes, or longer while a build waits to be tried. On a Mac, GroupLab is also in [the Mac App Store](https://apps.apple.com/app/id6817635137), which updates that copy itself.
 
 ## 1. Print a sheet
 
@@ -548,7 +548,7 @@ shots. The phone makes the same page.
 
 ## 7. Comparing loads
 
-Tick two or more sessions in Session records and press Compare the chosen. They appear side by side on the comparison screen, the rail's chart. Each has its plot and its figures with intervals, and below them are the tests with their verdicts.
+Tick two or more sessions in Session records and press Compare the chosen. They appear side by side on the comparison screen, the rail's chart. Each has its plot and its figures with intervals, and below them are the tests with their verdicts. Compare loads works from two shots, and each test gives its p-value, the chance of seeing a difference at least that large if the loads really shot alike, with a line on the screen saying what a p-value is.
 
 With two loads, **Each load's group** keeps the two pictures at their size and fills the rest of the card with **What the difference means**: each load's shots, mean radius, extreme spread and CEP 90 side by side, GroupLab's plain sentence on whether these shots can tell the two apart and how far apart their spreads could be, one line on how far apart the two groups' centers are and whether that is more than chance would give, and how many shots each would take to tell a 10 percent difference apart. It sits beside the pictures where the card is wide enough and under them where it is not, as on a phone held upright. With three or more loads the card shows the pictures alone.
 
@@ -739,6 +739,8 @@ certainty presets work the same way.
 - USPSA rules, appendix B1.
 
 ## 9. Keeping GroupLab up to date
+
+A copy from the Microsoft Store, Google Play, the App Store or the Mac App Store is updated by that store. The rest of this section is about the downloads.
 
 GroupLab checks for a new build when it starts and about once a day after that, and tells you in a bar across the top of the window when one is ready. Nothing is downloaded until you ask for it and nothing is installed without you pressing the button.
 

@@ -115,18 +115,22 @@ def mac_store_card() -> tuple[str, str]:
     in docs/notes/external-status.md, so the card follows each Mac review by itself instead of saying what was true on one day."""
     status = Path(__file__).resolve().parent.parent / "docs" / "notes" / "external-status.md"
     text = status.read_text(encoding="utf-8") if status.exists() else ""
-    until = ("Until then, every Mac download here is the newest build, and GroupLab tells you when a newer one exists; you download it "
-             "yourself.")
+    newest = "Every Mac download here is the newest build."
     live = re.search(r"App Store, Mac: nothing newer to submit; on the App Store: version (\d+\.\d+(?:\.\d+)?)\.", text)
     if live:
         return ("In the Mac App Store", f"GroupLab is in the Mac App Store, version {live.group(1)}; later builds reach it one review at "
-                "a time, each released by itself once Apple approves it. Every Mac download here is the newest build.")
+                f"a time, each released by itself once Apple approves it. {newest}")
+    # GroupLab has been in the Mac App Store since version 1.0.275 on 18 December 2026 (entry 530). The status names only the newer version
+    # while one is with Apple, and a review, or a refusal, of a newer version takes nothing out of the store, so the card never goes back.
     busy = re.search(r"App Store, Mac: version (\d+\.\d+(?:\.\d+)?) \(build \d+\) is ([a-z ]+?)(?:;|\.)", text)
-    if busy:
-        return ("Not in the Mac App Store yet", f"GroupLab is not in the Mac App Store yet: version {busy.group(1)} is {busy.group(2)} at "
-                "Apple, and is released by itself once Apple approves it; later builds follow it one review at a time. " + until)
-    return ("Not in the Mac App Store yet", "GroupLab is not in the Mac App Store yet: each new build goes to Apple's review, and is "
-            "released by itself once Apple approves it. " + until)
+    waiting = f" Version {busy.group(1)} is {busy.group(2)} at Apple." if busy else ""
+    return ("In the Mac App Store", "GroupLab has been in the Mac App Store since 18 December 2026; later builds reach it one review at a "
+            f"time, each released by itself once Apple approves it.{waiting} {newest}")
+
+
+def mac_store_button() -> str:
+    """Entry 530 finding 1: the Mac card's button to the store page, the same page as iPhone and iPad's."""
+    return f'\n<div>{btn("Get GroupLab on the Mac App Store", APP_STORE)}</div>'
 
 
 APP_STORE = "https://apps.apple.com/app/id6817635137"
@@ -958,7 +962,7 @@ def page_download() -> str:
          "Any Mac with Apple silicon (M-series). Not an Intel Mac"],
         "Download for Apple silicon") + f"""<div class="panel pad dl-none">
 <h3 class="h3">{mac_store_card()[0]}</h3>
-<p>{mac_store_card()[1]}</p>
+<p>{mac_store_card()[1]}</p>{mac_store_button()}
 </div>""",
         "Apple menu, then About This Mac. A chip whose name begins with M is Apple silicon, and this is its download; Which Mac have I got, below, says more.",
         [fold("The Intel build, untested", other(
@@ -972,7 +976,7 @@ def page_download() -> str:
     iphone = section("iphone", "iPhone and iPad", f"""<article class="panel card card-rec dl-card">
 <div class="card-head"><h3 class="h3">The App Store</h3><span class="badge mono">Released</span></div>
 <div>{btn("Get GroupLab on the App Store", APP_STORE, True, big=True)}</div>
-<p>GroupLab 1.0 is on Apple's App Store for iPhone and iPad. The newest nightly that passes its checks goes to Apple whenever no review is open, and each version is released automatically once Apple approves it, one review at a time, so the App Store copy follows the nightlies by the days a review takes.</p>
+<p>GroupLab 1.0 is on Apple's App Store for iPhone and iPad. A nightly that passes its checks goes to Apple when no review is open; one that changes how the iPhone build is made is tried on a real device first. Each version is released automatically once Apple approves it, one review at a time, so the App Store copy follows the nightlies by the days a review takes, or longer while a build waits to be tried.</p>
 {points(["Free, like every GroupLab download", "Released on 17 November 2026", app_store_words()])}
 </article>""",
         "Get GroupLab from the App Store.",
@@ -988,7 +992,7 @@ def page_download() -> str:
         "Download GroupLab Dev", honest=False) + steady(
         "Google Play, closed test",
         btn("Join the Android test", ANDROID_TEST_PATH),
-        f'GroupLab\'s closed test on Google Play is open, and anyone can join: join <a href="https://groups.google.com/g/grouplab-testers">the GroupLab testers group</a>, then <a href="{PLAY_TEST_LINK}">opt in to the test</a> with the same Google account, and Google Play brings you every nightly and updates your copy as it does any app. GroupLab is not yet on Google Play for everyone: Google has asked for 14 more days of closed testing with testers who use the app, so GroupLab applies again no earlier than 18 December 2026, and no date is promised. Once Google approves, every nightly that passes its checks goes to the public listing too. The internal test stays open by invitation: ask on the <a href="{DISCORD}">Discord</a>.',
+        f'GroupLab\'s closed test on Google Play is open, and anyone can join: join <a href="https://groups.google.com/g/grouplab-testers">the GroupLab testers group</a>, then <a href="{PLAY_TEST_LINK}">opt in to the test</a> with the same Google account, and Google Play brings you every nightly and updates your copy as it does any app. GroupLab is not yet on Google Play for everyone: Google asked for 14 more days of closed testing with testers who use the app. GroupLab applied again on 23 December 2026 and waits for Google\'s answer; the closed test stays open meanwhile, and no date is promised. Once Google approves, every nightly that passes its checks goes to the public listing too. The internal test stays open by invitation: ask on the <a href="{DISCORD}">Discord</a>.',
         ["Each nightly reaches Play by itself", "Three steps, on the Join the Android test page",
          "Signed with a different key from the plain APK"]),
         "Take GroupLab Dev: it keeps itself on the newest build and installs beside the Play copy. The Play copy gets every nightly through Google Play, the plain APK keeps itself current as GroupLab Dev does, and GroupLab Dev installs beside either with no uninstall.",
@@ -1024,7 +1028,7 @@ def page_download() -> str:
 <h3 class="h3">Updating</h3>
 <p><strong>Of the computer downloads, only the Windows installer updates itself.</strong> It asks first, then updates in the background.</p>
 <p>The zip, the Linux tarball and both macOS builds tell you when a newer build exists and leave the downloading to you. There is no silent update on those platforms, and GroupLab will not pretend otherwise: it says so on the Settings screen rather than offering an update it cannot apply.</p>
-<p>The Microsoft Store copy is updated by the Store, GroupLab Dev and the plain Android APK update themselves from every nightly, the Google Play copy is updated by Google Play, the App Store copy for iPhone and iPad is updated by the App Store when a new version is approved.</p>
+<p>The Microsoft Store copy is updated by the Store, GroupLab Dev and the plain Android APK update themselves from every nightly, the Google Play copy is updated by Google Play, the App Store copy for iPhone and iPad is updated by the App Store when a new version is approved, and the Mac App Store copy is updated by the Mac App Store, with GroupLab's own update check switched off in it.</p>
 <h3 class="h3">What you get</h3>
 <dl class="facts">
 <div><dt class="mono">Runtime</dt><dd>Nothing else to install. The download carries its own .NET runtime.</dd></div>
@@ -1986,7 +1990,7 @@ HOME_CARDS = [
 HOME_POINTS = [
     ("A", "Free and open source", "GPL-3.0. Every line of how a figure is worked out can be read, checked and built yourself."),
     ("B", "The range, not just the number", "A figure without its range invites a story. GroupLab shows how big each one could really be."),
-    ("C", "On what you already own", "Windows, macOS, Linux and Android, and iPhone and iPad from the App Store."),
+    ("C", "On what you already own", "Windows, macOS, Linux and Android, iPhone and iPad from the App Store, and the Mac from the Mac App Store too."),
 ]
 HOME_DESCRIPTION = "Photograph any target. GroupLab measures the group and gives every figure with the range it could really be."
 HOME_SECTIONS = [("measure", "Measure"), ("honest", "Honest"), ("phone", "Phone"), ("start", "Get started")]
@@ -3584,7 +3588,7 @@ def page_android_test() -> str:
 <section class="wrap page-head stack">
 <p class="eyebrow">Android</p>
 <h1>Join the Android test</h1>
-<p class="lead">GroupLab is not yet listed publicly on Google Play: Google has asked for 14 more days of closed testing with testers who use the app, so the test runs until at least 18 December 2026. More testers, and testers who open GroupLab a few times a week, are what it needs. Joining takes a couple of minutes, and you get GroupLab from Google Play, kept up to date like any other app.</p>
+<p class="lead">GroupLab is not yet listed publicly on Google Play: Google asked for 14 more days of closed testing with testers who use the app. GroupLab applied again on 23 December 2026 and waits for Google's answer; the closed test stays open meanwhile, and no date is promised. More testers, and testers who open GroupLab a few times a week, still help. Joining takes a couple of minutes, and you get GroupLab from Google Play, kept up to date like any other app.</p>
 </section>
 
 <section class="wrap stack">
@@ -3599,7 +3603,7 @@ def page_android_test() -> str:
 <h2>What helps</h2>
 <ul>
 <li>Staying opted in: Google counts the testers who stay in without a break. Leaving and joining again starts the count over.</li>
-<li>Using it: open GroupLab a few times a week over the next two weeks, and photograph and analyze a target or two. Google looks at whether testers actually use the app.</li>
+<li>Using it: open GroupLab a few times a week while the test runs, and photograph and analyze a target or two. Google looks at whether testers actually use the app.</li>
 <li>Saying what went wrong or what you would change: the private feedback box on GroupLab's Google Play page, Settings, Help and problems, Report a problem, or the <a href="{DISCORD}">Discord</a>. Each nightly that fixes something reaches you through Google Play.</li>
 </ul>
 <p>It needs Android 10 or later on a 64-bit phone. If you want the newest build the same day it is made, take <a href="/download/#android">GroupLab Dev</a> instead, from the download page; it installs beside the Play copy.</p>

@@ -61,8 +61,9 @@ Written by scripts/status-note.py from the testflight and store status workflows
 - Declined by Google on 2026-12-04: "More testing required to access Google Play production. Testers were not engaged with your app
   during your closed test, or you did not follow testing best practices, which may include gathering and acting on user feedback
   through updates. Before applying again, test your app using closed testing for an additional 14 days with real testers."
-- Apply again no earlier than 2026-12-18, with at least 12 testers opted in throughout (request 125). The block above keeps saying
-  "Precondition check failed" after each nightly until Google approves; that is expected.
+- Applied for again by Alan in Play Console on 2026-12-23. Play Console checked that at least 12 testers were opted in and showed no
+  exact count. Waiting for Google's answer (request 125). The block above keeps saying "Precondition check failed" after each nightly
+  until Google approves; that is expected, and the night it stops saying so is the sign that Google has said yes.
 
 ## The Mac App Store, 5 December, corrected by hand on 2026-12-06 (not a status block)
 

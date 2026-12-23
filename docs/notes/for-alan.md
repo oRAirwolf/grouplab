@@ -1,4 +1,9 @@
-**Open: 30.** Most urgent: **129**, try iPhone or iPad build 1.0.275 from TestFlight, there now (ten minutes): until you say it is fine, no newer iPhone build goes to App Review. Then **126**, nothing to do unless Apple writes again: Apple approved iPhone and iPad 1.0.261 as the bug fix you asked for, and it has been on the App Store since 14 December; iPhone and iPad 1.0.272 is now waiting for review, and Mac 1.0.263 (in since 12 December with the cleaned description) is still waiting for review. Then **125**, Google declined Play production on 4 December and wants 14 more days of engaged testers: you posted the Discord message on 5 December (118, answered); keep 12 or more testers opted in, and apply again on or after 18 December with the answers drafted in 125. Then **111**, open GroupLab for Mac from TestFlight on a Mac (ten minutes, whenever you have one to hand; possible now with Mac build 263, which Apple approved for the Mac testers group, so copy the Public Link from App Store Connect (Apps, GroupLab, TestFlight, Mac testers, Public Link) and send it to your friend privately; never post it). Most urgent today: **104**, the point blank card on your M220 (five minutes; nightly 206 or later has it). Then **83**, the M834 printing from the computer (twenty minutes), **56**, your printer's scale from one scan (ten minutes), and turn off the photo correction meanwhile, then **50**, the camera test of 33 inside it. **46**, one look at the Oracle backups, one minute whenever suits. **54** the store-bought target and **74**, a photo of a target on your kitchen table, whenever suits. **75**, redo two reference files and measure two sheets, fifteen minutes. **76**, scale markers on real paper, half an hour. **61**, the Apple steps for GroupLab Dev, whenever suits. **62**, Firebase Test Lab, ten minutes whenever you choose. **57** and **58**, red bulls and store-bought targets, at the range. Then **33**, ten minutes with the Fold 7. Then 9, 16 and 20 (rewritten: eight sheets, and a page to print).
+**Open: 30.** Most urgent: **129**, try iPhone or iPad build 1.0.275 from TestFlight, there now (ten minutes): until you say it is fine, no newer iPhone build goes to App Review. Then **130**, how to answer the four posts people left on the public GitHub page (one minute). Then **125**, nothing to do but wait: you applied for Play production again on 23 December, and Google's answer comes by email and in Play Console; paste its words into the planning session. Then **111**, open GroupLab for Mac from TestFlight on a Mac (ten minutes, whenever you have one to hand; possible now with Mac build 275, which Apple approved for the Mac testers group, so copy the Public Link from App Store Connect (Apps, GroupLab, TestFlight, Mac testers, Public Link) and send it to your friend privately; never post it). Most urgent today: **104**, the point blank card on your M220 (five minutes; nightly 206 or later has it). Then **83**, the M834 printing from the computer (twenty minutes), **56**, your printer's scale from one scan (ten minutes), and turn off the photo correction meanwhile, then **50**, the camera test of 33 inside it. **46**, one look at the Oracle backups, one minute whenever suits. **54** the store-bought target and **74**, a photo of a target on your kitchen table, whenever suits. **75**, redo two reference files and measure two sheets, fifteen minutes. **76**, scale markers on real paper, half an hour. **61**, the Apple steps for GroupLab Dev, whenever suits. **62**, Firebase Test Lab, ten minutes whenever you choose. **57** and **58**, red bulls and store-bought targets, at the range. Then **33**, ten minutes with the Fold 7. Then 9, 16 and 20 (rewritten: eight sheets, and a page to print).
+**Your targets of the weekend, the missed and invented holes** (not a request, 2026-12-23; the photo you sent on 20 December, 25 shots of .264): GroupLab missed the hole above bull 1, because hairline tears stretched its outline, and counted a staple beside the load block as a shot. That made 25 marks for 25 bulls, so it also moved four good shots to the wrong bulls to fit the staple in. Both faults are fixed: your sheet now reads all 25 shots at their own bulls, and its mean radius goes from 0.826 in to 0.274 in. Over every picture here, read at its own caliber and again as a .338, 68 missed holes are found and 53 false marks go (shadows, creases, handwriting, slivers of printed line, that staple), every one looked at, with no real hole lost. In the next nightly. The folder grouplab-local/weekend-2026-12-20 did not exist, so if other sheets read badly, send them from the app. Question 122 proposes a check for the moving of good shots.
+**DESIGN NEEDED** (2026-12-23, issues 90 and 91; one suggestion in suggestions.md): **the phone's Capture and Result at the top look like buttons.** Two people said so within two days. The one showing is a filled orange button, the same as Done and Add a hole here. Recommended: draw them as tabs, no fill, the one showing in orange words with a thick orange line under it and the other plain. Nothing is built until you choose a look.
+**Tour audit, week of 2026-12-21** (not a request): the 33 changed pictures (phone steps 8 and 9) were looked at and compared with last week's: only the sample's date had changed; nothing to fix, issue 9 closed.
+**Entries 529 and 530, the 16 and 19 December consistency audits, done** (not a request, 2026-12-23): the public pages say you applied to Google again and that GroupLab is in the Mac App Store, with a button to it; a new store release now republishes the download page by itself, and the weekly check notices if it ever does not.
+**Issue 89, closed** (not a request, 2026-12-23): the learning loop's warning about report 86's photo was the two phantom holes nightly 274 stopped finding; both places were looked at and are untouched printed gray, so the expected count is now 6.
 **Your queue of 14 December, 4: reading a sheet's codes, one slow case taken out** (not a request, 2026-12-14): a photo with GroupLab sheets cut off at its edges spent minutes reading the whole picture blown up to four times its size as if it were one code; that no longer happens, so it takes under two minutes instead of about seven on the computer, and every local picture is named exactly as before. The ordinary reading of each code was measured again and is the picture library's own fixed work.
 **Your queue of 14 December, 5: a launch crash like 1.0.258's is now caught before Apple sees it, and proven** (not a request, 2026-12-14): a trial build with 1.0.258's suspected fault put back was stopped by the iPhone launch check (its first start drew nothing), so that check would have stopped 1.0.258; and every nightly now also checks that the simulator's tests run the same compiled code as the phone build before anything is sent to Apple.
 **Your queue of 14 December, 2: report 60's last misses, measured and left as they are** (not a request, 2026-12-14): the torn .338 holes in the gray-print photos are refused as too ragged, and loosening that over every local picture would find 19 more real holes but invent 20 that are not there (diamond tips, printed lines, handwriting), so nothing was changed; a rule that looks for the backing showing through the hole is the next try. Every set-of-3 photo now reads its codes straight on.
@@ -128,7 +133,7 @@ Working from the terminal, 18 October: entries 441, 442 and 443 taken; nothing i
 **Corner brackets** (entry 375, not a request): a 2 mm gap at the corners made the target read 2 to 3 percent large, 10 mm up to 12; now the printed codes alone give the scale, 0.03 to 0.13 percent at any gap or however roughly they are cut, and the corners come from the paper's own edges.
 
 <!-- automation-week: written by scripts/automation-report.py each week; not a request -->
-**This week, by itself** (not a request): backed up on 14 December (4080 MB, backup-2026-12-14); the restore test passed on 13 December; 3 archived submissions copied here; cleanup freed 0 MB; on the server, workers deleted or archived: archive 14; the server's own backup is from 2026-12-12; the Oracle boot volume backups are not seen by this report: Alan can check them in the Oracle console, under Boot Volume Backups, whenever he wants.
+**This week, by itself** (not a request): backed up on 23 December (4129 MB, backup-2026-12-23); the restore test passed on 20 December; 0 archived submissions copied here; cleanup freed 0 MB; on the server, workers deleted or archived: archive 3; the server's own backup is from 2026-12-19; the Oracle boot volume backups are not seen by this report: Alan can check them in the Oracle console, under Boot Volume Backups, whenever he wants.
 <!-- /automation-week -->
 **About that restore test** (Code, 11 October): the bundle's head ac0c1ff was entry 409's commit as first made on this computer; it was rebased onto the screenshot job's commit before it was pushed, and is on GitHub as e740a25a. Nothing is missing; the next weekly run tests a pushed head.
 
@@ -368,6 +373,18 @@ and once the sheet's corner codes are seen, the sheet's own angle decides, so a 
 sitting: both positions, and the phone turned sideways. Also new: "Find holes (Experimental)" when marking a target GroupLab did not
 print, on the computer and in GroupLab Dev; and a mark much bigger than your bullet is ringed in amber on the result for you to check.
 
+## 130. The four posts on the public GitHub page: how should they be answered? One minute, whenever suits (entry 529 finding 8)
+
+**Opened 2026-12-23.** Between 31 October and 15 November four posts with fourteen wishes were left on GroupLab's public GitHub page, and
+nobody has replied, because Code only looked at the private list. They are now assessed in suggestions.md (under "GitHub issues 2 to 5"):
+four of the wishes are already built, one is partly there, and the rest are listed with a recommendation. Code has posted nothing.
+
+**Needed:** choose one. (a) You reply yourself; Code drafts the four replies for you to paste. (b) Code posts the replies itself, short and
+ending "This is an AI generated response.", as on the Discord. Either way, the wishes themselves wait for your yes or no, which the
+planning session will put to you. **Recommended: (b)**, the same as the Discord.
+
+**A good answer:** "130: b", or a.
+
 ## 129. Try GroupLab 1.0.275 from TestFlight on your iPhone or iPad, about ten minutes, once it is there (question 121)
 
 **Opened 2026-12-14.** Your choice of (b) for question 121: from build 275, every iPhone and iPad build runs GroupLab's own code compiled
@@ -417,7 +434,11 @@ with both installed and with them made to look missing, but never with a real iP
 
 Tell the planning session which of those happened, and whether the photo was upright; nothing else is needed.
 
-## 126. iPhone and iPad 1.0.261 is on the App Store (approved as a bug fix, 14 December) and 1.0.272 waits for review; Mac 1.0.263 is still waiting for review; earlier, Mac 1.0.252 and iPhone 1.0.261 turned down for naming other platforms, 1.0.258 for closing on launch and 1.0.259 for naming other platforms
+## 126. Both App Store copies are live: iPhone and iPad 1.0.274, and Mac 1.0.275 since 18 December (closed; the history of Apple's refusals is below)
+
+**Answered 2026-12-23: closed.** iPhone and iPad 1.0.274 is on the App Store, and GroupLab for Mac 1.0.275 has been in the Mac App Store since
+18 December, both released by themselves once Apple approved them. Newer iPhone builds wait on request 129; newer Mac builds go in by
+themselves. If Apple ever writes again, paste its words into the planning session.
 
 **14 December, Apple approved iPhone and iPad 1.0.261** (your word, from the planning session): it is on the App Store since 14 December, released by itself. The submission step then put iPhone and iPad 1.0.272 (build 272) in for review with the cleaned description, and `external-status.md` shows it waiting for review; build 273 waits until that review ends. Mac 1.0.263 (build 263) is still waiting for review; Mac build 272 waits behind it. **What you do:** nothing. If Apple writes again on either, paste its words into the planning session. The words "put the next build in for iPhone 1.0.261" are no longer needed.
 
@@ -486,7 +507,13 @@ nothing in it is published). Then install the newest build in TestFlight once it
 **A good answer:** "258 closed on the iPad, the log is saved" (or "258 opened fine"), and "259 opens". If 258 opens fine on your iPad,
 say so too: it would mean the crash needs something Apple's device has, and Code looks again.
 
-## 125. Google declined Play production: keep 12 or more testers in, and apply again on or after 18 December (Google's answer of 4 December)
+## 125. Play production applied for again on 23 December: waiting for Google's answer (declined once, 4 December)
+
+**23 December 2026: you applied again.** Play Console checked that at least 12 testers were opted in and showed no exact count, so none is
+written anywhere. The download page, the Android test page, the README, PLATFORM-SUPPORT.md and ANDROID.md say GroupLab applied again on
+23 December and waits, with no date promised. **What you do:** nothing until Google writes; keep the closed test as it is. If it says yes,
+say so and the public pages change the same day (Code also sees it by itself: the upload after the next nightly stops being refused). If it
+says no, paste its words into the planning session.
 
 **Opened 2026-12-04.** You applied for production on 3 December (request 119). On 4 December Google declined it, in its words: "More
 testing required to access Google Play production. Testers were not engaged with your app during your closed test, or you did not follow
@@ -569,10 +596,18 @@ same places with another shape, such as a C bull and an E bull sheet, now pool d
 suggestion, on every platform, in the nightly after 255); the version in About and a sent report's reference can now be copied on
 the phone (error report 70, in the nightly after 255); on a phone the result now shows the sheet with its holes and Fix holes first, with the figures under it, so the holes
 are checked before the numbers are read (a tester's suggestion from the app's own feedback, in the nightly after 256).
+**Nightlies 258 to 274, listed 2026-12-23** (the application is in; kept for Google's questions or a third one): a first tap into a box no longer
+opens the Cut, Copy and Paste menu by mistake (258); the group's plot pinches back out (261); the guided demo steps aside for the caliber
+question, fits small screens and follows a foldable's change of size (262, 263); Choose a photo opens the picker first and asks for the caliber
+after, Undo and Done stay at the bottom of Fix holes, and sessions can be deleted from their row or several at once (264); pooling sheets is
+offered where people look for it (266); a pooled set can be renamed (267); group figures from two shots, with a plain warning under five (270); recent calibers and distances
+are one-tap buttons, and a store-bought target goes straight to Mark it by hand instead of a red Retake (271); a scale from a printed grid, and
+the later sheets of a set recognized by their markers (272); Fudd buster mode opens with two plain sentences (273); no phantom holes on
+sheets printed in gray, a caliber question that cannot be mistaken for the page, and no more minutes spent on a photo with sheets cut off (274).
 
 ## 111. Open GroupLab for Mac from TestFlight on a Mac, about ten minutes, whenever you have a Mac to hand (entry 501 section 3.3; a check only since entry 513)
 
-**Possible now (2026-12-14, entry 528):** possible now with Mac build 263, which Apple approved for the Mac testers group, with the cleaned listing and the fixes since 259. Copy the Public Link from App Store Connect (Apps, GroupLab, TestFlight, Mac testers, Public Link) and send it to your friend privately; never post it.
+**Possible now (2026-12-23):** possible now with Mac build 275, the newest in the Mac testers group and the same build as the Mac App Store's, so installing GroupLab from the Mac App Store checks the same thing. Copy the Public Link from App Store Connect (Apps, GroupLab, TestFlight, Mac testers, Public Link) and send it to your friend privately; never post it.
 
 **Entry 504 (2026-11-20): your friend's MacBook, through the Mac testers group.** The TestFlight run makes an outside group named
 **Mac testers** in App Store Connect, for the Mac build only, with a public link for at most five people, puts the newest Mac App Store

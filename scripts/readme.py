@@ -113,6 +113,8 @@ def newest() -> str:
         links = " · ".join(f"[{label}]({RELEASES}/download/nightly/{asset})" for label, asset in files)
         if name == "Windows":
             links += f" · [Microsoft Store]({STORE}), which gets every nightly once Microsoft has certified it, usually a day or so later, and updates itself"
+        if name == "macOS":
+            links += f" · [Mac App Store]({APP_STORE}), which updates itself"
         if name == "Android":
             links += f" · Google Play closed test, open to anyone: [how to join]({ANDROID_TEST}) ([the testers group]({PLAY_GROUP}), then [opt in]({PLAY_OPT_IN})) · [internal test]({PLAY_TEST}), by invitation"
         rows.append(f"| **{name}** | {links} |")

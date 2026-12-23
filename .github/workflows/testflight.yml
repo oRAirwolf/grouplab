@@ -153,8 +153,10 @@ jobs:
           git add docs/notes/external-status.md
           # Entry 516 section 1: /download/ quotes the App Store's version from this file (app_store_copy in website/build.py), and this
           # push, made with the workflow's own token, starts no workflow, so a new version asks for a publish of the site, as the Store's does.
+          # Entry 530: the Mac App Store card quotes the "App Store, Mac:" line, submitted, in review and released alike, so any change of it asks
+          # too; Mac 1.0.275 was released on 18 December and the page said "not yet" for days, because only the iPhone's lines were looked for.
           version_changed=no
-          git diff --cached -- docs/notes/external-status.md | grep -qE '^\+.*(App Store version [0-9.]+ \(build [0-9]+\): released|On the App Store now: version)' && version_changed=yes
+          git diff --cached -- docs/notes/external-status.md | grep -qE '^\+.*(App Store version [0-9.]+ \(build [0-9]+\): released|On the App Store now: version|App Store, Mac: )' && version_changed=yes
           git commit -m "[notes] External status: testflight or the App Store version changed" -m "Written by the testflight workflow, entries 335, 336 and 491."
           for attempt in 1 2 3; do
             if git pull --rebase origin main && git push origin HEAD:main; then
