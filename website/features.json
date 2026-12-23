@@ -12,6 +12,7 @@
   "notFeatures": [
     "A photo with GroupLab sheets cut off at its edges no longer takes minutes to read",
     "GroupLab now finds a hole whose torn edges reach far out",
+    "When one hole is missed and one mark is false on a full sheet",
     "On a photograph of a sheet printed in grayscale, GroupLab no longer takes the printer's uneven gray for holes",
     "On the phone, Cancel on marking by hand from the choices for a picture GroupLab could not read",
     "The volunteer pack now says to lay a sheet of dark paper behind the target",

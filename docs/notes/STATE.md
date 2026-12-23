@@ -26,8 +26,8 @@ If something here disagrees with the logs, the logs are right and this file is o
   "Precondition check failed" the night Google approves. **That day** the public words change: `website/build.py` (download page, Android
   test page), README, PLATFORM-SUPPORT.md, ANDROID.md; a "no" goes into 125 the same day with Google's words.
 - **Alan's weekend targets (2026-12-20)**: a torn hole is found by its solid dark middle, and on a photo a long mark with no part as wide as a hole is
-  refused (`RenderDifferenceHoleDetector.SolidCore.cs`), in the next nightly. **Proposed, not built:** the one-to-one matching of shots to bulls moves good shots when
-  one mark is false and one hole is missed (question 122).
+  refused (`RenderDifferenceHoleDetector.SolidCore.cs`), and the matching refuses a long chain of shots each moved to the
+  next bull (`ShotAssignment.RefuseChain`, question 122), both in the next nightly. The photo is `LoadBlockOnOsbTests`.
 - **Waiting on Alan's look:** the phone's Capture and Result as tabs (issues 90 and 91, DESIGN NEEDED). **85**: no photo, cause not found.
 
 ## The next three
@@ -49,7 +49,7 @@ If something here disagrees with the logs, the logs are right and this file is o
 - **A numbered release** (made by release.yml from a tag): only when Alan asks, after the eight checks in `docs/RELEASE-PLAN.md`.
 
 1. Google's answer (125), and request 129's word on the iPhone build.
-2. Question 122: the matching when a mark is false and a hole missed. Then the .338 holes over a white backer still missed (report 60).
+2. The .338 holes over a white backer still missed (report 60).
 3. Request 83, the M834 printing from the computer; request 50's sitting, when Alan has it.
 
 ## Blocked, and on what
@@ -66,8 +66,7 @@ steps; then 33, 9, 16 and 20).
 
 ## Open questions
 
-Three, in `docs/QUESTIONS-FOR-PLANNING.md` (121 answered (b), 2026-12-14; 120 answered (b); 118 answered (a); 119 withdrawn):
-- **122** the shot to bull matching with one false mark and one missed hole, a proposal
+Two, in `docs/QUESTIONS-FOR-PLANNING.md` (122 answered by Alan, 2026-12-23; 121 answered (b), 2026-12-14; 120 answered (b); 118 answered (a); 119 withdrawn):
 - **67** the printer check page as grid style 4 (with Alan); **51** which hole center to report, waits on request 9
 
 ## Builds and the site

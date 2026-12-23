@@ -452,7 +452,32 @@ ten false marks that were there before, which is the right way round.
 **Tests.** `SolidCoreTests`: the torn hole on a photograph and a scan, tears with no hole, a staple and a crease, a hole that is only its
 rim, and the board beside a sheet. With the rules off the torn hole, staple and crease cases fail; with the exemption off the rim case does.
 
-**Not changed:** the matching (question 122). A sheet with one false mark and one missed hole still moves good shots.
+**The matching refuses a long chain** (`ShotAssignment.RefuseChain`, Alan, 2026-12-23, question 122). One mark too many at bull 25 and none at
+bull 1 made one-to-one matching hand 25's hole to 19, 19's to 12, 12's to 7 and 7's to 1. A chain of two or more is now undone when its shots
+are, by their medians, at least 2.5 times as far from the bulls they were given as the rest of the sheet's shots are from theirs, and
+within twice that of their own nearest bull. A sheet whose every shot is off by the zero moves shots in chains too, but there every shot is equally far from its
+bull, so it is never refused (`WholeSheetWrongBullTests` unchanged). The shots stay at their own bulls, the crowded bull's two are
+flagged, and both screens name the two bulls.
+
+**Every other case (Alan's item (a), the same day).** Every local picture that reads as a sheet, 236, was matched by the old and new rules on the same
+marks, and on each of the sheets of six or more scoring bulls holding a mark each, one mark was left out, one false mark added at a random
+place, and both, some 20,000 matchings. Counted as good shots leaving the bull they had before the change to the marks: with both faults, two or more
+moved in 37 percent of matchings before and 25 after; with a false mark alone 39 and 27; with a missed hole alone 10 and 7. (Each build
+is measured against its own unchanged reading, and the new one counts a few sheets fewer.) What was found and fixed, in
+`ImpactOffsets.ReadWholeSheet` beside the chain:
+
+1. **One false mark turned a whole-sheet offset on**, moving up to fourteen shots. A sheet of ten or more bulls, at least 0.8 of them with a mark, that fits
+   as aimed once one mark is set aside is read as aimed.
+2. **One mark more than bulls lost a real zero**, since no offset was looked for. On ten or more bulls it is now, leaving one mark out. The 6 ARC sheet
+   on which Alan drew a line from each bull to its hole had bulls 17, 18 and 19 given the next bull's hole; now they have their own.
+
+As read, 12 of the pictures change (seven sheets, some photographed more than once), and each was drawn and looked at. **A first version was
+wrong and was caught by Alan's own table:** without the 0.8 it read scan 6's second row at the bulls it landed on, not the ones it was fired at,
+and on sheets of six and nine bulls one mark is too large a share to judge by. `LoadBlockOnOsbTests.MarksGoToTheBullsAlanSaysTheyWereFiredAt` holds
+both sheets. **Still not right, and it cannot be told from the holes:** scan 4 of 20 September, whose rows 1 and 2 landed a bull over before the
+windage was changed; its photographs now keep shots at the bulls they are nearest and flag them, where they were carried along a chain before.
+`LoadBlockOnOsbTests`: the photograph, now on the `test-data` release, reads 25 holes on 25 bulls; nightly 275's own marks no longer move a
+good shot; the shifted sheet and the ordinary two-at-one-bull case are matched as before.
 
 ## Entries 529 and 530: the 16 and 19 December consistency audits (2026-12-23)
 

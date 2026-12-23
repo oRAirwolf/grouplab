@@ -282,7 +282,8 @@ public static class AutomaticMarking
             {
                 var plain = ShotAssignment.Assign(shotPages, bullPages, scoring: scoringBulls, capacity: ShotAssignment.OneBullTakesAll(scoringBulls, shotPages.Count));
                 int changed = assignment.Shots.Zip(plain.Shots).Count(p => p.First.Bull != p.Second.Bull);
-                if (changed > 0)
+                // A refused chain says which bulls to look at; the zero is not the reason for what was not moved.
+                if (changed > 0 && assignment.Refused is null)
                 {
                     assignment = assignment with { Reason = ImpactOffsets.WholeSheetWords(moved.Shift, changed) };
                     stage.Decide("whole sheet", moved.Shift.Describe(), assignment.Reason);

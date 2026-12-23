@@ -23,7 +23,12 @@ number is never reused and a question is never lost:
 
 ## 2026-12-23, question 122: when one mark is false and one hole is missed, should a shot be allowed to belong to no bull?
 
-**Status: open.** Found on Alan's weekend target (submission 2026-12-20_b4aa4c27, 25 shots at 25 bulls). Nightly 275 missed the hole above
+**Status: answered 2026-12-23, by Alan directly:** "make the matching refuse a long chain of shifts like this rather than explain it as the
+zero." Built the same day (`ShotAssignment.RefuseChain`): two or more shots moved one after another, each near its own nearest bull and far from the one it was
+given when the rest of the sheet is not, go back to their own bulls, and both screens name the bull with no hole and the one with two.
+No mark is left out of the figures, so (b) was not built, and (c)'s words are the ones on screen.
+
+Found on Alan's weekend target (submission 2026-12-20_b4aa4c27, 25 shots at 25 bulls). Nightly 275 missed the hole above
 bull 1 and counted a staple by the load block. That is 25 marks for 25 bulls, so `ImpactOffsets.ReadWholeSheet` and the one-to-one
 matching in `ShotAssignment` had to give every mark a bull and every bull a mark, and moved four good shots to neighboring bulls to do it. One
 false mark became five wrong shots: mean radius 0.826 in where the target's is 0.274, extreme spread 3.604 in where it is 1.106. The detection

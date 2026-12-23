@@ -486,6 +486,11 @@ public sealed class ResultView : UserControl, IOpenTarget
         {
             numbers.Children.Add(Screens.Card(Screens.Line(GroupLab.Core.Marking.UnitSwitch.Hint + "."), Screens.Dim(GroupLab.Core.Marking.UnitSwitch.HintMore)));
         }
+        // Alan, 2026-12-23: a long chain of shots each moved to the next bull was refused; which two bulls to look at in Fix holes is said.
+        if (GroupLab.Core.Marking.AssignmentReview.RefusedWords(result.State) is { } refused)
+        {
+            numbers.Children.Add(Screens.Card(Screens.Line(refused)).Id("result-refused-chain"));
+        }
         // Entry 341 section 2: a store-bought target's printed size is the scale, so the figures carry the warning and the way to check it.
         if (GroupLab.Core.StoreTargets.StoreTargetMatch.InPlay(result.State) && result.State.ImagePath is { } marked && File.Exists(marked))
         {

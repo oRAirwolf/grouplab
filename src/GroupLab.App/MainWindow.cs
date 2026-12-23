@@ -3267,6 +3267,12 @@ public sealed partial class MainWindow : Window
             }
         }
 
+        // Alan, 2026-12-23: a long chain of shots each moved to the next bull was refused; which two bulls to look at is said instead.
+        if (AssignmentReview.RefusedWords(state) is { } refusedChain)
+        {
+            statistics.Children.Add(Note(refusedChain));
+        }
+
         // Entry 229 section 4: every shot given to the bull it was fired at because they all landed off by the same amount, said, with the undo.
         if (session.WholeSheetShift() is not null && state.Assignment?.Reason is { } whole && whole.StartsWith("All shots are about", StringComparison.Ordinal))
         {

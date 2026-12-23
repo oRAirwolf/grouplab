@@ -110,6 +110,23 @@ public sealed record AssignmentReview(AssignmentMethod Method, string Reason, Im
     /// </summary>
     public IEnumerable<ShotAssignmentDetail> Moved => Shots.Where(s => s.Bull != s.DetectedBull);
 
+    /// <summary>A long chain of shifts the matching asked for and was refused, by the bulls' own indexes, or null (<see cref="RefusedChain"/>).</summary>
+    public RefusedChain? Refused { get; init; }
+
+    /// <summary>What a person is told when a long chain of shifts was refused, naming the bull with no hole and the one with two; null otherwise.</summary>
+    public static string? RefusedWords(MarkingState state)
+    {
+        ArgumentNullException.ThrowIfNull(state);
+        if (state.Assignment?.Refused is not { } chain)
+        {
+            return null;
+        }
+
+        string Label(int index) => state.Bulls.FirstOrDefault(b => b.Index == index)?.Label ?? (index + 1).ToString(System.Globalization.CultureInfo.InvariantCulture);
+        return string.Create(System.Globalization.CultureInfo.InvariantCulture,
+            $"Bull {Label(chain.EmptyBull)} has no hole and bull {Label(chain.CrowdedBull)} has two. Giving each bull one would have moved {chain.Shots} other shots off their own bulls, so GroupLab left them where they are. Look for a hole not marked at bull {Label(chain.EmptyBull)}, and for a mark that is not a hole at bull {Label(chain.CrowdedBull)}.");
+    }
+
     /// <summary>
     /// Whether the method is no longer the one detection used: an edit took the unplaced shots above the bulls left to them, so matching
     /// stopped being forced, or back below. A method that changes without saying so is a confident wrong answer (entry 70 section 3 item 4).

@@ -244,6 +244,16 @@ On this paper and backing a hole measures 0.301 in across the middle, **1.14 tim
 measured 0.765 to 0.949. That is entry 161's finding and entry 162's reason paper and backing are now recorded fields.
 
 
+# Submission b4aa4c27, 2026-12-20: Alan's load development sheet on OSB
+
+Alan's own phone photograph, sent from the application at the `publishable` level (consent version `consent_v2`, agreed 2026-12-20, 21:14
+UTC), and asked for as test data by Alan on 2026-12-23. For testing, and published on the `test-data` release and in research articles.
+What is published is its pixels alone, written again as a JPEG with no metadata of any kind.
+
+| File | Bytes | SHA-256 | What it is |
+|---|---|---|---|
+| `photo-load-block-264-osb-2026-12-20.jpg` | 2,557,571 | `78b750c49f64f202999853d2698dee2c802f187276277855606515e8261246bd` | 25 shots of .264 at 100 yd at 25 bulls, stapled to OSB (`LoadBlockOnOsbTests`) |
+
 # Submission 36d3e498, 2026-10-03: two .22 LR sheets photographed on a board
 
 Two phone photographs sent through the upload page on 2026-10-03, and passed on by Alan with the shooter's report (entry 354). The sender's

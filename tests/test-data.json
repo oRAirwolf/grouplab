@@ -84,6 +84,13 @@
       "bytes": 5205022,
       "what": "A phone photograph of a sheet the target generator made, 50 yd, 6x, diamond, GL-MBTW-2V2M-JTPE-4518, with 25 shots of .22 LR; pixels only, no metadata. Entry 354 section 2: a sheet on no list, read from its own codes.",
       "consent": "samples/PROVENANCE.md, submission 36d3e498 of 2026-10-03, publishable"
+    },
+    {
+      "name": "photo-load-block-264-osb-2026-12-20.jpg",
+      "sha256": "78b750c49f64f202999853d2698dee2c802f187276277855606515e8261246bd",
+      "bytes": 2557571,
+      "what": "Alan's phone photograph of a 5x5 Load Development with Load Block sheet, 25 shots of .264 at 100 yd, stapled to OSB; pixels only, no metadata. Nightly 275 missed the torn hole beside bull 1, counted a staple and moved four good shots.",
+      "consent": "samples/PROVENANCE.md, submission b4aa4c27 of 2026-12-20, publishable"
     }
   ]
 }

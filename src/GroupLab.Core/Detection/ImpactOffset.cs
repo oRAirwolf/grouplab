@@ -98,7 +98,14 @@ public static class ImpactOffsets
     /// as well, and the rule this replaces let one hole in ten fall outside the order, so once the fifteenth hole was added by hand both
     /// readings passed and the sheet fell back to nearest bull.
     /// </para>
-    /// Null where it does not apply: fewer than three holes, fewer than two scoring bulls, or more holes than scoring bulls.
+    /// <para>
+    /// <b>One mark that is no hole does not decide the zero</b> (Alan, 2026-12-23). A sheet that fits as aimed once any one mark is set aside, as well
+    /// as the offset does without that mark, is read as aimed: over every local sheet a false mark otherwise turned an offset on and moved up to
+    /// fourteen good shots. And with one mark more than bulls, the reading that leaves one out is taken, so a real zero is not lost to it. Both
+    /// only on ten bulls or more, and the first only on a nearly full sheet: on fewer marks one is too large a share to judge the rest by. Scan 6 of
+    /// 20 September, nine marks on 25 bulls with the second row landing on the third, is read by its shooting order as Alan's table has it.
+    /// </para>
+    /// Null where it does not apply: fewer than three holes, fewer than two scoring bulls, or two more holes than scoring bulls.
     /// </summary>
     public static WholeSheetReading? ReadWholeSheet(IReadOnlyList<Offset> holes, IReadOnlyList<Offset> bulls, IReadOnlyList<int> scoring)
     {
@@ -107,13 +114,13 @@ public static class ImpactOffsets
         ArgumentNullException.ThrowIfNull(scoring);
         var order = scoring.Where(i => i >= 0 && i < bulls.Count).Distinct().Order().ToList();
         int n = holes.Count;
-        if (order.Count < 2 || n < 3 || n > order.Count)
+        if (order.Count < 2 || n < 3 || n > order.Count + (order.Count >= EnoughBulls ? 1 : 0))
         {
             return null;
         }
 
         var inOrder = new List<SheetReading>();
-        for (int k = n; k <= Math.Min(order.Count, n + 1 + (n / 5)); k++)
+        for (int k = Math.Min(n, order.Count); k <= Math.Min(order.Count, n + 1 + (n / 5)); k++)
         {
             inOrder.Add(Readings(holes, bulls, [.. order.Take(k)])[0]);
         }
@@ -130,8 +137,26 @@ public static class ImpactOffsets
         var (asAimed, plain) = Match(holes, [.. order.Select(i => bulls[i])], Offset.Zero);
         if (Close(plain, best, n))
         {
-            var aimed = new SheetReading([.. asAimed.Select(m => order[m]).Order()], Offset.Zero, plain);
+            return AsAimed();
+        }
+
+        WholeSheetReading AsAimed()
+        {
+            var aimed = new SheetReading([.. asAimed.Where(m => m < order.Count).Select(m => order[m]).Order()], Offset.Zero, plain);
             return new WholeSheetReading(aimed, [aimed], false);
+        }
+
+        // The mark whose leaving out helps the sheet as aimed the most, and what the offsets cost without it.
+        if (order.Count >= EnoughBulls && n <= order.Count && n >= NearlyFull * order.Count)
+        {
+            var aims = order.Select(i => bulls[i]).ToList();
+            var (without, alone) = Enumerable.Range(0, n).Select(h => (Holes: (IReadOnlyList<Offset>)[.. holes.Where((_, i) => i != h)], 0))
+                .Select(x => (x.Holes, Match(x.Holes, aims, Offset.Zero).Cost)).MinBy(x => x.Cost);
+            double rival = Math.Min(Match(without, aims, anywhere[0].Shift).Cost, Match(without, aims, ordered.Shift).Cost);
+            if (Close(alone, rival, n - 1))
+            {
+                return AsAimed();
+            }
         }
 
         bool orderFits = Close(ordered.Cost, best, n);
@@ -197,8 +222,8 @@ public static class ImpactOffsets
             {
                 var (pairs, _) = Match(holes, targets, shift);
                 var next = new Offset(
-                    Middle([.. holes.Select((h, i) => h.X - targets[pairs[i]].X)]),
-                    Middle([.. holes.Select((h, i) => h.Y - targets[pairs[i]].Y)]));
+                    Middle([.. holes.Select((h, i) => (h, i)).Where(x => pairs[x.i] < targets.Count).Select(x => x.h.X - targets[pairs[x.i]].X)]),
+                    Middle([.. holes.Select((h, i) => (h, i)).Where(x => pairs[x.i] < targets.Count).Select(x => x.h.Y - targets[pairs[x.i]].Y)]));
                 bool settled = next.Minus(shift).Length < 0.01;
                 shift = next;
                 if (settled)
@@ -210,7 +235,7 @@ public static class ImpactOffsets
             var (matched, cost) = Match(holes, targets, shift);
             if (!found.Any(f => f.Shift.Minus(shift).Length <= SameOffset))
             {
-                found.Add(new SheetReading([.. matched.Select(m => among[m]).Order()], shift, cost));
+                found.Add(new SheetReading([.. matched.Where(m => m < among.Count).Select(m => among[m]).Order()], shift, cost));
             }
         }
 
@@ -218,10 +243,14 @@ public static class ImpactOffsets
         return found;
     }
 
-    /// <summary>The one-to-one matching of holes, moved back by <paramref name="shift"/>, to bulls, and its total distance.</summary>
+    /// <summary>
+    /// The one-to-one matching of holes, moved back by <paramref name="shift"/>, to bulls, and its total distance. With one hole more than bulls, one is
+    /// left out at no cost and matched to the position after the last bull.
+    /// </summary>
     private static (int[] Matched, double Cost) Match(IReadOnlyList<Offset> holes, IReadOnlyList<Offset> targets, Offset shift)
     {
-        var cost = new double[holes.Count, targets.Count];
+        int places = Math.Max(targets.Count, holes.Count);
+        var cost = new double[holes.Count, places];
         for (int h = 0; h < holes.Count; h++)
         {
             for (int t = 0; t < targets.Count; t++)
@@ -230,7 +259,7 @@ public static class ImpactOffsets
             }
         }
 
-        var matched = ShotAssignment.Hungarian(cost, holes.Count, targets.Count);
+        var matched = ShotAssignment.Hungarian(cost, holes.Count, places);
         return (matched, matched.Select((t, h) => cost[h, t]).Sum());
     }
 
@@ -243,6 +272,10 @@ public static class ImpactOffsets
     /// <summary>What a person is told when every shot was given to the bull it was fired at rather than its nearest.</summary>
     public static string WholeSheetWords(Offset shift, int moved) => string.Create(CultureInfo.InvariantCulture,
         $"All shots are about {Math.Abs(shift.Y) / 254:0.00} in {(shift.Y < 0 ? "high" : "low")} and {Math.Abs(shift.X) / 254:0.00} in {(shift.X < 0 ? "left" : "right")} of the bulls they were fired at, so {moved} {(moved == 1 ? "is" : "are")} given to the bull below or beside {(moved == 1 ? "it" : "them")} rather than the nearest one. The rifle's zero moved them; zero first, or a sheet of one shot per bull cannot tell whose shot is whose.");
+
+    /// <summary>The fewest scoring bulls, and the share of them with a mark, for one mark to be set aside as perhaps no hole.</summary>
+    private const int EnoughBulls = 10;
+    private const double NearlyFull = 0.8;
 
     /// <summary>How near two offsets have to be to count as the same answer, in page dmm. A millimetre.</summary>
     private const double SameOffset = 10;

@@ -877,7 +877,7 @@ public sealed class MarkingSession
             ? null
             : new AssignmentReview(assignment.Method, assignment.Reason,
                 [.. surviving.Select((at, i) => AssignmentReview.Detail(firstId + i, detections[at].Assignment, detections[at].Assignment.Bull))],
-                [.. rejected], assignment.Method));
+                [.. rejected], assignment.Method) { Refused = assignment.Refused is { } r && bulls.ToList() is var all ? new RefusedChain(all[r.EmptyBull].Index, all[r.CrowdedBull].Index, r.Shots) : null });
     }
 
     private void Load(ScaleReference scale, IEnumerable<BullAim> bulls, IReadOnlyList<(PointD Image, int? Bull, double? Diameter, DetectedOversize? Oversize, MarkSize? Size)> detections, string summary, DetectionRecord? detection, GroupLab.Core.Capture.CaptureRecord? capture, int? setSheet, Func<int, IReadOnlyList<int>, AssignmentReview?> review)
@@ -1080,7 +1080,7 @@ public sealed class MarkingSession
         return state with
         {
             Shots = [.. state.Shots.Select(s => bulls.TryGetValue(s.Id, out int? bull) ? s with { Bull = bull } : s)],
-            Assignment = previous with { Method = result.Method, Reason = reason, Shots = [.. details] },
+            Assignment = previous with { Method = result.Method, Reason = reason, Shots = [.. details], Refused = result.Refused is { } r ? new RefusedChain(open[r.EmptyBull].Index, open[r.CrowdedBull].Index, r.Shots) : null },
         };
     }
 

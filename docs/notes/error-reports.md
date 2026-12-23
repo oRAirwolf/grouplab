@@ -13,17 +13,20 @@ before anything else. The Mac's copy carries no LLVM, so a Mac report that looks
 
 ## The weekend's target, 2026-12-20, nightly 275 on Android (a photo sent by itself, publishable, and Alan's word that detection was poor): one hole missed, one invented, four shots at the wrong bulls
 
-- **Material:** submission 2026-12-20_b4aa4c27, a 5x5 load development sheet stapled to a chipboard, 25 shots of .264 at 100 yd, one a bull. The
+- **Material:** submission 2026-12-20_b4aa4c27, a 5x5 load development sheet stapled to OSB, 25 shots of .264 at 100 yd, one a bull. The
   folder `grouplab-local/weekend-2026-12-20` named for more photos did not exist. The computer reads the photo exactly as the phone did.
 - **Missed:** the hole above bull 1. Hairline tears stretch its outline, so its hull solidity is 0.51 against a floor of 0.55, and the
-  torn-hole rescue only reaches 1.5 holes from a bull's middle; this one is about 2.1 away.
+  torn-hole rescue only reaches 1.5 holes from a bull's middle; this one is about 2.1 away. The marker beside it was not the cause: the
+  candidates the log lists inside markers are the markers' own squares, and this hole was judged on its own and refused.
 - **Invented:** a staple by the load block's corner. Closing joined it to the printed line beside it into one long mark of a hole's area.
 - **What that did:** 25 marks for 25 bulls, so the one-to-one matching put the staple on a bull and moved four good shots to neighbors.
 - **Fixed, 2026-12-23** (`RenderDifferenceHoleDetector.SolidCore.cs`): a mark refused only as ragged is a hole when opening it leaves one solid,
   dark, hole-sized middle with paper round it; on a photograph a long mark is refused when no part of it is as wide as 0.57 of a hole, unless
   much of it is very dark (a hole over a light board can be only its shadowed rim), or when its widest part is mostly bare paper. All 25 are
   now at their own bulls: mean radius 0.826 to 0.274 in, extreme spread 3.604 to 1.106 in. `SolidCoreTests`. Measurements in
-  PHASE1-RESULTS.md. The matching itself is unchanged; question 122 proposes what to do about it. **Status:** in the next nightly.
+  PHASE1-RESULTS.md. **The matching** now refuses a chain like this, of two shots or more (`ShotAssignment.RefuseChain`, question 122): the four shots stay at
+  their own bulls, and both screens say bull 1 has no hole and bull 25 has two. The photograph is on the `test-data` release and
+  `LoadBlockOnOsbTests` holds its 25 holes to their bulls. **Status:** in the next nightly.
 
 ## 90 and 91, 2026-12-19 and 2026-12-20, build 275 (Android; and iPhone, unsupported iOS 18): Capture and Result look like buttons
 

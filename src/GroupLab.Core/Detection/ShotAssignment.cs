@@ -30,7 +30,18 @@ public static class AssignmentMethods
 }
 
 /// <summary>An assignment of shots to bulls, the method used and why.</summary>
-public sealed record ShotAssignmentResult(AssignmentMethod Method, string Reason, IReadOnlyList<AssignedShot> Shots);
+public sealed record ShotAssignmentResult(AssignmentMethod Method, string Reason, IReadOnlyList<AssignedShot> Shots)
+{
+    /// <summary>The long chain of shifts the matching asked for and was refused, or null.</summary>
+    public RefusedChain? Refused { get; init; }
+}
+
+/// <summary>
+/// Alan, 2026-12-23: a hole missed at one bull and a mark that is no hole at another make as many marks as bulls, and one-to-one matching then
+/// hands shot after shot to the next bull to carry the extra mark to the empty one. This is what that chain would have joined: the bull left
+/// with no hole, the bull with one too many, and how many shots it would have moved off their own bulls.
+/// </summary>
+public sealed record RefusedChain(int EmptyBull, int CrowdedBull, int Shots);
 
 /// <summary>
 /// Stage S9 of docs/DETECTION-PIPELINE.md and docs/PHASE1-BRIEF.md section 4.5: shots to bulls. Nearest-bull is not the
@@ -108,6 +119,7 @@ public static class ShotAssignment
         var assigned = new AssignedShot[shots.Count];
         var method = AssignmentMethod.OneToOne;
         var reasons = new List<string>();
+        RefusedChain? refused = null;
         foreach (bool pool in (bool[])[true, false])
         {
             int[] poolBulls = [.. Enumerable.Range(0, bulls.Count).Where(b => scoring[b] == pool)];
@@ -123,6 +135,7 @@ public static class ShotAssignment
                 method = AssignmentMethod.NearestBull;
             }
 
+            refused ??= part.Refused is { } r ? new RefusedChain(poolBulls[r.EmptyBull], poolBulls[r.CrowdedBull], r.Shots) : null;
             reasons.Add(string.Create(System.Globalization.CultureInfo.InvariantCulture, $"{poolShots.Length} {(pool ? "scoring" : "sighter")} shots for {poolBulls.Length} {(pool ? "scoring" : "sighter")} bulls, {part.Reason}"));
             for (int k = 0; k < poolShots.Length; k++)
             {
@@ -140,10 +153,87 @@ public static class ShotAssignment
             }
         }
 
-        return new ShotAssignmentResult(method, string.Join("; ", reasons), assigned);
+        return new ShotAssignmentResult(method, string.Join("; ", reasons), assigned) { Refused = refused };
     }
 
     private static double Distance(PointD a, PointD b) => Math.Sqrt(Math.Pow(a.X - b.X, 2) + Math.Pow(a.Y - b.Y, 2));
+
+    /// <summary>The fewest shots moved one after another that make a chain: one is what two holes at one bull beside an empty one ordinarily ask for.</summary>
+    private const int LongChain = 2;
+
+    /// <summary>
+    /// How much further from the bull it was given than the rest of the sheet's shots are from theirs a chain's shots must be, by their medians, and
+    /// the most of that rest's median they may be from their own nearest bull. A sheet whose every shot is off by the rifle's zero moves shots
+    /// in chains too, and there every shot, moved or not, is as far from its bull, so it is never refused.
+    /// </summary>
+    private const double ChainFar = 2.5, ChainNear = 2.0;
+
+    /// <summary>
+    /// Undoes, in place, a chain of shifts from a bull with one mark too many to a bull with none, where every shot in it lies as near its own
+    /// nearest bull as the rest of the sheet does and far from the one it was given. The shots go back to their nearest bulls and the crowded
+    /// bull's are flagged. Null, with nothing changed, where there is no such chain.
+    /// </summary>
+    private static RefusedChain? RefuseChain(AssignedShot[] placed, int bulls, double margin)
+    {
+        var holder = new int[bulls];
+        Array.Fill(holder, -1);
+        foreach (var s in placed)
+        {
+            holder[s.Bull!.Value] = s.Shot;
+        }
+
+        bool Displaced(int s) => placed[s].Bull != placed[s].NearestBull;
+        var rest = placed.Where(s => !Displaced(s.Shot)).Select(s => s.Distance).Order().ToList();
+        var wanted = placed.Select(s => s.NearestBull).ToHashSet();
+        RefusedChain? longest = null;
+        for (int empty = 0; empty < bulls; empty++)
+        {
+            if (holder[empty] < 0 || wanted.Contains(empty))
+            {
+                continue;
+            }
+
+            var chain = new List<int>();
+            int bull = empty;
+            while (holder[bull] >= 0 && Displaced(holder[bull]) && chain.Count <= placed.Length)
+            {
+                chain.Add(holder[bull]);
+                bull = placed[holder[bull]].NearestBull;
+            }
+
+            if (chain.Count < LongChain || rest.Count < chain.Count || holder[bull] < 0)
+            {
+                continue;
+            }
+
+            double usual = rest[rest.Count / 2];
+            if (chain.Select(s => placed[s].Distance).Order().ElementAt(chain.Count / 2) < ChainFar * usual
+                || chain.Select(s => placed[s].NearestDistance).Order().ElementAt(chain.Count / 2) > ChainNear * usual)
+            {
+                continue;
+            }
+
+            foreach (int s in chain)
+            {
+                placed[s] = placed[s] with { Bull = placed[s].NearestBull, Distance = placed[s].NearestDistance, Ambiguous = placed[s].Margin < margin };
+            }
+
+            for (int s = 0; s < placed.Length; s++)
+            {
+                if (placed[s].Bull == bull)
+                {
+                    placed[s] = placed[s] with { Ambiguous = true };
+                }
+            }
+
+            if (longest is null || chain.Count > longest.Shots)
+            {
+                longest = new RefusedChain(empty, bull, chain.Count);
+            }
+        }
+
+        return longest;
+    }
 
     /// <summary>One pool of bulls, every shot competing for it: the matching of the class summary.</summary>
     private static ShotAssignmentResult AssignPool(IReadOnlyList<PointD> shots, IReadOnlyList<PointD> bulls, double gateInches, IReadOnlyList<int>? capacity = null, bool nearestOnly = false)
@@ -198,13 +288,15 @@ public static class ShotAssignment
             string reason = slots.Length > bulls.Count
                 ? string.Create(System.Globalization.CultureInfo.InvariantCulture, $"matched with the bulls the marking names taking more than one, {slots.Length} places for {shots.Count} shots")
                 : shots.Count == bulls.Count ? "as many shots as bulls" : "fewer shots than bulls, matched against a subset";
-            return new ShotAssignmentResult(AssignmentMethod.OneToOne, reason,
-                [.. Enumerable.Range(0, shots.Count).Select(s =>
-                {
-                    var (nearest, nearestDistance, gap) = Nearest(s);
-                    int bull = slots[matched[s]];
-                    return new AssignedShot(s, bull, cost[s, bull], nearest, nearestDistance, gap, gap < margin || bull != nearest);
-                })]);
+            AssignedShot[] placed = [.. Enumerable.Range(0, shots.Count).Select(s =>
+            {
+                var (nearest, nearestDistance, gap) = Nearest(s);
+                int bull = slots[matched[s]];
+                return new AssignedShot(s, bull, cost[s, bull], nearest, nearestDistance, gap, gap < margin || bull != nearest);
+            })];
+            var refused = slots.Length == bulls.Count ? RefuseChain(placed, bulls.Count, margin) : null;
+            return new ShotAssignmentResult(AssignmentMethod.OneToOne, refused is null ? reason : string.Create(System.Globalization.CultureInfo.InvariantCulture,
+                $"{reason}; {refused.Shots} shots kept at their own bulls rather than each moved to the next"), placed) { Refused = refused };
         }
 
         return new ShotAssignmentResult(AssignmentMethod.NearestBull, "more shots than bulls, so no one-to-one matching is forced",
