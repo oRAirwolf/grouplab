@@ -134,9 +134,12 @@ public class Entry280Tests
             var state = window.Session.State;
             foreach (var (aim, own) in GroupAnalysis.ByAimPoint(state))
             {
-                Assert.Contains(ResultWords.AimPoint(aim, own, UnitSettings.Imperial), text);
+                Assert.Contains(ResultWords.AimPoint(aim, own, UnitSettings.Imperial, Size), text);
             }
 
+            // GitHub issue 3: in the scope's angle, as the group's figures are, since the shot distance is known.
+            string Size(double inches) => UnitSettings.Imperial.AngleText(inches, state.ShotDistanceInches)!;
+            Assert.Contains(text, t => t.StartsWith("Aim 1: 5 shots, mean radius ", StringComparison.Ordinal) && t.Contains(" MOA", StringComparison.Ordinal));
             Assert.Contains(ResultWords.AimPointsPooled, text);
         }
         finally

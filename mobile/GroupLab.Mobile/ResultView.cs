@@ -527,7 +527,7 @@ public sealed class ResultView : UserControl, IOpenTarget
                 {
                     var on = state.Shots.Where(s => s.IsShot && s.Bull == b).ToList();
                     string shotsWords = on.Count == 1 ? "1 shot" : on.Count + " shots";
-                    litSays.Text = $"Bull {aim.Label}: {shotsWords}" + (ResultFigures.BullOffset(state, on, units) is { } landed ? ", " + landed + " of its center." : ".");
+                    litSays.Text = $"Bull {aim.Label}: {shotsWords}" + (ResultFigures.BullOffset(state, on, units, SizeAt(state)) is { } landed ? ", " + landed + " of its center." : ".");
                 }
             }
 
@@ -922,6 +922,9 @@ public sealed class ResultView : UserControl, IOpenTarget
         return at < 0 ? Brushes.OrangeRed : new SolidColorBrush(marks[at % marks.Count]);
     }
 
+    /// <summary>GitHub issue 3: a size as the figures give it, the scope's angle where the shot distance is known, a length where it is not.</summary>
+    private Func<double, string> SizeAt(MarkingState state) => inches => units.AngleText(inches, state.ShotDistanceInches) ?? units.Length(inches);
+
     private Control? AimPoints(PhoneResult result, ShotSetup setup, Action again)
     {
         var state = session.State;
@@ -937,7 +940,7 @@ public sealed class ResultView : UserControl, IOpenTarget
         {
             var dot = new Avalonia.Controls.Shapes.Ellipse { Width = 12, Height = 12, Fill = AimColour(state, aim.Index), Margin = new Thickness(0, 0, 6, 0) };
             var chip = new Button { Content = new StackPanel { Orientation = Avalonia.Layout.Orientation.Horizontal, Children = { dot, new TextBlock { Text = "Aim " + aim.Label } } }, MinHeight = Screens.Touch, Margin = new Thickness(0, 0, 6, 6) };
-            chip.Click += (_, _) => said.Text = ResultWords.AimPoint(aim, own, units);
+            chip.Click += (_, _) => said.Text = ResultWords.AimPoint(aim, own, units, SizeAt(state));
             chips.Children.Add(chip);
         }
 

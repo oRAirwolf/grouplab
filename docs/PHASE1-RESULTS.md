@@ -582,7 +582,10 @@ Request 130 answered (b): Code posts the replies, each after the nightly that ca
    words over a 3 px orange line, the other plain, one hairline under both (`PhoneStyles.Tab`, `CapturePage.WithBar`). Looked at in dark
    and light, rendered. Same names, ids and touch height, so a screen reader and the scripts find them as before.
 
-Request 130 answered (b): Code posts the replies on the public repository's issues 2 to 5 itself, each after the nightly that carries its fix.
+The whole App suite found that point 1 had also reached the hand-placed aim points on the computer, whose test still expected inches, and
+that the phone's aim points and its lit bull did not follow yet; both do now (`ResultView.SizeAt`).
+`Entry353Tests.ContinueOnTheCaliberQuestionWorksWithTheKeyboardUp` failed once with three test runs side by side ("Continue did nothing"),
+then passed alone, with its class, and in the same half of the suite run again; the cause was not found.
 
 ## Decision log
 
