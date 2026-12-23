@@ -584,8 +584,11 @@ Request 130 answered (b): Code posts the replies, each after the nightly that ca
 
 The whole App suite found that point 1 had also reached the hand-placed aim points on the computer, whose test still expected inches, and
 that the phone's aim points and its lit bull did not follow yet; both do now (`ResultView.SizeAt`).
-`Entry353Tests.ContinueOnTheCaliberQuestionWorksWithTheKeyboardUp` failed once with three test runs side by side ("Continue did nothing"),
-then passed alone, with its class, and in the same half of the suite run again; the cause was not found.
+`Entry353Tests.ContinueOnTheCaliberQuestionWorksWithTheKeyboardUp` failed about one run in three. **Cause: the test, not the phone.** The question
+offers the calibers and distances used lately; with enough of them, left by whichever tests ran before, Continue sat under the keyboard's bar,
+where a person presses Next or scrolls. The test now sets four of each itself, scrolls to Continue as a person would, and puts the settings
+back. **Seen on the way, not changed:** on the smallest screen checked, 320 by 568, with four of each and the distance chosen, Continue's words
+end 12 units under the bar until the question is scrolled.
 **Error report 93, found and fixed while waiting for this work's checks:** a photo turned with Rotate left, or by its own tag, and scaled by hand had
 across and up exchanged on the plot and in the zero correction. `GroupAnalysis.CompositeOffsets` now turns the offsets once for everything;
 the cause and what was never wrong are in error-reports.md. Question 123 asks about a rectangle turned after it is tapped.

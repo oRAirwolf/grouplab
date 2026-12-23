@@ -24,13 +24,17 @@ public class Entry353Tests
         Dispatcher.UIThread.RunJobs();
     }
 
-    private static (Shell Shell, Window Window, CapturePage Capture) OnCapture(string? calibre)
+    private static void Started()
     {
         if (Phone.Platform is null)
         {
             Phone.Start(new TestPhone(), Avalonia.Application.Current!, () => "US", null);
         }
+    }
 
+    private static (Shell Shell, Window Window, CapturePage Capture) OnCapture(string? calibre)
+    {
+        Started();
         GroupLab.Mobile.Dev.Scenario.AnswerFirstRun(Phone.Settings);
         Phone.Settings.SaveShotSetup(calibre, null);
         var shell = new Shell();
@@ -51,13 +55,35 @@ public class Entry353Tests
     private static T Named<T>(Control within, string id) where T : Control =>
         within.GetVisualDescendants().OfType<T>().Single(c => AutomationProperties.GetAutomationId(c) == id);
 
+    /// <summary>The keyboard's room as it stands, for a failure's message.</summary>
+    private static string Named(Window window)
+    {
+        var shell = (Shell)window.Content!;
+        var bar = shell.Keyboard.Bar;
+        return $"keyboard top {shell.Keyboard.KeyboardTop}, margin {shell.Margin.Bottom}, bar on the window {bar.GetVisualParent() is not null} at {bar.TranslatePoint(default, window)}, focus on {TopLevel.GetTopLevel(shell)?.FocusManager?.GetFocusedElement()}, shell {shell.Bounds}, active {window.IsActive}, sheet {string.Join(" / ", shell.GetVisualDescendants().OfType<ScrollViewer>().Where(s => s.IsEffectivelyVisible).Select(s => s.Bounds + " off " + s.Offset))}";
+    }
+
     /// <summary>A finger's tap on the middle of <paramref name="control"/>: down, the layout pass a real screen runs, then up at the same point.</summary>
     private static void Tap(Window window, Control control)
     {
         // A tap is hit tested against the frame last drawn, which a busy run can leave behind the layout (report 87's tests found it).
-        Avalonia.Headless.AvaloniaHeadlessPlatform.ForceRenderTimerTick();
-        Dispatcher.UIThread.RunJobs();
-        var at = control.TranslatePoint(new Point(control.Bounds.Width / 2, control.Bounds.Height / 2), window)!.Value;
+        // The work run after a frame can move the page again, so frames are drawn until the one the press meets has the control under the
+        // finger.
+        Point at = default;
+        object? under = null;
+        for (int frame = 0; frame < 10; frame++)
+        {
+            Dispatcher.UIThread.RunJobs();
+            Avalonia.Headless.AvaloniaHeadlessPlatform.ForceRenderTimerTick();
+            at = control.TranslatePoint(new Point(control.Bounds.Width / 2, control.Bounds.Height / 2), window)!.Value;
+            under = window.InputHitTest(at);
+            if ((under as Visual)?.GetSelfAndVisualAncestors().Contains(control) == true)
+            {
+                break;
+            }
+        }
+
+        Assert.True((under as Visual)?.GetSelfAndVisualAncestors().Contains(control), $"{under} lies over {AutomationProperties.GetAutomationId(control) ?? control.GetType().Name} at {at}; {Named(window)}");
         window.MouseDown(at, MouseButton.Left);
         Settle();
         window.MouseUp(at, MouseButton.Left);
@@ -67,7 +93,16 @@ public class Entry353Tests
     [AvaloniaFact]
     public void ContinueOnTheCaliberQuestionWorksWithTheKeyboardUp()
     {
-        var (was, wasInches) = Phone.Settings.LoadShotSetup();
+        Started();
+        string file = Phone.Settings.Path;
+        byte[]? before = File.Exists(file) ? File.ReadAllBytes(file) : null;
+        // Calibers and distances used lately, as anybody has after a few targets. They make the question taller; a test that ran before this one
+        // left them now and then, and Continue was then partly under the keyboard's bar (2026-12-23).
+        foreach (var (used, inches) in new[] { (".308 Winchester", 3600.0), (".223 Remington", 7200.0), (".22 LR", 1800.0), ("6mm ARC", 10800.0) })
+        {
+            Phone.Settings.SaveShotSetup(used, inches);
+        }
+
         var (shell, window, capture) = OnCapture(null);
         try
         {
@@ -81,13 +116,24 @@ public class Entry353Tests
             shell.Keyboard.Opened(874 - 336);
             Settle();
 
-            Tap(window, Named<Button>(capture, "capture-ask-continue"));
+            // The caliber is not the last field, so the bar says Next and the sheet stays at the field; a person scrolls down to Continue.
+            var go = Named<Button>(capture, "capture-ask-continue");
+            go.BringIntoView();
+            Tap(window, go);
             Assert.False(capture.Asking, "Continue did nothing");
         }
         finally
         {
             window.Close();
-            Phone.Settings.SaveShotSetup(was, wasInches);
+            // The calibers above are taken back too, so no later test finds the question taller than it expects.
+            if (before is null)
+            {
+                File.Delete(file);
+            }
+            else
+            {
+                File.WriteAllBytes(file, before);
+            }
         }
     }
 
