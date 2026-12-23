@@ -138,16 +138,18 @@ public static class ResultWords
     }
 
     /// <summary>One aim point's own figures, board MultiAim: "Aim B: 5 shots, mean radius 0.41 in, extreme spread 1.20 in, center 0.30 in from its aim."</summary>
-    public static string AimPoint(BullAim aim, GroupFigures? own, UnitSettings units)
+    /// <param name="size">GitHub issue 3: a size in the unit the figures beside it are in; without one, the person's length.</param>
+    public static string AimPoint(BullAim aim, GroupFigures? own, UnitSettings units, Func<double, string>? size = null)
     {
         ArgumentNullException.ThrowIfNull(aim);
         ArgumentNullException.ThrowIfNull(units);
+        size ??= units.Length;
         return own is null
             ? $"Aim {aim.Label}: no shots yet."
             : string.Create(CultureInfo.InvariantCulture, $"Aim {aim.Label}: {own.Shots} shots")
-              + (own.MeanRadius is { } mr ? ", mean radius " + units.Length(mr.Value) : "")
-              + (own.ExtremeSpread is { } es ? ", extreme spread " + units.Length(es.Value) : "")
-              + (own.CentreFromAim is { } c ? ", center " + units.Length(Math.Sqrt((c.X * c.X) + (c.Y * c.Y))) + " from its aim" : "") + ".";
+              + (own.MeanRadius is { } mr ? ", mean radius " + size(mr.Value) : "")
+              + (own.ExtremeSpread is { } es ? ", extreme spread " + size(es.Value) : "")
+              + (own.CentreFromAim is { } c ? ", center " + size(Math.Sqrt((c.X * c.X) + (c.Y * c.Y))) + " from its aim" : "") + ".";
     }
 
     /// <summary>The note under the aim points: the figures above are pooled.</summary>

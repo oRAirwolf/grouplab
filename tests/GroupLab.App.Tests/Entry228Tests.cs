@@ -59,7 +59,14 @@ public class Entry228Tests
             Assert.Contains(said, n => n.Contains("taken at an angle", StringComparison.Ordinal));
             Assert.Contains(said, n => n.StartsWith("The scale is uncertain by about", StringComparison.Ordinal));
             Assert.Contains("Bull by bull", said);
-            Assert.Contains(said, n => n.StartsWith("Bull 2: 3 shots", StringComparison.Ordinal));
+            Assert.Contains(said, n => n.StartsWith("Bull 2: 3 shots", StringComparison.Ordinal) && n.EndsWith(" in", StringComparison.Ordinal));
+
+            // GitHub issue 3: with the shot distance known the rows are in the scope's angle, as the group's figures are.
+            window.Session.SetShotDistance(3600);
+            Dispatcher.UIThread.RunJobs();
+            string row = Assert.Single(window.FigureNames, n => n.StartsWith("Bull 2: 3 shots", StringComparison.Ordinal));
+            Assert.EndsWith(" MOA", row, StringComparison.Ordinal);
+            Assert.DoesNotContain(" in ", row, StringComparison.Ordinal);
         }
         finally
         {

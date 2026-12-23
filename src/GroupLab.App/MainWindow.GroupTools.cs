@@ -96,7 +96,7 @@ public sealed partial class MainWindow
                 VerticalAlignment = VerticalAlignment.Center,
                 Margin = new Thickness(0, 0, Tokens.Space8, 0),
             };
-            aimPoints.Children.Add(new DockPanel { Children = { dot, Line(ResultWords.AimPoint(aim, own, units)) } });
+            aimPoints.Children.Add(new DockPanel { Children = { dot, Line(ResultWords.AimPoint(aim, own, units, inches => Sized(inches, state.ShotDistanceInches).Value)) } });
             at++;
         }
 

@@ -82,6 +82,17 @@ public class ResultFiguresTests
         Assert.Equal(units.Length(mr) + " on the paper", moa[0].Beneath);
     }
 
+    /// <summary>GitHub issue 3: Bull by bull is in the unit the other figures are in, an angle where one is chosen and the length otherwise.</summary>
+    [Fact]
+    public void BullByBullIsInTheUnitOfTheOtherFigures()
+    {
+        var state = Group();
+        state = state with { Bulls = [new BullAim(0, "1", new PointD(500, 500))], Shots = [.. state.Shots.Select(s => s with { Bull = 0 })] };
+        string Row(AngularUnit? angle) => Assert.Single(ResultFigures.Build(state, UnitSettings.Imperial, angle).Sections.Single(s => s.Key == "bulls").Figures).Value;
+        Assert.Matches(@"^20 shots, \d+\.\d{3} in right and \d+\.\d{3} in low$", Row(null));
+        Assert.Matches(@"^20 shots, \d+\.\d{2} MOA right and \d+\.\d{2} MOA low$", Row(AngularUnit.Moa));
+    }
+
     /// <summary>Every figure with a range says what its shots can say, and what half as many would have done.</summary>
     [Fact]
     public void AFigureWithARangeSaysWhatTheShotsCanSay()

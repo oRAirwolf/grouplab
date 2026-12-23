@@ -6033,6 +6033,10 @@ public sealed partial class MainWindow : Window
     /// Entry 376 section A4: on every sheet of bulls, not only one placed by hand, and each row is a button that lights its bull, its holes
     /// and the lines between them on the picture, so Bull by bull is the way to check which bull each shot was given to.
     /// </para>
+    /// <para>
+    /// GitHub issue 3 (Alan's yes, 2026-12-23): its sizes are in what the group's figures lead with, the scope's angle where the shot
+    /// distance is known, with the size on the paper in the row's tooltip; it used to stay in inches.
+    /// </para>
     private void AddBullByBull(MarkingState state)
     {
         bool byHand = MarkingCanvas.PlacedByHand(state);
@@ -6048,16 +6052,23 @@ public sealed partial class MainWindow : Window
             var shots = state.Shots.Where(s => s.IsShot && s.Exclusion is null && s.Bull == bull.Index).ToList();
             var offsets = GroupAnalysis.CompositeOffsets(state, shots);
             string line;
+            string? other = null;
             if (offsets.Count == 0)
             {
                 line = $"Bull {bull.Label}: no shots";
             }
             else
             {
+                double? distance = state.ShotDistanceInches;
                 double cx = offsets.Average(o => o.X), cy = offsets.Average(o => o.Y);
                 double spread = offsets.SelectMany(a => offsets.Select(b => Math.Sqrt(((a.X - b.X) * (a.X - b.X)) + ((a.Y - b.Y) * (a.Y - b.Y))))).Max();
-                line = $"Bull {bull.Label}: {offsets.Count} shot{(offsets.Count == 1 ? "" : "s")}, center {units.Length(Math.Abs(cx))} {(cx >= 0 ? "right" : "left")} and {units.Length(Math.Abs(cy))} {(cy > 0 ? "low" : "high")}"
-                    + (offsets.Count > 1 ? $", extreme spread {units.Length(spread)}" : "");
+                string Said(Func<double, string?> size) => $"center {size(Math.Abs(cx))} {(cx >= 0 ? "right" : "left")} and {size(Math.Abs(cy))} {(cy > 0 ? "low" : "high")}"
+                    + (offsets.Count > 1 ? $", extreme spread {size(spread)}" : "");
+                line = $"Bull {bull.Label}: {offsets.Count} shot{(offsets.Count == 1 ? "" : "s")}, " + Said(inches => Sized(inches, distance).Value);
+                if (Sized(spread, distance).Beneath is not null)
+                {
+                    other = sizeOnPaperFirst ? "As an angle: " + Said(inches => Aim.AngleText(inches, distance)) : "On the paper: " + Said(units.Length);
+                }
             }
 
             var row = new Button
@@ -6077,6 +6088,11 @@ public sealed partial class MainWindow : Window
             int lit = bull.Index;
             row.Click += (_, _) => LightBull(lit);
             Avalonia.Automation.AutomationProperties.SetName(row, line + ". Light it on the picture.");
+            if (other is not null)
+            {
+                ToolTip.SetTip(row, other);
+            }
+
             advancedFigures.Children.Add(row);
         }
     }

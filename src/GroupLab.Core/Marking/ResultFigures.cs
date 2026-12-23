@@ -117,7 +117,7 @@ public static class ResultFigures
             // the bull, its holes and the lines between them: Bull by bull is the way to check the matching.
             string name = state.Bulls.FirstOrDefault(b => b.Index == bull.Key)?.Label ?? (bull.Key + 1).ToString(CultureInfo.InvariantCulture);
             string count = bull.Count() == 1 ? "1 shot" : $"{bull.Count()} shots";
-            bulls.Add(new ResultFigure(BullKey + bull.Key.ToString(CultureInfo.InvariantCulture), "Bull " + name, BullOffset(state, [.. bull], units) is { } landed ? count + ", " + landed : count));
+            bulls.Add(new ResultFigure(BullKey + bull.Key.ToString(CultureInfo.InvariantCulture), "Bull " + name, BullOffset(state, [.. bull], units, Size) is { } landed ? count + ", " + landed : count));
         }
 
         sections.Add(new ResultSection("bulls", "Bull by bull", false, bulls, bulls.Count > 0 ? "Tap a bull to light it, its holes and the lines between them on the picture." : null));
@@ -186,9 +186,10 @@ public static class ResultFigures
 
     /// <summary>
     /// Entry 376 section A4: where a bull's shots landed from it, "0.30 in right and 1.02 in low", the middle of them where it holds more than
-    /// one; null where the marking has no scale to say it in.
+    /// one; null where the marking has no scale to say it in. GitHub issue 3 (Alan's yes, 2026-12-23): <paramref name="size"/> says it in the
+    /// unit the figures beside it are in, an angle where they are angles; without one it is the person's length.
     /// </summary>
-    public static string? BullOffset(MarkingState state, IReadOnlyList<MarkedShot> shots, UnitSettings units)
+    public static string? BullOffset(MarkingState state, IReadOnlyList<MarkedShot> shots, UnitSettings units, Func<double, string>? size = null)
     {
         ArgumentNullException.ThrowIfNull(state);
         ArgumentNullException.ThrowIfNull(units);
@@ -199,6 +200,7 @@ public static class ResultFigures
         }
 
         double across = offsets.Average(o => o.X), down = offsets.Average(o => o.Y);
-        return $"{units.Length(Math.Abs(across))} {(across >= 0 ? "right" : "left")} and {units.Length(Math.Abs(down))} {(down >= 0 ? "low" : "high")}";
+        size ??= units.Length;
+        return $"{size(Math.Abs(across))} {(across >= 0 ? "right" : "left")} and {size(Math.Abs(down))} {(down >= 0 ? "low" : "high")}";
     }
 }

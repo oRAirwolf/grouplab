@@ -547,6 +547,15 @@ The hole stage went from 5,092 to 237 ms on Alan's weekend photo, nearly all of 
 nightly had carried, and from 611 to 296 on a photo of a diamond sheet, on one processor of the computer; what changed, what was tried and left out, and the proof are in `docs/PERFORMANCE.md`. Proof: all 472 readings of the local pictures (every sheet at its own caliber and at .338) gave the same shots, bulls and scale on 168e90e9 and on this code. Worth an article? No: it
 is this program's own arithmetic and changes nothing a shooter does.
 
+## Alan's answers of 2026-12-23: the wishes from the public GitHub issues, and the phone's tabs
+
+Request 130 answered (b): Code posts the replies, each after the nightly that carries its fix. Six pieces, one commit each.
+
+1. **Issue 3, Bull by bull in the unit setting.** On the computer the rows of Bull by bull, and the lines under several aim points, use what the
+   figures above them lead with (`Sized`): the scope's angle where the shot distance is known, the length where it is not or where Settings
+   puts the size on the paper first. The other form is the row's tooltip. On the phone the rows follow the chips above the figures. Tests:
+   `Entry228Tests`, `ResultFiguresTests.BullByBullIsInTheUnitOfTheOtherFigures`.
+
 ## Decision log
 
 One line per method choice where there was a real alternative: what was rejected, and why.
