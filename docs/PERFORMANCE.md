@@ -48,6 +48,36 @@ so a record of the emulator rather than a phone, and never a gate. Its figures a
 - **Responsiveness separately from speed.** A window that freezes for four seconds feels worse than one that works for six and says what it is doing. The interface table below records the freeze as its own figure for exactly that reason.
 - **Memory too**, since a 600 dpi colour scan is about 25 MB before anything is derived from it.
 
+## Alan's queue of 2026-12-23, item c: the hole stage on a photo, every result the same
+
+The steps a real phone timed on Alan's photo of 20 December (`read.stage`, the submission's own log): holes 1,034 ms, of which judging the
+marks 694, codes 844, markers 376. On a photo of a diamond sheet from 14 December: holes 1,348 to 1,434, of which the paper 413 to 477.
+
+| On TACIT-BLUE, one processor, code compiled ahead as a phone's is, best of 12 | Before (168e90e9) | After |
+|---|---|---|
+| Alan's photo of 2026-12-20, the hole stage | 5,092 ms | 237 ms |
+| the same, judging the marks | 4,808 | 146 |
+| a photo of a diamond sheet, the hole stage | 611 | 296 |
+| the same, drawing the sheet | 153 | 30 |
+| the same, the paper and the bulls' ink | 236 | 112 |
+| a photo of a ring sheet, the hole stage | 290 | 242 |
+
+- **A diamond's sine and cosine were worked out for every pixel**, and 256 times for every pixel on its edge. They are one pair for the whole
+  shape (`Outline.SquareFrame`), and the sums after them are the same in the same order.
+- **A ring asked every pixel of its empty middle and of its solid ink** how much of it was covered. Each row's two runs are found once, a whole
+  pixel short of where the edge is sampled (`SceneRasterizer.FillBand`).
+- **A mark's pixels were found by testing each against its outline.** Five places now take each row's run from `RowInside` (entry 410).
+- **A web of creases across the whole sheet** (one mark 2,208 by 1,680 pixels on Alan's photo) was tested pixel by pixel at every place a hole's
+  disc could lie. The disc's rows are now subtractions from sums made once, at the same sample points (`DarkDisc`), and a mark already too
+  large to be a hole no longer has its moments summed. **The look at such marks was new in 6b109e80 and 168e90e9, so nearly all of the first
+  row gives back what those two had added, before any nightly carried it.**
+- **Tried and refused**: skipping marks over ten holes across, which would have been quicker still. It lost a real hole, shot through the top
+  edge of a sheet and joined to a mark along that edge, on two of the pictures below.
+- **Tried and not kept**: judging the marks side by side, and drawing the bulls' two inks side by side. One mark held nearly all the time, and
+  each drawing already uses every processor.
+
+Proof: `SceneRasterizerRingTests` compares 160 rings and diamonds with the pixel by pixel fill, to the bit; and all 472 readings of the local pictures (every sheet at its own caliber and at .338) gave the same shots, bulls and scale on 168e90e9 and on this code. These are the computer's times; no phone has timed this build yet.
+
 ## Alan's queue of 2026-12-14, item 4: the codes' reads, a cut-out read no larger than the whole picture is
 
 **Measured first** (scratch timers, taken out after; Release, this desktop): on five range photographs of GroupLab sheets, the marker

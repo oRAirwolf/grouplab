@@ -541,6 +541,12 @@ Older results, whole and unedited, banded by the entry they belong to. Nothing h
 - [`docs/notes/archive/results-501-525.md`](notes/archive/results-501-525.md), entries 501 to 525, 20 section(s).
 - [`docs/notes/archive/results-milestones.md`](notes/archive/results-milestones.md), the milestone work, before results were written per entry, 145 section(s).
 
+## Alan's item (c) of 2026-12-23: the hole stage on a photo, every result the same
+
+The hole stage went from 5,092 to 237 ms on Alan's weekend photo, nearly all of it time that items 2 and (b) had added the same day and no
+nightly had carried, and from 611 to 296 on a photo of a diamond sheet, on one processor of the computer; what changed, what was tried and left out, and the proof are in `docs/PERFORMANCE.md`. Proof: all 472 readings of the local pictures (every sheet at its own caliber and at .338) gave the same shots, bulls and scale on 168e90e9 and on this code. Worth an article? No: it
+is this program's own arithmetic and changes nothing a shooter does.
+
 ## Decision log
 
 One line per method choice where there was a real alternative: what was rejected, and why.

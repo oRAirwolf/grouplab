@@ -19,12 +19,12 @@ one that matters.
 | backing | claims |
 |---|---|
 | code | 2204 |
-| measured | 2595 |
+| measured | 2601 |
 | decided | 1587 |
 | unbacked | 0 |
-| **total** | **6386** |
+| **total** | **6392** |
 
-**1752** of them were read one sentence at a time and their backing written against the sentence. The other **4634** are classified by a rule that says what their document is: a dated record, a specification the code implements, a generated page, or a research article backed by the evidence in its own front matter. A rule is not a reading, and a sentence a rule covers is only as checked as its document.
+**1752** of them were read one sentence at a time and their backing written against the sentence. The other **4640** are classified by a rule that says what their document is: a dated record, a specification the code implements, a generated page, or a research article backed by the evidence in its own front matter. A rule is not a reading, and a sentence a rule covers is only as checked as its document.
 
 ## The claims
 
@@ -1723,6 +1723,12 @@ one that matters.
 - *measured* (measurements recorded with their dates in the document and in docs/PHASE0-RESULTS.md and docs/PHASE1-RESULTS.md): **What the gate was planned to cover, and still does:** - **The times a person actually waits:** start-up to a usable window, opening an image, a full analysis of a 600 dpi Letter scan, a full analysis of a phone photograph, the analysis screen after Accept, and a batch of ten sheets.
 - *measured* (measurements recorded with their dates in the document and in docs/PHASE0-RESULTS.md and docs/PHASE1-RESULTS.md): - **Per platform**, because the answer differs: this desktop today, and a mid-range Android phone when Phase 6 exists.
 - *measured* (measurements recorded with their dates in the document and in docs/PHASE0-RESULTS.md and docs/PHASE1-RESULTS.md): - **Memory too**, since a 600 dpi colour scan is about 25 MB before anything is derived from it.
+- *measured* (measurements recorded with their dates in the document and in docs/PHASE0-RESULTS.md and docs/PHASE1-RESULTS.md): ## Alan's queue of 2026-12-23, item c: the hole stage on a photo, every result the same The steps a real phone timed on Alan's photo of 20 December (`read.stage`, the submission's own log): holes 1,034 ms, of which judging the marks 694, codes 844, markers 376.
+- *measured* (measurements recorded with their dates in the document and in docs/PHASE0-RESULTS.md and docs/PHASE1-RESULTS.md): On a photo of a diamond sheet from 14 December: holes 1,348 to 1,434, of which the paper 413 to 477.
+- *measured* (measurements recorded with their dates in the document and in docs/PHASE0-RESULTS.md and docs/PHASE1-RESULTS.md): - **A mark's pixels were found by testing each against its outline.** Five places now take each row's run from `RowInside` (entry 410).
+- *measured* (measurements recorded with their dates in the document and in docs/PHASE0-RESULTS.md and docs/PHASE1-RESULTS.md): - **A web of creases across the whole sheet** (one mark 2,208 by 1,680 pixels on Alan's photo) was tested pixel by pixel at every place a hole's disc could lie.
+- *measured* (measurements recorded with their dates in the document and in docs/PHASE0-RESULTS.md and docs/PHASE1-RESULTS.md): **The look at such marks was new in 6b109e80 and 168e90e9, so nearly all of the first row gives back what those two had added, before any nightly carried it.** - **Tried and refused**: skipping marks over ten holes across, which would have been quicker still.
+- *measured* (measurements recorded with their dates in the document and in docs/PHASE0-RESULTS.md and docs/PHASE1-RESULTS.md): Proof: `SceneRasterizerRingTests` compares 160 rings and diamonds with the pixel by pixel fill, to the bit; and all 472 readings of the local pictures (every sheet at its own caliber and at .338) gave the same shots, bulls and scale on 168e90e9 and on this code.
 - *measured* (measurements recorded with their dates in the document and in docs/PHASE0-RESULTS.md and docs/PHASE1-RESULTS.md): Where WeChat finds a code and the second reader cannot decode it, WeChat's own text was never a GroupLab frame (7 of 7, its byte payload mangled), so it gives no shortcut; making the two readers once instead of for each read saves 0.2 ms in 100.
 - *measured* (measurements recorded with their dates in the document and in docs/PHASE0-RESULTS.md and docs/PHASE1-RESULTS.md): What question 106 keeps, a read of every place by both readers, is OpenCV's own fixed work and was left.
 - *measured* (measurements recorded with their dates in the document and in docs/PHASE0-RESULTS.md and docs/PHASE1-RESULTS.md): A range photograph of a blank sheet with two GroupLab sheets cut off at its edges spent 381 of its 410 s identifying in "cut out where the markers put them and enlarged", two of its 14 cut-outs being the whole 4,000 by 3,000 picture read at 2, 3 and 4 times, 174 s each, none of them reading anything.

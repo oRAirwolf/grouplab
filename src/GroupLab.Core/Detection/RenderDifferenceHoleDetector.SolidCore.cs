@@ -83,13 +83,9 @@ public static partial class RenderDifferenceHoleDetector
         int count = 0, marked = 0, dark = 0, printed = 0;
         for (int y = placed.Top; y < placed.Top + placed.Height; y++)
         {
-            for (int x = placed.Left; x < placed.Left + placed.Width; x++)
+            var (from, to) = RowInside(placed, y);
+            for (int x = from; x <= to; x++)
             {
-                if (!Inside(placed.Hull, x, y))
-                {
-                    continue;
-                }
-
                 int k = (y * width) + x;
                 count++;
                 marked += picture.Binary[k] != 0 ? 1 : 0;
@@ -108,10 +104,11 @@ public static partial class RenderDifferenceHoleDetector
         int width = picture.Observed.Width, height = picture.Observed.Height, count = 0, dark = 0;
         for (int y = blob.Top; y < blob.Top + blob.Height; y++)
         {
-            for (int x = blob.Left; x < blob.Left + blob.Width; x++)
+            var (from, to) = RowInside(blob, y);
+            for (int x = from; x <= to; x++)
             {
                 int k = (y * width) + x;
-                if (picture.Binary[k] != 0 && Inside(blob.Hull, x, y))
+                if (picture.Binary[k] != 0)
                 {
                     count++;
                     dark += picture.Observed.Pixels[k] < RimDark * Math.Max(1, PaperAt(picture.Paper, picture.Block, width, height, x, y)) ? 1 : 0;
@@ -158,9 +155,10 @@ public static partial class RenderDifferenceHoleDetector
         var mask = new byte[w * h];
         for (int y = 0; y < h; y++)
         {
-            for (int x = 0; x < w; x++)
+            var (from, to) = top + y >= blob.Top && top + y < blob.Top + blob.Height ? RowInside(blob, top + y) : (0, -1);
+            for (int x = from - left; x <= to - left; x++)
             {
-                if (closed[((top + y) * width) + left + x] != 0 && Inside(blob.Hull, left + x, top + y))
+                if (closed[((top + y) * width) + left + x] != 0)
                 {
                     mask[(y * w) + x] = 1;
                 }

@@ -24,27 +24,58 @@ public static partial class RenderDifferenceHoleDetector
     {
         int width = picture.Observed.Width, height = picture.Observed.Height;
         double radius = single * ppi / 2, band = DiscBand * radius;
-        int step = Math.Max(1, (int)(radius / 6)), skip = Math.Max(1, (int)(radius / 12));
+        int step = Math.Max(1, (int)(radius / 6)), skip = Math.Max(1, (int)(radius / 12)), reach = (int)radius;
 
-        double Marked(int cx, int cy)
+        // The disc is asked at every skip-th pixel. The mark's own pixels are summed along each row at that same stride, so a row of the disc is
+        // one subtraction rather than a test a pixel: a mark can be the size of the page, with thousands of places to try.
+        int left = blob.Left - reach - skip, w = blob.Width + 1 + (2 * (reach + skip));
+        var sums = new int[blob.Height * w];
+        for (int y = 0; y < blob.Height; y++)
         {
-            int n = 0, on = 0;
-            for (int dy = -(int)radius; dy <= radius; dy += skip)
+            var (from, to) = RowInside(blob, blob.Top + y);
+            int row = y * w, line = (blob.Top + y) * width;
+            for (int x = skip; x < w; x++)
             {
-                for (int dx = -(int)radius; dx <= radius; dx += skip)
-                {
-                    int x = cx + dx, y = cy + dy;
-                    if ((dx * dx) + (dy * dy) > radius * radius)
-                    {
-                        continue;
-                    }
+                int at = left + x;
+                sums[row + x] = sums[row + x - skip] + (at >= from && at <= to && picture.Binary[line + at] != 0 ? 1 : 0);
+            }
+        }
 
-                    n++;
-                    on += x >= 0 && y >= 0 && x < width && y < height && picture.Binary[(y * width) + x] != 0 && Inside(blob.Hull, x, y) ? 1 : 0;
+        // Each row of the disc: how far down, and its first and last sampled pixel across.
+        var rows = new List<(int Down, int First, int Last)>();
+        int all = 0;
+        for (int dy = -reach; dy <= radius; dy += skip)
+        {
+            int first = -reach, last = -reach - skip;
+            for (int dx = -reach; dx <= radius; dx += skip)
+            {
+                if ((dx * dx) + (dy * dy) <= radius * radius)
+                {
+                    first = last < -reach ? dx : first;
+                    last = dx;
+                    all++;
                 }
             }
 
-            return on / (double)Math.Max(1, n);
+            if (last >= first)
+            {
+                rows.Add((dy, first, last));
+            }
+        }
+
+        double Marked(int cx, int cy)
+        {
+            int on = 0;
+            foreach (var (down, first, last) in rows)
+            {
+                int y = cy + down - blob.Top;
+                if (y >= 0 && y < blob.Height)
+                {
+                    on += sums[(y * w) + cx + last - left] - sums[(y * w) + cx + first - skip - left];
+                }
+            }
+
+            return on / (double)Math.Max(1, all);
         }
 
         var tried = new List<(int X, int Y, double Share)>();

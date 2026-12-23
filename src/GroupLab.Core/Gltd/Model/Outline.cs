@@ -74,6 +74,19 @@ public readonly record struct Outline(double Radius, DiscShape Shape = DiscShape
         return distance;
     }
 
+    /// <summary>
+    /// A square's turn and half side worked out once, for a fill that asks the distance of millions of points: <see cref="Distance"/>'s own
+    /// sums in the same order, so the same number to the bit, without a sine and a cosine for every point.
+    /// </summary>
+    internal readonly record struct SquareFrame(double Cosine, double Sine, double Half)
+    {
+        public double Distance(double dx, double dy) =>
+            Math.Max(Math.Abs((dx * Cosine) + (dy * Sine)), Math.Abs((-dx * Sine) + (dy * Cosine))) - Half;
+    }
+
+    /// <summary>This square's <see cref="SquareFrame"/>; nothing to ask of a circle.</summary>
+    internal SquareFrame Frame => IsCircle ? default : new SquareFrame(Math.Cos(Turn), Math.Sin(Turn), Inscribed);
+
     /// <summary>A square's four corners relative to the centre, in order round it; none for a circle.</summary>
     public IReadOnlyList<(double X, double Y)> Corners()
     {

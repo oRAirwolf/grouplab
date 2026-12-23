@@ -474,9 +474,12 @@ public static partial class RenderDifferenceHoleDetector
             double aspect = BoxAspect(blob);
             var page = registration.ToPage(new PointD(hx, hy));
             var zone = zones.FirstOrDefault(z => page.X >= z.Left && page.X <= z.Right && page.Y >= z.Top && page.Y <= z.Bottom);
-            var moments = tooSmall ? default : Moments(residual, expected, width, blob);
+            // A mark with more than two of the largest holes' area is too large whatever its moments are, which are then asked for only by the test of
+            // a clean hole; a web of creases the size of the page took most of a phone's time here for sums nothing read.
+            bool farTooLarge = areaIn > 2 * largestSquareInches;
+            var moments = tooSmall || (farTooLarge && !(solidity >= CleanHoleSolidity && aspect <= CleanHoleAspect)) ? default : Moments(residual, expected, width, blob);
             double? calibreHoles = options.CalibreInches is { } calibre ? markAreaIn / (Math.PI * Math.Pow(calibre / 2, 2)) : null;
-            bool elongated = moments.Elongation >= options.SplitElongation && areaIn <= 2 * largestSquareInches;
+            bool elongated = moments.Elongation >= options.SplitElongation && !farTooLarge;
             // Entry 130 section 2b.4: a mark off the bull grid is still a shot if it is near the grid. The prior that refused everything
             // outside a cell is narrowed rather than dropped, because it is what removed every false positive the survey's baselines made,
             // and an invented hole is worse than a missed one: the shooter can see a shot that is missing and cannot see one that is not
@@ -498,7 +501,7 @@ public static partial class RenderDifferenceHoleDetector
             // shows one, leaves only its rim in the residual, and where the rim is faint in places the ring has gaps, no outline closes, and
             // its solidity reads as a scrap's. A round hull of a hole's size whose rim goes round its centre and whose inside reads as paper
             // is that hole; it is placed at the rim's centre, not at its darkest side.
-            var ring = !tooSmall && !torn && solidity < options.MinimumSolidity && aspect <= CleanHoleAspect ? RimCircle(binary, width, blob) : null;
+            var ring = !tooSmall && !farTooLarge && !torn && solidity < options.MinimumSolidity && aspect <= CleanHoleAspect ? RimCircle(binary, width, blob) : null;
             bool rim = ring is { } circle
                 && 2 * circle.Radius / ppi >= smallestHole
                 && 2 * circle.Radius / ppi <= (options.CalibreInches is { } held ? held * TornHole.WidestInCalibres : options.LargestHoleInches)
@@ -889,9 +892,10 @@ public static partial class RenderDifferenceHoleDetector
         var points = new List<(double X, double Y)>();
         for (int y = blob.Top; y < blob.Top + blob.Height; y++)
         {
-            for (int x = blob.Left; x < blob.Left + blob.Width; x++)
+            var (from, to) = RowInside(blob, y);
+            for (int x = from; x <= to; x++)
             {
-                if (binary[(y * width) + x] != 0 && Inside(blob.Hull, x, y))
+                if (binary[(y * width) + x] != 0)
                 {
                     points.Add((x, y));
                 }
@@ -1025,10 +1029,11 @@ public static partial class RenderDifferenceHoleDetector
         var pixels = new List<(int X, int Y, double N)>();
         for (int y = blob.Top; y < blob.Top + blob.Height; y++)
         {
-            for (int x = blob.Left; x < blob.Left + blob.Width; x++)
+            var (from, to) = RowInside(blob, y);
+            for (int x = from; x <= to; x++)
             {
                 int i = (y * width) + x;
-                if (binary[i] != 0 && Inside(blob.Hull, x, y))
+                if (binary[i] != 0)
                 {
                     pixels.Add((x, y, observed.Pixels[i] / Math.Max(1, PaperAt(paper, block, width, height, x, y))));
                 }

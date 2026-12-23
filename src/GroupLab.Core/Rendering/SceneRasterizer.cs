@@ -151,6 +151,12 @@ public static class SceneRasterizer
         public void FillBand(double cx, double cy, Outline outer, Outline inner, double luminance)
         {
             double reach = outer.Radius + 1, rows = reach * StretchY;
+            // Between circles, the runs of a row no edge comes near are found once for the row and not asked for pixel by pixel: the hole in a
+            // ring, which takes no ink, and the solid ink either side of it. Each run stops a whole pixel short of where Coverage starts to
+            // sample, so the pixels are the same to the bit (SceneRasterizerBandsTests).
+            bool circles = outer.IsCircle && inner.IsCircle && outer.Radius >= inner.Radius;
+            Outline.SquareFrame outerFrame = outer.Frame, innerFrame = inner.Frame;
+            byte solid = (byte)Math.Clamp(Math.Round(luminance), 0, 255);
             int v0 = Math.Max(RowFrom, (int)Math.Floor(cy - rows)), v1 = Math.Min(Math.Min(Height, RowTo), (int)Math.Ceiling(cy + rows));
             for (int v = v0; v < v1; v++)
             {
@@ -163,20 +169,38 @@ public static class SceneRasterizer
 
                 double half = Math.Sqrt((reach * reach) - (dy * dy));
                 int u0 = Math.Max(0, (int)Math.Floor(cx - half)), u1 = Math.Min(Width, (int)Math.Ceiling(cx + half));
+                double bare = circles ? HalfRun(inner.Radius - 0.75, dy) - 1 : -1, full = circles ? HalfRun(outer.Radius - 0.75, dy) - 1 : -1;
+                double edge = inner.Radius <= 0 ? -1 : HalfRun(inner.Radius + 0.75, dy) + 1;
                 for (int u = u0; u < u1; u++)
                 {
-                    double dx = u + 0.5 - cx;
+                    double dx = u + 0.5 - cx, off = Math.Abs(dx);
+                    if (off <= bare)
+                    {
+                        // To the run's last pixel, or a pixel short of it.
+                        u = Math.Max(u, Math.Min(u1 - 1, (int)Math.Floor(cx + bare - 0.5) - 1));
+                        continue;
+                    }
+
+                    if (off <= full && off > edge)
+                    {
+                        Pixels[(v * Width) + u] = solid;
+                        continue;
+                    }
+
                     double d = Math.Sqrt((dx * dx) + (dy * dy));
-                    Blend((v * Width) + u, Coverage(u, v, cx, cy, dx, dy, d, outer, StretchY) - Coverage(u, v, cx, cy, dx, dy, d, inner, StretchY), luminance);
+                    Blend((v * Width) + u, Coverage(u, v, cx, cy, dx, dy, d, outer, outerFrame, StretchY) - Coverage(u, v, cx, cy, dx, dy, d, inner, innerFrame, StretchY), luminance);
                 }
             }
         }
 
-        private static double Coverage(int u, int v, double cx, double cy, double dx, double dy, double d, Outline outline, double stretchY)
+        /// <summary>Half the length of the row <paramref name="dy"/> from the center inside a circle, or -1 where the row misses it.</summary>
+        private static double HalfRun(double radius, double dy) => radius > Math.Abs(dy) ? Math.Sqrt((radius * radius) - (dy * dy)) : -1;
+
+        private static double Coverage(int u, int v, double cx, double cy, double dx, double dy, double d, Outline outline, Outline.SquareFrame frame, double stretchY)
         {
             if (!outline.IsCircle)
             {
-                return SquareCoverage(u, v, cx, cy, dx, dy, outline, stretchY);
+                return SquareCoverage(u, v, cx, cy, dx, dy, outline.Radius, frame, stretchY);
             }
 
             double radius = outline.Radius;
@@ -209,14 +233,14 @@ public static class SceneRasterizer
             return inside / (double)(Subsamples * Subsamples);
         }
 
-        private static double SquareCoverage(int u, int v, double cx, double cy, double dx, double dy, Outline square, double stretchY)
+        private static double SquareCoverage(int u, int v, double cx, double cy, double dx, double dy, double radius, Outline.SquareFrame square, double stretchY)
         {
-            if (square.Radius <= 0)
+            if (radius <= 0)
             {
                 return 0;
             }
 
-            double distance = square.Distance(dx, dy, out _, out _);
+            double distance = square.Distance(dx, dy);
             if (distance >= 0.75)
             {
                 return 0;
@@ -234,7 +258,7 @@ public static class SceneRasterizer
                 for (int i = 0; i < Subsamples; i++)
                 {
                     double sx = u + ((i + 0.5) / Subsamples) - cx;
-                    if (square.Distance(sx, sy, out _, out _) <= 0)
+                    if (square.Distance(sx, sy) <= 0)
                     {
                         inside++;
                     }

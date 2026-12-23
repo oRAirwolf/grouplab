@@ -14,6 +14,7 @@
     "GroupLab now finds a hole whose torn edges reach far out",
     "When one hole is missed and one mark is false on a full sheet",
     "A hole that runs into a printed edge, a marker or the aim dot",
+    "Finding the holes on a photo takes less time",
     "On a photograph of a sheet printed in grayscale, GroupLab no longer takes the printer's uneven gray for holes",
     "On the phone, Cancel on marking by hand from the choices for a picture GroupLab could not read",
     "The volunteer pack now says to lay a sheet of dark paper behind the target",
