@@ -43,9 +43,9 @@ Written by scripts/status-note.py from the testflight and store status workflows
 <!-- /status:store-search -->
 
 <!-- status:play -->
-## Google Play production, 2026-12-22 18:38 UTC
+## Google Play production, 2026-12-23 15:56 UTC
 
-- Production, 2026-12-22: blocked: Google refused it (HTTP 400: {
+- Production, 2026-12-23: blocked: Google refused it (HTTP 400: {
 -   "error": {
 -     "code": 400,
 -     "message": "Precondition check failed.",
