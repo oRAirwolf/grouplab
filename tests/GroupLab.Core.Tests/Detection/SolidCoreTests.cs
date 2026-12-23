@@ -166,6 +166,44 @@ public class SolidCoreTests
     }
 
     /// <summary>
+    /// A hole run into something else dark beside it, as three real sheets show it (a printed edge, a marker): the mark is far more than one hole, so
+    /// its middle is no hole's, but a disc one hole across in it is all marked and nearly black with paper round most of it. A wide patch of the board has
+    /// no paper round any such disc, a gray one is not black, and a pen's stroke holds no such disc.
+    /// </summary>
+    [Theory]
+    [InlineData("joined", true)]
+    [InlineData("board", false)]
+    [InlineData("gray", false)]
+    [InlineData("stroke", false)]
+    public void AHoleRunIntoSomethingElseIsFoundByTheDarkDiscInIt(string drawn, bool found)
+    {
+        const int Side = 200, Block = 40;
+        const double Single = 0.2;
+        var seen = Enumerable.Repeat((byte)240, Side * Side).ToArray();
+        var at = new PointD(100, 100);
+        byte value = drawn == "gray" ? (byte)150 : (byte)50;
+        if (drawn != "stroke")
+        {
+            Disc(seen, Side, at, drawn == "board" ? 60 : 22, value);
+        }
+
+        // What it runs into: a dark bar off to one side, narrower than the hole.
+        Bar(seen, Side, 145, 100, 60, drawn == "stroke" ? 8 : 18, value);
+        var binary = seen.Select(v => (byte)(v < 200 ? 255 : 0)).ToArray();
+        var paper = Enumerable.Repeat(240.0, (Side / Block) * (Side / Block)).ToArray();
+        var blank = new GrayImage(Side, Side, Enumerable.Repeat((byte)255, Side * Side).ToArray());
+        PointD[] box = [new(30, 30), new(185, 30), new(185, 170), new(30, 170)];
+        var disc = RenderDifferenceHoleDetector.DarkDisc(new(new GrayImage(Side, Side, seen), blank, binary, binary, paper, Block),
+            new ImageBlob(binary.Count(v => v != 0), 30, 30, 155, 140, box), 200, Single);
+        Assert.Equal(found, disc is not null);
+        if (disc is not null)
+        {
+            Assert.InRange(disc.Hull.Average(p => p.X), 98, 104);
+            Assert.InRange(disc.Hull.Average(p => p.Y), 98, 102);
+        }
+    }
+
+    /// <summary>
     /// A patch of the board beside the sheet's edge is as dark and solid as a hole's middle and is not one: the board goes on past it. Paper
     /// round it, or the sheet's own black printing, is not the board. (On a real photograph the board beside a sheet read 0.40, real holes 0.15 at most.)
     /// </summary>

@@ -49,7 +49,7 @@ If something here disagrees with the logs, the logs are right and this file is o
 - **A numbered release** (made by release.yml from a tag): only when Alan asks, after the eight checks in `docs/RELEASE-PLAN.md`.
 
 1. Google's answer (125), and request 129's word on the iPhone build.
-2. The .338 holes over a white backer still missed (report 60).
+2. The pale .338 holes over a white backer still missed (report 60): three on two photos, the only ones like them; it needs more such photos.
 3. Request 83, the M834 printing from the computer; request 50's sitting, when Alan has it.
 
 ## Blocked, and on what

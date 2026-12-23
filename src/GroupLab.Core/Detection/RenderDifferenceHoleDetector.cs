@@ -689,12 +689,12 @@ public static partial class RenderDifferenceHoleDetector
             foreach (var (blob, hx, hy, ppi) in ragged)
             {
                 var core = CoreOf(picture, blob, ppi, coreHole, backend);
-                if (!core.IsAHole)
+                if ((core.IsAHole ? core.Part : DarkDisc(picture, blob, ppi, coreHole)) is not { } middle)
                 {
                     continue;
                 }
 
-                var hole = HoleAt(core.Part!, binary, residual, expected, width, height, ppi, options);
+                var hole = HoleAt(middle, binary, residual, expected, width, height, ppi, options);
                 if (DarkRound(picture, hole.X, hole.Y, RoundTheCore * coreHole * ppi) > RoundDarkShare
                     || holes.Any(h => Math.Pow(h.X - hole.X, 2) + Math.Pow(h.Y - hole.Y, 2) < Math.Pow(CoreClearOfHoles * coreHole * ppi, 2)))
                 {

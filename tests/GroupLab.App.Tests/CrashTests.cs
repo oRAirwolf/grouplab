@@ -32,6 +32,8 @@ public class CrashTests
         DiagnosticLog.Current = log;
         try
         {
+            // On a busy machine an earlier test's reading can still be running, and its stages belong to it, not to this crash.
+            CrashReporter.InFlight = null;
             using (CrashReporter.Install(log))
             {
                 var button = new Button();

@@ -479,6 +479,25 @@ windage was changed; its photographs now keep shots at the bulls they are neares
 `LoadBlockOnOsbTests`: the photograph, now on the `test-data` release, reads 25 holes on 25 bulls; nightly 275's own marks no longer move a
 good shot; the shifted sheet and the ordinary two-at-one-bull case are matched as before.
 
+## Alan's item (b) of 2026-12-23: the ragged marks still refused, all measured, and one more rule
+
+**Every ragged mark still refused** after the solid-middle rule, on all 472 readings of a sheet (236 pictures, each at its stated caliber or none and
+again as a .338): 198 readings have at least one. For each, the disc one hole across that is most nearly all marked was measured: its share
+marked, printed, dark and very dark, its fine texture, and how much of the band round it is marked. The 58 that lay on bare paper and were
+marked all the way round were cropped and looked at; 12 of them had been found by another step.
+
+**The rule** (`RenderDifferenceHoleDetector.DarkDisc`): a mark whose middle is no single hole's, because the hole runs into a printed edge, a marker
+or the aim dot, is a hole where that disc is at least 0.88 marked, 0.85 darker than 0.75 of the paper, 0.35 darker than half of it, at most
+0.15 print, and the band out to 1.3 of its radius at most 0.55 marked. **Swept over the 198:** it acts on eleven readings of six pictures, every mark a
+real hole on its middle; compared with the build before it on the 83 of them read at their own caliber, two gain a hole that was missed and none loses or moves one.
+The nearest thing that is not a hole, a board beside a sheet, has 0.29 of its disc very dark against 0.41 for the palest hole.
+
+**Report 60's torn .338 holes over a white backer are still missed**, three on the two photographs of 14 December: a pale one beside bull 3, a pair at bull 2 joined to a
+red pen stroke, and a faint 5.56 one in bull 1's gray. The first is the only mark of its kind on any local picture: bare paper, marked all
+round, 0.30 dark and none of it very dark, texture 0.033. Every other pale mark as round is a board, a shadow or a curl, and a line drawn round one
+example would be a guess, so none was. More photographs of large calibers over a white backer would settle it. **Tests:**
+`SolidCoreTests.AHoleRunIntoSomethingElseIsFoundByTheDarkDiscInIt`. `LoadBlockOnOsbTests` is the OSB sheet's standing case.
+
 ## Entries 529 and 530: the 16 and 19 December consistency audits (2026-12-23)
 
 **529.** (1) The App Store words on the download page, the Features card, PLATFORM-SUPPORT.md (and README) and the guide say a build that changes how

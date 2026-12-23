@@ -26,7 +26,9 @@ before anything else. The Mac's copy carries no LLVM, so a Mac report that looks
   now at their own bulls: mean radius 0.826 to 0.274 in, extreme spread 3.604 to 1.106 in. `SolidCoreTests`. Measurements in
   PHASE1-RESULTS.md. **The matching** now refuses a chain like this, of two shots or more (`ShotAssignment.RefuseChain`, question 122): the four shots stay at
   their own bulls, and both screens say bull 1 has no hole and bull 25 has two. The photograph is on the `test-data` release and
-  `LoadBlockOnOsbTests` holds its 25 holes to their bulls. **Status:** in the next nightly.
+  `LoadBlockOnOsbTests` holds its 25 holes to their bulls. **Expect one false alarm:** the learning loop's baseline for this
+  photo was taken from nightly 275's marks, the staple among them and bull 1's hole not, so the next nightly will read as 24 of 25 with
+  one false mark. That is the right reading; the baseline line then moves to 24 found, 1 missed, 1 false. **Status:** in the next nightly.
 
 ## 90 and 91, 2026-12-19 and 2026-12-20, build 275 (Android; and iPhone, unsupported iOS 18): Capture and Result look like buttons
 
@@ -88,6 +90,8 @@ before anything else. The Mac's copy carries no LLVM, so a Mac report that looks
   cropped, 19 are holes (the backer or a fiber ring showing through) and 20 are not (diamond tips, printed ring lines, markers,
   handwriting, printed gray). An invented hole is worse than a missed one, so nothing was changed; the next try needs a sign of the backer
   showing through, which the 19 have and the 20 lack. Reading fibers on photographs as on scans found none of these three photos' misses.
+  **2026-12-23:** those over a dark backer or run into print are now found (the solid middle, and `DarkDisc`). The three on these photos are
+  not: pale, over white, and the only marks like them on any local picture, so a rule would be a guess (docs/PHASE1-RESULTS.md, item (b)).
 
 ## 87, 2026-12-14, nightly 272 on Android (diagnostics with a note): the caliber question is easy to mistake for part of the page
 
