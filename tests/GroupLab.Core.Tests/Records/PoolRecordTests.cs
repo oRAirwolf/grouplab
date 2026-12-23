@@ -274,7 +274,7 @@ public sealed class PoolRecordTests : IDisposable
         {
             db.Open();
             using var command = db.CreateCommand();
-            command.CommandText = "DROP TABLE pools; UPDATE meta SET value = '6' WHERE key = 'schema_version';";
+            command.CommandText = "DROP TABLE pools; ALTER TABLE loads DROP COLUMN price_per_shot; ALTER TABLE loads DROP COLUMN batch_number; UPDATE meta SET value = '6' WHERE key = 'schema_version';";
             command.ExecuteNonQuery();
         }
 

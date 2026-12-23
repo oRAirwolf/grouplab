@@ -572,6 +572,13 @@ Request 130 answered (b): Code posts the replies, each after the nightly that ca
    after. On the computer a row's tooltip has the size on the paper, and Settings' Size on the paper first keeps sizes in the list. One load's
    trend chart still draws sizes. Test: `SessionListingTests`.
 
+5. **Issue 2 point 5, price per shot and batch number on a load.** Two optional fields, in Equipment on the computer and in The load under
+   Ballistics on the phone; no figure uses them and there is no chart. The price has no currency of its own. The database goes to version 8
+   (a copy is kept beside it first, as for every upgrade), and synchronization carries both. **Found on the way:** `SessionStore.Export`,
+   the whole-database JSON, left out a load's bullet, brass, powder, charge, primer, lengths and notes, a rifle's kind, maker, cartridge,
+   scope, stock and notes, and a barrel's date and notes. Nobody lost anything: no screen writes it, only the bench, and Export everything
+   (`DataExport`), synchronization and the daily copies always had them. It now carries every field, as SESSION-SCHEMA.md says it does. Tests: `SessionStoreTests.EveryEquipmentFieldSurvivesTheDatabaseAndTheExport`, `EquipmentFormTests`.
+
 ## Decision log
 
 One line per method choice where there was a real alternative: what was rejected, and why.

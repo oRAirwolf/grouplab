@@ -244,6 +244,14 @@ public sealed record Load(string Name, string? Components)
     public string? Primer { get; init; }
 
     public string? Notes { get; init; }
+
+    // GitHub issue 2, point 5 (Alan's yes, 2026-12-23), both optional and kept as typed; no figure uses them.
+
+    /// <summary>What one shot of it costs, in the person's own currency, which is never asked.</summary>
+    public double? PricePerShot { get; init; }
+
+    /// <summary>The batch or lot number on a box of factory ammunition, or of a component; words, since makers use letters too.</summary>
+    public string? BatchNumber { get; init; }
 }
 
 /// <summary>
@@ -453,6 +461,8 @@ public sealed record RecordBook(ImmutableList<Rifle> Rifles, ImmutableList<Barre
             l.BaseToOgiveInches,
             l.Primer,
             l.Notes,
+            l.PricePerShot,
+            l.BatchNumber,
         }),
     }, Options);
 
@@ -516,6 +526,8 @@ public sealed record RecordBook(ImmutableList<Rifle> Rifles, ImmutableList<Barre
                     BaseToOgiveInches = (double?)l["baseToOgiveInches"],
                     Primer = (string?)l["primer"],
                     Notes = (string?)l["notes"],
+                    PricePerShot = (double?)l["pricePerShot"],
+                    BatchNumber = (string?)l["batchNumber"],
                 })]);
         }
         catch (Exception ex) when (ex is JsonException or InvalidOperationException or FormatException or ArgumentException or NullReferenceException)

@@ -15,7 +15,7 @@ namespace GroupLab.Core.Tests.Marking;
 /// </summary>
 public class EquipmentFormTests
 {
-    private static Rifle FullRifle() => new("Tikka T3x", 0.1, AngularUnit.Mrad)
+    internal static Rifle FullRifle() => new("Tikka T3x", 0.1, AngularUnit.Mrad)
     {
         Manufacturer = "Tikka",
         Cartridge = "6.5 Creedmoor",
@@ -34,7 +34,7 @@ public class EquipmentFormTests
         WeightAsFiredLb = 14.5,
     };
 
-    private static Barrel FullBarrel() => new("Bartlein #3", "Tikka T3x", 480)
+    internal static Barrel FullBarrel() => new("Bartlein #3", "Tikka T3x", 480)
     {
         LengthInches = 24,
         TwistInches = 8,
@@ -43,7 +43,7 @@ public class EquipmentFormTests
         Notes = "Threaded 5/8x24.",
     };
 
-    private static Load FullLoad() => new("41.2 H4350", "41.2 gr H4350, 140 ELD-M")
+    internal static Load FullLoad() => new("41.2 H4350", "41.2 gr H4350, 140 ELD-M")
     {
         MuzzleVelocityFps = 2712,
         MuzzleVelocitySdFps = 8.4,
@@ -64,6 +64,8 @@ public class EquipmentFormTests
         BaseToOgiveInches = 2.211,
         Primer = "CCI BR-2",
         Notes = "Node held across 15 C.",
+        PricePerShot = 1.85,
+        BatchNumber = "L24-117B",
     };
 
     /// <summary>

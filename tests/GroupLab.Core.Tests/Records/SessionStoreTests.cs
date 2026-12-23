@@ -137,6 +137,26 @@ public sealed partial class SessionStoreTests : IDisposable
         Assert.Throws<InvalidDataException>(() => New("other.db").Import(newer));
     }
 
+    /// <summary>
+    /// Every field of the equipment is in the database and in the export, and comes back from both. Until version 8 this export, which no screen writes, left out a
+    /// load's powder and notes, a rifle's scope and a barrel's date, found while adding a load's price and batch (GitHub issue 2, point 5).
+    /// </summary>
+    [Fact]
+    public void EveryEquipmentFieldSurvivesTheDatabaseAndTheExport()
+    {
+        var store = New();
+        store.SaveBook(RecordBook.Empty.With(Marking.EquipmentFormTests.FullRifle()).With(Marking.EquipmentFormTests.FullBarrel()).With(Marking.EquipmentFormTests.FullLoad()));
+        var saved = store.LoadBook();
+        Assert.Equal(Marking.EquipmentFormTests.FullLoad(), saved.Loads.Single());
+
+        var copy = New("copy.db");
+        copy.Import(store.Export());
+        var read = copy.LoadBook();
+        Assert.Equal(saved.Loads.Single(), read.Loads.Single());
+        Assert.Equal(saved.Barrels.Single(), read.Barrels.Single());
+        Assert.Equal(saved.Rifles.Single(), read.Rifles.Single());
+    }
+
     /// <summary>The record file from before the database is read in on the first open and kept, renamed, as a backup; the second open leaves it alone.</summary>
     [Fact]
     public void TheOldRecordFileMigratesOnceAndIsKept()

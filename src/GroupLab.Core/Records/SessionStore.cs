@@ -74,7 +74,7 @@ public sealed record ShotVelocity(long SessionId, int ShotId, long StringId, int
 public sealed partial class SessionStore
 {
     /// <summary>The schema's version, stored in the meta table and in every export.</summary>
-    public const int SchemaVersion = 7;
+    public const int SchemaVersion = 8;
 
     /// <summary>
     /// What each version before this one needs to become this one, oldest first, NOTES-FROM-PLANNING.md entry 115 section 3. Version 2 adds
@@ -97,6 +97,7 @@ public sealed partial class SessionStore
     /// Version 7, NOTES-FROM-PLANNING.md entry 495 (question 113, Alan's (b)): a pooled set of sheets saved as a record of its own, never a
     /// session. It keeps which sheets it pools, by their identity across devices, and how they were pooled; never a copy of their shots.
     /// </para>
+    /// <para>Version 8, GitHub issue 2, point 5: a load's price per shot and its batch number.</para>
     /// </summary>
     public static IReadOnlyList<(int From, string Statement)> Upgrades { get; } =
     [
@@ -135,6 +136,8 @@ public sealed partial class SessionStore
         (5, SyncConflictsTable),
         (5, SyncKeptTable),
         (6, PoolsTable),
+        (7, "ALTER TABLE loads ADD COLUMN price_per_shot REAL"),
+        (7, "ALTER TABLE loads ADD COLUMN batch_number TEXT"),
     ];
 
     /// <summary>Every statement that creates the schema, in order, exactly as docs/SESSION-SCHEMA.md gives them.</summary>
@@ -143,7 +146,7 @@ public sealed partial class SessionStore
         "CREATE TABLE meta (key TEXT PRIMARY KEY, value TEXT NOT NULL)",
         "CREATE TABLE rifles (name TEXT PRIMARY KEY COLLATE NOCASE, click_value REAL NOT NULL, click_unit TEXT NOT NULL, sight_height_in REAL, zero_distance_yd REAL, twist_in REAL, twist_direction INTEGER, firearm TEXT, manufacturer TEXT, cartridge TEXT, barrel_length_in REAL, scope TEXT, stock TEXT, notes TEXT, barrel_on TEXT, previous_zeros TEXT, scope_travel REAL, scope_travel_kind TEXT, rail_cant REAL, sight_scale_factor REAL, weight_as_fired_lb REAL)",
         "CREATE TABLE barrels (name TEXT PRIMARY KEY COLLATE NOCASE, rifle TEXT, rounds INTEGER NOT NULL, length_in REAL, twist_in REAL, twist_direction INTEGER, installed TEXT, notes TEXT)",
-        "CREATE TABLE loads (name TEXT PRIMARY KEY COLLATE NOCASE, components TEXT, muzzle_velocity_fps REAL, muzzle_velocity_sd_fps REAL, ballistic_coefficient REAL, drag_model TEXT, bc_reference TEXT, bullet_weight_gr REAL, bullet_length_in REAL, bullet_diameter_in REAL, muzzle_velocity_sd_from TEXT, bullet_name TEXT, brass_manufacturer TEXT, brass_cartridge TEXT, powder TEXT, powder_charge_gr REAL, overall_length_in REAL, base_to_ogive_in REAL, primer TEXT, notes TEXT, min_expansion_fps REAL)",
+        "CREATE TABLE loads (name TEXT PRIMARY KEY COLLATE NOCASE, components TEXT, muzzle_velocity_fps REAL, muzzle_velocity_sd_fps REAL, ballistic_coefficient REAL, drag_model TEXT, bc_reference TEXT, bullet_weight_gr REAL, bullet_length_in REAL, bullet_diameter_in REAL, muzzle_velocity_sd_from TEXT, bullet_name TEXT, brass_manufacturer TEXT, brass_cartridge TEXT, powder TEXT, powder_charge_gr REAL, overall_length_in REAL, base_to_ogive_in REAL, primer TEXT, notes TEXT, min_expansion_fps REAL, price_per_shot REAL, batch_number TEXT)",
         "CREATE TABLE sessions (id INTEGER PRIMARY KEY, created_utc TEXT NOT NULL, shot_date TEXT, sheet_name TEXT NOT NULL, definition_id TEXT, definition_json TEXT, distance_in REAL, rifle TEXT, barrel TEXT, load TEXT, calibre_in REAL, marking_json TEXT NOT NULL, shot_count INTEGER NOT NULL, mean_radius_in REAL, mean_radius_lower_in REAL, mean_radius_upper_in REAL, image_path TEXT, image_sha256 TEXT, proof_image BLOB, proof_image_type TEXT)",
         "CREATE TABLE chronograph_strings (id INTEGER PRIMARY KEY, session_id INTEGER NOT NULL REFERENCES sessions(id) ON DELETE CASCADE, source TEXT NOT NULL, recorded_utc TEXT)",
         "CREATE TABLE chronograph_shots (string_id INTEGER NOT NULL REFERENCES chronograph_strings(id) ON DELETE CASCADE, ordinal INTEGER NOT NULL, velocity_fps REAL NOT NULL, PRIMARY KEY (string_id, ordinal))",
@@ -409,7 +412,7 @@ public sealed partial class SessionStore
         }
 
         var loads = new List<Load>();
-        using (var command = Command(db, "SELECT name, components, muzzle_velocity_fps, muzzle_velocity_sd_fps, ballistic_coefficient, drag_model, bc_reference, bullet_weight_gr, bullet_length_in, bullet_diameter_in, muzzle_velocity_sd_from, bullet_name, brass_manufacturer, brass_cartridge, powder, powder_charge_gr, overall_length_in, base_to_ogive_in, primer, notes, min_expansion_fps FROM loads ORDER BY name", []))
+        using (var command = Command(db, "SELECT name, components, muzzle_velocity_fps, muzzle_velocity_sd_fps, ballistic_coefficient, drag_model, bc_reference, bullet_weight_gr, bullet_length_in, bullet_diameter_in, muzzle_velocity_sd_from, bullet_name, brass_manufacturer, brass_cartridge, powder, powder_charge_gr, overall_length_in, base_to_ogive_in, primer, notes, min_expansion_fps, price_per_shot, batch_number FROM loads ORDER BY name", []))
         using (var r = command.ExecuteReader())
         {
             while (r.Read())
@@ -435,6 +438,8 @@ public sealed partial class SessionStore
                     Primer = Text(r, 18),
                     Notes = Text(r, 19),
                     MinExpansionFps = Real(r, 20),
+                    PricePerShot = Real(r, 21),
+                    BatchNumber = Text(r, 22),
                 });
             }
         }
@@ -475,12 +480,13 @@ public sealed partial class SessionStore
 
         foreach (var load in book.Loads)
         {
-            Execute(db, "INSERT INTO loads VALUES ($n, $c, $v, $sd, $bc, $m, $ref, $w, $l, $d, $from, $bn, $bm, $bcart, $p, $pc, $oal, $bto, $pr, $no, $mx)", ("$n", load.Name),
+            Execute(db, "INSERT INTO loads VALUES ($n, $c, $v, $sd, $bc, $m, $ref, $w, $l, $d, $from, $bn, $bm, $bcart, $p, $pc, $oal, $bto, $pr, $no, $mx, $pps, $bat)", ("$n", load.Name),
                 ("$c", load.Components), ("$v", load.MuzzleVelocityFps), ("$sd", load.MuzzleVelocitySdFps), ("$bc", load.BallisticCoefficient),
                 ("$m", load.DragModel?.ToString()), ("$ref", load.BcReference?.ToString()), ("$w", load.BulletWeightGrains), ("$l", load.BulletLengthInches),
                 ("$d", load.BulletDiameterInches), ("$from", load.MuzzleVelocitySdFrom), ("$bn", load.BulletName), ("$bm", load.BrassManufacturer),
                 ("$bcart", load.BrassCartridge), ("$p", load.Powder), ("$pc", load.PowderChargeGrains), ("$oal", load.OverallLengthInches),
-                ("$bto", load.BaseToOgiveInches), ("$pr", load.Primer), ("$no", load.Notes), ("$mx", load.MinExpansionFps));
+                ("$bto", load.BaseToOgiveInches), ("$pr", load.Primer), ("$no", load.Notes), ("$mx", load.MinExpansionFps),
+                ("$pps", load.PricePerShot), ("$bat", load.BatchNumber));
         }
     }
 
@@ -805,11 +811,12 @@ public sealed partial class SessionStore
                 ["previousZeros"] = x.PreviousZerosJson is { } zeros ? JsonNode.Parse(zeros) : null,
                 ["scopeTravel"] = x.ScopeTravel, ["scopeTravelKind"] = x.ScopeTravelKind?.ToString(), ["railCant"] = x.RailCant,
                 ["sightScaleFactor"] = x.SightScaleFactor, ["weightAsFiredLb"] = x.WeightAsFiredLb,
+                ["firearm"] = x.Firearm.ToString(), ["manufacturer"] = x.Manufacturer, ["cartridge"] = x.Cartridge, ["scope"] = x.Scope, ["stock"] = x.Stock, ["notes"] = x.Notes,
             })]),
             ["barrels"] = new JsonArray([.. book.Barrels.Select(x => (JsonNode)new JsonObject
             {
                 ["name"] = x.Name, ["rifle"] = x.Rifle, ["rounds"] = x.Rounds, ["lengthInches"] = x.LengthInches, ["twistInches"] = x.TwistInches,
-                ["twistDirection"] = x.TwistDirection,
+                ["twistDirection"] = x.TwistDirection, ["installed"] = x.Installed?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture), ["notes"] = x.Notes,
             })]),
             ["loads"] = new JsonArray([.. book.Loads.Select(x => (JsonNode)new JsonObject
             {
@@ -818,6 +825,9 @@ public sealed partial class SessionStore
                 ["ballisticCoefficient"] = x.BallisticCoefficient, ["dragModel"] = x.DragModel?.ToString(), ["bcReference"] = x.BcReference?.ToString(),
                 ["bulletWeightGrains"] = x.BulletWeightGrains, ["bulletLengthInches"] = x.BulletLengthInches, ["bulletDiameterInches"] = x.BulletDiameterInches,
                 ["minExpansionFps"] = x.MinExpansionFps,
+                ["bulletName"] = x.BulletName, ["brassManufacturer"] = x.BrassManufacturer, ["brassCartridge"] = x.BrassCartridge, ["powder"] = x.Powder,
+                ["powderChargeGrains"] = x.PowderChargeGrains, ["overallLengthInches"] = x.OverallLengthInches, ["baseToOgiveInches"] = x.BaseToOgiveInches,
+                ["primer"] = x.Primer, ["notes"] = x.Notes, ["pricePerShot"] = x.PricePerShot, ["batchNumber"] = x.BatchNumber,
             })]),
             ["sessions"] = sessions,
             ["pools"] = new JsonArray([.. ReadPools(db).Select(x => (JsonNode)new JsonObject
@@ -852,7 +862,7 @@ public sealed partial class SessionStore
 
         // Entry 407 section 5: an export from version 2 has no barrel on any rifle and barrels that may name none; it reads, and the barrels
         // are put under their rifles as the move does on opening.
-        if ((int?)root["schemaVersion"] is not (2 or 3 or 4 or 5 or 6 or SchemaVersion))
+        if ((int?)root["schemaVersion"] is not (>= 2 and <= SchemaVersion))
         {
             throw new InvalidDataException($"This export has schema version {(int?)root["schemaVersion"]}, and this GroupLab reads versions 2 to {SchemaVersion}.");
         }
@@ -873,10 +883,13 @@ public sealed partial class SessionStore
                 ScopeTravel = (double?)x["scopeTravel"],
                 ScopeTravelKind = (string?)x["scopeTravelKind"] is { } kind && Enum.TryParse<ScopeTravelKind>(kind, out var travelKind) ? travelKind : null,
                 RailCant = (double?)x["railCant"], SightScaleFactor = (double?)x["sightScaleFactor"], WeightAsFiredLb = (double?)x["weightAsFiredLb"],
+                Firearm = Enum.TryParse<FirearmType>((string?)x["firearm"], out var firearm) ? firearm : default,
+                Manufacturer = (string?)x["manufacturer"], Cartridge = (string?)x["cartridge"], Scope = (string?)x["scope"], Stock = (string?)x["stock"], Notes = (string?)x["notes"],
             })],
             [.. (root["barrels"] as JsonArray ?? []).Select(x => new Barrel((string)x!["name"]!, (string?)x["rifle"], (int)x["rounds"]!)
             {
                 LengthInches = (double?)x["lengthInches"], TwistInches = (double?)x["twistInches"], TwistDirection = (int?)x["twistDirection"],
+                Installed = DateOnly.TryParse((string?)x["installed"], CultureInfo.InvariantCulture, out var day) ? day : null, Notes = (string?)x["notes"],
             })],
             [.. (root["loads"] as JsonArray ?? []).Select(x => new Load((string)x!["name"]!, (string?)x["components"])
             {
@@ -887,6 +900,9 @@ public sealed partial class SessionStore
                 BcReference = (string?)x["bcReference"] is { } reference ? Enum.Parse<ReferenceAtmosphere>(reference) : null,
                 BulletWeightGrains = (double?)x["bulletWeightGrains"], BulletLengthInches = (double?)x["bulletLengthInches"], BulletDiameterInches = (double?)x["bulletDiameterInches"],
                 MinExpansionFps = (double?)x["minExpansionFps"],
+                BulletName = (string?)x["bulletName"], BrassManufacturer = (string?)x["brassManufacturer"], BrassCartridge = (string?)x["brassCartridge"], Powder = (string?)x["powder"],
+                PowderChargeGrains = (double?)x["powderChargeGrains"], OverallLengthInches = (double?)x["overallLengthInches"], BaseToOgiveInches = (double?)x["baseToOgiveInches"],
+                Primer = (string?)x["primer"], Notes = (string?)x["notes"], PricePerShot = (double?)x["pricePerShot"], BatchNumber = (string?)x["batchNumber"],
             })]);
         WriteBook(db, book);
         foreach (var x in root["sessions"] as JsonArray ?? [])

@@ -51,7 +51,7 @@ switch it, or press and hold it for every unit it can take, and GroupLab remembe
 ![The rifle's Scope and mount fields in Equipment: 1 Rail cant, 2 Sight scale factor, 3 Weight as fired.](figures/screens/current/equipment-scope-light-1400x900.png)
 <!-- marks: EquipmentField_railCant | EquipmentField_sightScaleFactor | EquipmentField_weightAsFiredLb -->
 
-The rifle's page in Equipment has a **Scope and mount** part. Every field in it is optional, and on the phone the same fields are in Ballistics, under Rifle. These three began as calculators GroupLab's developer wrote before GroupLab: scope cant (here rail cant), sight scale factor and Top Gun. Top Gun is Bryan Litz's.
+A load in Equipment, and in the load's form under Ballistics on the phone, can carry its **Price per shot**, in your own currency, and its **Batch or lot number**; both are optional and no figure uses them. The rifle's page in Equipment has a **Scope and mount** part. Every field in it is optional, and on the phone the same fields are in Ballistics, under Rifle. These three began as calculators GroupLab's developer wrote before GroupLab: scope cant (here rail cant), sight scale factor and Top Gun. Top Gun is Bryan Litz's.
 
 **The fields:**
 - **Elevation travel**, in your scope's unit, with **That travel is** the total travel, or the most up from my zero.

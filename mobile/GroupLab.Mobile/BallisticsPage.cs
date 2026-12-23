@@ -754,11 +754,16 @@ internal sealed class BallisticsPage : UserControl
         var bc = Screens.Numeric(Field(l?.BallisticCoefficient?.ToString("0.###", CultureInfo.InvariantCulture) ?? ""));
         var expansion = Screens.Numeric(Field(l?.MinExpansionFps?.ToString("0", CultureInfo.InvariantCulture) ?? ""));
         var weight = Screens.Numeric(Field(l?.BulletWeightGrains?.ToString("0.#", CultureInfo.InvariantCulture) ?? ""));
+        // GitHub issue 2, point 5: as in the computer's Equipment.
+        var price = Screens.Numeric(Field(l?.PricePerShot?.ToString("0.####", CultureInfo.InvariantCulture) ?? ""));
+        var batch = Field(l?.BatchNumber ?? "");
         var g7 = new CheckBox { Content = "G7 (off: G1)", IsChecked = l?.DragModel == DragModel.G7, MinHeight = Screens.Touch };
         return Screens.Card([Screens.Heading("The load"), Picker(book.Loads.Select(x => x.Name), n => { loadName = n; Build(); }),
             Labeled("Name", name), Labeled("Muzzle velocity, ft/s", speed), Labeled("Velocity SD, ft/s", sd), Labeled("Ballistic coefficient", bc), g7,
             Labeled("Bullet weight, gr", weight),
             Labeled("Least expansion velocity, ft/s", expansion),
+            Labeled("Price per shot, in your currency", price),
+            Labeled("Batch or lot number", batch),
             Screens.Primary("Keep this load", () =>
             {
                 if (Refused(EquipmentKind.Load, name.Text, l?.Name))
@@ -775,6 +780,8 @@ internal sealed class BallisticsPage : UserControl
                     DragModel = g7.IsChecked == true ? DragModel.G7 : DragModel.G1,
                     BulletWeightGrains = Number(weight),
                     MinExpansionFps = Number(expansion),
+                    PricePerShot = Number(price),
+                    BatchNumber = string.IsNullOrWhiteSpace(batch.Text) ? null : batch.Text.Trim(),
                 };
                 Keep(book.With(load, l?.Name));
                 loadName = load.Name;

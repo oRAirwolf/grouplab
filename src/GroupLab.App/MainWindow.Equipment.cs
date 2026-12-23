@@ -558,6 +558,8 @@ public sealed partial class MainWindow
                     MuzzleVelocityFps = Number(Typed("muzzleVelocityFps")),
                     MuzzleVelocitySdFps = Number(Typed("muzzleVelocitySdFps")),
                     MinExpansionFps = Number(Typed("minExpansionFps")),
+                    PricePerShot = Number(Typed("pricePerShot")),
+                    BatchNumber = Blank(Typed("batchNumber")),
                     Notes = Blank(Typed("notes")),
                 }, equipmentEditing);
                 break;

@@ -116,6 +116,10 @@ public static class EquipmentForm
 
         // Entry 455: from the bullet's maker; the point blank view ends its distances where the bullet falls below it.
         new("minExpansionFps", "Least expansion velocity", FieldKind.Number, "fps"),
+
+        // GitHub issue 2, point 5: the price in the person's own currency, which GroupLab never asks.
+        new("pricePerShot", "Price per shot", FieldKind.Number, "in your currency"),
+        new("batchNumber", "Batch or lot number", FieldKind.Words),
         new("components", "Components", FieldKind.Lines),
         new("notes", "Notes", FieldKind.Lines),
     ];
@@ -252,6 +256,8 @@ public static class EquipmentForm
             "muzzleVelocityFps" => Text(load.MuzzleVelocityFps),
             "muzzleVelocitySdFps" => Text(load.MuzzleVelocitySdFps),
             "minExpansionFps" => Text(load.MinExpansionFps),
+            "pricePerShot" => Text(load.PricePerShot),
+            "batchNumber" => Text(load.BatchNumber),
             "components" => Text(load.Components),
             "notes" => Text(load.Notes),
             _ => null,

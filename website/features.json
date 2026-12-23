@@ -280,7 +280,7 @@
       "key": "barrels-under-rifles",
       "group": "Sheets and printing",
       "name": "Barrels under their rifle",
-      "sentence": "Equipment has two tabs, Rifles and Loads. Each rifle lists its barrels with the one on now, and takes its length and twist from it. Setup names rifle and barrel together, and a barrel's length and twist, a rifle's cartridge and scope and a load's powder, charge and primer are kept when you close GroupLab. Any rifle, barrel or load can be deleted, asked first: a rifle goes with its barrels, and sessions saved with them keep the name. Giving one a new name renames it, a rifle's barrels going with it.",
+      "sentence": "Equipment has two tabs, Rifles and Loads. Each rifle lists its barrels with the one on now, and takes its length and twist from it. Setup names rifle and barrel together, and a barrel's length and twist, a rifle's cartridge and scope and a load's powder, charge, primer, price per shot and batch number are kept when you close GroupLab. Any rifle, barrel or load can be deleted, asked first: a rifle goes with its barrels, and sessions saved with them keep the name. Giving one a new name renames it, a rifle's barrels going with it.",
       "shot": "equipment",
       "platforms": [
         "Windows",
@@ -294,6 +294,7 @@
         "Settings on the phone now has a Rifles and loads row",
     "Giving a rifle, barrel or load a new name now renames it",
         "Barrels now sit under their rifle",
+        "A load can now carry its price per shot",
         "A barrel's length and twist, a rifle's cartridge and scope"
       ],
       "tour": "equipment",

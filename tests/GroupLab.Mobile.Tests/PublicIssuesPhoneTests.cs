@@ -24,6 +24,38 @@ public class PublicIssuesPhoneTests
         }
     }
 
+    /// <summary>Issue 2, point 5: the load's form on the phone keeps a price per shot and a batch number.</summary>
+    [AvaloniaFact]
+    public void ALoadKeepsItsPriceAndBatchFromThePhonesForm()
+    {
+        Started();
+        var store = PhoneAnalysis.Store();
+        var before = store.LoadBook();
+        var window = new Window { Width = 402, Height = 874 };
+        window.Show();
+        try
+        {
+            store.SaveBook(RecordBook.Empty.With(new Load("Factory 140", null) { PricePerShot = 1.85, BatchNumber = "L24-117B" }));
+            var page = new BallisticsPage(openForm: "load");
+            window.Content = page;
+            Dispatcher.UIThread.RunJobs();
+            var boxes = page.GetLogicalDescendants().OfType<TextBox>().ToList();
+            var price = Assert.Single(boxes, b => b.Text == "1.85");
+            var batch = Assert.Single(boxes, b => b.Text == "L24-117B");
+            price.Text = "2.1";
+            batch.Text = " L25-003 ";
+            page.GetLogicalDescendants().OfType<Button>().First(b => (b.Content as string ?? (b.Content as TextBlock)?.Text) == "Keep this load").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            Dispatcher.UIThread.RunJobs();
+            var kept = store.LoadBook().FindLoad("Factory 140")!;
+            Assert.Equal((2.1, "L25-003"), (kept.PricePerShot!.Value, kept.BatchNumber));
+        }
+        finally
+        {
+            store.SaveBook(before);
+            window.Close();
+        }
+    }
+
     /// <summary>Issue 4: the chip is offered only where a shot is left out, and hides it on the plot, whose key counts it.</summary>
     [AvaloniaFact]
     public void AShotLeftOutOfTheCountCanBeHiddenFromThePhonesPlot()
