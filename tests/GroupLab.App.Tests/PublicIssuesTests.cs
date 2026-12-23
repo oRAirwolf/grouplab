@@ -2,6 +2,7 @@ using Avalonia.Headless.XUnit;
 using Avalonia.Threading;
 using GroupLab.App;
 using GroupLab.Core.Marking;
+using GroupLab.Core.Records;
 
 namespace GroupLab.App.Tests;
 
@@ -52,6 +53,48 @@ public class PublicIssuesTests
         {
             window.Close();
             GroupLab.Tests.Support.Temp.DeleteFile(store);
+        }
+    }
+
+    /// <summary>Issue 5: a heading clicked sorts by its column and shows which way; clicked again it turns round.</summary>
+    [AvaloniaFact]
+    public void AHeadingOfSessionRecordsSortsByItsColumn()
+    {
+        var (window, path, _) = Entry109Tests.Sheet();
+        try
+        {
+            window.CalibreAnswered();
+            window.Analyse();
+            var saved = window.Sessions!.Get(window.CurrentSession!.Value)!;
+            window.Sessions.Delete(saved.Id);
+            void Copy(int day, string rifle, double? radius) =>
+                window.Sessions.Save(saved with { Id = 0, CreatedUtc = $"2099-01-0{day}T00:00:00Z", ShotDate = $"2099-01-0{day}", Rifle = rifle, MeanRadiusInches = radius });
+            Copy(1, "Bergara", 0.4);
+            Copy(2, "Anschutz", null);
+            Copy(3, "Cz", 0.3);
+            window.ShowSessions();
+            Dispatcher.UIThread.RunJobs();
+            string Rifles() => string.Join(" ", window.SessionRowTexts.Select(t => t.Split(" | ")[2]));
+            Assert.Equal("Cz Anschutz Bergara", Rifles());
+            Assert.Equal("date \u2193", window.SessionHeadings[0]);
+
+            window.SortSessions(SessionColumn.Rifle);
+            Assert.Equal("Anschutz Bergara Cz", Rifles());
+            Assert.Equal("date", window.SessionHeadings[0]);
+            Assert.Equal("rifle \u2191", window.SessionHeadings[2]);
+            window.SortSessions(SessionColumn.Rifle);
+            Assert.Equal("Cz Bergara Anschutz", Rifles());
+
+            // The session with no mean radius is last both ways.
+            window.SortSessions(SessionColumn.MeanRadius);
+            Assert.Equal("Cz Bergara Anschutz", Rifles());
+            window.SortSessions(SessionColumn.MeanRadius);
+            Assert.Equal("Bergara Cz Anschutz", Rifles());
+            window.Close();
+        }
+        finally
+        {
+            GroupLab.Tests.Support.Temp.Delete(Path.GetDirectoryName(path)!);
         }
     }
 }

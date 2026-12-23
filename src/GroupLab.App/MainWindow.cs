@@ -224,6 +224,9 @@ public sealed partial class MainWindow : Window
 
     private readonly StackPanel sessionRows = new() { Spacing = 0 };
 
+    /// <summary>GitHub issue 5: the column Session records is sorted by, newest first until a heading is clicked and again at the next start.</summary>
+    private SessionOrder sessionOrder = SessionOrder.Newest;
+
     /// <summary>Entry 141 section 5.2.4: is this load getting better or worse? Shown only when the filters name one load.</summary>
     private readonly StackPanel sessionTrendPanel = new() { Spacing = Tokens.Space8 };
 
@@ -4146,7 +4149,7 @@ public sealed partial class MainWindow : Window
     {
         var column = new StackPanel { Margin = new Thickness(Tokens.Space24, Tokens.Space20), Spacing = Tokens.Space12 };
         column.Children.Add(new TextBlock { Text = "Session records", Classes = { AppStyles.Title } });
-        column.Children.Add(Line("Every sheet saved by Accept and analyze, newest first. A row opens its analysis."));
+        column.Children.Add(Line("Every sheet saved by Accept and analyze, newest first until you click a heading to sort by it. A row opens its analysis."));
         var filters = Row(FieldLabel("Rifle"), sessionRifle, FieldLabel("Load"), sessionLoad);
         foreach (var combo in new[] { sessionRifle, sessionLoad })
         {
@@ -4228,7 +4231,7 @@ public sealed partial class MainWindow : Window
         // Entry 495 section 2: a saved pool is one row among the sessions, sorted and filtered as one, dated by its newest sheet.
         var poolRows = PoolRows(rifle, load);
         var poolNames = poolRows.ToDictionary(p => p.Row.Id, p => SessionPools.Called(p.Row));
-        var list = SessionPools.Merged(sessionList, poolRows.Select(p => p.Row));
+        var list = SessionListing.Sorted(SessionPools.Merged(sessionList, poolRows.Select(p => p.Row)), sessionOrder);
 
         // Entry 463 section 2: a session changed on two devices waits here to be chosen between, banner first and its row tagged.
         // Entry 498 section 3: a pooled set changed on two devices waits the same way, its row tagged by the pool's row id.
@@ -4274,8 +4277,22 @@ public sealed partial class MainWindow : Window
                     HorizontalAlignment = c >= 4 ? HorizontalAlignment.Right : HorizontalAlignment.Left,
                     Classes = { heading ? AppStyles.Dim : AppStyles.Secondary },
                 };
-                Grid.SetColumn(cell, c++);
-                grid.Children.Add(cell);
+                Control placed = cell;
+                if (heading)
+                {
+                    // GitHub issue 5: a heading sorts by its column, and the one sorted by carries an arrow for which way.
+                    var column = (SessionColumn)c;
+                    bool sorted = sessionOrder.Column == column;
+                    var button = new Button { Content = cell, HorizontalAlignment = HorizontalAlignment.Stretch, HorizontalContentAlignment = cell.HorizontalAlignment, Background = Tokens.Clear, BorderThickness = new Thickness(0), Padding = new Thickness(0), Margin = new Thickness(0) };
+                    cell.Text = sorted ? text + (sessionOrder.Descending ? " \u2193" : " \u2191") : text;
+                    ToolTip.SetTip(button, sorted ? "Turn this order round" : "Sort by " + text);
+                    Avalonia.Automation.AutomationProperties.SetName(button, "Sort by " + text + (sorted ? sessionOrder.Descending ? ", sorted now, largest or newest first" : ", sorted now, smallest or oldest first" : ""));
+                    button.Click += (_, _) => SortSessions(column);
+                    placed = button;
+                }
+
+                Grid.SetColumn(placed, c++);
+                grid.Children.Add(placed);
             }
 
             return grid;
@@ -4390,6 +4407,19 @@ public sealed partial class MainWindow : Window
             sessionRows.Children.Add(row);
         }
     }
+
+    /// <summary>GitHub issue 5: sorts Session records by a column, or turns it round where it is sorted by it already.</summary>
+    internal void SortSessions(SessionColumn column)
+    {
+        sessionOrder = sessionOrder.Clicked(column);
+        FillSessions();
+        // The list is filled again, so the heading clicked keeps the keyboard's place.
+        sessionRows.GetLogicalDescendants().OfType<Grid>().FirstOrDefault()?.Children.ElementAtOrDefault((int)column)?.Focus();
+    }
+
+    /// <summary>The Session records headings as shown, for the headless tests.</summary>
+    internal IReadOnlyList<string> SessionHeadings =>
+        [.. sessionRows.GetLogicalDescendants().OfType<Grid>().First().Children.OfType<Button>().Select(b => ((TextBlock)b.Content!).Text ?? "")];
 
     /// <summary>
     /// The sessions of one load over time, NOTES-FROM-PLANNING.md entry 141 section 5.2.4. It appears only when the filters name a single

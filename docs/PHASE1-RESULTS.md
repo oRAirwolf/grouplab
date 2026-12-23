@@ -561,6 +561,11 @@ Request 130 answered (b): Code posts the replies, each after the nightly that ca
    hidden", the plot is framed without them, and one picked in the Shots list is drawn while it is picked. The figures, the sheet's own
    picture and the report are as before. Tests: `PublicIssuesTests`, `PublicIssuesPhoneTests`.
 
+3. **Issue 5, Session records sorted by a column.** On the computer each heading is a button: a click sorts by its column, a second turns it
+   round, and an arrow says which way (`SessionListing.Sorted`). Rows equal in the column stay newest first, a row with nothing there is last
+   both ways, and the next start is newest first again. Resizing by hand was not built: the columns fit their widest text already. Test:
+   `PublicIssuesTests.AHeadingOfSessionRecordsSortsByItsColumn`.
+
 ## Decision log
 
 One line per method choice where there was a real alternative: what was rejected, and why.
