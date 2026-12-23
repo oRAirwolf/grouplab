@@ -184,7 +184,7 @@ public sealed partial class MainWindow
 
         // The bivariate fit: the centre and each axis's spread with their intervals and the correlation, in the view's own axes as every figure
         // on the screen is, and the error ellipse, whose angle is given as the shape card gives it.
-        var shown = offsets.Select(AsDisplayed).ToList();
+        var shown = offsets;
         var (cx, cy) = GroupStatistics.CentreIntervals(shown);
         var (sx, sy) = GroupStatistics.AxisSd(shown);
         var (dxx, dxy, dyy) = GroupStatistics.Covariance(shown);

@@ -51,7 +51,7 @@ public sealed partial class MainWindow
                 + string.Create(CultureInfo.InvariantCulture, $"{(excluded ? $"; {all.Shots} counted, {analysis.Excluded} left out" : "")}{(analysis.NotShots > 0 ? $"; {analysis.NotShots} marked not a shot" : "")}."));
             if (all.CentreFromAim is { } offset)
             {
-                var (value, detail) = CentreTexts(AsDisplayed(offset));
+                var (value, detail) = CentreTexts(offset);
                 figures.Add(new ReportFigure("Center from aim", value, detail is null ? [] : [detail]));
             }
             else
@@ -206,7 +206,7 @@ public sealed partial class MainWindow
         foreach (var shot in ordered)
         {
             double r = centre is { } c ? Math.Sqrt(Math.Pow(shot.Offset.X - c.X, 2) + Math.Pow(shot.Offset.Y - c.Y, 2)) : 0;
-            var shown = AsDisplayed(shot.Offset);
+            var shown = shot.Offset;
             rows.Add(new ReportRow(
                 [shot.Label, shot.Bull ?? "", units.Number(shown.X), units.Number(-shown.Y), units.Number(r), reasons.TryGetValue(shot.Id, out string? reason) ? "excluded: " + reason : "counted"],
                 shot.Excluded));

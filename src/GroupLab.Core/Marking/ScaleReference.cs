@@ -24,8 +24,8 @@ public abstract record ScaleReference
     public abstract bool AssumesSquareOn { get; }
 
     /// <summary>
-    /// True when the target axes are the stored image's axes, so "right" and "low" mean the image's as stored and the screen must turn
-    /// them with the view (NOTES-FROM-PLANNING.md entry 26). A rectangle's axes are its own tapped sides, and a sheet's its page.
+    /// True when the target axes are the stored image's axes, so "right" and "low" mean the image's as stored and
+    /// <see cref="GroupAnalysis.CompositeOffsets"/> turns them with the view (NOTES-FROM-PLANNING.md entry 26, error report 93). A rectangle's axes are its own tapped sides, and a sheet's its page.
     /// </summary>
     public virtual bool AxesFollowImage => false;
 }

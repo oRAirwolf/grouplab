@@ -49,6 +49,13 @@ public static class ViewRotation
         return new PointD((a * vector.X) + (b * vector.Y), (d * vector.X) + (e * vector.Y));
     }
 
+    /// <summary>Four corners given clockwise from the stored picture's top left, clockwise from the top left as the picture is shown.</summary>
+    public static IReadOnlyList<PointD> CornersAsShown(IReadOnlyList<PointD> corners, int quarterTurns)
+    {
+        ArgumentNullException.ThrowIfNull(corners);
+        return [.. Enumerable.Range(0, corners.Count).Select(i => corners[(i + corners.Count - Normalise(quarterTurns)) % corners.Count])];
+    }
+
     /// <summary>A point of the turned frame in stored pixels.</summary>
     public static PointD ToImage(PointD display, int quarterTurns, double width, double height) => Normalise(quarterTurns) switch
     {

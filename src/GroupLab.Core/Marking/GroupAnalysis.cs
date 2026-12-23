@@ -322,6 +322,11 @@ public static class GroupAnalysis
     /// Each shot's offset from what it is measured against, in inches at the target: its own bull's centre where it has one, which is the
     /// composite group of docs/STATISTICS.md section 2, and otherwise the point of aim. It is one definition, read by the figures and by the
     /// zero correction (NOTES-FROM-PLANNING.md entry 91), so the two can never disagree about where the centre is.
+    /// <para>
+    /// X is to the right and Y down as the photo is shown. Where the scale's axes are the stored picture's, the offsets are turned with the
+    /// view here, once, for everything that reads them. Error report 93: only some of the screen's lines turned them, so on a photo turned by
+    /// Rotate left or by its own orientation tag the plot, the shots' offsets and the zero correction had across and up exchanged.
+    /// </para>
     /// </summary>
     public static IReadOnlyList<PointD> CompositeOffsets(MarkingState state, IReadOnlyList<MarkedShot> shots)
     {
@@ -339,12 +344,13 @@ public static class GroupAnalysis
             // Entry 228 section 2.2: with a scale at each bull, a shot is measured from its own bull with that bull's scale.
             if (scale is PerBullReference perBull && s.Bull is { } own && bulls.TryGetValue(own, out var itsBull))
             {
-                return perBull.Offset(own, itsBull.Image, s.Image);
+                return perBull.Offset(own, itsBull.Image, s.Image, state.ViewQuarterTurns);
             }
 
             var at = scale.ToTarget(s.Image);
             PointD? origin = s.Bull is { } b && bulls.TryGetValue(b, out var bull) ? scale.ToTarget(bull.Image) : aim;
-            return origin is { } o ? new PointD(at.X - o.X, at.Y - o.Y) : at;
+            var offset = origin is { } o ? new PointD(at.X - o.X, at.Y - o.Y) : at;
+            return scale.AxesFollowImage ? ViewRotation.VectorToDisplay(offset, state.ViewQuarterTurns) : offset;
         })];
     }
 

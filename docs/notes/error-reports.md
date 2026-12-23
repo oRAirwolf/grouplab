@@ -11,6 +11,20 @@ iPhone, iPad or Mac is read for anything it could cause (a crash inside compiled
 the computer's on the same picture, a start-up failure), and if one could, `GroupLabAppleLlvm` goes to false at once (docs/RESTORE.md)
 before anything else. The Mac's copy carries no LLVM, so a Mac report that looks like it points at something else.
 
+## 93, 2026-12-23, nightly 276 on Windows (diagnostics with a note): a scan turned with Rotate left had across and up exchanged on the plot
+
+- **What they did:** opened a scan lying on its side, turned it with Rotate left, set the scale, the aim and the holes by hand; the picture was
+  right and the plot was not. No contact was left, and their note was cut at 500 characters.
+- **Cause:** marks are kept in the stored picture's pixels and Rotate only turns the view. With a scale drawn by hand, right and up are the
+  stored picture's, and only some lines turned them back (Center from aim, the shot table). The plot, Bull by bull, the reports' plot and
+  **the zero correction** did not, so on a turned photo it could name the wrong direction to dial. A phone photo whose own tag turns it, marked by hand, had the
+  same fault. Sizes (mean radius, extreme spread, CEP) were always right, and so was every GroupLab sheet read by its markers.
+- **Fixed, 2026-12-23:** the turn is made once, in `GroupAnalysis.CompositeOffsets`, which every one of them reads; also for a scale drawn
+  at each bull and for the paper's edges found by GroupLab. `TurnedPhotoTests` (all four turns; it fails with the turn taken out). Saved
+  sessions are right as soon as they are opened again, since these figures are worked out from the marks.
+- **Left as it was, asked in question 123:** a rectangle tapped first and the photo turned afterward.
+- **Status:** fixed, ships in the first nightly after 276; closed once it is out.
+
 ## 92, 2026-12-23 (the learning loop's own): issue 89 again, because its baseline was moved in the wrong place
 
 - The same line as 89: report 86's photo reads 6 against 8, and the two missing are the phantoms nightly 274 removed. **Nothing reads worse.**

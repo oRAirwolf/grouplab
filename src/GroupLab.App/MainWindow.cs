@@ -2381,13 +2381,6 @@ public sealed partial class MainWindow : Window
         }
     }
 
-    /// <summary>
-    /// A direction in target axes as the screen shows it. A single reference length's axes are the stored image's, so "right" and
-    /// "low" turn with the view; a rectangle's axes are its own tapped sides and a sheet's are its page, so they do not (entry 26).
-    /// </summary>
-    private PointD AsDisplayed(PointD vector) =>
-        session.State.Scale?.AxesFollowImage == true ? ViewRotation.VectorToDisplay(vector, session.State.ViewQuarterTurns) : vector;
-
     /// <summary>A probability as a person says it, "one time in forty", for the aspect line of NOTES-FROM-PLANNING.md entry 76 section 1.</summary>
     internal static string HowOften(double probability) => probability switch
     {
@@ -2397,13 +2390,8 @@ public sealed partial class MainWindow : Window
         _ => "almost always",
     };
 
-    /// <summary>An axis angle, degrees from x toward y, as the screen shows it, in [0, 180).</summary>
-    private double DisplayedAngle(double degrees)
-    {
-        var v = AsDisplayed(new PointD(Math.Cos(degrees * Math.PI / 180), Math.Sin(degrees * Math.PI / 180)));
-        double angle = Math.Atan2(v.Y, v.X) * 180 / Math.PI;
-        return ((angle % 180) + 180) % 180;
-    }
+    /// <summary>An axis angle, degrees from x toward y, in [0, 180).</summary>
+    private static double DisplayedAngle(double degrees) => ((degrees % 180) + 180) % 180;
 
     private async Task OpenImageDialog()
     {
@@ -2929,7 +2917,15 @@ public sealed partial class MainWindow : Window
             ? (angle.Aspect >= 1 ? (paper.Name, paper.HeightInches, paper.WidthInches) : (paper.Name, paper.WidthInches, paper.HeightInches))
             : null;
         DiagnosticLog.Info("scale.paper", ("found", true), ("refused", false), ("shape", paperGuess is not null));
-        canvas.PlaceRectangle(quad.Corners);
+        // Error report 93: found on the stored picture, so on a turned photo its first corner is moved to the top left as shown, and the
+        // offered width and height change places with it.
+        int turns = session.State.ViewQuarterTurns;
+        if (turns % 2 != 0 && paperGuess is { } g)
+        {
+            paperGuess = (g.Name, g.HeightInches, g.WidthInches);
+        }
+
+        canvas.PlaceRectangle(ViewRotation.CornersAsShown(quad.Corners, turns));
         status.Text = string.Create(CultureInfo.InvariantCulture, $"The paper's four corners are placed, {angle.Degrees:0} degrees off square. Drag any that is not on its corner, then enter the paper's size, the first corner to the second as the width.");
     }
 
@@ -3306,7 +3302,7 @@ public sealed partial class MainWindow : Window
             // Entry 111 section 3: the count once, in the sentence that also says how the shots were placed.
             statistics.Children.Add(Rowed(Line(PlacedLine(everyShot.Shots, report.Automatic, report.Corrected, report.Manual)
                 + string.Create(CultureInfo.InvariantCulture, $"{(excluded ? $"; {all.Shots} counted, {report.Excluded} left out" : "")}{(report.NotShots > 0 ? $"; {report.NotShots} marked not a shot" : "")}."))));
-            statistics.Children.Add(Rowed(all.CentreFromAim is { } offsetFromAim && AsDisplayed(offsetFromAim) is var centre
+            statistics.Children.Add(Rowed(all.CentreFromAim is { } centre
                 ? CentreRow(centre)
                 : Line($"Center from aim: {all.CentreFromAimUnavailable}.")));
             var reducedOrNull = excluded ? reduced : null;
@@ -3731,7 +3727,7 @@ public sealed partial class MainWindow : Window
         foreach (var shot in ordered)
         {
             double r = centre is { } c ? Math.Sqrt(Math.Pow(shot.Offset.X - c.X, 2) + Math.Pow(shot.Offset.Y - c.Y, 2)) : 0;
-            var shown = AsDisplayed(shot.Offset);
+            var shown = shot.Offset;
             var texts = new List<string> { shot.Label };
             if (bullColumn)
             {
@@ -3770,7 +3766,7 @@ public sealed partial class MainWindow : Window
         // offset to the last digit; a shot struck through is listed and not in it, which is why a plain average of the column can differ.
         if (centre is { } middle && ordered.Count(p => !p.Excluded) is int kept and > 1)
         {
-            var shownCentre = AsDisplayed(middle);
+            var shownCentre = middle;
             var texts = new List<string> { "center" };
             if (bullColumn)
             {
@@ -6773,7 +6769,7 @@ public sealed partial class MainWindow : Window
             return;
         }
 
-        sighterPanel.Children.Add(Line(sighters.CentreFromAim is { } centre ? CentreLine(AsDisplayed(centre)) : $"Center from aim: {sighters.CentreFromAimUnavailable}."));
+        sighterPanel.Children.Add(Line(sighters.CentreFromAim is { } centre ? CentreLine(centre) : $"Center from aim: {sighters.CentreFromAimUnavailable}."));
         if (sighters.DispersionWithheld is { } withheld)
         {
             sighterPanel.Children.Add(Line(withheld));

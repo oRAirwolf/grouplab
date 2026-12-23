@@ -117,8 +117,23 @@ public sealed record PerBullReference : ScaleReference
         return Scales.MinBy(s => Bulls.TryGetValue(s.Bull, out var q) ? ((q.X - at.X) * (q.X - at.X)) + ((q.Y - at.Y) * (q.Y - at.Y)) : double.MaxValue)!;
     }
 
-    /// <summary>A shot's offset from its bull, in inches, with that bull's scale.</summary>
-    public PointD Offset(int bull, PointD origin, PointD at) => For(bull).Apply(new PointD(at.X - origin.X, at.Y - origin.Y), Reference);
+    /// <summary>
+    /// A shot's offset from its bull, in inches, with that bull's scale, right and down as the photo is shown after
+    /// <paramref name="viewQuarterTurns"/> (error report 93). One length has the stored picture's axes and turns with the view; two have
+    /// their own, which only need to run right and down on the screen rather than left and up.
+    /// </summary>
+    public PointD Offset(int bull, PointD origin, PointD at, int viewQuarterTurns = 0)
+    {
+        var scale = For(bull);
+        var offset = scale.Apply(new PointD(at.X - origin.X, at.Y - origin.Y), Reference);
+        if (scale.Map(Reference) is null || scale.UpDown is null)
+        {
+            return ViewRotation.VectorToDisplay(offset, viewQuarterTurns);
+        }
+
+        var shown = ViewRotation.VectorToDisplay(Reference, viewQuarterTurns);
+        return (Math.Abs(shown.X) >= Math.Abs(shown.Y) ? shown.X < 0 : shown.Y < 0) ? new PointD(-offset.X, -offset.Y) : offset;
+    }
 
     /// <summary>The one frame every bull is measured in: the first scale's across direction.</summary>
     public PointD Reference => Scales[0].Direction();

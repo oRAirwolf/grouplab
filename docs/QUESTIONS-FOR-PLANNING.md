@@ -21,6 +21,17 @@ number is never reused and a question is never lost:
 
 ---
 
+## 2026-12-23, question 123: when a photo is turned after its rectangle scale is set, should the figures turn with it?
+
+**Status: open.** Error report 93 fixed the figures of a turned photo for a length, a scale at each bull and the paper's found edges. Entry 26 says
+"a rectangle's axes are its own tapped sides", so a rectangle tapped at the top left of what was on screen, on a photo that is turned
+only afterward, keeps the directions it was tapped in: the plot and the zero correction then do not match what is shown.
+
+- **(a)** Leave it: entry 26 as written. The person has to tap the rectangle again after turning.
+- **(b)** Turn a rectangle's figures too, to the quarter turn nearest what is shown, except a recognized store-bought target's, whose own top is known.
+
+**I would choose (b):** a person who turns a photo means that what they now see is right side up. Small, in `RectangleReference`'s offsets only.
+
 ## 2026-12-23, question 122: when one mark is false and one hole is missed, should a shot be allowed to belong to no bull?
 
 **Status: answered 2026-12-23, by Alan directly:** "make the matching refuse a long chain of shifts like this rather than explain it as the

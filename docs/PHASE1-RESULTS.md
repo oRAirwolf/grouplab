@@ -586,6 +586,9 @@ The whole App suite found that point 1 had also reached the hand-placed aim poin
 that the phone's aim points and its lit bull did not follow yet; both do now (`ResultView.SizeAt`).
 `Entry353Tests.ContinueOnTheCaliberQuestionWorksWithTheKeyboardUp` failed once with three test runs side by side ("Continue did nothing"),
 then passed alone, with its class, and in the same half of the suite run again; the cause was not found.
+**Error report 93, found and fixed while waiting for this work's checks:** a photo turned with Rotate left, or by its own tag, and scaled by hand had
+across and up exchanged on the plot and in the zero correction. `GroupAnalysis.CompositeOffsets` now turns the offsets once for everything;
+the cause and what was never wrong are in error-reports.md. Question 123 asks about a rectangle turned after it is tapped.
 
 ## Decision log
 

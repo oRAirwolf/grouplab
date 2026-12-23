@@ -82,7 +82,11 @@ public class ViewRotationTests
         Assert.Equal(before.PointOfAim, after.PointOfAim);
         Assert.Same(before.Scale, after.Scale);
         Assert.Equal(report.AllShots!.MeanRadius!.Value, GroupAnalysis.Analyse(after).AllShots!.MeanRadius!.Value);
-        Assert.Equal(report.AllShots.CentreFromAim, GroupAnalysis.Analyse(after).AllShots!.CentreFromAim);
+
+        // Error report 93: the center from the aim is right and low as the photo is shown, so it turns with the view.
+        var turnedCentre = ViewRotation.VectorToDisplay(report.AllShots.CentreFromAim!.Value, after.ViewQuarterTurns);
+        Assert.Equal(turnedCentre.X, GroupAnalysis.Analyse(after).AllShots!.CentreFromAim!.Value.X, 9);
+        Assert.Equal(turnedCentre.Y, GroupAnalysis.Analyse(after).AllShots!.CentreFromAim!.Value.Y, 9);
 
         session.Undo();
         Assert.Equal(2, session.State.ViewQuarterTurns);

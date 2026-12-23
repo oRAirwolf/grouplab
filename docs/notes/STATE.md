@@ -31,7 +31,7 @@ If something here disagrees with the logs, the logs are right and this file is o
 - **Report 92, closed** (89 again): the baseline that counts is the server's `private/learning/baseline.jsonl`, moved to 6 on 2026-12-23. The next
   loop is the proof. It will also flag the weekend photo once, a false alarm explained in error-reports.md.
 - **Built 2026-12-23, first nightly after 276:** public issues 3, 4, 5 and 2 (points 4 and 5), and Capture and Result as tabs (90, 91). Replies on
-  the public issues are posted by Code only once that nightly is out (request 130, b); then 90 and 91 close. **85**: no photo, cause not found.
+  the public issues are posted by Code only once that nightly is out (request 130, b); then 90, 91 and 93 (across and up exchanged on a turned, hand-marked photo) close. **85**: no photo, cause not found.
 
 ## The next three
 
@@ -69,8 +69,8 @@ steps; then 33, 9, 16 and 20).
 
 ## Open questions
 
-Two, in `docs/QUESTIONS-FOR-PLANNING.md` (122 answered by Alan, 2026-12-23; 121 answered (b), 2026-12-14; 120 answered (b); 118 answered (a); 119 withdrawn):
-- **67** the printer check page as grid style 4 (with Alan); **51** which hole center to report, waits on request 9
+Three, in `docs/QUESTIONS-FOR-PLANNING.md` (122 answered by Alan, 2026-12-23; 121 answered (b), 2026-12-14; 120 answered (b); 118 answered (a); 119 withdrawn):
+- **123** a rectangle scale and a photo turned after it (report 93); **67** the printer check page as grid style 4 (with Alan); **51** which hole center to report, waits on request 9
 
 ## Builds and the site
 
