@@ -116,7 +116,7 @@ public class Entry112Tests
             // The row carries the session's own shot count, whatever detection found on the synthetic sheet (entry 233 moved it from 24 to 23).
             int shots = window.Sessions.Get(first)!.ShotCount;
             Assert.Contains(FormattableString.Invariant($"Tikka T3x | H4350 41.5 | 100 yd | {shots} | "), rows[1], StringComparison.Ordinal);
-            Assert.Matches(@"\d\.\d{3} in \(\d\.\d{3} to \d\.\d{3}\)$", rows[1]);
+            Assert.Matches(@"\d\.\d{2} MOA \(\d\.\d{2} to \d\.\d{2}\)$", rows[1]); // GitHub issue 2, point 4: an angle, the distance being known
 
             window.FilterSessions("Old Mauser", null);
             Assert.Single(window.SessionRowTexts);

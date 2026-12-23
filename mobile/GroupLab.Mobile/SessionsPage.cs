@@ -305,7 +305,7 @@ public sealed class SessionsPage : UserControl
             name.Name.Contains(name.When, StringComparison.Ordinal) ? null : name.When,
             name.Sheet,
             s.ShotCount.ToString(CultureInfo.InvariantCulture) + " shots",
-            s.MeanRadiusInches is { } mr ? "mean radius " + units.Length(mr) : null,
+            SessionListing.MeanRadius(s, units) is { } mr ? "mean radius " + mr : null, // GitHub issue 2, point 4: an angle where the distance is known
         }.OfType<string>());
 
     private Control Choose(IReadOnlyList<SessionSummary> saved, List<long> chosen)

@@ -566,6 +566,12 @@ Request 130 answered (b): Code posts the replies, each after the nightly that ca
    both ways, and the next start is newest first again. Resizing by hand was not built: the columns fit their widest text already. Test:
    `PublicIssuesTests.AHeadingOfSessionRecordsSortsByItsColumn`.
 
+4. **Issue 2 point 4, the session lists in mil or MOA.** The mean radius in Session records and in the phone's Sessions lists is the scope unit's
+   angle where the session has a distance, and a size on the paper where it has none (`SessionListing.MeanRadius`). Every row uses the one
+   setting, never its own rifle's unit, so the column can be read down, and sorting by it sorts by angle with the sessions without a distance
+   after. On the computer a row's tooltip has the size on the paper, and Settings' Size on the paper first keeps sizes in the list. One load's
+   trend chart still draws sizes. Test: `SessionListingTests`.
+
 ## Decision log
 
 One line per method choice where there was a real alternative: what was rejected, and why.

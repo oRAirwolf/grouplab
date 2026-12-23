@@ -4231,7 +4231,7 @@ public sealed partial class MainWindow : Window
         // Entry 495 section 2: a saved pool is one row among the sessions, sorted and filtered as one, dated by its newest sheet.
         var poolRows = PoolRows(rifle, load);
         var poolNames = poolRows.ToDictionary(p => p.Row.Id, p => SessionPools.Called(p.Row));
-        var list = SessionListing.Sorted(SessionPools.Merged(sessionList, poolRows.Select(p => p.Row)), sessionOrder);
+        var list = SessionListing.Sorted(SessionPools.Merged(sessionList, poolRows.Select(p => p.Row)), sessionOrder, sizeOnPaperFirst);
 
         // Entry 463 section 2: a session changed on two devices waits here to be chosen between, banner first and its row tagged.
         // Entry 498 section 3: a pooled set changed on two devices waits the same way, its row tagged by the pool's row id.
@@ -4256,9 +4256,8 @@ public sealed partial class MainWindow : Window
 
         // Entry 295 section 3: a session is called what tells it from the others, and the date column gains the time where two would read the same.
         var named = SessionNames.For(list);
-        string RadiusWords(SessionSummary s) => s.MeanRadiusInches is { } r
-            ? units.Length(r) + (s.MeanRadiusLowerInches is { } lo && s.MeanRadiusUpperInches is { } hi ? $" ({units.Number(lo)} to {units.Number(hi)})" : "")
-            : "";
+        // GitHub issue 2, point 4: as an angle where the distance is known, so sheets shot at different distances compare.
+        string RadiusWords(SessionSummary s) => SessionListing.MeanRadius(s, units, sizeOnPaperFirst, range: true) ?? "";
         string columns = SessionColumnsFor(named.Select(n => n.When), list.Select(RadiusWords));
 
         Grid Cells(IEnumerable<string> texts, bool heading)
@@ -4325,7 +4324,8 @@ public sealed partial class MainWindow : Window
             }
 
             long? poolId = SessionPools.PoolOf(id);
-            ToolTip.SetTip(open, poolId is null ? $"Open the session {name.Name}, {name.Sheet}" : $"Open the {poolNames[id]}");
+            string? onPaper = SessionListing.MeanRadius(s, units, onPaper: true, range: true) is { } size && size != radius ? $"\nMean radius {size} on the paper" : null;
+            ToolTip.SetTip(open, (poolId is null ? $"Open the session {name.Name}, {name.Sheet}" : $"Open the {poolNames[id]}") + onPaper);
             open.Click += (_, _) => Leaving(() =>
             {
                 if (poolId is { } p)
