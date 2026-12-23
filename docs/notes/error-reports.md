@@ -18,7 +18,8 @@ before anything else. The Mac's copy carries no LLVM, so a Mac report that looks
   one that counts; every night it writes that over the archive repository's `learning/baseline.jsonl`. Archive commit 9cad2512 changed
   only the copy, and the loop put 8 back at 14:12 UTC the same day (095422e7). A baseline is moved on the server, after
   `grouplab-change-backup.py`, never in the archive.
-- **Status:** open until that one line on the server says 6. Until then the loop adds the same comment to 92 every night.
+- **Moved on the server** 2026-12-23 20:18 UTC, after a dated copy (label `baseline-4f31be39`): 6 marks, 6 found, 2 missed, one line of 152.
+- **Status:** closed 2026-12-23. No loop has run since; the next one should copy 6 to the archive and not raise it again.
 
 ## The weekend's target, 2026-12-20, nightly 275 on Android (a photo sent by itself, publishable, and Alan's word that detection was poor): one hole missed, one invented, four shots at the wrong bulls
 

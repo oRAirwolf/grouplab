@@ -28,7 +28,8 @@ If something here disagrees with the logs, the logs are right and this file is o
 - **Alan's weekend targets (2026-12-20)**: a torn hole is found by its solid dark middle, and on a photo a long mark with no part as wide as a hole is
   refused (`RenderDifferenceHoleDetector.SolidCore.cs`), and the matching refuses a long chain of shots each moved to the
   next bull (`ShotAssignment.RefuseChain`, question 122), all in nightly 276. The photo is `LoadBlockOnOsbTests`.
-- **Report 92** is 89 again: the learning loop's baseline that counts is the server's `private/learning/baseline.jsonl`, one line still to move to 6.
+- **Report 92, closed** (89 again): the baseline that counts is the server's `private/learning/baseline.jsonl`, moved to 6 on 2026-12-23. The next
+  loop is the proof. It will also flag the weekend photo once, a false alarm explained in error-reports.md.
 - **Waiting on Alan's look:** the phone's Capture and Result as tabs (issues 90 and 91, DESIGN NEEDED). **85**: no photo, cause not found.
 
 ## The next three
