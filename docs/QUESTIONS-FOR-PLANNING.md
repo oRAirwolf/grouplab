@@ -14,123 +14,33 @@ Questions going out from the Claude Code session to the planning session, which 
 
 ## Answered, and moved
 
-These 63 are in [`docs/notes/archive/questions-answered.md`](notes/archive/questions-answered.md), whole. They are listed here so a
+These 67 are in [`docs/notes/archive/questions-answered.md`](notes/archive/questions-answered.md), whole. They are listed here so a
 number is never reused and a question is never lost:
 
-> 117, 116, 115, 114, 113, 112, 111, 110, 109, 108, 107, 106, 105, 104, 103, 102, 101, 100, 99, 98, 97, 96, 95, 94, 93, 92, 91, 90, 89, 88, 87, 86, 85, 84, 83, 82, 81, 80, 79, 78, 77, 76, 75, 74, 73, 72, 71, 70, 69, 68, 66, 65, 64, 63, 62, 61, 60, 59, 58, 57, 43, 36, 34.
+> 121, 120, 119, 118, 117, 116, 115, 114, 113, 112, 111, 110, 109, 108, 107, 106, 105, 104, 103, 102, 101, 100, 99, 98, 97, 96, 95, 94, 93, 92, 91, 90, 89, 88, 87, 86, 85, 84, 83, 82, 81, 80, 79, 78, 77, 76, 75, 74, 73, 72, 71, 70, 69, 68, 66, 65, 64, 63, 62, 61, 60, 59, 58, 57, 43, 36, 34.
 
 ---
 
-## 2026-12-11, question 121: compile GroupLab's own code ahead of time on the iPhone and iPad?
+## 2026-12-23, question 122: when one mark is false and one hole is missed, should a shot be allowed to belong to no bull?
 
-**Status: answered 2026-12-14, (b), held to TestFlight first.** Alan: turn on compiling everything but OpenCvSharp ahead of time for
-the iPhone and iPad, but no build with it reaches App Review until he has tried one on a real iPhone or iPad from TestFlight and said it is
-fine. Done: `GroupLabCompileAll` defaults to true in `ios/GroupLab.iOS/GroupLab.iOS.csproj` (ios-app's `compile_all` and the launch check
-follow it), from nightly 275; `scripts/app-store.py` keeps every iPhone and iPad build listed in `docs/store/apple/compile-all.json` from
-App Review while its `tried` is empty, and the newest build without it (274) can still go in. Request 129 in `for-alan.md` says which
-TestFlight build to install and what to check; his "build N is fine" sets `tried` to N. If it is not fine, the switch goes off and
-`compiled_through` is set (RESTORE.md has the undo).
+**Status: open.** Found on Alan's weekend target (submission 2026-12-20_b4aa4c27, 25 shots at 25 bulls). Nightly 275 missed the hole above
+bull 1 and counted a staple by the load block. That is 25 marks for 25 bulls, so `ImpactOffsets.ReadWholeSheet` and the one-to-one
+matching in `ShotAssignment` had to give every mark a bull and every bull a mark, and moved four good shots to neighboring bulls to do it. One
+false mark became five wrong shots: mean radius 0.826 in where the target's is 0.274, extreme spread 3.604 in where it is 1.106. The detection
+fault behind it is fixed, but the next false mark on a full sheet will do the same.
 
-Found during Alan's queue of 2026-12-11, item 1. The iPhone project says (`ios/GroupLab.iOS/GroupLab.iOS.csproj`, the
-comment above `MtouchInterpreter`) that only OpenCvSharp runs in Mono's interpreter and "everything else stays compiled ahead of time".
-The SDK's own source (dotnet/macios release/10.0.1xx, `Application.IsInterpreted`) reads the list as starting with an implicit "all":
-`OpenCvSharp` interprets every assembly, and only `-all,OpenCvSharp` interprets OpenCvSharp alone. The device build's LLVM evidence
-agrees: object files only for .NET's core library and the shared generic code, none for GroupLab's assemblies. So every iPhone and iPad
-build since 1.0 has run GroupLab's own code in the interpreter, and question 120's LLVM touches almost none of it; that is also why the
-simulator reads a picture in 20 to 37 s.
+- **(a) Leave the matching.** The holes are right more often now, and removing the false mark by hand matches the sheet again.
+- **(b) Let a mark belong to no bull at a fixed cost**, about the distance at which it is likelier a false mark than a shot (several
+  times the sheet's own spread, never less than half the spacing between bulls). The mark stays on the sheet, flagged "not matched to a
+  bull", and is left out of the figures until the person says which bull it is. Risk: a real wild shot is set aside until it is confirmed,
+  which must be plain on screen.
+- **(c) Keep every mark matched, but say so** when leaving out one mark would cut the cost of the whole matching a great deal: "These
+  shots fit much better without this mark. Is it a hole?", with the mark outlined.
 
-- **(a) Leave it.** Nothing changes; the app is as fast as it has been, and as correct.
-- **(b) Compile everything but OpenCvSharp ahead of time** (`-all,OpenCvSharp`), after a simulator run with it shows the self-test's
-  results unchanged and the launch check passing, then a TestFlight build on a real device before it goes to the App Store. Expected: a
-  picture read several times sooner, as Android's compiled build is; risk: code the interpreter forgave and the compiler does not (a
-  launch crash like 1.0.258's, which the launch check now catches before Apple sees it).
+**What I would choose:** (c) first. It changes no figure by itself, so it cannot hide a real flyer, and it is tested on the same local
+sheets. (b) only if (c) turns out to be right nearly always. The words and the outline are a look question.
 
-**2026-12-14, Alan's queue, item 3: the replacements are made** (PHASE1-RESULTS.md has the detail): every generic Mat accessor in the
-code the phones compile, 21 `At<T>` and 13 `GetArray` or `SetArray` calls in six files, goes through `MatMemory`, which copies the Mat's
-memory with .NET's own non-generic `Marshal.Copy` and reads single elements from its address; every result checked identical byte for byte,
-and `MatMemoryTests` fails on a generic accessor coming back. **The experiment again passed** (ios-app 49436418511, `compile_all`, main at
-d7dc9015): the app started, every screen was photographed, every self-test check passed, and every number compared with the computer's
-was identical (largest difference 0.000000), the sample read to the same 25 shots. The self-test took 5 min 10 s where the interpreted
-build's took 9 min 26 s (ios-app 49270618992), the simulator build 27 min where it took 5. The launch check now starts a `compile_all`
-build too, and the nightly checks that the simulator compiles what the device does (item 5 of the same queue). **Recommendation now:**
-(b), as a TestFlight build on a real iPhone or iPad before it reaches the App Store; the switch stays off until Alan says so.
-
-**The first experiment crashed** (ios-app 48806217781, `compile_all`, 2026-12-11): the app started, the self-test photographed every
-screen, and the first picture read ended in a segmentation fault in `OpenCvSharpBackend.FilledBlobs`, at OpenCvSharp's `Mat.At<int>`, a
-generic method returning a reference, called from compiled code into the interpreted OpenCvSharp. GroupLab calls `At`, `Get` or `Set`
-25 times in 8 files (all in the shared imaging code the computer runs too). So (b) now costs more: those reads replaced by copies of the
-Mat's memory (exact, the same numbers, the computer's results unchanged and checked byte for byte), then the experiment again, and
-whatever else crosses between compiled and interpreted code found the same way. The launch check would catch a crash at start, but not
-one like this, which needs a picture read: the self-test catches it.
-
-Recommendation: (b) as a piece of work of its own, ahead of nothing urgent: the replacements first (by themselves they change no platform's speed),
-then the experiment; if a second kind of crash appears, (a) and the switch stays off. The switch exists, off (`GroupLabCompileAll`,
-ios-app.yml's `compile_all`).
-
-## 2026-11-25, question 120: turn on LLVM for the iPhone and iPad, which nothing in CI can measure?
-
-**Status: answered 2026-11-25: (b), on now for the iPhone and iPad** (Alan, in the Claude Code session; NOTES-FROM-PLANNING.md has
-it). The Mac App Store copy turned out to be the computer's application, ReadyToRun since question 110, with no LLVM to turn on. A
-device comparison at request 50's sitting is still to be recorded. As asked: Alan's queue of 2026-11-24, part 3, asked for the phones to open a
-photo and find holes sooner with every result identical. On Android, Mono's LLVM code generator did it (`EnableLLVM`, shipped in
-546aea54): on the emulator the 600 dpi scan reads in 4.5 s instead of 9.9 and finds its holes in 1.4 s instead of 4.3, and both pictures'
-result fingerprints are the same in both builds (docs/PERFORMANCE.md). The iPhone build is compiled ahead of time the same way, so
-`MtouchUseLlvm` should give a like gain there. A device build with it set passed on GitHub's Mac (ios-app run 45526275997, 4 min 16 s
-against 4 min 47 s without), but whether LLVM ran cannot be told from that run: its log shows only errors, it keeps no build log on
-success, and the app is 63 MB either way. Before (a) or (b), a measuring run that keeps its build log has to show LLVM's output. **But nothing in CI can run it:** the simulator runs GroupLab's code in Mono's interpreter
-(`jit=False` in its log, 20 to 37 s a reading), and only a real iPhone or iPad runs code compiled ahead of time.
-
-- **(a) Wait for a real device.** At request 50's sitting, or whenever the iPad is to hand, a TestFlight build without LLVM and one with
-  it, the sweep picture read on each: the gain from `read.holes` and the fingerprint the same. Nothing is risked; the iPhone waits.
-- **(b) Turn it on now** for the iPhone and the Mac's App Store build alike, on Android's evidence: the same compiler, the same code. If
-  a result moved, nobody would see it until a device's log said so, and the App Store build would carry it.
-
-**I would choose (a)**, because the queue said "with every result identical" and only a device can show it for the iPhone.
-
-## 2026-11-23, question 119: should Android's build be compiled ahead of time, now that the phone's read is measured?
-
-**Status: withdrawn 2026-11-23, the same day: the measurement was wrong.** Both emulator builds were already compiled ahead of time (a Release build for Android compiles every assembly so, and the published app holds 109 such libraries); the difference between the runs was the emulator's, and a third run shows it. docs/PERFORMANCE.md has the corrected figures. As asked: Question 110 (answered (a), entry 471) put ReadyToRun on the computer's builds and left
-Android's ahead-of-time compiling for later. On the Android emulator a phone photograph's read is dominated by GroupLab's own code:
-finding the holes takes a median 6,416 ms, 66 times the computer's 97, while OpenCV's stages are 5 to 12 times. Built ahead of time
-(`RunAOTCompilation`, one run by hand, 45176570502), the same pictures read with the holes in 4,207 ms and the codes in 1,291 instead of
-2,497; docs/PERFORMANCE.md has every stage. These are an emulator's figures, not a phone's, and the download's size made that way is
-not yet measured: the next run by hand with aot says it in its log.
-
-**The options:**
-- (a) Compile the Android builds ahead of time (Play's and GroupLab Dev), checked against the corpus as the computer's were: a third off
-  the holes and half off the codes on the emulator, at the cost of a larger download and a longer build.
-- (b) Profiled ahead of time only (Android's default, now off in the project): smaller, compiles the start-up path, and would leave the
-  analysis mostly as now.
-- (c) Leave it.
-
-**What I would choose:** (a), measured on Alan's Fold 7 first if he has the time, since a photograph read on the phone is the wait a
-person sees most; the size from the next measuring run goes with it before anything ships.
-
-## 2026-11-23, question 118: where a session's name and "2 of 3" go when the load's code fills the square
-
-**Status: answered 2026-11-23: (a), leave it as built** (Alan, in the Claude Code session, 2026-11-23). Asked in entry 512 section 3. Entry 512 says, for request 114's (b): "When a name is typed on Targets before printing, the
-square prints it, and each sheet of a set prints its place in the set large ("2 of 3"), both beside the code. The code keeps its size and
-its quiet zone and is never shrunk to make room." On every built-in sheet with a load block the square is the block's `reserve`, 280 dmm
-(`InstanceCodec.MinimumReserveForCode`), and the instance code is version 11 at 4 dmm a module, 61 modules or 244 dmm, which leaves 18
-dmm of quiet zone a side; the QR rule wants 16. So when the code prints there is no room beside it inside the square, and the block's
-height (310 dmm) leaves 15 dmm above and below it.
-
-**What I built meanwhile:** both print whenever the square carries words, which is a blank load block (the common case), and a filled one
-whose serial is not four letters or digits (report 55's case): the name on top, cut with dots when too long, "2 of 3" below it about four
-times the size of the other words, then the sheet's code and serial as before. A sheet with neither prints exactly as it did. Where the
-code prints nothing is added, and the line under the preview on Targets says the name is not printed while the code fills the square
-(`PrintPanel.NameNotWithCode`). Held by `Entry512SquareNameTests`.
-
-**The options for the code's case:**
-- (a) Leave it as built: name and place only when the square carries words. Costs nothing; a person who fills the block with a good
-  serial gets the code and no name.
-- (b) Widen the square into a rectangle for filled sheets: the code where it is and a text column of about 20 mm to its left, taken from
-  the third column of fields (each 54 mm wide now, 34 mm then). A change to the printed layout of every filled sheet, and the third
-  column's fields get shorter.
-- (c) Put the name and place in the sheet's top name line and make the identifier's "tile 2 of 3" larger, outside the load block.
-  No change to the block; the name is then not in the square, which is what request 114 asked about.
-
-**What I would choose:** (a) for now, since a blank block is how most sheets print, and (b) only if Alan wants the name with the code.
+---
 
 ## 2026-09-28, question 67: the printer check page is grid style 4, and its card outline stands 3 mm outside the card
 
@@ -240,3 +150,4 @@ The guess snaps to Alan's lists and offers the neighbours it cannot separate. On
 **Scan 4 is the rimfire blind spot** question 38 found: the hole-to-bullet ratio is not calibre-independent, and it was measured on .264, .308 and .338 only.
 
 **Neither is tuned.** Four scans, of which one is rimfire, cannot fit a correction that would not simply be four numbers memorised. What both need is a measurement across more sheets, and in particular more small-calibre ones. Until then the guess is offered and never applied, which is what makes a miss cost a person one keystroke.
+

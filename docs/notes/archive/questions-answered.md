@@ -5,6 +5,117 @@ number is never reused and never lost: the live file lists every number that has
 
 ---
 
+## 2026-12-11, question 121: compile GroupLab's own code ahead of time on the iPhone and iPad?
+
+**Status: answered 2026-12-14, (b), held to TestFlight first.** Alan: turn on compiling everything but OpenCvSharp ahead of time for
+the iPhone and iPad, but no build with it reaches App Review until he has tried one on a real iPhone or iPad from TestFlight and said it is
+fine. Done: `GroupLabCompileAll` defaults to true in `ios/GroupLab.iOS/GroupLab.iOS.csproj` (ios-app's `compile_all` and the launch check
+follow it), from nightly 275; `scripts/app-store.py` keeps every iPhone and iPad build listed in `docs/store/apple/compile-all.json` from
+App Review while its `tried` is empty, and the newest build without it (274) can still go in. Request 129 in `for-alan.md` says which
+TestFlight build to install and what to check; his "build N is fine" sets `tried` to N. If it is not fine, the switch goes off and
+`compiled_through` is set (RESTORE.md has the undo).
+
+Found during Alan's queue of 2026-12-11, item 1. The iPhone project says (`ios/GroupLab.iOS/GroupLab.iOS.csproj`, the
+comment above `MtouchInterpreter`) that only OpenCvSharp runs in Mono's interpreter and "everything else stays compiled ahead of time".
+The SDK's own source (dotnet/macios release/10.0.1xx, `Application.IsInterpreted`) reads the list as starting with an implicit "all":
+`OpenCvSharp` interprets every assembly, and only `-all,OpenCvSharp` interprets OpenCvSharp alone. The device build's LLVM evidence
+agrees: object files only for .NET's core library and the shared generic code, none for GroupLab's assemblies. So every iPhone and iPad
+build since 1.0 has run GroupLab's own code in the interpreter, and question 120's LLVM touches almost none of it; that is also why the
+simulator reads a picture in 20 to 37 s.
+
+- **(a) Leave it.** Nothing changes; the app is as fast as it has been, and as correct.
+- **(b) Compile everything but OpenCvSharp ahead of time** (`-all,OpenCvSharp`), after a simulator run with it shows the self-test's
+  results unchanged and the launch check passing, then a TestFlight build on a real device before it goes to the App Store. Expected: a
+  picture read several times sooner, as Android's compiled build is; risk: code the interpreter forgave and the compiler does not (a
+  launch crash like 1.0.258's, which the launch check now catches before Apple sees it).
+
+**2026-12-14, Alan's queue, item 3: the replacements are made** (PHASE1-RESULTS.md has the detail): every generic Mat accessor in the
+code the phones compile, 21 `At<T>` and 13 `GetArray` or `SetArray` calls in six files, goes through `MatMemory`, which copies the Mat's
+memory with .NET's own non-generic `Marshal.Copy` and reads single elements from its address; every result checked identical byte for byte,
+and `MatMemoryTests` fails on a generic accessor coming back. **The experiment again passed** (ios-app 49436418511, `compile_all`, main at
+d7dc9015): the app started, every screen was photographed, every self-test check passed, and every number compared with the computer's
+was identical (largest difference 0.000000), the sample read to the same 25 shots. The self-test took 5 min 10 s where the interpreted
+build's took 9 min 26 s (ios-app 49270618992), the simulator build 27 min where it took 5. The launch check now starts a `compile_all`
+build too, and the nightly checks that the simulator compiles what the device does (item 5 of the same queue). **Recommendation now:**
+(b), as a TestFlight build on a real iPhone or iPad before it reaches the App Store; the switch stays off until Alan says so.
+
+**The first experiment crashed** (ios-app 48806217781, `compile_all`, 2026-12-11): the app started, the self-test photographed every
+screen, and the first picture read ended in a segmentation fault in `OpenCvSharpBackend.FilledBlobs`, at OpenCvSharp's `Mat.At<int>`, a
+generic method returning a reference, called from compiled code into the interpreted OpenCvSharp. GroupLab calls `At`, `Get` or `Set`
+25 times in 8 files (all in the shared imaging code the computer runs too). So (b) now costs more: those reads replaced by copies of the
+Mat's memory (exact, the same numbers, the computer's results unchanged and checked byte for byte), then the experiment again, and
+whatever else crosses between compiled and interpreted code found the same way. The launch check would catch a crash at start, but not
+one like this, which needs a picture read: the self-test catches it.
+
+Recommendation: (b) as a piece of work of its own, ahead of nothing urgent: the replacements first (by themselves they change no platform's speed),
+then the experiment; if a second kind of crash appears, (a) and the switch stays off. The switch exists, off (`GroupLabCompileAll`,
+ios-app.yml's `compile_all`).
+
+## 2026-11-25, question 120: turn on LLVM for the iPhone and iPad, which nothing in CI can measure?
+
+**Status: answered 2026-11-25: (b), on now for the iPhone and iPad** (Alan, in the Claude Code session; NOTES-FROM-PLANNING.md has
+it). The Mac App Store copy turned out to be the computer's application, ReadyToRun since question 110, with no LLVM to turn on. A
+device comparison at request 50's sitting is still to be recorded. As asked: Alan's queue of 2026-11-24, part 3, asked for the phones to open a
+photo and find holes sooner with every result identical. On Android, Mono's LLVM code generator did it (`EnableLLVM`, shipped in
+546aea54): on the emulator the 600 dpi scan reads in 4.5 s instead of 9.9 and finds its holes in 1.4 s instead of 4.3, and both pictures'
+result fingerprints are the same in both builds (docs/PERFORMANCE.md). The iPhone build is compiled ahead of time the same way, so
+`MtouchUseLlvm` should give a like gain there. A device build with it set passed on GitHub's Mac (ios-app run 45526275997, 4 min 16 s
+against 4 min 47 s without), but whether LLVM ran cannot be told from that run: its log shows only errors, it keeps no build log on
+success, and the app is 63 MB either way. Before (a) or (b), a measuring run that keeps its build log has to show LLVM's output. **But nothing in CI can run it:** the simulator runs GroupLab's code in Mono's interpreter
+(`jit=False` in its log, 20 to 37 s a reading), and only a real iPhone or iPad runs code compiled ahead of time.
+
+- **(a) Wait for a real device.** At request 50's sitting, or whenever the iPad is to hand, a TestFlight build without LLVM and one with
+  it, the sweep picture read on each: the gain from `read.holes` and the fingerprint the same. Nothing is risked; the iPhone waits.
+- **(b) Turn it on now** for the iPhone and the Mac's App Store build alike, on Android's evidence: the same compiler, the same code. If
+  a result moved, nobody would see it until a device's log said so, and the App Store build would carry it.
+
+**I would choose (a)**, because the queue said "with every result identical" and only a device can show it for the iPhone.
+
+## 2026-11-23, question 119: should Android's build be compiled ahead of time, now that the phone's read is measured?
+
+**Status: withdrawn 2026-11-23, the same day: the measurement was wrong.** Both emulator builds were already compiled ahead of time (a Release build for Android compiles every assembly so, and the published app holds 109 such libraries); the difference between the runs was the emulator's, and a third run shows it. docs/PERFORMANCE.md has the corrected figures. As asked: Question 110 (answered (a), entry 471) put ReadyToRun on the computer's builds and left
+Android's ahead-of-time compiling for later. On the Android emulator a phone photograph's read is dominated by GroupLab's own code:
+finding the holes takes a median 6,416 ms, 66 times the computer's 97, while OpenCV's stages are 5 to 12 times. Built ahead of time
+(`RunAOTCompilation`, one run by hand, 45176570502), the same pictures read with the holes in 4,207 ms and the codes in 1,291 instead of
+2,497; docs/PERFORMANCE.md has every stage. These are an emulator's figures, not a phone's, and the download's size made that way is
+not yet measured: the next run by hand with aot says it in its log.
+
+**The options:**
+- (a) Compile the Android builds ahead of time (Play's and GroupLab Dev), checked against the corpus as the computer's were: a third off
+  the holes and half off the codes on the emulator, at the cost of a larger download and a longer build.
+- (b) Profiled ahead of time only (Android's default, now off in the project): smaller, compiles the start-up path, and would leave the
+  analysis mostly as now.
+- (c) Leave it.
+
+**What I would choose:** (a), measured on Alan's Fold 7 first if he has the time, since a photograph read on the phone is the wait a
+person sees most; the size from the next measuring run goes with it before anything ships.
+
+## 2026-11-23, question 118: where a session's name and "2 of 3" go when the load's code fills the square
+
+**Status: answered 2026-11-23: (a), leave it as built** (Alan, in the Claude Code session, 2026-11-23). Asked in entry 512 section 3. Entry 512 says, for request 114's (b): "When a name is typed on Targets before printing, the
+square prints it, and each sheet of a set prints its place in the set large ("2 of 3"), both beside the code. The code keeps its size and
+its quiet zone and is never shrunk to make room." On every built-in sheet with a load block the square is the block's `reserve`, 280 dmm
+(`InstanceCodec.MinimumReserveForCode`), and the instance code is version 11 at 4 dmm a module, 61 modules or 244 dmm, which leaves 18
+dmm of quiet zone a side; the QR rule wants 16. So when the code prints there is no room beside it inside the square, and the block's
+height (310 dmm) leaves 15 dmm above and below it.
+
+**What I built meanwhile:** both print whenever the square carries words, which is a blank load block (the common case), and a filled one
+whose serial is not four letters or digits (report 55's case): the name on top, cut with dots when too long, "2 of 3" below it about four
+times the size of the other words, then the sheet's code and serial as before. A sheet with neither prints exactly as it did. Where the
+code prints nothing is added, and the line under the preview on Targets says the name is not printed while the code fills the square
+(`PrintPanel.NameNotWithCode`). Held by `Entry512SquareNameTests`.
+
+**The options for the code's case:**
+- (a) Leave it as built: name and place only when the square carries words. Costs nothing; a person who fills the block with a good
+  serial gets the code and no name.
+- (b) Widen the square into a rectangle for filled sheets: the code where it is and a text column of about 20 mm to its left, taken from
+  the third column of fields (each 54 mm wide now, 34 mm then). A change to the printed layout of every filled sheet, and the third
+  column's fields get shorter.
+- (c) Put the name and place in the sheet's top name line and make the identifier's "tile 2 of 3" larger, outside the load block.
+  No change to the block; the name is then not in the square, which is what request 114 asked about.
+
+**What I would choose:** (a) for now, since a blank block is how most sheets print, and (b) only if Alan wants the name with the code.
+
 ## 2026-11-20, question 117: how a printer's check travels in sync so both checks of one printer can be kept
 
 **Status: answered 2026-11-21 by Alan (entry 506 section 2): (a).** A record per printer, the whole list still written beside it for older builds, an older build's list merged by name and each printer's date, a printer removed only on a per-printer delete; and the question of two checks in concept A's pattern on both platforms, so no DESIGN NEEDED line. Built in entry 506 section 2 (`SyncEngine.PrinterKind`, `PrinterChoices`, `PrinterSyncTests`). From entry 505 section 3.2, the part of entry 493 section 2 not built: "If a printer with the same name already exists
@@ -108,93 +219,6 @@ I would choose (b) if testers keep asking, and (a) until then.
 
 ---
 
-## 2026-09-22, question 36: a light installer, measured, and why shrinking the one we have beat it
-
-**Status: answered 2026-11-07 by Alan (entry 481 part B): yes to the recommendation, no light installer; OpenCV's unused video reader is left out of every build instead (`LeaveOutOpenCvVideoReader` in Directory.Build.targets), the Windows zip 114.4 MB against nightly 223's 126.6 MB.** The question as it was:
-
-### Measured again, 2026-10-26 (entry 474 section 4), against nightly 221
-
-The app published for win-x64 from main both ways, precompiled as every desktop build has been since nightly 220, on this machine:
-
-| | unpacked | zipped | files | start-up to a usable window, median of 7, twice, alternated |
-|---|---|---|---|---|
-| self-contained, as published | 245.8 MB | 102.8 MB | 306 | 682 and 679 ms |
-| framework-dependent, the light one | 165.3 MB | 67.2 MB | 119 | 679 and 672 ms |
-
-**Against nightly 221's zip of 126.5 MB** (which also carries the samples, the notices and the README), the light one would be about
-**91 MB**, 35.6 MB less, about 28 percent. **Start-up is the same**: precompiled, the runtime being in the folder or on the machine makes
-no measurable difference. **What is missing from it** is the .NET runtime itself, 185 of the 187 files only the self-contained one has
-(the other two are the debugger's symbol reader and Visual Basic's support library, both part of the runtime too): without a .NET 10
-runtime on the machine it does not start, and Windows offers to download one.
-
-**Found while measuring:** `opencv_videoio_ffmpeg4130_64.dll`, OpenCV's video reader, is still in every desktop download, 28.6 MB unpacked
-and 11.9 MB of the zip, and nothing in `src/` opens a video (no `VideoCapture` or `VideoWriter`). Leaving it out is a third of the light
-installer's saving with no second package, no runtime to keep patched and nothing a person has to install; it would need the corpus and
-the suites run before and after, as any change to what ships does.
-
-**Recommendation, unchanged in kind:** not the light installer. Its 36 MB costs a second package on every release, an updater that keeps
-each install on its own kind, and a runtime nobody patches (sections 4 to 6 below still hold). Leave out the video reader first (12 MB of
-the zip for nothing), which is point 2 below, now measured. Nothing published was changed; that is Alan's decision.
-
-### 1. What was asked
-
-Entry 133: measure a framework-dependent build, say what a light installer would cost and gain, and recommend. Measure and propose only.
-
-### 2. The figures, measured on this machine tonight
-
-| | unpacked | zip | installer |
-|---|---|---|---|
-| self-contained, as shipped before tonight | 332.6 MB | about 102 MB | 97.3 MB |
-| framework-dependent, no runtime inside | 227.9 MB | 78.2 MB | not built |
-| **self-contained, with tonight's symbol fix** | **204.3 MB** | not built | not built |
-
-What makes up the framework-dependent build, 78 files:
-
-| part | MB |
-|---|---|
-| Avalonia and Skia | 121.4 |
-| OpenCV's native library | 93.6 |
-| everything else | 7.9 |
-| GroupLab itself | 5.0 |
-
-**Measuring this is what found the real problem.** 100.7 MB of the shipped build was debug symbols, and 100 MB of that was two files: `libSkiaSharp.pdb` at 80.1 MB and `libHarfBuzzSharp.pdb` at 19.9 MB. Native symbols for Skia and HarfBuzz, which nothing at runtime reads, no crash report here can use, and no user will ever open in a debugger. They are now left out, which took 332.6 MB to 204.3 MB with the analysis unchanged: 25 holes, 25 shots, mean radius 0.232 in on the sample, exactly as before.
-
-**So the self-contained build is now smaller than the framework-dependent one was**, 204.3 MB against 227.9 MB, and it carries its own runtime.
-
-### 3. Updates
-
-Entry 133 section 2 expected the gain to be in updates rather than first installs, and that was the right instinct, but the arithmetic has moved. An update today downloads the whole installer, about 97 MB, and will now be substantially less. A framework-dependent update would carry perhaps 60 MB of that, since Avalonia, Skia and OpenCV travel either way and they are 215 of the 228 MB. **The runtime is not what makes a GroupLab update large. The drawing and vision libraries are.**
-
-### 4. No administrator prompt, ever
-
-The per-user route does exist: Microsoft's `dotnet-install` script installs into a folder without elevation, and since .NET 9 an application host can be told to look in a private location with `AppHostDotNetSearch` and `AppHostRelativeDotNet`. On a clean Windows user account that works without a prompt.
-
-**But it is a new failure surface on somebody's first run**, and a first run is when a person decides whether to keep the application. The install script must be downloaded and its hash checked, a 70 MB runtime fetched over whatever connection they have, and any of it can fail behind a corporate proxy or an antivirus that objects to a script fetching an executable. The self-contained build has none of those steps: the installer is the application.
-
-Where a suitable runtime is already present, the private copy would be skipped and nothing downloaded, so the light installer would be small and fast for exactly the people who least need it to be.
-
-### 5. Keeping the runtime patched
-
-This is the part I would not want to own. A self-contained build gets .NET security fixes whenever GroupLab is rebuilt, which is every green push. A per-user runtime under `%LOCALAPPDATA%\GroupLab\dotnet` is patched by nobody: Windows Update does not see it, Microsoft's updater does not know about it, and it would fall to GroupLab to notice a CVE, fetch a new runtime and swap it under a running application. That is a real ongoing obligation on a project with one maintainer.
-
-### 6. Cost
-
-Two packages to build, test and support on every release. The updater must keep each install on its own kind for ever, because a light install cannot take a self-contained update or the reverse, which means the train, the manifest and the installer all grow a dimension. Given entry 123 section 2.7 found three separate defects in the single-package updater in one night, doubling its cases is not a small ask.
-
-### 7. Recommendation
-
-**Not yet, and shrink the one we have instead.** The measurement says the light installer solves a smaller problem than it looked: the runtime is about 100 MB of a 332 MB build, and tonight's symbol fix removed 128 MB for no cost, no new failure mode and no second package.
-
-What I would do next, in order:
-
-1. **Done tonight:** leave out the native debug symbols. 128.3 MB, no behaviour change.
-2. **Next, and I would measure before building:** `opencv_videoio_ffmpeg4130_64.dll` is 27.3 MB and GroupLab reads still images. If video capture is genuinely unused, that is 27 MB more for nothing.
-3. **Then consider trimming.** It would reach the managed assemblies, not the 215 MB of native libraries, so the gain is modest. Avalonia uses reflection for styling and data binding, so trimming it risks failures that appear only at runtime on a screen nobody tested, which is the worst kind. I would not trim without a full control walk on all three platforms afterwards.
-
-Revisit the light installer if the download is still thought too large after 1 and 2, because then the remaining weight really is Avalonia, Skia and OpenCV, and none of those is fixed by leaving the runtime out.
-
----
-
 ## 2026-11-07, question 112: where a phone keeps its rifles and loads
 
 **Status: answered 2026-11-07 by Alan (entry 482 section 2): (a), as recommended, drawn as 2A: a "Rifles and loads" row in the phone's Settings, between Shooting defaults and Printers and paper, that opens Ballistics at the rifle and load forms; Ballistics stays the one place they are kept. Built in entry 482.** The question as it was: Error report 42 (2026-10-28, iOS): "using the iPhone I find it difficult thee find the possibility in the menu to add
@@ -277,57 +301,6 @@ Options:
 
 I would choose **(b)**: the frozen sheet is the oldest layout, a person printing today does not get it, and (a) weakens the check that a
 picture shows one sheet. Nothing was changed; docs/PERFORMANCE.md has the measurement.
-
----
-
-## 2026-10-14, question 98: several pictures of one single-page design, dropped together
-
-**Status: answered 2026-10-20 by Alan, from the planning canvas (entry 460 section 2): option B. Copies of one single-page design dropped or chosen together are asked about once, "Pool these 3 pictures as one group?", Pool as one group (the default) or Keep a tab each, on the computer and the phone.****
-
-Entry 423 section 1 pools a drop when "every picture is a sheet of the same set (same definition, a set sheet number on each, no sheet
-twice)", and section 3 covers several sets, a missing sheet, a sheet twice and pictures whose codes cannot be read. It does not say what
-three pictures of the same **single-page** design do, for example three copies of the 2 MOA page (GL-CF9-LTR) shot as one group: their
-codes read, so they are not "pictures whose codes cannot be read", and they have no set sheet number, so they are not a set. Alan's words
-("it should recognize that you want all 3 photos to be pooled together") could cover them.
-
-**Built meanwhile:** each opens in a tab of its own, as any picture that is not part of a set does (`DropSorting.Of`), and the status line
-says so. **Options:** (a) keep that; (b) ask the same one question as for untagged pictures, "Pool these 3 pictures as one group?", and
-pool them as the untagged pool does (each its own sheet in order, `SetPool.CompositeOfPictures`), about an hour with tests; (c) pool them
-without asking, as a set is. I would choose (b): copies of one page are as often three loads as one group, so the drop alone does not
-say which, and the question is one click.
-
----
-
----
-
-## 2026-10-15, question 100: the magenta is nearer the light theme's plum sheet and two bull marks than the test's 100
-
-**Status: answered 2026-10-20 by Alan, from the planning canvas (entry 460 section 1): option B. The dark themes' selection is #f800f8, 108 or more from every ink and bull mark; the light theme's #b0009f and its fourth pooled sheet #9c3f8f are kept.****
-
-Entry 430 section 3: "Check the magenta against `BullMarks` (#b24bd6 and #d62a5b are the nearest) with the same distance the test
-already uses; if it is too close, say so as a question with the numbers and keep #ff3df5 / #b0009f meanwhile." The test calls two inks
-near when they are closer than 100 in RGB (`Entry425Tests`). Measured:
-
-| Selection | Nearest | Distance |
-|---|---|---|
-| dark #ff3df5 | bull mark #b24bd6 (violet) | 84 |
-| dark #ff3df5 | fourth pooled sheet #b65aa3 | 114 (clear) |
-| light #b0009f | **fourth pooled sheet #9c3f8f (plum)** | **68** |
-| light #b0009f | bull mark #d62a5b (rose) | 88 |
-| light #b0009f | bull mark #b24bd6 (violet) | 93 |
-
-Everything else (the plot's white and black, `MarkPlaced`, the bull, extreme spread, CEP, center, aim, the other sheets) is over 100 in
-both themes. The bull marks color a bull's shots on the picture while marking; the plum is the fourth sheet of a pooled set on the light
-theme, which is where the report came from. The ring, crosshair and edge still set the selection apart; the color alone is what is close.
-The contrast with its edge is 7.2 to 1 dark and 6.3 light (white on black was 21).
-
-**Built meanwhile:** Alan's two colors. The test holds the light plum pair at 65 and the bull marks at 80, so nothing comes nearer while
-this is open. **Options:** (a) keep them; the shape tells the selection apart and Alan chose them by eye; (b) dark #f800f8, a purer
-magenta, 108 from everything, with the light one kept (no magenta on the light theme reaches 100 from all of these: the best is about 89);
-(c) move the light theme's fourth sheet away from magenta, for example toward a brown or teal, which changes a pooled set's colors. I
-would choose (a) unless Alan finds the fourth sheet's shots confusable with the selection on the light theme; then (c).
-
----
 
 ---
 
@@ -421,6 +394,37 @@ the Windows zip's real sample as a second option, or drop it now the demo exists
 
 ---
 
+## 2026-10-15, question 100: the magenta is nearer the light theme's plum sheet and two bull marks than the test's 100
+
+**Status: answered 2026-10-20 by Alan, from the planning canvas (entry 460 section 1): option B. The dark themes' selection is #f800f8, 108 or more from every ink and bull mark; the light theme's #b0009f and its fourth pooled sheet #9c3f8f are kept.****
+
+Entry 430 section 3: "Check the magenta against `BullMarks` (#b24bd6 and #d62a5b are the nearest) with the same distance the test
+already uses; if it is too close, say so as a question with the numbers and keep #ff3df5 / #b0009f meanwhile." The test calls two inks
+near when they are closer than 100 in RGB (`Entry425Tests`). Measured:
+
+| Selection | Nearest | Distance |
+|---|---|---|
+| dark #ff3df5 | bull mark #b24bd6 (violet) | 84 |
+| dark #ff3df5 | fourth pooled sheet #b65aa3 | 114 (clear) |
+| light #b0009f | **fourth pooled sheet #9c3f8f (plum)** | **68** |
+| light #b0009f | bull mark #d62a5b (rose) | 88 |
+| light #b0009f | bull mark #b24bd6 (violet) | 93 |
+
+Everything else (the plot's white and black, `MarkPlaced`, the bull, extreme spread, CEP, center, aim, the other sheets) is over 100 in
+both themes. The bull marks color a bull's shots on the picture while marking; the plum is the fourth sheet of a pooled set on the light
+theme, which is where the report came from. The ring, crosshair and edge still set the selection apart; the color alone is what is close.
+The contrast with its edge is 7.2 to 1 dark and 6.3 light (white on black was 21).
+
+**Built meanwhile:** Alan's two colors. The test holds the light plum pair at 65 and the bull marks at 80, so nothing comes nearer while
+this is open. **Options:** (a) keep them; the shape tells the selection apart and Alan chose them by eye; (b) dark #f800f8, a purer
+magenta, 108 from everything, with the light one kept (no magenta on the light theme reaches 100 from all of these: the best is about 89);
+(c) move the light theme's fourth sheet away from magenta, for example toward a brown or teal, which changes a pooled set's colors. I
+would choose (a) unless Alan finds the fourth sheet's shots confusable with the selection on the light theme; then (c).
+
+---
+
+---
+
 ## 2026-10-15, question 99: the selection's white and black are already two of the marks' own inks
 
 **Status: answered 2026-10-15 by entry 430: (b), the magenta; Alan chose it from the three drawn as concepts. Question 100 follows from it.**
@@ -438,6 +442,26 @@ the selection an ink nothing uses, for example a magenta near #ff3df5 on the dar
 opposite, a token change and a test line, about half an hour; (c) keep white and black and draw single-sheet plot shots and placed marks
 in a grey a step down. I would choose (a): the ring stands 6 pixels outside the hole with a crosshair through it, which no other mark has, and
 Alan approved the look as described; (b) if Alan finds it still hard to see on one sheet.
+
+---
+
+## 2026-10-14, question 98: several pictures of one single-page design, dropped together
+
+**Status: answered 2026-10-20 by Alan, from the planning canvas (entry 460 section 2): option B. Copies of one single-page design dropped or chosen together are asked about once, "Pool these 3 pictures as one group?", Pool as one group (the default) or Keep a tab each, on the computer and the phone.****
+
+Entry 423 section 1 pools a drop when "every picture is a sheet of the same set (same definition, a set sheet number on each, no sheet
+twice)", and section 3 covers several sets, a missing sheet, a sheet twice and pictures whose codes cannot be read. It does not say what
+three pictures of the same **single-page** design do, for example three copies of the 2 MOA page (GL-CF9-LTR) shot as one group: their
+codes read, so they are not "pictures whose codes cannot be read", and they have no set sheet number, so they are not a set. Alan's words
+("it should recognize that you want all 3 photos to be pooled together") could cover them.
+
+**Built meanwhile:** each opens in a tab of its own, as any picture that is not part of a set does (`DropSorting.Of`), and the status line
+says so. **Options:** (a) keep that; (b) ask the same one question as for untagged pictures, "Pool these 3 pictures as one group?", and
+pool them as the untagged pool does (each its own sheet in order, `SetPool.CompositeOfPictures`), about an hour with tests; (c) pool them
+without asking, as a set is. I would choose (b): copies of one page are as often three loads as one group, so the drop alone does not
+say which, and the question is one click.
+
+---
 
 ---
 
@@ -472,15 +496,6 @@ to follow the system's text size, which a person who has set larger text would e
 Android reads the font scale at all, and whether the iPhone follows Dynamic Type. **The question:** should GroupLab scale its text with
 the system setting on the phone (a test would hold the sweep's largest-text frames to bigger text than the plain ones), or is the fixed
 size a choice? Nothing waits on it.
-
-## 2026-10-07, question 88: DESIGN NEEDED, chronograph readings entered on the analysis itself (entry 384 section 2)
-
-**Status: answered 2026-10-11 (entry 407 section 7, Alan's pick 7A from the open screen decisions canvas): the readings are entered on the analysis itself, under Velocity and the vertical, with Import a file, Type them in and a drop area; built in entry 407.** Earlier: open.
-
-Alan could not find where to import his chronograph data after Add readings took him to Ballistics, whose Chronograph section was out of
-view. The minimal fix is built: Add readings brings the section into view, outlines it for four seconds, and its first line says what
-to do. Whether readings should instead be entered right on the analysis, under Velocity and the vertical, is a layout question for a
-concept; the phone already opens a page of its own for it. Nothing waits on it.
 
 ## 2026-10-10, question 95: should the learning loop's nightly check its own token every night?
 
@@ -543,81 +558,6 @@ should carry nothing beyond GroupLab's own files, and the slim build replaces th
 
 ---
 
-## 2026-09-24, question 44, the part still open: the bent-sheet model throws outside the page
-
-**Status: answered 2026-10-09 (entry 392 section 3): fixed by clamping the lookup, which was the cylinder's table and not the fold arrays.** A Newton step of `ToPage` for a pixel off this sheet (the photograph holds several) ran far off the page; `SurfaceMapping.ToImage` converted the table position with `(int)Math.Floor(u)`, which saturates at `int.MaxValue`, so `i + 1` wrapped negative and passed the bounds test. The range is now tested in double before the conversion, and a point beyond the table is computed exactly. `compare-photos --model surface` on the photograph completes: bull median 0.0050 in against the homography's 0.0110, 18 of the scan's 19 holes matched. `SurfaceCrashTests` holds a far point everywhere and the photograph where it is. Originally: nothing a person can reach is affected. Entry 171 section 4 closed the rest of question 44, which is in the answered archive.
-
-`compare-photos --model surface` throws on `20260920_153336.jpg`: `SurfaceMapping.ToPage` is a Newton iteration from a homography's guess, nothing bounds where it steps, and a point far outside the sheet reaches fold arrays built to span the page and no further. Only `ExpectedImage.Render` asks for such a point, and only through that command. `SurfaceCrashTests` records it. The open part is whether to bound the iteration or clamp the fold lookup, and it waits until the surface model is offered anywhere a person can reach.
-
----
-
-## 2026-10-01, question 80: how a newer fingerprint library reaches people without a new build
-
-**Status: answered 2026-10-02 (entry 347): with the updates, signed, listed in the manifest, mirrored on grouplab.org.** Nothing waits on it but entry 344 section 3's last step. The signed library file and its reader exist and are tested;
-three things are not mine to decide. Where it is published (a file on grouplab.org beside the update manifests, or an asset on the
-moving release); whether CI signs it with the update key on every change to the built-in list, or only Code by hand when Alan's
-submission is added; and how often the application looks (with the update check, about every six hours on the phone and at start on
-the computer, is what I would do). I would choose grouplab.org, signed in CI, on the update check.
-
-## 2026-09-22, question 34: pooling two sheets of one load needs a rule for what a pooled group's centre means
-
-**Status: answered 2026-10-08 (entry 388 section 5, Alan through planning): option C with B as the headline, as built in entry 386 section 5 (`PooledSpread`).** Earlier: open, built as proposed for planning to confirm (entry 386 section 5, 2026-10-07).
-
-### 1. What was asked for
-
-Entry 130 section 4.2: "Pool two sheets of one load (scans 1 and 3, 40 shots): let a person combine sessions of the same load into one group for analysis and comparison, keeping each shot's sheet and bull. If this turns out large, build the core and record the rest as a question."
-
-It turned out large, and the reason is not the plumbing.
-
-### 2. The part that is plumbing, and is fine
-
-Keeping each shot's sheet and bull, gathering shots from two sessions, and computing dispersion over the combined set is straightforward. Mean radius, sigma and the shape tests all work on a set of radii from a centre, and forty shots is simply a better estimate than twenty. That part can be built without asking anybody.
-
-### 3. The part that is a decision
-
-**A pooled group has no single centre, and which centre is used changes what the figures mean.**
-
-Two sheets of one load, shot at different times, have two points of impact. They usually differ, because the rifle was picked up and put down, the ammunition warmed, the wind changed, or the shooter's position moved. So there are three defensible things "the pooled group's centre" could be, and they measure different quantities:
-
-- **A. One centre for all forty shots.** The dispersion then includes the movement between the two sessions. This measures what the rifle and shooter together will do over a day, which is what somebody zeroing for a match wants.
-- **B. Each sheet centred on itself, then the radii pooled.** The dispersion is the within-session dispersion only, and the movement between sessions is thrown away. This measures the ammunition and the rifle, which is what somebody comparing two loads wants.
-- **C. Both, reported side by side**, with the difference between them named as the session-to-session movement.
-
-These are not the same number and the gap between them is the interesting part: if A is much larger than B, the rifle is not holding its zero between sessions, and that is a finding in itself.
-
-### 4. Why I am not choosing
-
-`docs/STATISTICS.md` is explicit that a figure has to say what it is an estimate of. B pooled into one mean radius reads exactly like a twenty shot group's mean radius but is not an estimate of the same thing, and nothing on the screen would distinguish them. A is honest but answers a question a load comparison is not asking. Choosing quietly would put a number in front of somebody that means something other than what they think it means, which is the failure mode entry 120 section 2 was about.
-
-### 5. What I would choose, and why
-
-**C, with B as the headline.** A person pooling two sheets of one load is almost always comparing loads, so the within-session dispersion is the figure they want, and it is the one that stays comparable with every other group in the record book. The session-to-session movement is then reported beside it as its own quantity, in inches, rather than being hidden inside a larger mean radius.
-
-It costs one extra line on the screen and answers both questions instead of silently answering one.
-
-### 6. What is built meanwhile
-
-Nothing of the pooling, deliberately. The core of it is inseparable from the choice above: the first thing the code has to do is pick a centre. Building it with a centre chosen by me and changing it later would mean any pooled figure recorded in between is not comparable with the ones after, and the record book keeps figures.
-
-## 2026-09-22, question 43: entry 137 names an image safety the desktop does not have
-
-**Status: answered 2026-10-08 (entry 388 section 3, Alan approves both): the 400 megapixel cap is judged from the file's header before any decode, on every route that decodes a person's file, and the desktop decodes Open, drop and paste on a background thread with a 60 second limit (`ImageLoader.Checked`, `MainWindow.OpenImageSafely`, `Question43Tests`).** Earlier: open, and nothing was blocked by it. Entry 137 section 4:
-
-> **What is accepted**: the same types and size limits as Open. Anything else is refused with the same plain message Open gives. **The same image safety applies (pixel cap, decode with a time limit) as for any file.**
-
-**There is no pixel cap and no decode time limit on the desktop's Open path.** `ImageLoader.Load` calls `Cv2.ImDecode` and throws where it cannot decode, and nothing measures the result. The caps that exist are in `GroupLab.Core.Publication.Intake`, which is the submission path on the server and is reached by nothing the desktop does.
-
-**What I built:** exactly the safety Open has, which is what the section's first two sentences ask for. All three routes in now share one guarded call and one refusal sentence, which is an improvement on what was there, since a file that would not decode previously went out through the crash reporter.
-
-**What I did not build, and why not.** A pixel cap is a number somebody has to choose, and the wrong one refuses work people legitimately do: a 1200 dpi flatbed scan of a letter sheet is about 130 megapixels, and Alan's own range scans are large. A decode time limit needs a way to stop OpenCV part way, which it does not offer, so it would mean decoding on a background thread and abandoning it, which changes the shape of opening an image rather than adding a check to it.
-
-**What I would do if you want them:**
-
-1. A cap high enough to be about denial of service rather than taste, for example 400 megapixels, with a message saying the number and what was measured.
-2. The decode moved to a background thread with a timeout, which is worth doing anyway because a large scan makes the window stop responding today.
-
-Both belong to opening an image in general rather than to drop and paste, so they are their own item whenever you want them.
-
 ## 2026-10-08, question 92: naming one bull "two on the bulls named" moves the shots below it
 
 **Status: answered 2026-10-08 (planning): the first: "two on this bull" says only how many, every bull stays aimed, with the aimed bulls passed separately.** Built: `AssignmentRule.Aimed`, kept in the marking file; `SheetOffsetAssignmentTests.NamingOneBullForTwoShotsMovesNoOtherShot`.
@@ -655,21 +595,6 @@ phoneMaxNightlies (to 90, say) until the sitting; **(b)** take the phone picture
 (`android-emulator.yml`), which shows the same screens but not a real phone's camera or frame; **(c)** leave it, and the site waits for
 the sitting. My choice: (a), with the sitting still the way the pictures are retaken. Nothing is changed until you answer.
 
-## 2026-10-04, question 83: identification takes 34 s on a photo with no GroupLab codes
-
-**Status: answered 2026-10-07 (planning, entry 386 section 2): yes to (b), measured on the corpus first, keeping (a) if any sheet was lost. Built: 175 pictures, 78 with GroupLab markers (the same path either way) and 97 without; no sheet lost, and the 97 took 334 s against 1960 s the old way, 3 to 11 s each against 15 to 41 (`grouplab identify-trial`).**
-
-
-Entry 363 section 3.3 asked for the "looks like a GroupLab sheet" check to be fast without losing a case. It now reuses where
-identification's full-size reading located the codes (same picture, same two detectors), 8.4 s to 0.15 s, the same answer on every photo
-tried. Measuring it showed what comes before it: `SheetIdentification.Identify` took **33.9 s** on Alan's Rigid crosshair photo (4000 by
-3000, no codes), reading at 1, 2, 0.5 and 0.25 times and then the corner thirds and quarters, against about 1 s on a photo of a sheet.
-**Options:** (a) leave it; (b) when the marker passes find no GroupLab marker, read at full size only, skipping 2, 0.5, 0.25 and the
-corners, which loses any sheet whose codes read only at another size and whose markers do not decode at all (none known); (c) run the
-sizes in parallel. **My choice: (b), measured on the corpus first.** Nothing waits on it.
-
----
-
 ## 2026-10-07, question 89: two different entries 384, the second written over the first in the inbox
 
 **Status: answered 2026-10-07 (Alan, from planning, in the message starting the evening run): no separate number; it stays recorded as the consistency audit of 2026-10-07.** Nothing waits on it.
@@ -680,6 +605,15 @@ about 16:18 UTC it was replaced by the entry on the analysis legend, Add reading
 second is folded as entry 384. The audit's ten findings were read before the file changed and are done in the pass with entry 379
 section 3, recorded as "the consistency audit of 2026-10-07". **Asked:** give the audit a number of its own if it should have one in
 the log; nothing waits on it.
+
+## 2026-10-07, question 88: DESIGN NEEDED, chronograph readings entered on the analysis itself (entry 384 section 2)
+
+**Status: answered 2026-10-11 (entry 407 section 7, Alan's pick 7A from the open screen decisions canvas): the readings are entered on the analysis itself, under Velocity and the vertical, with Import a file, Type them in and a drop area; built in entry 407.** Earlier: open.
+
+Alan could not find where to import his chronograph data after Add readings took him to Ballistics, whose Chronograph section was out of
+view. The minimal fix is built: Add readings brings the section into view, outlines it for four seconds, and its first line says what
+to do. Whether readings should instead be entered right on the analysis, under Velocity and the vertical, is a layout question for a
+concept; the phone already opens a page of its own for it. Nothing waits on it.
 
 ## 2026-10-07, question 87: store-bought targets refused on a used sheet although the right product matched (entry 374 section 1)
 
@@ -706,16 +640,6 @@ checks: **(a)** Letter, 3 by 4, **1.50 in bulls** (1.43 MOA at 100 yd) 2.00 in a
 2.00 in bulls at the 2 MOA sheets' 63.4 mm spacing. A 2 MOA bull at 100 yd is 2.09 in, larger still. **Asked:** (a), (b), both, or
 something else. Nothing else waits on it; the sheet is not built until the answer comes.
 
-## 2026-10-05, question 84: the README's "Not built yet" sentence, which entry 373 calls stray and entry 103's test requires
-
-**Status: answered 2026-10-07 (Alan, from planning, in the message starting the evening run): A, keep the sentence.** Nothing changes; the README and `ReadmeTests` stay as they are.
-
-Entry 373 section 7 asks to end the Screens paragraph at "walks through them.", dropping "Not built yet: cloud provider adapters over
-three-tier storage." Entry 103's `ReadmeTests.WhatTheConceptScreensCallUnbuiltIsPlannedAndNotDone` reads exactly that sentence to hold
-the paragraph to the plan, and fails without it. **A:** keep it (true today: the adapters are planned and not built). **B:** drop it
-and retire the test. **C:** move the sentence and the test to a place where it reads naturally. My choice: A, it is true and tested.
-Nothing waits on this.
-
 ## 2026-10-06, question 85: entry 376 as delivered has no Part C and no 88% line, which Alan's message to the session names
 
 **Status: answered 2026-10-07 (Alan, in the message starting that run): Part C meant what is left of entry 374.** Nothing waits on it.
@@ -730,16 +654,30 @@ needed; Part B follows Part A in this run; I read Part C as "what is left of ent
 one, review undo, shot data out and in, the 2 MOA 3 by 4 sheet). **Asked:** confirm, or send the Part C you meant as its own entry.
 Nothing waits on the answer.
 
-## 2026-10-01, question 78: on the analysis at 1400x900, the plot's toggles cover the last lines of its key
+## 2026-10-05, question 84: the README's "Not built yet" sentence, which entry 373 calls stray and entry 103's test requires
 
-**Status: answered 2026-10-04, A (Alan): the toggles in a strip of their own under the plot; built the same day.** Nothing waits on it. Seen in the screenshot walk while building entry 323, and already true in today's published
-`analysis-light-1400x900.png`: the toggles beside the plot (Group, Whole target, Caliber outlines, CEP 50 to 99, Extreme spread) wrap
-onto two rows and sit over the bottom of the key, so its last three or four entries ("CEP 90, the green solid circle", the group center,
-where you aimed) are hidden behind them. Entry 323's Velocity band switch joins the second row and its two key entries are among those
-covered when the band is on. **The options.** A: move the toggles under the plot, in a strip of their own, so the key never shares the
-space (a change to the look, so Alan's). B: open the key upward from its button, so its foot clears the toggles' rows. C: leave it; the
-key's entries are also in the tour and the guide. I would choose A: the key is the one place a reader learns what the lines are.
+**Status: answered 2026-10-07 (Alan, from planning, in the message starting the evening run): A, keep the sentence.** Nothing changes; the README and `ReadmeTests` stay as they are.
 
+Entry 373 section 7 asks to end the Screens paragraph at "walks through them.", dropping "Not built yet: cloud provider adapters over
+three-tier storage." Entry 103's `ReadmeTests.WhatTheConceptScreensCallUnbuiltIsPlannedAndNotDone` reads exactly that sentence to hold
+the paragraph to the plan, and fails without it. **A:** keep it (true today: the adapters are planned and not built). **B:** drop it
+and retire the test. **C:** move the sentence and the test to a place where it reads naturally. My choice: A, it is true and tested.
+Nothing waits on this.
+
+## 2026-10-04, question 83: identification takes 34 s on a photo with no GroupLab codes
+
+**Status: answered 2026-10-07 (planning, entry 386 section 2): yes to (b), measured on the corpus first, keeping (a) if any sheet was lost. Built: 175 pictures, 78 with GroupLab markers (the same path either way) and 97 without; no sheet lost, and the 97 took 334 s against 1960 s the old way, 3 to 11 s each against 15 to 41 (`grouplab identify-trial`).**
+
+
+Entry 363 section 3.3 asked for the "looks like a GroupLab sheet" check to be fast without losing a case. It now reuses where
+identification's full-size reading located the codes (same picture, same two detectors), 8.4 s to 0.15 s, the same answer on every photo
+tried. Measuring it showed what comes before it: `SheetIdentification.Identify` took **33.9 s** on Alan's Rigid crosshair photo (4000 by
+3000, no codes), reading at 1, 2, 0.5 and 0.25 times and then the corner thirds and quarters, against about 1 s on a photo of a sheet.
+**Options:** (a) leave it; (b) when the marker passes find no GroupLab marker, read at full size only, skipping 2, 0.5, 0.25 and the
+corners, which loses any sheet whose codes read only at another size and whose markers do not decode at all (none known); (c) run the
+sizes in parallel. **My choice: (b), measured on the corpus first.** Nothing waits on it.
+
+---
 
 ## 2026-10-04, question 82: entry 362 asks to apply the orientation tag in the shared loader, which would move every saved mark
 
@@ -764,6 +702,14 @@ finished or not; the Features page and PHONE-PARITY.md said it did and now say "
 changes the store privacy answers (Photos). B: hide the sending question on the phone until a sender exists. I would choose A, since a
 phone photograph is what fails most often, but it needs Alan's store answers first (request 71).
 
+## 2026-10-01, question 80: how a newer fingerprint library reaches people without a new build
+
+**Status: answered 2026-10-02 (entry 347): with the updates, signed, listed in the manifest, mirrored on grouplab.org.** Nothing waits on it but entry 344 section 3's last step. The signed library file and its reader exist and are tested;
+three things are not mine to decide. Where it is published (a file on grouplab.org beside the update manifests, or an asset on the
+moving release); whether CI signs it with the update key on every change to the built-in list, or only Code by hand when Alan's
+submission is added; and how often the application looks (with the update check, about every six hours on the phone and at start on
+the computer, is what I would do). I would choose grouplab.org, signed in CI, on the update check.
+
 ## 2026-10-01, question 79: five "built, not proven" lines whose written gates are met
 
 **Answered 2026-10-04 (entry 363 section 1): A.** Lines 7, 22 and 26 marked Done, line 6 left Built, not proven. Phase 0 keeps one row and one state (the README test holds a phase to one, as DESIGN.md has it), and its gate now says the scan half is met (0.00275 in) and the photograph half is not; its two feature lines already split the halves.
@@ -776,6 +722,16 @@ fitted on the device in all four pictures), and Phase 0's scan half (worst bull 
 options.** A: mark 7, 22 and 26 Done, leave 6 Built, not proven until its two fixtures exist, and split Phase 0's line into its scan and
 photograph halves. B: leave every state until a whole phase's gate is met. I would choose A: the README's own definition of Done is "its
 gate has been met and recorded", and these have been.
+
+## 2026-10-01, question 78: on the analysis at 1400x900, the plot's toggles cover the last lines of its key
+
+**Status: answered 2026-10-04, A (Alan): the toggles in a strip of their own under the plot; built the same day.** Nothing waits on it. Seen in the screenshot walk while building entry 323, and already true in today's published
+`analysis-light-1400x900.png`: the toggles beside the plot (Group, Whole target, Caliber outlines, CEP 50 to 99, Extreme spread) wrap
+onto two rows and sit over the bottom of the key, so its last three or four entries ("CEP 90, the green solid circle", the group center,
+where you aimed) are hidden behind them. Entry 323's Velocity band switch joins the second row and its two key entries are among those
+covered when the band is on. **The options.** A: move the toggles under the plot, in a strip of their own, so the key never shares the
+space (a change to the look, so Alan's). B: open the key upward from its button, so its foot clears the toggles' rows. C: leave it; the
+key's entries are also in the tour and the guide. I would choose A: the key is the one place a reader learns what the lines are.
 
 ## 2026-09-30, question 77: the guide says stand about 2.5 ft away, and the synthetic camera reads no marker at 2 ft
 
@@ -1420,6 +1376,14 @@ I have not gone looking for which change cost it, and I am not guessing. The obv
 
 ---
 
+## 2026-09-24, question 44, the part still open: the bent-sheet model throws outside the page
+
+**Status: answered 2026-10-09 (entry 392 section 3): fixed by clamping the lookup, which was the cylinder's table and not the fold arrays.** A Newton step of `ToPage` for a pixel off this sheet (the photograph holds several) ran far off the page; `SurfaceMapping.ToImage` converted the table position with `(int)Math.Floor(u)`, which saturates at `int.MaxValue`, so `i + 1` wrapped negative and passed the bounds test. The range is now tested in double before the conversion, and a point beyond the table is computed exactly. `compare-photos --model surface` on the photograph completes: bull median 0.0050 in against the homography's 0.0110, 18 of the scan's 19 holes matched. `SurfaceCrashTests` holds a far point everywhere and the photograph where it is. Originally: nothing a person can reach is affected. Entry 171 section 4 closed the rest of question 44, which is in the answered archive.
+
+`compare-photos --model surface` throws on `20260920_153336.jpg`: `SurfaceMapping.ToPage` is a Newton iteration from a homography's guess, nothing bounds where it steps, and a point far outside the sheet reaches fold arrays built to span the page and no further. Only `ExpectedImage.Render` asks for such a point, and only through that command. `SurfaceCrashTests` records it. The open part is whether to bound the iteration or clamp the fold lookup, and it waits until the surface model is offered anywhere a person can reach.
+
+---
+
 ## 2026-09-22, question 44: the bent-sheet model crashes on one photograph, and improves the wrong points on the rest
 
 **Status: closed.** Answered 2026-09-23 by entry 143, and closed by entry 171 section 4, except one part kept open in the live file. The held-out error equals the fit's own residual, so the thin-plate spline is not written. The crash is narrowed to the inverse at a point outside the page and recorded by `SurfaceCrashTests`, not fixed.
@@ -1448,6 +1412,25 @@ The markers are what the model is fitted to. The holes are the points it was not
 **What I would do:** before building the thin-plate spline entry 130 section 6b item 2 asks for, measure the existing surface model leave-one-marker-out, which is the same measurement the entry wants for the new one and needs no scans at all. If the existing model already fails to predict held-out markers, a spline with more freedom will fail harder, and that is worth knowing before writing it.
 
 ---
+
+## 2026-09-22, question 43: entry 137 names an image safety the desktop does not have
+
+**Status: answered 2026-10-08 (entry 388 section 3, Alan approves both): the 400 megapixel cap is judged from the file's header before any decode, on every route that decodes a person's file, and the desktop decodes Open, drop and paste on a background thread with a 60 second limit (`ImageLoader.Checked`, `MainWindow.OpenImageSafely`, `Question43Tests`).** Earlier: open, and nothing was blocked by it. Entry 137 section 4:
+
+> **What is accepted**: the same types and size limits as Open. Anything else is refused with the same plain message Open gives. **The same image safety applies (pixel cap, decode with a time limit) as for any file.**
+
+**There is no pixel cap and no decode time limit on the desktop's Open path.** `ImageLoader.Load` calls `Cv2.ImDecode` and throws where it cannot decode, and nothing measures the result. The caps that exist are in `GroupLab.Core.Publication.Intake`, which is the submission path on the server and is reached by nothing the desktop does.
+
+**What I built:** exactly the safety Open has, which is what the section's first two sentences ask for. All three routes in now share one guarded call and one refusal sentence, which is an improvement on what was there, since a file that would not decode previously went out through the crash reporter.
+
+**What I did not build, and why not.** A pixel cap is a number somebody has to choose, and the wrong one refuses work people legitimately do: a 1200 dpi flatbed scan of a letter sheet is about 130 megapixels, and Alan's own range scans are large. A decode time limit needs a way to stop OpenCV part way, which it does not offer, so it would mean decoding on a background thread and abandoning it, which changes the shape of opening an image rather than adding a check to it.
+
+**What I would do if you want them:**
+
+1. A cap high enough to be about denial of service rather than taste, for example 400 megapixels, with a message saying the number and what was measured.
+2. The decode moved to a background thread with a timeout, which is worth doing anyway because a large scan makes the window stop responding today.
+
+Both belong to opening an image in general rather than to drop and paste, so they are their own item whenever you want them.
 
 ## 2026-09-22, question 42: a corrected shot does not survive a second detection
 
@@ -1660,6 +1643,93 @@ But today the only way to name them is `AssignmentRule.PerBull`, which exists fo
 
 ---
 
+## 2026-09-22, question 36: a light installer, measured, and why shrinking the one we have beat it
+
+**Status: answered 2026-11-07 by Alan (entry 481 part B): yes to the recommendation, no light installer; OpenCV's unused video reader is left out of every build instead (`LeaveOutOpenCvVideoReader` in Directory.Build.targets), the Windows zip 114.4 MB against nightly 223's 126.6 MB.** The question as it was:
+
+### Measured again, 2026-10-26 (entry 474 section 4), against nightly 221
+
+The app published for win-x64 from main both ways, precompiled as every desktop build has been since nightly 220, on this machine:
+
+| | unpacked | zipped | files | start-up to a usable window, median of 7, twice, alternated |
+|---|---|---|---|---|
+| self-contained, as published | 245.8 MB | 102.8 MB | 306 | 682 and 679 ms |
+| framework-dependent, the light one | 165.3 MB | 67.2 MB | 119 | 679 and 672 ms |
+
+**Against nightly 221's zip of 126.5 MB** (which also carries the samples, the notices and the README), the light one would be about
+**91 MB**, 35.6 MB less, about 28 percent. **Start-up is the same**: precompiled, the runtime being in the folder or on the machine makes
+no measurable difference. **What is missing from it** is the .NET runtime itself, 185 of the 187 files only the self-contained one has
+(the other two are the debugger's symbol reader and Visual Basic's support library, both part of the runtime too): without a .NET 10
+runtime on the machine it does not start, and Windows offers to download one.
+
+**Found while measuring:** `opencv_videoio_ffmpeg4130_64.dll`, OpenCV's video reader, is still in every desktop download, 28.6 MB unpacked
+and 11.9 MB of the zip, and nothing in `src/` opens a video (no `VideoCapture` or `VideoWriter`). Leaving it out is a third of the light
+installer's saving with no second package, no runtime to keep patched and nothing a person has to install; it would need the corpus and
+the suites run before and after, as any change to what ships does.
+
+**Recommendation, unchanged in kind:** not the light installer. Its 36 MB costs a second package on every release, an updater that keeps
+each install on its own kind, and a runtime nobody patches (sections 4 to 6 below still hold). Leave out the video reader first (12 MB of
+the zip for nothing), which is point 2 below, now measured. Nothing published was changed; that is Alan's decision.
+
+### 1. What was asked
+
+Entry 133: measure a framework-dependent build, say what a light installer would cost and gain, and recommend. Measure and propose only.
+
+### 2. The figures, measured on this machine tonight
+
+| | unpacked | zip | installer |
+|---|---|---|---|
+| self-contained, as shipped before tonight | 332.6 MB | about 102 MB | 97.3 MB |
+| framework-dependent, no runtime inside | 227.9 MB | 78.2 MB | not built |
+| **self-contained, with tonight's symbol fix** | **204.3 MB** | not built | not built |
+
+What makes up the framework-dependent build, 78 files:
+
+| part | MB |
+|---|---|
+| Avalonia and Skia | 121.4 |
+| OpenCV's native library | 93.6 |
+| everything else | 7.9 |
+| GroupLab itself | 5.0 |
+
+**Measuring this is what found the real problem.** 100.7 MB of the shipped build was debug symbols, and 100 MB of that was two files: `libSkiaSharp.pdb` at 80.1 MB and `libHarfBuzzSharp.pdb` at 19.9 MB. Native symbols for Skia and HarfBuzz, which nothing at runtime reads, no crash report here can use, and no user will ever open in a debugger. They are now left out, which took 332.6 MB to 204.3 MB with the analysis unchanged: 25 holes, 25 shots, mean radius 0.232 in on the sample, exactly as before.
+
+**So the self-contained build is now smaller than the framework-dependent one was**, 204.3 MB against 227.9 MB, and it carries its own runtime.
+
+### 3. Updates
+
+Entry 133 section 2 expected the gain to be in updates rather than first installs, and that was the right instinct, but the arithmetic has moved. An update today downloads the whole installer, about 97 MB, and will now be substantially less. A framework-dependent update would carry perhaps 60 MB of that, since Avalonia, Skia and OpenCV travel either way and they are 215 of the 228 MB. **The runtime is not what makes a GroupLab update large. The drawing and vision libraries are.**
+
+### 4. No administrator prompt, ever
+
+The per-user route does exist: Microsoft's `dotnet-install` script installs into a folder without elevation, and since .NET 9 an application host can be told to look in a private location with `AppHostDotNetSearch` and `AppHostRelativeDotNet`. On a clean Windows user account that works without a prompt.
+
+**But it is a new failure surface on somebody's first run**, and a first run is when a person decides whether to keep the application. The install script must be downloaded and its hash checked, a 70 MB runtime fetched over whatever connection they have, and any of it can fail behind a corporate proxy or an antivirus that objects to a script fetching an executable. The self-contained build has none of those steps: the installer is the application.
+
+Where a suitable runtime is already present, the private copy would be skipped and nothing downloaded, so the light installer would be small and fast for exactly the people who least need it to be.
+
+### 5. Keeping the runtime patched
+
+This is the part I would not want to own. A self-contained build gets .NET security fixes whenever GroupLab is rebuilt, which is every green push. A per-user runtime under `%LOCALAPPDATA%\GroupLab\dotnet` is patched by nobody: Windows Update does not see it, Microsoft's updater does not know about it, and it would fall to GroupLab to notice a CVE, fetch a new runtime and swap it under a running application. That is a real ongoing obligation on a project with one maintainer.
+
+### 6. Cost
+
+Two packages to build, test and support on every release. The updater must keep each install on its own kind for ever, because a light install cannot take a self-contained update or the reverse, which means the train, the manifest and the installer all grow a dimension. Given entry 123 section 2.7 found three separate defects in the single-package updater in one night, doubling its cases is not a small ask.
+
+### 7. Recommendation
+
+**Not yet, and shrink the one we have instead.** The measurement says the light installer solves a smaller problem than it looked: the runtime is about 100 MB of a 332 MB build, and tonight's symbol fix removed 128 MB for no cost, no new failure mode and no second package.
+
+What I would do next, in order:
+
+1. **Done tonight:** leave out the native debug symbols. 128.3 MB, no behaviour change.
+2. **Next, and I would measure before building:** `opencv_videoio_ffmpeg4130_64.dll` is 27.3 MB and GroupLab reads still images. If video capture is genuinely unused, that is 27 MB more for nothing.
+3. **Then consider trimming.** It would reach the managed assemblies, not the 215 MB of native libraries, so the gain is modest. Avalonia uses reflection for styling and data binding, so trimming it risks failures that appear only at runtime on a screen nobody tested, which is the worst kind. I would not trim without a full control walk on all three platforms afterwards.
+
+Revisit the light installer if the download is still thought too large after 1 and 2, because then the remaining weight really is Avalonia, Skia and OpenCV, and none of those is fixed by leaving the runtime out.
+
+---
+
 ## 2026-09-22, question 35: holes off the bull grid are now kept, and that loosens the one rule that removed every false positive
 
 **Status: answered 2026-09-23.** Answered by entry 149 section 4: keep one bull's width, then re-run the entry 121 survey's own baselines against the narrowed rule before any claim is made from it.
@@ -1716,6 +1786,46 @@ Scan 5 reads 20 against Alan's 20, which is the two holes this change was made f
 I have deliberately not claimed it in the results.
 
 ---
+
+## 2026-09-22, question 34: pooling two sheets of one load needs a rule for what a pooled group's centre means
+
+**Status: answered 2026-10-08 (entry 388 section 5, Alan through planning): option C with B as the headline, as built in entry 386 section 5 (`PooledSpread`).** Earlier: open, built as proposed for planning to confirm (entry 386 section 5, 2026-10-07).
+
+### 1. What was asked for
+
+Entry 130 section 4.2: "Pool two sheets of one load (scans 1 and 3, 40 shots): let a person combine sessions of the same load into one group for analysis and comparison, keeping each shot's sheet and bull. If this turns out large, build the core and record the rest as a question."
+
+It turned out large, and the reason is not the plumbing.
+
+### 2. The part that is plumbing, and is fine
+
+Keeping each shot's sheet and bull, gathering shots from two sessions, and computing dispersion over the combined set is straightforward. Mean radius, sigma and the shape tests all work on a set of radii from a centre, and forty shots is simply a better estimate than twenty. That part can be built without asking anybody.
+
+### 3. The part that is a decision
+
+**A pooled group has no single centre, and which centre is used changes what the figures mean.**
+
+Two sheets of one load, shot at different times, have two points of impact. They usually differ, because the rifle was picked up and put down, the ammunition warmed, the wind changed, or the shooter's position moved. So there are three defensible things "the pooled group's centre" could be, and they measure different quantities:
+
+- **A. One centre for all forty shots.** The dispersion then includes the movement between the two sessions. This measures what the rifle and shooter together will do over a day, which is what somebody zeroing for a match wants.
+- **B. Each sheet centred on itself, then the radii pooled.** The dispersion is the within-session dispersion only, and the movement between sessions is thrown away. This measures the ammunition and the rifle, which is what somebody comparing two loads wants.
+- **C. Both, reported side by side**, with the difference between them named as the session-to-session movement.
+
+These are not the same number and the gap between them is the interesting part: if A is much larger than B, the rifle is not holding its zero between sessions, and that is a finding in itself.
+
+### 4. Why I am not choosing
+
+`docs/STATISTICS.md` is explicit that a figure has to say what it is an estimate of. B pooled into one mean radius reads exactly like a twenty shot group's mean radius but is not an estimate of the same thing, and nothing on the screen would distinguish them. A is honest but answers a question a load comparison is not asking. Choosing quietly would put a number in front of somebody that means something other than what they think it means, which is the failure mode entry 120 section 2 was about.
+
+### 5. What I would choose, and why
+
+**C, with B as the headline.** A person pooling two sheets of one load is almost always comparing loads, so the within-session dispersion is the figure they want, and it is the one that stays comparable with every other group in the record book. The session-to-session movement is then reported beside it as its own quantity, in inches, rather than being hidden inside a larger mean radius.
+
+It costs one extra line on the screen and answers both questions instead of silently answering one.
+
+### 6. What is built meanwhile
+
+Nothing of the pooling, deliberately. The core of it is inseparable from the choice above: the first thing the code has to do is pick a centre. Building it with a centre chosen by me and changing it later would mean any pooled figure recorded in between is not comparable with the ones after, and the record book keeps figures.
 
 ## 2026-09-21, question 33: an update that will not start cannot roll itself back, and making it able to costs a second copy of the program
 

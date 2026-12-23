@@ -11,6 +11,41 @@ iPhone, iPad or Mac is read for anything it could cause (a crash inside compiled
 the computer's on the same picture, a start-up failure), and if one could, `GroupLabAppleLlvm` goes to false at once (docs/RESTORE.md)
 before anything else. The Mac's copy carries no LLVM, so a Mac report that looks like it points at something else.
 
+## The weekend's target, 2026-12-20, nightly 275 on Android (a photo sent by itself, publishable, and Alan's word that detection was poor): one hole missed, one invented, four shots at the wrong bulls
+
+- **Material:** submission 2026-12-20_b4aa4c27, a 5x5 load development sheet stapled to a chipboard, 25 shots of .264 at 100 yd, one a bull. The
+  folder `grouplab-local/weekend-2026-12-20` named for more photos did not exist. The computer reads the photo exactly as the phone did.
+- **Missed:** the hole above bull 1. Hairline tears stretch its outline, so its hull solidity is 0.51 against a floor of 0.55, and the
+  torn-hole rescue only reaches 1.5 holes from a bull's middle; this one is about 2.1 away.
+- **Invented:** a staple by the load block's corner. Closing joined it to the printed line beside it into one long mark of a hole's area.
+- **What that did:** 25 marks for 25 bulls, so the one-to-one matching put the staple on a bull and moved four good shots to neighbors.
+- **Fixed, 2026-12-23** (`RenderDifferenceHoleDetector.SolidCore.cs`): a mark refused only as ragged is a hole when opening it leaves one solid,
+  dark, hole-sized middle with paper round it; on a photograph a long mark is refused when no part of it is as wide as 0.57 of a hole, unless
+  much of it is very dark (a hole over a light board can be only its shadowed rim), or when its widest part is mostly bare paper. All 25 are
+  now at their own bulls: mean radius 0.826 to 0.274 in, extreme spread 3.604 to 1.106 in. `SolidCoreTests`. Measurements in
+  PHASE1-RESULTS.md. The matching itself is unchanged; question 122 proposes what to do about it. **Status:** in the next nightly.
+
+## 90 and 91, 2026-12-19 and 2026-12-20, build 275 (Android; and iPhone, unsupported iOS 18): Capture and Result look like buttons
+
+- One wish, not a fault: assessed together in suggestions.md, with a DESIGN NEEDED line for Alan.
+- **Seen in report 90's log:** a sheet read as 7 holes was corrected by hand to 9, then the session was deleted. No photo came with it, so
+  which two holes were missed is not known.
+
+## 89, 2026-12-15 (the learning loop's own): report 86's photo reads 6 against 8
+
+- The two marks no longer found are both on bull 9's printed gray, where the paper is untouched: the phantoms nightly 274 removed. The
+  sender had kept them, so the baseline counted 8. All six real marks are found by 275 and by the new build. Its baseline line now says 6 (archive
+  commit 9cad2512). **Status:** closed 2026-12-23.
+
+## 6, seen again 2026-12-19, nightly 274 on an iPhone (iOS 27.3.0, sent automatically, no note)
+
+- **What it holds:** one close, on 14 December, from a start that wrote no log line at all: the log file is empty. The start before it,
+  on 257, is ordinary. The phone's iOS had also changed, from 27.2.1 to 27.3.0.
+- **Cause:** not known. iOS starting an application in the background ahead of its use and ending it again would look exactly like this;
+  so would a failure in the first moments. It is the only one from 274, the App Store's version, in its ten days there, and 274 passed the
+  launch check.
+- **Status:** open, watched. A second from 274 or later with an empty log is taken as a start-up failure and goes ahead of features.
+
 ## 88 and 86, 2026-12-14, nightly 272 on Android (diagnostics with notes, and three photos sent with Send to GroupLab): phantom holes on grayscale laser prints
 
 - **Said** (the notes, untrusted): GroupLab finds holes that are not there on sheets printed in grayscale on a laser printer and

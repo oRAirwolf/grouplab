@@ -94,6 +94,8 @@ public sealed record RenderDifferenceOptions(
     /// a ring the neck between them can be two thirds of a hole wide, and one of the four joined marks measured needed 0.45 to cut it.
     /// </summary>
     double JoinedOpeningMost = 0.45,
+    /// <summary>Whether a ragged or a long mark is judged by its middle (RenderDifferenceHoleDetector.SolidCore.cs); off only for comparing.</summary>
+    bool SolidCores = true,
     /// <summary>
     /// The most of the mark's own area the hole-sized part may keep. Holes merged with each other survive the opening nearly whole, so a
     /// part that keeps more than this is the mark itself, and it is judged as it always was.
@@ -453,6 +455,7 @@ public static partial class RenderDifferenceHoleDetector
         var rejected = new List<RejectedBlob>();
         var elongatedBlobs = new List<(ImageBlob Blob, BlobMoments Moments, double AreaInches, double MarkAreaInches, double Hx, double Hy, double DiameterInches, double Solidity, double Closure, double? CalibreHoles)>();
         var large = new List<(ImageBlob Blob, double Hx, double Hy, double Ppi, double MarkAreaInches)>();
+        var ragged = new List<(ImageBlob Blob, double Hx, double Hy, double Ppi)>();
         foreach (var blob in backend.FilledBlobs(closed))
         {
             var (area, hx, hy) = Polygon(blob.Hull);
@@ -562,6 +565,12 @@ public static partial class RenderDifferenceHoleDetector
             {
                 large.Add((blob, hx, hy, ppi, markAreaIn));
             }
+            // Refused for compactness alone, in a bull's cell: looked at again below, once the size of a single hole is known.
+            if (shape is not null && solidity < options.MinimumSolidity && insideACell && !tooSmall && zone is null && !printedDot && !notPaperWhite && !pastThePrint && words is null && nearTheGrid)
+            {
+                ragged.Add((blob, hx, hy, ppi));
+            }
+
             if (why is not null)
             {
                 rejected.Add(new RejectedBlob(hx, hy, diameterIn, why, shape is null ? zone?.Name : null));
@@ -668,6 +677,54 @@ public static partial class RenderDifferenceHoleDetector
                 holes.RemoveAll(h => h.HullX == hx && h.HullY == hy);
                 rejected.RemoveAll(r => r.X == hx && r.Y == hy);
                 holes.Insert(at >= 0 ? at : holes.Count, joined with { JoinedAcrossInches = across, JoinedAcrossHoles = across / single });
+            }
+        }
+
+        // Alan's targets of the weekend of 2026-12-20: once the size of a single hole is known, a mark refused only because its tears stretch its
+        // outline is a hole where it has a hole's solid, dark middle, and on a photograph a long mark with no part as wide as a hole, or whose
+        // widest part is mostly bare paper, is not one (RenderDifferenceHoleDetector.SolidCore.cs).
+        if (options.SolidCores && reference.Source != HoleSizeSource.Bound && (reference.FlagInches ?? options.CalibreInches) is { } coreHole)
+        {
+            var picture = new CorePicture(observed, expected, closed.Pixels, binary, paper, block);
+            foreach (var (blob, hx, hy, ppi) in ragged)
+            {
+                var core = CoreOf(picture, blob, ppi, coreHole, backend);
+                if (!core.IsAHole)
+                {
+                    continue;
+                }
+
+                var hole = HoleAt(core.Part!, binary, residual, expected, width, height, ppi, options);
+                if (DarkRound(picture, hole.X, hole.Y, RoundTheCore * coreHole * ppi) > RoundDarkShare
+                    || holes.Any(h => Math.Pow(h.X - hole.X, 2) + Math.Pow(h.Y - hole.Y, 2) < Math.Pow(CoreClearOfHoles * coreHole * ppi, 2)))
+                {
+                    continue;
+                }
+
+                rejected.RemoveAll(r => r.X == hx && r.Y == hy);
+                holes.Add(hole);
+            }
+
+            if (!options.Scan)
+            {
+                foreach (var g in elongatedBlobs)
+                {
+                    int at = holes.FindIndex(h => h.HullX == g.Hx && h.HullY == g.Hy && h.SplitVetoed);
+                    if (at < 0)
+                    {
+                        continue;
+                    }
+
+                    var core = CoreOf(picture, g.Blob, LocalPixelsPerInch(registration, new PointD(g.Hx, g.Hy)), coreHole, backend);
+                    string? thin = core.Widest < CoreAsWideAsAHole && RimShare(picture, g.Blob) < RimDarkShare ? FormattableString.Invariant($"long and thin, no part of it wider than {core.Widest:0.00} of a hole")
+                        : core.Part is not null && core.Residue < CoreMostlyMarked ? FormattableString.Invariant($"long, and {1 - core.Residue:0%} of its widest part is bare paper")
+                        : null;
+                    if (thin is not null)
+                    {
+                        holes.RemoveAt(at);
+                        rejected.Add(new RejectedBlob(g.Hx, g.Hy, g.DiameterInches, thin));
+                    }
+                }
             }
         }
 
@@ -1915,22 +1972,7 @@ public static partial class RenderDifferenceHoleDetector
     private static RenderDifferenceHole? JoinedHole(byte[] closed, byte[] binary, byte[] residual, GrayImage expected, int width, int height, ImageBlob blob,
         double ppi, double single, double markAreaIn, RenderDifferenceOptions options, IImagingBackend backend)
     {
-        int pad = (int)Math.Ceiling(options.JoinedOpeningMost * single * ppi) + 2;
-        int left = Math.Max(0, blob.Left - pad), top = Math.Max(0, blob.Top - pad);
-        int w = Math.Min(width, blob.Left + blob.Width + pad) - left, h = Math.Min(height, blob.Top + blob.Height + pad) - top;
-        var mask = new byte[w * h];
-        for (int y = 0; y < h; y++)
-        {
-            for (int x = 0; x < w; x++)
-            {
-                if (closed[((top + y) * width) + left + x] != 0 && Inside(blob.Hull, left + x, top + y))
-                {
-                    mask[(y * w) + x] = 1;
-                }
-            }
-        }
-
-        mask = LargestFilled(mask, w, h);
+        var (mask, left, top, w, h) = FilledMask(closed, width, height, blob, (int)Math.Ceiling(options.JoinedOpeningMost * single * ppi) + 2);
         int total = mask.Count(v => v != 0);
         double oneHole = Math.PI * Math.Pow(single / 2, 2);
         ImageBlob? part = null;
@@ -1957,18 +1999,7 @@ public static partial class RenderDifferenceHoleDetector
             return null;
         }
         var placed = new ImageBlob(part.Area, part.Left + left, part.Top + top, part.Width, part.Height, [.. part.Hull.Select(q => new PointD(q.X + left, q.Y + top))]);
-        var (area, hx, hy) = Polygon(placed.Hull);
-        if (area <= 0)
-        {
-            return null;
-        }
-
-        var moments = Moments(residual, expected, width, placed);
-        double diameter = 2 * Math.Sqrt(area / Math.PI), partAreaIn = placed.Area / (ppi * ppi);
-        double? calibreHoles = options.CalibreInches is { } calibre ? partAreaIn / (Math.PI * Math.Pow(calibre / 2, 2)) : null;
-        return new RenderDifferenceHole(moments.X, moments.Y, hx, hy, diameter / ppi, placed.Area / area, moments.Ink > 0.3,
-            Closure(binary, width, height, moments.X, moments.Y, diameter), moments.Elongation, CalibreHoles: calibreHoles, InkFraction: moments.Ink,
-            AreaInches: partAreaIn, Aspect: BoxAspect(placed), HullAreaInches: area / (ppi * ppi), JoinedHoles: markAreaIn / oneHole);
+        return Polygon(placed.Hull).Area > 0 ? HoleAt(placed, binary, residual, expected, width, height, ppi, options) with { JoinedHoles = markAreaIn / oneHole } : null;
     }
 
     /// <summary>The largest 8-connected part of a 0/1 mask, with every gap inside it that the border cannot reach filled.</summary>

@@ -73,7 +73,7 @@ public class JoinedHoleTests
         var backend = new OpenCvSharpBackend();
         var result = RenderDifferenceHoleDetector.Detect(observed, definition, 0, truth, Dpi, backend, pageRender: render);
         var before = RenderDifferenceHoleDetector.Detect(observed, definition, 0, truth, Dpi, backend,
-            new RenderDifferenceOptions(JoinedDiameters: double.PositiveInfinity), render);
+            new RenderDifferenceOptions(JoinedDiameters: double.PositiveInfinity, SolidCores: false), render);
         double single = result.HoleSize!.FlagInches!.Value;
         Assert.Equal(HoleSizeSource.Sheet, result.HoleSize.Source);
 
@@ -84,7 +84,7 @@ public class JoinedHoleTests
             switch (kinds[k])
             {
                 case Kind.Joined:
-                    // Without the rule the mark is wrong: refused, cut in two, or placed off the hole. With it, one shot sits on the hole.
+                    // Without the rule, and without the later one that would find the hole by its middle, the mark is wrong: refused, cut in two, or placed off the hole. With it, one shot sits on the hole.
                     Assert.False(nearBefore.Count == 1 && Off(nearBefore[0], truth, centres[k]) < 0.03,
                         $"bull {k}: the sheet no longer tests the rule, the mark was read on the hole without it");
                     var joined = Assert.Single(near);

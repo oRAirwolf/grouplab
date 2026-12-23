@@ -11,6 +11,7 @@
   "checkedFrom": "0.2.0-nightly.113",
   "notFeatures": [
     "A photo with GroupLab sheets cut off at its edges no longer takes minutes to read",
+    "GroupLab now finds a hole whose torn edges reach far out",
     "On a photograph of a sheet printed in grayscale, GroupLab no longer takes the printer's uneven gray for holes",
     "On the phone, Cancel on marking by hand from the choices for a picture GroupLab could not read",
     "The volunteer pack now says to lay a sheet of dark paper behind the target",
@@ -825,7 +826,7 @@
       "key": "compare",
       "group": "The numbers",
       "name": "Compare loads honestly",
-      "sentence": "Compare loads draws each load's figures with the range they could really be, so you can see whether the shots can tell two loads apart; with two loads, What the difference means sets their main figures side by side beside the pictures and says in a sentence whether these shots tell them apart and how many would; Where each center sits draws each load's center from your aim with the range it could really be, lettered A, B, C in the order you ticked them, beside a table of each center and how far apart the loads are. Export saves the comparison as a PDF or as a picture of the same page, to send or post, on the computer and the phone.",
+      "sentence": "Compare loads draws each load's figures with the range they could really be, so you can see whether the shots can tell two loads apart; with two loads, What the difference means sets their main figures side by side beside the pictures and says in a sentence whether these shots tell them apart and how many would; each test gives its p-value, with a line saying what a p-value is, and it works from two shots; Where each center sits draws each load's center from your aim with the range it could really be, lettered A, B, C in the order you ticked them, beside a table of each center and how far apart the loads are. Export saves the comparison as a PDF or as a picture of the same page, to send or post, on the computer and the phone.",
       "shot": "compare",
       "platforms": [
         "Windows",
@@ -835,7 +836,8 @@
         "iPhone and iPad"
       ],
       "since": "0.2.0-nightly.42",
-      "note": ["Compare loads now draws each load's mean radius and sigma", "What the difference means", "Compare loads can now be exported as a PDF", "Compare loads now says how far each load's group sits from your aim", "Compare loads now draws where each load's center sits", "Compare loads now letters the loads in the order you ticked them"],
+      "reworded": "1.0.0-nightly.275",
+      "note": ["Compare loads now draws each load's mean radius and sigma", "What the difference means", "Compare loads can now be exported as a PDF", "Compare loads now says how far each load's group sits from your aim", "Compare loads now draws where each load's center sits", "Compare loads now letters the loads in the order you ticked them", "each comparison gives its p-value"],
       "tour": "compare",
       "guide": "7-comparing-loads",
       "article": "pooling-groups",
@@ -1334,13 +1336,14 @@
       "key": "mac",
       "group": "Updates and platforms",
       "name": "Builds for the Mac",
-      "sentence": "Every nightly is built for Apple silicon and Intel Macs as well as Windows and Linux.",
+      "sentence": "Every nightly is built for Apple silicon and Intel Macs as well as Windows and Linux. The Mac App Store carries GroupLab too, and updates that copy itself.",
       "shot": null,
       "platforms": [
         "macOS"
       ],
       "mobile": {"words": "A Mac build is a platform, not something a phone can do."},
       "since": "0.2.0-nightly.91",
+      "reworded": "1.0.0-nightly.275",
       "note": "GroupLab now publishes Mac builds",
       "noPicture": "the Mac builds look like the others; it is a platform, not a screen"
     },
@@ -1568,8 +1571,8 @@
       "key": "app-store",
       "group": "Updates and platforms",
       "name": "On iPhone and iPad, from the App Store",
-      "sentence": "GroupLab 1.0 is on the App Store for iPhone and iPad, released on 17 November 2026, and the App Store updates it; the download page has the link. The newest nightly that passes its checks goes to Apple whenever no review is open, one review at a time, and is released by itself once approved, so the App Store copy follows the nightlies by the days a review takes, often several builds behind.",
-      "reworded": "1.0.0-nightly.261",
+      "sentence": "GroupLab 1.0 is on the App Store for iPhone and iPad, released on 17 November 2026, and the App Store updates it; the download page has the link. A nightly that passes its checks goes to Apple when no review is open; one that changes how the iPhone build is made is tried on a real device first. Apple takes one review at a time and each version is released by itself once approved, so the App Store copy follows the nightlies by the days a review takes, often several builds behind.",
+      "reworded": "1.0.0-nightly.275",
       "shot": null,
       "platforms": [
         "iPhone and iPad"
