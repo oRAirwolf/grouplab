@@ -9,7 +9,7 @@ him is mirrored in `docs/notes/panel.md` (local, not committed), and what needs 
 
 If something here disagrees with the logs, the logs are right and this file is out of date. Say so.
 
-**Last rewritten:** 2026-12-23, after the weekend's detection fix and entries 529 and 530.
+**Last rewritten:** 2026-12-23, after Alan's queue of 2026-12-23 (the weekend targets, entries 529 and 530, items a to d), all done.
 
 ---
 
@@ -27,7 +27,8 @@ If something here disagrees with the logs, the logs are right and this file is o
   test page), README, PLATFORM-SUPPORT.md, ANDROID.md; a "no" goes into 125 the same day with Google's words.
 - **Alan's weekend targets (2026-12-20)**: a torn hole is found by its solid dark middle, and on a photo a long mark with no part as wide as a hole is
   refused (`RenderDifferenceHoleDetector.SolidCore.cs`), and the matching refuses a long chain of shots each moved to the
-  next bull (`ShotAssignment.RefuseChain`, question 122), both in the next nightly. The photo is `LoadBlockOnOsbTests`.
+  next bull (`ShotAssignment.RefuseChain`, question 122), all in nightly 276. The photo is `LoadBlockOnOsbTests`.
+- **Report 92** is 89 again: the learning loop's baseline that counts is the server's `private/learning/baseline.jsonl`, one line still to move to 6.
 - **Waiting on Alan's look:** the phone's Capture and Result as tabs (issues 90 and 91, DESIGN NEEDED). **85**: no photo, cause not found.
 
 ## The next three
@@ -71,7 +72,9 @@ Two, in `docs/QUESTIONS-FOR-PLANNING.md` (122 answered by Alan, 2026-12-23; 121 
 
 ## Builds and the site
 
-- **Last nightly:** 1.0.0-nightly.275 (2026-12-15); the next carries the weekend's detection fix. The stores follow by their workflows.
+- **Last nightly:** 1.0.0-nightly.276 (2026-12-23), with the weekend's detection fix and the faster hole stage. The stores follow by their workflows.
+  GitHub had few Mac runners that day: a Mac job cancelled with no steps is that, and is rerun. 276's first iPhone launch check stalled on
+  the launch screen at its first start (no crash, second start 0.4 s) and passed on the same code when rerun (1.2 s and 0.5 s).
 - **The site** follows main by itself (website.yml), and after the Store's version, a changed App Store or Mac App Store line (entry 530) and
   either screenshot job (entry 476).
 

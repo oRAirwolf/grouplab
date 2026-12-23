@@ -11,6 +11,15 @@ iPhone, iPad or Mac is read for anything it could cause (a crash inside compiled
 the computer's on the same picture, a start-up failure), and if one could, `GroupLabAppleLlvm` goes to false at once (docs/RESTORE.md)
 before anything else. The Mac's copy carries no LLVM, so a Mac report that looks like it points at something else.
 
+## 92, 2026-12-23 (the learning loop's own): issue 89 again, because its baseline was moved in the wrong place
+
+- The same line as 89: report 86's photo reads 6 against 8, and the two missing are the phantoms nightly 274 removed. **Nothing reads worse.**
+- **Cause of its return:** the loop runs on the server (`website/server/grouplab-learn-worker.py`), whose own `private/learning/baseline.jsonl` is the
+  one that counts; every night it writes that over the archive repository's `learning/baseline.jsonl`. Archive commit 9cad2512 changed
+  only the copy, and the loop put 8 back at 14:12 UTC the same day (095422e7). A baseline is moved on the server, after
+  `grouplab-change-backup.py`, never in the archive.
+- **Status:** open until that one line on the server says 6. Until then the loop adds the same comment to 92 every night.
+
 ## The weekend's target, 2026-12-20, nightly 275 on Android (a photo sent by itself, publishable, and Alan's word that detection was poor): one hole missed, one invented, four shots at the wrong bulls
 
 - **Material:** submission 2026-12-20_b4aa4c27, a 5x5 load development sheet stapled to OSB, 25 shots of .264 at 100 yd, one a bull. The
@@ -39,8 +48,8 @@ before anything else. The Mac's copy carries no LLVM, so a Mac report that looks
 ## 89, 2026-12-15 (the learning loop's own): report 86's photo reads 6 against 8
 
 - The two marks no longer found are both on bull 9's printed gray, where the paper is untouched: the phantoms nightly 274 removed. The
-  sender had kept them, so the baseline counted 8. All six real marks are found by 275 and by the new build. Its baseline line now says 6 (archive
-  commit 9cad2512). **Status:** closed 2026-12-23.
+  sender had kept them, so the baseline counted 8. All six real marks are found by 275 and by the new build. Its baseline line was set to 6 in the
+  archive (commit 9cad2512), which the server overwrote: see 92. **Status:** closed 2026-12-23.
 
 ## 6, seen again 2026-12-19, nightly 274 on an iPhone (iOS 27.3.0, sent automatically, no note)
 
