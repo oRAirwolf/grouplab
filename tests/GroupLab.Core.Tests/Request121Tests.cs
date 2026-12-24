@@ -26,7 +26,7 @@ public class Request121Tests
     [Fact]
     public void ANightlyTaggedOnAnEarlierCommitStillGetsItsMacCopy()
     {
-        Assert.Contains("select(.createdAt >= \"${{ github.event.workflow_run.created_at }}\")", Text(".github", "workflows", "mac-store.yml"),
+        Assert.Contains("select(.publishedAt >= \"${{ github.event.workflow_run.created_at }}\")", Text(".github", "workflows", "mac-store.yml"),
             StringComparison.Ordinal);
     }
 

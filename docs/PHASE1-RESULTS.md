@@ -635,6 +635,8 @@ Ballistics' own words. The computer is unchanged. Held by
   **`scripts/Scan-Sheet.ps1`** scans the flatbed; the scanner answers, at most 300 dpi this way; no scan was made.
 - **`scripts/setup/oracle-reader.sh` and `firebase-testlab.sh`**: rehearsed against stand-ins for `oci`, `gcloud`, `gh` and `curl`, making,
   refusing and undoing; never run against an account.
+- **A nightly restarted for want of a Mac was missed by the Mac Store run**: `mac-store.yml` found a late nightly by `createdAt`, which on a
+  release is its commit's date. It reads `publishedAt` now; nightly 279's Mac copy was started by hand on 2026-12-24.
 
 ## Decision log
 
