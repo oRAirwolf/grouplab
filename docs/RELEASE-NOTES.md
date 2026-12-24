@@ -12,6 +12,20 @@ GroupLab 1.0 is ready to use and still in active development, so a new build arr
 
 ---
 
+## 1.0.0-nightly.279
+
+**2026-12-24**, commit `ce76688`. Nightly.
+
+**What you will notice**
+
+- On the phone, a result now asks "More than one load on this sheet?" and takes you straight to where you say which bulls had which load; you can add a new load there by its name, without going to Ballistics (suggested in an error report sent from GroupLab).
+
+From your reports and targets in this build: 1 change suggested in an error report sent from GroupLab.
+
+[Downloads for this build](https://github.com/oRAirwolf/grouplab/releases/tag/v1.0.0-nightly.279)
+
+---
+
 ## 1.0.0-nightly.278
 
 **2026-12-24**, commit `0da52b7`. Nightly.
