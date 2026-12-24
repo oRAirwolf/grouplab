@@ -9,7 +9,7 @@ him is mirrored in `docs/notes/panel.md` (local, not committed), and what needs 
 
 If something here disagrees with the logs, the logs are right and this file is out of date. Say so.
 
-**Last rewritten:** 2026-12-24, after issues 95 and 96: More than one load on this sheet? on the phone's result.
+**Last rewritten:** 2026-12-24, after request 129, the iPad check of build 278, and issues 95 and 96 before it.
 
 ---
 
@@ -18,8 +18,8 @@ If something here disagrees with the logs, the logs are right and this file is o
 - **Both App Store copies are live**: iPhone and iPad 1.0.274, and the Mac's 1.0.275 since 18 December (request 126 closed). Never cancel
   or withdraw a submission. 174 countries or regions, China mainland left out (`docs/store/LISTING.md`, RESTORE.md).
 - **Question 121 (b)**: iPhone and iPad builds from 275 compile GroupLab's own code ahead of time (`GroupLabCompileAll`), and
-  `scripts/app-store.py` keeps them from App Review (`docs/store/apple/compile-all.json`) until Alan tries one (request 129) and says
-  "build N is fine", which sets `tried`; until then 274 is the newest iPhone build Apple can be sent. The Mac is not held.
+  build 278 passed on Alan's iPad mini on 2026-12-24 (request 129 closed), so `tried` is 278 in `docs/store/apple/compile-all.json` and
+  they go to App Review again. The cable tool needs Apple's old driver; Windows Update brings the wrong one back (request 129 has the fix).
 - **LLVM on for the iPhone and iPad** (question 120 (b), `GroupLabAppleLlvm`; RESTORE.md has the undo).
 - **Google Play production applied for again on 2026-12-23** (request 125; declined once, on 4 December). Play Console checked at least 12
   testers opted in and showed no count, so none is written anywhere. The `status:play` block in external-status.md stops saying
@@ -52,19 +52,18 @@ If something here disagrees with the logs, the logs are right and this file is o
 - **Deferred on purpose**: the designer's canvas and automatic detection on a bought target; nine are recognized by fingerprint.
 - **A numbered release** (made by release.yml from a tag): only when Alan asks, after the eight checks in `docs/RELEASE-PLAN.md`.
 
-1. Google's answer (125), and request 129's word on the iPhone build.
+1. Entry 531 (in the inbox): do the device checks by machine; then Google's answer (125).
 2. The pale .338 holes over a white backer still missed (report 60): three on two photos, the only ones like them; it needs more such photos.
 3. Request 83, the M834 printing from the computer; request 50's sitting, when Alan has it.
 
 ## Blocked, and on what
 
-- **Newer iPhone builds on the App Store**: request 129, a try on a real device.
 - **Google Play production**: Google's answer to the application of 2026-12-23 (125).
 - **The iPhone Duo's inner screen** waits on Xcode 27.2; **the M220 labels** (entry 380) on request 77's photos.
 - **The iOS GroupLab Dev upload**: request 61 (its App ID, profiles and record).
 - **The phones**: not reachable over adb since 2026-09-30 (requests 9 and 16).
 
-Open requests in `docs/notes/for-alan.md`: **29**; waiting on him: 129 (an iPhone build from TestFlight on a device), 127 (a HEIC photo on Windows), 125 (only when Google writes), 111 (GroupLab on a real Mac, build 275), 105 (a screen reader sitting, later), 83, 70, 72, 74 to 77, 104 (104 the point blank card on the M220; 86 aim points through the other optics, for later; 83 the M834 from the computer; 77 M220 labels; 76 scale markers on real paper; 75 two reference files and a tape measure; 74 a kitchen table photo; 70 Fenix's report package; 67 TestFlight team distribution off; 59 TestFlight groups; 62 Firebase Test Lab; 56 printer scale; 50 the device sitting,
+Open requests in `docs/notes/for-alan.md`: **28**; waiting on him: 127 (a HEIC photo on Windows), 125 (only when Google writes), 111 (GroupLab on a real Mac, build 275), 105 (a screen reader sitting, later), 83, 70, 72, 74 to 77, 104 (104 the point blank card on the M220; 86 aim points through the other optics, for later; 83 the M834 from the computer; 77 M220 labels; 76 scale markers on real paper; 75 two reference files and a tape measure; 74 a kitchen table photo; 70 Fenix's report package; 67 TestFlight team distribution off; 59 TestFlight groups; 62 Firebase Test Lab; 56 printer scale; 50 the device sitting,
 now with a look at the velocity card; 54, 57, 58 at the range; 46 backups on 4 October; 61 GroupLab Dev's Apple
 steps; then 33, 9, 16 and 20).
 

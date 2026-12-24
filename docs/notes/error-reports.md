@@ -11,6 +11,13 @@ iPhone, iPad or Mac is read for anything it could cause (a crash inside compiled
 the computer's on the same picture, a start-up failure), and if one could, `GroupLabAppleLlvm` goes to false at once (docs/RESTORE.md)
 before anything else. The Mac's copy carries no LLVM, so a Mac report that looks like it points at something else.
 
+## 6, one false sighting 2026-12-24, nightly 278 on Alan's iPad (sent automatically)
+
+- **Not a fault.** During request 129's check Code launched GroupLab again within about two seconds of a start, which ended the first run; the next start
+  reported it (reference 2026-12-24_12b890c6). iPadOS has no crash report for it, and the five other starts of 278 there are ordinary.
+- **What it teaches about issue 6:** the log reaches its file every two seconds, so an empty log says only that the run ended in its first two
+  seconds, whatever the reason. The sighting of 19 December may be the same. Writing the first lines out at once would tell the two apart; not built.
+
 ## 94, 2026-12-24, nightly 276 on Windows (diagnostics with a note): a zeroing sheet with five holes gave 69 and 79
 
 - **What they did:** scanned two of GroupLab's zeroing grids (mil at 100 m and at 100 yd) at 600 dpi and opened the same scans several times.
