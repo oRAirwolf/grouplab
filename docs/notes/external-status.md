@@ -3,22 +3,25 @@
 Written by scripts/status-note.py from the testflight and store status workflows (entries 335 and 336), only when a state changes. Both sessions read it at the start of a run; anything here that needs Alan goes into for-alan.md the same day.
 
 <!-- status:testflight -->
-## TestFlight, 2026-12-24 07:18 UTC
+## TestFlight, 2026-12-24 08:54 UTC
 
 - Build 278 for Public Beta: waiting for beta review, review waiting for review.
 - Both groups have build 276.
 - GroupLab Team also has build 278, 277, newer than Public Beta's; it was added by hand and is left there.
+- Mac build 278 added to Mac testers, with its release notes as What to Test.
+- Mac build 278 submitted for Beta App Review, for Mac testers only.
+- Mac build 278 for Mac testers: waiting for beta review, review waiting for review.
 - Apple approved Mac build 276 for Mac testers, who can install it; Alan copies the public link from App Store Connect (Apps, GroupLab, TestFlight, Mac testers, Public Link). The link is never written here.
 <!-- /status:testflight -->
 
 <!-- status:app-store -->
-## The App Store version, 2026-12-24 07:38 UTC
+## The App Store version, 2026-12-24 08:54 UTC
 
 - App Store version 1.0.274 (build 274): released on the App Store.
 - The App Store page: https://apps.apple.com/app/id6817635137
 - App Store, iPhone and iPad: nothing newer to submit; on the App Store: version 1.0.274.
 - App Store, iPhone and iPad: build 278 and 3 older stay on TestFlight only: they compile GroupLab's own code ahead of time, and none goes to App Review until Alan has tried one on a real iPhone or iPad and said it is fine (question 121, compile-all.json).
-- App Store, Mac: version 1.0.276 (build 276) is waiting for review.
+- App Store, Mac: version 1.0.276 (build 276) is waiting for review; build 278 waits until the review ends.
 <!-- /status:app-store -->
 
 <!-- status:store -->
