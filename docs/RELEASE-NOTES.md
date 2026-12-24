@@ -12,6 +12,25 @@ GroupLab 1.0 is ready to use and still in active development, so a new build arr
 
 ---
 
+## 1.0.0-nightly.280
+
+**2026-12-24**, commit `72cd31a`. Nightly.
+
+**What you will notice**
+
+- On Android, Export all my data in Settings makes its file again; before this it failed and nothing was shared (found from an error report sent from GroupLab).
+- A screen reader now reads each of the first questions out loud before its answers, Tab no longer wanders to the buttons behind a question or a message, and the picture says what it is when you reach it.
+
+**Under the hood**
+
+- On iPhone and iPad, GroupLab can now read its own made-up sample when asked over a cable, keeping nothing, so each new build is checked on a real iPad.
+
+From your reports and targets in this build: 1 fix from 1 error report.
+
+[Downloads for this build](https://github.com/oRAirwolf/grouplab/releases/tag/v1.0.0-nightly.280)
+
+---
+
 ## 1.0.0-nightly.279
 
 **2026-12-24**, commit `ce76688`. Nightly.
