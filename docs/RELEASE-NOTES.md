@@ -12,6 +12,27 @@ GroupLab 1.0 is ready to use and still in active development, so a new build arr
 
 ---
 
+## 1.0.0-nightly.277
+
+**2026-12-24**, commit `7e18e3b`. Nightly.
+
+**What you will notice**
+
+- A load can now carry its price per shot and its batch or lot number, in Equipment on the computer and in the load form on the phone; both are optional (suggested in a GitHub issue).
+- Session records on the computer now sorts by any column: click its heading, such as the mean radius, and click again to turn the order round (suggested in a GitHub issue).
+- Shots you left out of the count can now be hidden on the group's plot with Hide not counted, on the computer and the phone; it is off until you choose it, and the plot's key says how many are hidden (suggested in a GitHub issue).
+- On a photo you turned, or one your camera saved on its side, with the scale set by hand, the group's plot and the zero correction no longer mix up across and up; group sizes were always right (found from an error report sent from GroupLab).
+- Bull by bull now shows each bull's center and spread in mil or MOA, like the figures above it, once the shot distance is known; it used to stay in inches (found from a GitHub issue).
+- When you mark a target by hand, each aim point's own figures on the phone are in mil or MOA too once the shot distance is known, like the rest of the result (suggested in a GitHub issue).
+- On the phone, Capture and Result at the top now look like tabs: the one you are on has orange words over a thick orange line, so it is no longer taken for a button (suggested in an error report sent from GroupLab).
+- Your saved sessions now show their mean radius in mil or MOA where the distance is known, on the computer and the phone, so targets shot at different distances can be compared (suggested in a GitHub issue).
+
+From your reports and targets in this build: 2 fixes from 2 error reports, 6 changes suggested in 5 GitHub issues and an error report sent from GroupLab.
+
+[Downloads for this build](https://github.com/oRAirwolf/grouplab/releases/tag/v1.0.0-nightly.277)
+
+---
+
 ## 1.0.0-nightly.276
 
 **2026-12-23**, commit `6838e20`. Nightly.
