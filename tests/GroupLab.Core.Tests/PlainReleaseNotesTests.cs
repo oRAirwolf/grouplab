@@ -181,6 +181,22 @@ public partial class PlainReleaseNotesTests
         Assert.Contains("Under the hood", body, StringComparison.Ordinal);
     }
 
+    /// <summary>
+    /// The generator names where a change came from in its own words (entry 458), so this page has to accept every one of them. "GitHub issue"
+    /// was first used in nightly 277, was taken for a class name here, and stopped the site from publishing.
+    /// </summary>
+    [Fact]
+    public void ThePageAcceptsEverySourceTheGeneratorNames()
+    {
+        string script = File.ReadAllText(Repo.PathTo("scripts/release-notes.py")).ReplaceLineEndings("\n");
+        int from = script.IndexOf("REPORT_SOURCES = {", StringComparison.Ordinal);
+        string table = script[from..script.IndexOf("\n}", from, StringComparison.Ordinal)];
+        var named = Regex.Matches(table, "\\(\"([^\"]+)\", \"([^\"]+)\"\\)").SelectMany(m => new[] { m.Groups[1].Value, m.Groups[2].Value }).ToList();
+        Assert.Equal(10, named.Count);
+        Assert.All(named, n => Assert.False(ClassName().IsMatch(n) || FilePath().IsMatch(n) || CodeStyle().IsMatch(n), n));
+        Assert.Matches(ClassName(), "the MarkingState");
+    }
+
     [GeneratedRegex("(?i)\\b(?:plus|and)\\s+\\d+\\s+(?:more\\s+)?(?:internal|other)\\b[^.]*\\.")]
     private static partial Regex Counted();
 
@@ -191,7 +207,7 @@ public partial class PlainReleaseNotesTests
     [GeneratedRegex("\\b(?=[0-9a-f]{7,40}\\b)(?=[^\\s]*\\d)[0-9a-f]{7,40}\\b")]
     private static partial Regex CommitHash();
 
-    [GeneratedRegex("\\b(?!GroupLab\\b)[A-Z][a-z0-9]+(?:[A-Z][A-Za-z0-9]*)+\\b")]
+    [GeneratedRegex("\\b(?!(?:GroupLab|GitHub)\\b)[A-Z][a-z0-9]+(?:[A-Z][A-Za-z0-9]*)+\\b")]
     private static partial Regex ClassName();
 
     [GeneratedRegex("`[^`]+`")]

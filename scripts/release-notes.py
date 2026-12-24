@@ -134,13 +134,13 @@ SPELL = {
 
 
 # Entry 145 section 4: write for a shooter who has never read this repository. Name the thing on screen, not the class.
-# "GroupLab" is the one word shaped like a class name that belongs in a note.
+# "GroupLab" and "GitHub", a source entry 458 names, are the only words shaped like a class name that belong in a note.
 CODE_SHAPED = [
     # Entry 185 section 3: an address on grouplab.org is somewhere a shooter can go, not a path in this repository. Nightly 95 was refused
     # for "grouplab.org/targets", the upload page's own address, which the note was right to name.
     ("a file path", re.compile(r"(?<![\w.])(?!grouplab\.org/)[\w.-]+/[\w./-]+|\b[\w-]+\.(?:md|py|cs|json|ya?ml|html|css|js|txt|pdf|png)\b", re.IGNORECASE)),
     ("a commit hash", re.compile(r"\b(?=[0-9a-f]{7,40}\b)(?=[^\s]*\d)[0-9a-f]{7,40}\b")),
-    ("a class or method name", re.compile(r"\b(?!GroupLab\b)[A-Z][a-z0-9]+(?:[A-Z][A-Za-z0-9]*)+\b")),
+    ("a class or method name", re.compile(r"\b(?!(?:GroupLab|GitHub)\b)[A-Z][a-z0-9]+(?:[A-Z][A-Za-z0-9]*)+\b")),
     ("a name in code style", re.compile(r"`[^`]+`")),
 ]
 
