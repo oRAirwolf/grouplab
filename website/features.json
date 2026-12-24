@@ -274,7 +274,7 @@
         "iPhone and iPad"
       ],
       "since": "next",
-      "note": "The Groups section now asks how you shot the sheet in plain words",
+      "note": ["The Groups section now asks how you shot the sheet in plain words", "More than one load on this sheet?"],
       "tour": "marking",
       "guide": "4-mark-it-and-settle-the-review-queue",
       "mobile": {

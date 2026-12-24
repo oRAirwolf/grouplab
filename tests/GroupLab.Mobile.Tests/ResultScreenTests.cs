@@ -469,6 +469,70 @@ public class ResultScreenTests
     }
 
     /// <summary>
+    /// Issues 95 and 96: "More than one load on this sheet?" on the result opens the same page with Loads on this sheet on the screen, and a
+    /// load added there is kept, refused where its name is taken, and offered at once, on a phone with no load in its records.
+    /// </summary>
+    [AvaloniaFact]
+    public void MoreThanOneLoadOpensTheLoadsAndALoadIsAddedThere()
+    {
+        var window = Started();
+        var store = PhoneAnalysis.Store();
+        var before = store.LoadBook();
+        try
+        {
+            store.SaveBook(RecordBook.Empty);
+            var result = Analyzed(Turned(0));
+            var view = new ResultView(result, new ShotSetup(Calibre.Of(0.308), 3600), UnitSettings.Imperial, () => { });
+            window.Content = view;
+            Dispatcher.UIThread.RunJobs();
+            Button Named(string id) => view.GetVisualDescendants().OfType<Button>().Single(b => Avalonia.Automation.AutomationProperties.GetAutomationId(b) == id);
+            void Tap(string id)
+            {
+                Named(id).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                Dispatcher.UIThread.RunJobs();
+            }
+
+            Tap("result-loads");
+            var page = view.GetVisualDescendants().OfType<BullsPage>().Single();
+            var heading = page.GetVisualDescendants().OfType<TextBlock>().Single(t => t.Text == "Loads on this sheet");
+            double top = Avalonia.VisualExtensions.TranslatePoint(heading, default, window)!.Value.Y;
+            Assert.True(top >= -1 && top < window.Bounds.Height * 0.6, $"Loads on this sheet is at {top:0} on a screen {window.Bounds.Height:0} high");
+
+            void Add(string name)
+            {
+                Tap("bulls-add-load");
+                page.GetVisualDescendants().OfType<TextBox>().Single(t => Avalonia.Automation.AutomationProperties.GetAutomationId(t) == "bulls-new-load").Text = name;
+                Tap("bulls-add-load-keep");
+            }
+
+            Add(" Load 1 ");
+            Add("Load 2");
+            Assert.Equal(["Load 1", "Load 2"], store.LoadBook().Loads.Select(l => l.Name).Order());
+
+            // The same name again is refused on the sheet, which stays until it is cancelled.
+            Add("load 1");
+            Assert.Contains(page.GetVisualDescendants().OfType<TextBlock>(), t => t.IsEffectivelyVisible && t.Text?.StartsWith("There is already a load", StringComparison.Ordinal) == true);
+            Tap("bulls-add-load-cancel");
+            Assert.Equal(2, store.LoadBook().Loads.Count);
+
+            page.Lay(LoadLayout.OneARow);
+            Dispatcher.UIThread.RunJobs();
+            var list = page.GetVisualDescendants().OfType<ComboBox>().First();
+            list.SelectedItem = "Load 2";
+            Dispatcher.UIThread.RunJobs();
+            Assert.Contains("row 1 as Load 2", page.ReadBackText, StringComparison.Ordinal);
+
+            Tap("bulls-done");
+            Assert.Empty(view.GetVisualDescendants().OfType<BullsPage>());
+        }
+        finally
+        {
+            store.SaveBook(before);
+            window.Close();
+        }
+    }
+
+    /// <summary>
     /// NOTES-FROM-PLANNING.md entry 407 section 3 on the phone: Shots is short rows, a tap opens one as a card under it, and "Delete, not a
     /// hole" there keeps the mark on the list, at the end, to be put back.
     /// </summary>

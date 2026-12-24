@@ -24,6 +24,10 @@ before ending a turn, and at least hourly while waiting on CI) and writes each n
 - **Fits:** yes. A split sheet is ordinary in load work.
 - **Recommendation:** yes to the first: under Result, a plain "More than one load on this sheet?" that opens that page, and there a way to add a load
   without leaving it. The other two later. No contact was left, so no reply.
+- **Answered: yes to the first (Alan, 2026-12-24), and built** for the next nightly after 278: the result's row **More than one load on this
+  sheet?** opens How you shot this sheet at Loads on this sheet, and **Add a load** there asks a name over the page and offers the load in
+  the lists at once (`BullsPage.AddLoad`). **Kept for later, his word:** a bull set aside as a sighter, and marking one bull by hand on a
+  GroupLab sheet.
 
 ## Issues 90 and 91, 2026-12-19 and 2026-12-20: the phone's Capture and Result look like buttons, not tabs (diagnostics note, nightly 275 on Android; a screenshot sent through Apple's test service, build 275, unsupported iOS 18)
 

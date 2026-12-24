@@ -605,6 +605,14 @@ The reporter's own scans were not sent. The same week's nightly 277 also stopped
 "GitHub issue", which the page's test took for a class name; both rules now allow it and a test holds every source the generator names.
 Not worth an article: it is a fault in GroupLab's own reading, already said in the release notes.
 
+## Issues 95 and 96: more than one load on a sheet, on the phone (2026-12-24)
+
+Alan's yes to the first part. The phone could already split a sheet between loads, on the page behind How you shot this sheet, and somebody
+never found it. The result now has a second row, More than one load on this sheet?, that opens the same page scrolled to Loads on this sheet;
+Add a load there asks only a name, on a sheet over the page, so the keyboard never meets the page's pinned Done. A taken name is refused with
+Ballistics' own words. The computer is unchanged. Held by
+`ResultScreenTests.MoreThanOneLoadOpensTheLoadsAndALoadIsAddedThere`. Later, on his word: a bull set aside as a sighter, one bull marked by hand.
+
 ## Decision log
 
 One line per method choice where there was a real alternative: what was rejected, and why.

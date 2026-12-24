@@ -589,7 +589,10 @@ public sealed class ResultView : UserControl, IOpenTarget
         // the loads on it, with what GroupLab will make of it read back.
         if (session.State.Bulls.Count(b => b.Scoring) > 1)
         {
-            actions.Children.Add(Screens.Row("How you shot this sheet", SheetReading.ReadBack(session.State), ShowBulls).Id("result-how-shot"));
+            actions.Children.Add(Screens.Row("How you shot this sheet", SheetReading.ReadBack(session.State), () => ShowBulls()).Id("result-how-shot"));
+
+            // Issues 95 and 96 (Alan's yes, 2026-12-24): a sheet split between loads was already possible there, and somebody never found it.
+            actions.Children.Add(Screens.Row("More than one load on this sheet?", "Say which load each row, column or bull had", () => ShowBulls(atLoads: true)).Id("result-loads"));
         }
 
         // Entry 280 section 2, Shots A: every shot's offset and clicks, and which count.
@@ -892,10 +895,11 @@ public sealed class ResultView : UserControl, IOpenTarget
     }
 
     /// <summary>Entry 259 screen 2 and entry 407 section 2: how the sheet was shot and its loads, on the sheet's own layout, and back.</summary>
-    private void ShowBulls()
+    /// <param name="atLoads">Open at Loads on this sheet, the page's second part.</param>
+    private void ShowBulls(bool atLoads = false)
     {
         var result = Content;
-        Content = new BullsPage(session, Changed, () => Content = result);
+        Content = new BullsPage(session, Changed, () => Content = result, atLoads);
     }
 
     /// <summary>Entry 259 screen 3: Shots Needed to Zero as its own page, from this result, and back to it.</summary>

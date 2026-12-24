@@ -1086,7 +1086,7 @@ where it started and a line says how far it has moved, and the picture scrolls w
 it and **Cancel** puts it back. On the computer, every hole's circle is the caliber's size too once one is set, with the size GroupLab
 measured dashed beside it, and a hole dragged with the select tool leaves the same dashed ghost. **Done** takes
 the changes back to the result, which measures again; leaving any other way asks whether to keep them. From the result: How you shot this sheet (the same two parts as the computer's Groups section, loads included), Shots Needed to Zero, Ballistics with the group carried in, sharing
-the session, and sharing the shots as a CSV file, and **Delete this session**, which asks first and names any pooled set that uses the sheet; that set keeps its other sheets. **Import shots from a CSV file,** under Sessions, shows the group as it will be read
+the session, and sharing the shots as a CSV file, and **Delete this session**, which asks first and names any pooled set that uses the sheet; that set keeps its other sheets. **More than one load on this sheet?** opens How you shot this sheet at **Loads on this sheet**, where **Add a load** keeps a new load by its name without going to Ballistics. **Import shots from a CSV file,** under Sessions, shows the group as it will be read
 and a card of GroupLab's guesses at what each column is, each line tapped to change, then **Import** and the result. Several files with the same columns can be chosen at once and are read as one group.
 
 ![The result held sideways, with Fix holes and the start of the sheet on the left, the unit choice and the figures on the right](figures/screens/phone/fold-result-landscape-light.png)

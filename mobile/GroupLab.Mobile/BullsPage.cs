@@ -17,6 +17,8 @@ namespace GroupLab.Mobile;
 /// corrects them; with "Some bulls took two or more" a tap marks a bull that took two instead.</item>
 /// <item>"Loads on this sheet", four buttons: one load, one a row, one a column, or bulls picked on the sheet with a load set on them.</item>
 /// </list>
+/// Issues 95 and 96 (Alan's yes, 2026-12-24): the result's "More than one load on this sheet?" opens the page at its second part, and "Add a
+/// load" there keeps a new load without leaving the page.
 /// A line under both reads back what GroupLab will make of it. The rules are the desktop's (<see cref="SheetReading"/>), so each shot is
 /// measured from its own bull the same way on both. Every change is made at once and measured again when the page closes.
 /// </summary>
@@ -40,11 +42,12 @@ internal sealed class BullsPage : UserControl
     private readonly TextBlock unused = Screens.Line("").Id("bulls-unused");
     private readonly TextBlock mode = Screens.Dim("");
     private readonly TextBlock readBack = Screens.Line("").Id("bulls-read-back");
-    private readonly IReadOnlyList<string> loadNames;
+    private IReadOnlyList<string> loadNames;
     private Taps taps = Taps.FiredAt;
     private LoadLayout layout;
 
-    public BullsPage(MarkingSession session, Action changed, Action back)
+    /// <param name="atLoads">Open scrolled to Loads on this sheet, from the result's "More than one load on this sheet?".</param>
+    public BullsPage(MarkingSession session, Action changed, Action back, bool atLoads = false)
     {
         this.session = session;
         bulls = [.. session.State.Bulls.Where(b => b.Scoring)];
@@ -53,6 +56,7 @@ internal sealed class BullsPage : UserControl
         taps = SheetReading.PatternOf(session.State.Rule) == ShotPattern.SomeTookMore ? Taps.TookTwo : Taps.FiredAt;
         loadNames = ["No load", .. LoadNames()];
         var opened = session.State;
+        var loadsHeading = Screens.Heading("Loads on this sheet").Id("bulls-loads");
 
         var column = new StackPanel
         {
@@ -64,8 +68,9 @@ internal sealed class BullsPage : UserControl
                 Screens.Card(sheet),
                 mode,
                 unused,
-                Screens.Heading("Loads on this sheet"),
+                loadsHeading,
                 loads,
+                Screens.Choice("Add a load", AddLoad).Id("bulls-add-load"),
                 readBack,
             },
         };
@@ -80,8 +85,75 @@ internal sealed class BullsPage : UserControl
             back();
         }).Id("bulls-done").LeavesPage();
         // Suggestion 79: Done stays at the bottom of the screen, never scrolled to.
-        Content = Screens.Pinned(Screens.Page(column), done);
+        var page = Screens.Page(column);
+        Content = Screens.Pinned(page, done);
         Draw();
+        if (atLoads && page is ScrollViewer scroller)
+        {
+            // Once, when the page has its first layout: the part asked for at the top of the screen.
+            void Land(object? sender, EventArgs e)
+            {
+                if (scroller.Viewport.Height <= 0 || loadsHeading.TranslatePoint(default, column) is not { } at)
+                {
+                    return;
+                }
+
+                scroller.LayoutUpdated -= Land;
+                scroller.Offset = new Vector(0, at.Y);
+            }
+
+            scroller.LayoutUpdated += Land;
+        }
+    }
+
+    /// <summary>
+    /// Issues 95 and 96: a load's name asked on a sheet over the page, kept in the records and offered in the lists at once. Only the name,
+    /// which is all a split sheet needs; the rest is filled in under Ballistics. A name already taken is refused as Ballistics refuses it.
+    /// </summary>
+    private void AddLoad()
+    {
+        if (Content is not Control behind)
+        {
+            return;
+        }
+
+        var name = new TextBox { MinHeight = Screens.Touch, HorizontalAlignment = HorizontalAlignment.Stretch }.Id("bulls-new-load");
+        AutomationProperties.SetName(name, "The load's name");
+        var why = Screens.Line("");
+        why.IsVisible = false;
+        void Back() => ProblemSheet.PutBack(this, behind);
+        void Keep()
+        {
+            try
+            {
+                var store = PhoneAnalysis.Store();
+                var book = store.LoadBook();
+                if (EquipmentForm.WhyNotSaveable(book, EquipmentKind.Load, name.Text) is { } refused)
+                {
+                    why.Text = refused;
+                    why.IsVisible = true;
+                    return;
+                }
+
+                store.SaveBook(book.With(new Load(name.Text!.Trim(), null)));
+                GroupLab.App.Diagnostics.DiagnosticLog.Info("bulls.add-load", ("loads", book.Loads.Count + 1));
+            }
+            catch (Exception ex) when (ex is IOException or InvalidDataException or Microsoft.Data.Sqlite.SqliteException)
+            {
+                why.Text = "The load could not be kept: " + ex.Message;
+                why.IsVisible = true;
+                return;
+            }
+
+            loadNames = ["No load", .. LoadNames()];
+            Back();
+            Draw();
+        }
+
+        var body = new StackPanel { Spacing = 8, Children = { Screens.Dim("Its name is enough here. Its velocity, bullet and the rest go under Ballistics."), name, why } };
+        Content = null;
+        Content = ProblemSheet.Over(behind, "Add a load", body,
+            [ProblemSheet.Choice("Keep this load", Keep, primary: true).Id("bulls-add-load-keep"), ProblemSheet.Choice("Cancel", Back).Id("bulls-add-load-cancel")], Back);
     }
 
     /// <summary>The loads in the record book, the same list the desktop offers.</summary>
@@ -272,7 +344,7 @@ internal sealed class BullsPage : UserControl
 
                 break;
             default:
-                loads.Children.Add(Screens.Line(picked.Count == 0 ? "No bulls picked." : string.Create(CultureInfo.CurrentCulture, $"{picked.Count} bulls picked.")));
+                loads.Children.Add(Screens.Line(picked.Count == 0 ? "No bulls picked. Tap them on the sheet above." : string.Create(CultureInfo.CurrentCulture, $"{picked.Count} bulls picked.")));
                 if (picked.Count > 0)
                 {
                     loads.Children.Add(List("The picked bulls", [.. picked], Shared([.. picked])));
@@ -283,7 +355,7 @@ internal sealed class BullsPage : UserControl
 
         if (loadNames.Count == 1)
         {
-            loads.Children.Add(Screens.Dim("No loads are in your records yet. Add one under Ballistics, The load, and it is offered here."));
+            loads.Children.Add(Screens.Dim("No loads are in your records yet. Add each one here, and it is offered in the lists above."));
         }
     }
 
