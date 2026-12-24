@@ -33,8 +33,9 @@ If something here disagrees with the logs, the logs are right and this file is o
   up exchanged on a turned, hand-marked photo). The four public replies are posted; look there for answers (issue 2 asks which build).
   Question 123 (b), a rectangle's figures turn with the photo, and report 94, a zeroing grid's words counted as holes, are in nightly 278. **95 and 96** (two loads on one sheet, phone): in nightly 279; sighters and one bull by hand are for later. **85**: no photo, cause not found.
 
-- **Report 97** (2026-12-24): Export all my data failed on every trimmed Android build; fixed for the nightly after 279, with
+- **Report 97** (2026-12-24): Export all my data failed on every trimmed Android build; fixed in nightly 280, with
   entry 531's screen reader fixes and the sample check. The emulator's walk now exports.
+- **Report 98** (the learning loop): no fault; its server baseline waits for Alan's yes, and it comes back nightly until then.
 
 ## The next three
 
@@ -76,7 +77,7 @@ Two, in `docs/QUESTIONS-FOR-PLANNING.md` (123 answered (b) and 122 answered by A
 
 ## Builds and the site
 
-- **Last nightly:** 1.0.0-nightly.279 (2026-12-24), reports 95 and 96. The stores follow by their workflows. GitHub had few
+- **Last nightly:** 1.0.0-nightly.280 (2026-12-24), report 97 and entry 531. The stores follow by their workflows. GitHub had few
   Mac runners: a Mac job cancelled with no steps is that, and is rerun.
 - **The site** follows main by itself (website.yml), and after the Store's version, a changed App Store or Mac App Store line (entry 530) and
   either screenshot job (entry 476).

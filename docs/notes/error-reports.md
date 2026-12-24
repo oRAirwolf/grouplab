@@ -11,6 +11,17 @@ iPhone, iPad or Mac is read for anything it could cause (a crash inside compiled
 the computer's on the same picture, a start-up failure), and if one could, `GroupLabAppleLlvm` goes to false at once (docs/RESTORE.md)
 before anything else. The Mac's copy carries no LLVM, so a Mac report that looks like it points at something else.
 
+## 98, 2026-12-24 (the learning loop's own, nightly 279): three photos of one sheet read "worse", and none is
+
+- **Looked at, every mark on all three.** 371b2373 reads 7 against 10: the three gone are shadows on bare paper. 56595860 reads 9 against
+  11: the two gone are handwriting. The senders had kept them, so they were counted as holes. All ten real holes in the two are still found.
+- **6a1a500d**: 279 finds a hole 275 missed (4 of 5 against 3), and its mark is nearer the hole's middle than the hand-kept one, 0.046 in away.
+  That one distance is what raised the median. The loop has already taken this line as its new baseline.
+- **Still wrong there, before and after, and not new:** three false marks on bull 3's solid blue, the hole on its tip marked 0.09 in low, and
+  the hole on a corner marker not found. Handwriting still gives four false marks in 56595860. Kept as examples for the next detection work.
+- **Status:** no fault in 279. The first two lines come back every night until the server's baseline is moved to 7 and 9, which waits for Alan's
+  yes (for-alan.md, entry 531's list), because he asked to be asked before any change to the server.
+
 ## 97, 2026-12-24, nightly 278 on Android (diagnostics, no note): Export all my data failed
 
 - **What they did:** opened Settings, Data, made a copy, and pressed Export all my data. No contact was left.
@@ -19,7 +30,7 @@ before anything else. The Mac's copy carries no LLVM, so a Mac report that looks
   in entry 307; Android was not given the fix. It should fail the same way on every Android build made for people since that part was first left out, whatever is in the library. The computer is not affected.
   GroupLab carried on and nothing kept on the phone was changed. The copy GroupLab makes by itself each day is made another way and worked.
 - **Fixed:** the Android build keeps that part whole, seen in the built file (the method is missing from an October build and there now). The
-  emulator's walk now presses Export all my data, so a build that cannot do it is caught.
+  emulator's walk now presses Export all my data, so a build that cannot do it is caught. In nightly 280.
 - **Also seen:** the issue said "no exception was recorded" though the log holds one, because a report sent with Send to GroupLab names only its
   note. So the log of every such report is opened, never only the issue.
 

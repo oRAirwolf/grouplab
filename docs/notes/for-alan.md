@@ -396,6 +396,7 @@ Your rule of 24 December: Code does device and platform checks itself, and asks 
 - **61**, GroupLab Dev on the iPad: say yes. Code asks Apple by machine instead of your twenty minutes.
 - **70** and **16**, Fenix's two: Code recommends closing both.
 - **The iPad's cable driver**: A or B, below.
+- **The learning loop's baseline on the server**: yes or no, below.
 
 **One paste each, about three minutes:** **106** (Oracle) and **62** (Firebase).
 
@@ -417,6 +418,10 @@ It was taken off on 24 December with your yes, for that one time, and Windows ma
   iPad of the same model would get no driver here either. To undo it: Code deletes that one policy entry.
 
 **A good answer:** "driver: A", "driver: B", or "driver: ask me each time".
+
+**The learning loop's baseline, yes or no.** It reported three photos as read worse (report 98). Code looked at every mark: what is no longer
+found is handwriting and shadows, so nothing is worse. A yes lets Code change two numbers in one file on the server, `baseline.jsonl` (10 to
+7 and 11 to 9), so it stops raising them. To undo it: Code puts back the dated copy it makes first. **A good answer:** "baseline: yes" or "no".
 
 ## 130. The four posts on the public GitHub page: how should they be answered? One minute, whenever suits (entry 529 finding 8)
 
