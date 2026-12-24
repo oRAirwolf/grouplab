@@ -713,7 +713,12 @@ key, group, policy and secrets go. The script is `scripts/setup/oracle-reader.sh
 GitHub, never against your account, so if it stops it says STOP and why, and nothing after that step was done.
 
 1. Sign in at cloud.oracle.com and open **Cloud Shell** (the `>_` icon in the top bar).
-2. Paste the line. **It is written here as soon as the script is on GitHub, today.**
+2. Paste this line:
+
+   ```
+   mkdir -p ~/grouplab-setup && cd ~/grouplab-setup && curl -fsSL --fail-early -O https://raw.githubusercontent.com/oRAirwolf/grouplab/ca0da5ae1b9b4c2db04504336cc6d4a688447421/scripts/setup/github-cli.sh -O https://raw.githubusercontent.com/oRAirwolf/grouplab/ca0da5ae1b9b4c2db04504336cc6d4a688447421/scripts/setup/oracle-reader.sh || { echo "STOP: the script could not be fetched"; false; } && bash oracle-reader.sh
+   ```
+
 3. It shows a short code and an address: open the address on any device, type the code, approve.
 
 **A good answer:** the last line, `OK: five secrets set`, and "request 106 done".
@@ -895,7 +900,12 @@ run tests there; its key goes straight into GitHub's secrets. **To undo it,** pa
 `scripts/setup/firebase-testlab.sh`; it was rehearsed here against stand-ins, never against your account.
 
 1. Open https://shell.cloud.google.com signed in with your Google account.
-2. Paste the line. **It is written here as soon as the script is on GitHub, today.**
+2. Paste this line:
+
+   ```
+   mkdir -p ~/grouplab-setup && cd ~/grouplab-setup && curl -fsSL --fail-early -O https://raw.githubusercontent.com/oRAirwolf/grouplab/ca0da5ae1b9b4c2db04504336cc6d4a688447421/scripts/setup/github-cli.sh -O https://raw.githubusercontent.com/oRAirwolf/grouplab/ca0da5ae1b9b4c2db04504336cc6d4a688447421/scripts/setup/firebase-testlab.sh || { echo "STOP: the script could not be fetched"; false; } && bash firebase-testlab.sh
+   ```
+
 3. Approve the short code on GitHub. If it says to open the Firebase console once and accept its terms, do that and paste it again.
 
 **A good answer:** the last line, `OK: Test Lab is ready`, and "request 62 done". Every run after that is Code's.

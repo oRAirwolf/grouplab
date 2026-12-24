@@ -76,7 +76,7 @@ Two, in `docs/QUESTIONS-FOR-PLANNING.md` (123 answered (b) and 122 answered by A
 
 ## Builds and the site
 
-- **Last nightly:** 1.0.0-nightly.278 (2026-12-24), reports 93's rectangle and 94. The stores follow by their workflows. GitHub had few
+- **Last nightly:** 1.0.0-nightly.279 (2026-12-24), reports 95 and 96. The stores follow by their workflows. GitHub had few
   Mac runners: a Mac job cancelled with no steps is that, and is rerun.
 - **The site** follows main by itself (website.yml), and after the Store's version, a changed App Store or Mac App Store line (entry 530) and
   either screenshot job (entry 476).
