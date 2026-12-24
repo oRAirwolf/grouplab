@@ -11,6 +11,22 @@ iPhone, iPad or Mac is read for anything it could cause (a crash inside compiled
 the computer's on the same picture, a start-up failure), and if one could, `GroupLabAppleLlvm` goes to false at once (docs/RESTORE.md)
 before anything else. The Mac's copy carries no LLVM, so a Mac report that looks like it points at something else.
 
+## 94, 2026-12-24, nightly 276 on Windows (diagnostics with a note): a zeroing sheet with five holes gave 69 and 79
+
+- **What they did:** scanned two of GroupLab's zeroing grids (mil at 100 m and at 100 yd) at 600 dpi and opened the same scans several times.
+  They blamed the printing on the sheet, and they were right. No contact was left.
+- **Cause:** the detector compares the scan with a drawing of what was printed, and the drawing left out every word. Small words are handled
+  another way, but a zeroing grid's title (up to 0.39 in tall) and the 40 to 60 numbers along its axes were covered by neither, so they were
+  taken for shots. The library's tests drew the sheets without words too, so nothing noticed. The four zeroing grids are the only sheets for
+  shooting with such words.
+- **Not a different answer each time:** the log shows the same scan with the same settings gave the same count on every reading (69, or 79 for the other
+  sheet). The count changed when the caliber was named (to 55 and 53, and to 83).
+- **Fixed, 2026-12-24:** the grid's words are drawn into the comparison, so they cancel as its lines do. Drawn sheets of both designs with
+  five holes, printed thick, thin, dark, light, shifted and as dots, gave 27 to 95 before and exactly 5 now; three more holes
+  through the title and the numbers are found too (8 of 8). Their own scans did not come with the report, so this is proven on drawn sheets, not on theirs.
+  `EverySheetDetectsTests` now draws every sheet with its words.
+- **Status:** fixed, ships in the first nightly after 277; closed once it is out.
+
 ## 93, 2026-12-23, nightly 276 on Windows (diagnostics with a note): a scan turned with Rotate left had across and up exchanged on the plot
 
 - **What they did:** opened a scan lying on its side, turned it with Rotate left, set the scale, the aim and the holes by hand; the picture was

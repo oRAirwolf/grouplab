@@ -42,7 +42,7 @@ public class EverySheetDetectsTests
     public void EverySheetInTheLibraryDetectsFromItsOwnRender(string file)
     {
         var definition = BuiltIns.Load(file);
-        var render = SceneRasterizer.Rasterize(SceneBuilder.Build(definition).Pages[0], Dpi);
+        var render = SceneRasterizer.Rasterize(SceneBuilder.Build(definition).Pages[0], Dpi, words: true);
         var random = new Random(189);
         if (PrinterCheck.IsCheckPage(definition))
         {
@@ -98,7 +98,7 @@ public class EverySheetDetectsTests
     public void HolesOnAZeroingGridsLinesAreFound(string file)
     {
         var definition = BuiltIns.Load(file);
-        var render = SceneRasterizer.Rasterize(SceneBuilder.Build(definition).Pages[0], Dpi);
+        var render = SceneRasterizer.Rasterize(SceneBuilder.Build(definition).Pages[0], Dpi, words: true);
         var random = new Random(193);
         var grid = definition.Grids![0];
         double pitch = (double)grid.Half / grid.Divisions;
@@ -120,7 +120,7 @@ public class EverySheetDetectsTests
     public void ASheetWithNoHolesSaysSoAndHowToMarkThem()
     {
         var definition = BuiltIns.Load("GL-ZERO-MIL-100Y.gltd.json");
-        var render = SceneRasterizer.Rasterize(SceneBuilder.Build(definition).Pages[0], Dpi);
+        var render = SceneRasterizer.Rasterize(SceneBuilder.Build(definition).Pages[0], Dpi, words: true);
         var metadata = new ImageMetadata("PNG", render.Width, render.Height, Dpi, Dpi, null, null, null, null, null);
         var result = AutomaticMarking.Run(render, render, metadata, definition, new OpenCvSharpBackend());
         Assert.Null(result.Failure);
@@ -131,5 +131,65 @@ public class EverySheetDetectsTests
         Assert.Contains("No caliber was entered", said, StringComparison.Ordinal);
         Assert.EndsWith("mark them by hand: choose Impact, or press I, and click each hole.", said, StringComparison.Ordinal);
         Assert.DoesNotContain("No caliber", DetectionAdvice.NoHoles(result, Calibre.Of(0.308))!, StringComparison.Ordinal);
+    }
+
+    /// <summary>
+    /// Error report 94: a scanned zeroing sheet with five holes gave 69 and 79, because the numbers along its axes and its title were not in
+    /// the expected artwork, and these tests drew the sheets without their words, so nothing saw it. The printer spreads its ink here, as an
+    /// inkjet does, and three more holes lie on the words themselves, which are found too.
+    /// </summary>
+    [Theory]
+    [InlineData("GL-ZERO-MIL-100Y.gltd.json", 0)]
+    [InlineData("GL-ZERO-MIL-100M.gltd.json", 1)]
+    [InlineData("GL-ZERO-MOA-100Y.gltd.json", 1)]
+    [InlineData("GL-ZERO-MOA-100M.gltd.json", 0)]
+    [InlineData("GL-ZERO-MIL-100Y.gltd.json", 1)]
+    public void AZeroingGridsWordsAreNotHolesAndAHoleOnThemIs(string file, int spread)
+    {
+        var definition = BuiltIns.Load(file);
+        var scene = SceneBuilder.Build(definition).Pages[0];
+        var render = SceneRasterizer.Rasterize(scene, Dpi, words: true);
+        var pixels = new byte[render.Pixels.Length];
+        for (int y = 0; y < render.Height; y++)
+        {
+            for (int x = 0; x < render.Width; x++)
+            {
+                byte darkest = 255;
+                for (int v = Math.Max(0, y - spread); v <= Math.Min(render.Height - 1, y + spread); v++)
+                {
+                    for (int u = Math.Max(0, x - spread); u <= Math.Min(render.Width - 1, x + spread); u++)
+                    {
+                        darkest = Math.Min(darkest, render[u, v]);
+                    }
+                }
+
+                pixels[(y * render.Width) + x] = darkest;
+            }
+        }
+
+        var printed = new GrayImage(render.Width, render.Height, pixels);
+        var grid = definition.Grids![0];
+        double pitch = (double)grid.Half / grid.Divisions;
+        var at = new (double, double)[] { (1.5, 0.5), (-1.5, 0.5), (0.5, 1.5), (1.5, -1.5), (-0.5, -1.5) }
+            .Select(c => (X: grid.CentreX + (c.Item1 * pitch), Y: grid.CentreY + (c.Item2 * pitch))).ToList();
+
+        // The middles of three words of the grid, the tallest first.
+        var words = scene.Items.OfType<TextRun>().Where(t => t.Layer == SceneLayer.MeasurementGrid)
+            .Select(t => SheetGlyphs.Contours(t).SelectMany(c => c).ToList()).Where(p => p.Count > 0)
+            .Select(p => (Height: p.Max(q => q.Y) - p.Min(q => q.Y), X: (p.Max(q => q.X) + p.Min(q => q.X)) / 2.0 / Scene.UnitsPerDmm, Y: (p.Max(q => q.Y) + p.Min(q => q.Y)) / 2.0 / Scene.UnitsPerDmm))
+            .OrderByDescending(w => w.Height).ToList();
+        Assert.True(words.Count >= 40, $"{file} has {words.Count} words");
+        at.AddRange([(words[0].X, words[0].Y), (words[words.Count / 2].X, words[words.Count / 2].Y), (words[(words.Count / 2) + 5].X, words[(words.Count / 2) + 5].Y)]);
+
+        var random = new Random(94);
+        bool OnInk(double x, double y) => printed[(int)(x * Dpi / 254), (int)(y * Dpi / 254)] < 128;
+        var holes = at.Select(p => SyntheticSheet.SampleHole(random, p.X, p.Y, OnInk(p.X, p.Y), HoleBacking.ScannerLid, 0.871)).ToList();
+        double s = 254 / Dpi;
+        var truth = new HomographyMapping(new Homography([s, 0, 0.5 * s, 0, s, 0.5 * s, 0, 0, 1]));
+        var image = SyntheticSheet.Compose(printed, Dpi, truth, printed.Width, printed.Height, holes, [], random);
+        var metadata = new ImageMetadata("PNG", image.Width, image.Height, Dpi, Dpi, null, null, null, null, null);
+        var result = AutomaticMarking.Run(image, image, metadata, definition, new OpenCvSharpBackend());
+        Assert.True(result.Failure is null, $"{file} was not analyzed: {result.Failure}");
+        Assert.True(result.Detections.Count == holes.Count, $"{file}, spread {spread}: {result.Detections.Count} holes found of {holes.Count}. {result.Summary}");
     }
 }

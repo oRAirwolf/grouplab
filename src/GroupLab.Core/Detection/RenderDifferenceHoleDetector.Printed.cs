@@ -37,6 +37,15 @@ public static partial class RenderDifferenceHoleDetector
     private static readonly SceneLayer[] WordLayers = [SceneLayer.Labels, SceneLayer.Identifier, SceneLayer.Name, SceneLayer.PrintNote];
 
     /// <summary>
+    /// The expected artwork. Error report 94: a zeroing grid's title and the numbers along its axes are words of the measurement grid, up to
+    /// 0.39 in tall, far past what the opening removes, and a scan of a sheet with five holes gave 69 and 79. They are drawn, so they cancel
+    /// as its lines do and a hole through them is still found, which refusing every mark on a line of words that size would not allow. The
+    /// other words are small, are left out as before and are handled by <see cref="WordsUnder"/>.
+    /// </summary>
+    private static GrayImage Artwork(Scene scene, double dpi) =>
+        SceneRasterizer.Rasterize(scene with { Items = [.. scene.Items.Where(i => i is not TextRun || i.Layer == SceneLayer.MeasurementGrid)] }, dpi, words: true);
+
+    /// <summary>
     /// The sheet as it prints, the print instruction along its bottom edge included, so the box holds everything ink can be on: a mark
     /// beyond it is on the margin, and the words are where the sheet set them (<see cref="SheetGlyphs"/>, the PDF's own positions).
     /// </summary>

@@ -32,7 +32,7 @@ If something here disagrees with the logs, the logs are right and this file is o
   loop is the proof. It will also flag the weekend photo once, a false alarm explained in error-reports.md.
 - **Built 2026-12-23, in nightly 277:** public issues 3, 4, 5 and 2 (points 4 and 5), Capture and Result as tabs (90, 91), and report 93 (across and
   up exchanged on a turned, hand-marked photo). The four public replies are posted; look there for answers (issue 2 asks which build).
-  Question 123 (b), a rectangle's figures turn with the photo, is in the next nightly. **85**: no photo, cause not found.
+  Question 123 (b), a rectangle's figures turn with the photo, is in the next nightly.  **Next nightly: report 94**, a zeroing grid's words were counted as holes. **85**: no photo, cause not found.
 
 ## The next three
 

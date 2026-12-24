@@ -595,6 +595,16 @@ the cause and what was never wrong are in error-reports.md. Question 123, answer
 a rectangle's figures now turn too, to the quarter turn nearest what is shown (`RectangleReference.AsShown`), except a recognized store-bought
 target's, which keeps its own top. This amends entry 26. `TurnedPhotoTests` holds it at all four turns, on a photo off square as well.
 
+## Error report 94: a zeroing grid's words are not holes (2026-12-24)
+
+A scan of a zeroing sheet with five holes gave 69 and 79. The expected artwork left out every word, and the measurement grid's title and axis
+numbers were in none of the word layers the detector refuses, so they were residue. `RenderDifferenceHoleDetector.Artwork` now draws the
+grid's words; every other sheet for shooting is drawn as before. Synthetic scans of the two mil grids, seven kinds of print each, read 27 to 95 before and 5 of 5
+after, and 8 of 8 with three holes on the words. The tests had drawn the sheets without their words, which hid it; they draw them now.
+The reporter's own scans were not sent. The same week's nightly 277 also stopped the site from publishing: its notes were the first to say
+"GitHub issue", which the page's test took for a class name; both rules now allow it and a test holds every source the generator names.
+Not worth an article: it is a fault in GroupLab's own reading, already said in the release notes.
+
 ## Decision log
 
 One line per method choice where there was a real alternative: what was rejected, and why.

@@ -277,7 +277,7 @@ public static partial class RenderDifferenceHoleDetector
 
         var scene = pages[tile];
         var took = new StepClock();
-        pageRender ??= SceneRasterizer.Rasterize(scene, dpi);
+        pageRender ??= Artwork(scene, dpi);
         took.Step("render");
         int width = observed.Width, height = observed.Height;
         var expected = ExpectedImage.Render(pageRender, dpi, registration, width, height);
@@ -1756,7 +1756,7 @@ public static partial class RenderDifferenceHoleDetector
     {
         int width = observed.Width, height = observed.Height;
         GrayImage Part(Func<SceneItem, bool> keep) =>
-            ExpectedImage.Render(SceneRasterizer.Rasterize(scene with { Items = [.. scene.Items.Where(keep)] }, dpi), dpi, registration, width, height);
+            ExpectedImage.Render(Artwork(scene with { Items = [.. scene.Items.Where(keep)] }, dpi), dpi, registration, width, height);
         var lines = Part(i => BullColours.Coloured(i.Layer) && !BullColours.Solid(i));
         var solid = Part(i => BullColours.Coloured(i.Layer) && BullColours.Solid(i));
         double? Level(Func<int, bool> where)

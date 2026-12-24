@@ -12,6 +12,19 @@ it ships in. A suggestion that is really a bug goes to `docs/notes/error-reports
 Claude Code lists the open `suggestion` issues at the same points as the error reports (the start of a run, before each inbox entry,
 before ending a turn, and at least hourly while waiting on CI) and writes each new one here at once.
 
+## Issues 95 and 96, 2026-12-24: two loads on one sheet on the phone (one diagnostics note sent twice, nightly 275 on Android)
+
+- **Asked:** a third sheet held half of load 1, half of load 2 and some sighters. They found no way on the phone to split a sheet between loads,
+  to read a sheet twice and mark half of it each time, or to skip finding holes and mark one bull by hand. The log shows them deleting
+  the other load's holes with Fix holes, 15 down to 7.
+- **Already done?** Mostly. On the phone, the page that asks "How did you shoot this sheet?" also has **Loads on this sheet**: one load, one a row, one a
+  column, or bulls picked on the sheet. It needs the loads to exist in Ballistics first. They did not find it. Leaving bulls out
+  as sighters by picking them there, and skipping the finding of holes on a GroupLab sheet, are not there.
+- **Size:** small for making it easier to find; medium for a bull set aside as a sighter; small for "mark this one by hand" on a named sheet.
+- **Fits:** yes. A split sheet is ordinary in load work.
+- **Recommendation:** yes to the first: under Result, a plain "More than one load on this sheet?" that opens that page, and there a way to add a load
+  without leaving it. The other two later. No contact was left, so no reply.
+
 ## Issues 90 and 91, 2026-12-19 and 2026-12-20: the phone's Capture and Result look like buttons, not tabs (diagnostics note, nightly 275 on Android; a screenshot sent through Apple's test service, build 275, unsupported iOS 18)
 
 - **Asked:** both say the same of the pair at the top of the Capture place once a target has been read: the one showing is a round,

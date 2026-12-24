@@ -124,7 +124,7 @@ public class ZeroGridC3Tests
     public void ARealHoleInSolidBlackIsFound(string file, double dxInches, double dyInches, bool named)
     {
         var definition = file.StartsWith("GL-ZERO", StringComparison.Ordinal) ? Load(file) : BuiltIns.Load(file);
-        var render = SceneRasterizer.Rasterize(SceneBuilder.Build(definition).Pages[0], Dpi);
+        var render = SceneRasterizer.Rasterize(SceneBuilder.Build(definition).Pages[0], Dpi, words: true);
         var bull = definition.Bulls[definition.Bulls.Count / 2];
         double hx = bull.X + (dxInches * 254), hy = bull.Y + (dyInches * 254);
         // The scan's 600 dpi patch onto the render's 300: each render pixel takes the share of it the hole covers, at the hole's own grey.
@@ -193,7 +193,7 @@ public class ZeroGridC3Tests
     public void TheSyntheticHoleOnBlackIsSmallerThanARealOne(string file, bool named)
     {
         var definition = file.StartsWith("GL-ZERO", StringComparison.Ordinal) ? Load(file) : BuiltIns.Load(file);
-        var render = SceneRasterizer.Rasterize(SceneBuilder.Build(definition).Pages[0], Dpi);
+        var render = SceneRasterizer.Rasterize(SceneBuilder.Build(definition).Pages[0], Dpi, words: true);
         var random = new Random(251);
         var bull = definition.Bulls[definition.Bulls.Count / 2];
         double r = definition.RingSets[0].Discs[0].Diameter / 2.0;
@@ -228,7 +228,7 @@ public class ZeroGridC3Tests
     {
         var definition = Load(file);
         Assert.Equal(GridStyle3.Style, definition.Grids![0].StyleOrDefault);
-        var render = SceneRasterizer.Rasterize(SceneBuilder.Build(definition).Pages[0], Dpi);
+        var render = SceneRasterizer.Rasterize(SceneBuilder.Build(definition).Pages[0], Dpi, words: true);
         var random = new Random(251);
         var grid = definition.Grids![0];
         double p = (double)grid.Half / grid.Divisions;
