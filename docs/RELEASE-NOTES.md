@@ -462,7 +462,7 @@ From your reports and targets in this build: 1 fix from 1 error report.
 - On the phone, Which target is this? now says when the picture still has no scale, after adding a store-bought target or leaving marking by hand, and that Mark it by hand gives it one, such as the target's printed size typed in.
 - Marking by hand now asks for the scale at the top of the right column on the computer, with a length you know, the sheet's printed size or the paper's edges found for you; on the phone, Which target is this? fills the screen, Back comes back to it, and its first choice shows its title.
 
-[Downloads for this build](https://github.com/oRAirwolf/grouplab/releases/tag/v1.0.0-nightly.251)
+**This build's release no longer exists on GitHub**, so there is nothing to download from it. The entry stays as the record of what the build was.
 
 ---
 
