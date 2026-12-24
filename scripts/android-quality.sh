@@ -54,7 +54,8 @@ while read -r name size density font themes <&3; do
     adb shell run-as "$PKG" sh -c "'rm -rf files/scenario/results files/scenario/$NAME.ran; mkdir -p files/scenario'"
     put /tmp/quality-sample.png sample.png
     put "$HERE/scripts/scenarios/$NAME" "$NAME"
-    adb shell am start -W -n "$COMPONENT" --es "$EXTRA" "$NAME" > /dev/null
+    # The walk ends with Android's share sheet up, which is the system's and outlives GroupLab; clear-task takes it off (report 97).
+    adb shell am start -W --activity-clear-task -n "$COMPONENT" --es "$EXTRA" "$NAME" > /dev/null
     start=$(date +%s)
     status=""
     while [ $(( $(date +%s) - start )) -lt 900 ]; do
