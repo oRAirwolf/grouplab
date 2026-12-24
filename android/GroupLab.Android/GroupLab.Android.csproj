@@ -107,4 +107,12 @@
     <AndroidAsset Include="..\..\targets\frozen\**\*.gltd.json" Link="Assets\targets\frozen\%(Filename)%(Extension)" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!--
+      Error report 97: as on the iPhone (entry 307), JSON finds the immutable lists' factory methods by reflection and the SDK's trimming
+      removed them, so Export all my data failed in every trimmed build. The assembly is kept whole.
+    -->
+    <TrimmerRootAssembly Include="System.Collections.Immutable" RootMode="All" />
+  </ItemGroup>
+
 </Project>

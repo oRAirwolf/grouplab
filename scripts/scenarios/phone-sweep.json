@@ -75,4 +75,10 @@
     { "do": "back" },
     { "do": "wait", "text": "How you shot this sheet", "seconds": 10 },
     { "do": "demo", "screenshotAt": 2, "name": "15-demo" },
+    { "do": "open", "place": "settings" },
+    { "do": "sleep", "seconds": 1 },
+    { "do": "press", "name": "settings-data" },
+    { "do": "sleep", "seconds": 1 },
+    { "do": "press", "name": "Export all my data" },
+    { "do": "expect", "log": "data.export", "seconds": 15 },
     { "do": "log", "lines": 200 } ] }

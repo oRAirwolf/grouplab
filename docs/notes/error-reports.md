@@ -11,6 +11,18 @@ iPhone, iPad or Mac is read for anything it could cause (a crash inside compiled
 the computer's on the same picture, a start-up failure), and if one could, `GroupLabAppleLlvm` goes to false at once (docs/RESTORE.md)
 before anything else. The Mac's copy carries no LLVM, so a Mac report that looks like it points at something else.
 
+## 97, 2026-12-24, nightly 278 on Android (diagnostics, no note): Export all my data failed
+
+- **What they did:** opened Settings, Data, made a copy, and pressed Export all my data. No contact was left.
+- **Cause:** no whole file was made and nothing went to the share sheet. The Android build leaves out code nobody appears to use, and it had left out the part that
+  writes the list of rifles, barrels and loads, which is only looked up by name while the export runs. The iPhone had the same fault and was fixed
+  in entry 307; Android was not given the fix. It should fail the same way on every Android build made for people since that part was first left out, whatever is in the library. The computer is not affected.
+  GroupLab carried on and nothing kept on the phone was changed. The copy GroupLab makes by itself each day is made another way and worked.
+- **Fixed:** the Android build keeps that part whole, seen in the built file (the method is missing from an October build and there now). The
+  emulator's walk now presses Export all my data, so a build that cannot do it is caught.
+- **Also seen:** the issue said "no exception was recorded" though the log holds one, because a report sent with Send to GroupLab names only its
+  note. So the log of every such report is opened, never only the issue.
+
 ## 6, one false sighting 2026-12-24, nightly 278 on Alan's iPad (sent automatically)
 
 - **Not a fault.** During request 129's check Code launched GroupLab again within about two seconds of a start, which ended the first run; the next start
