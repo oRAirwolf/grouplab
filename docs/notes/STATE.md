@@ -32,7 +32,7 @@ If something here disagrees with the logs, the logs are right and this file is o
   loop is the proof. It will also flag the weekend photo once, a false alarm explained in error-reports.md.
 - **Built 2026-12-23, in nightly 277:** public issues 3, 4, 5 and 2 (points 4 and 5), Capture and Result as tabs (90, 91), and report 93 (across and
   up exchanged on a turned, hand-marked photo). The four public replies are posted; look there for answers (issue 2 asks which build).
-  Question 123 (b), a rectangle's figures turn with the photo, is in the next nightly.  **Next nightly: report 94**, a zeroing grid's words were counted as holes. **85**: no photo, cause not found.
+  Question 123 (b), a rectangle's figures turn with the photo, and report 94, a zeroing grid's words counted as holes, are in nightly 278. **95** (two loads on one sheet, phone) waits for Alan's yes or no. **85**: no photo, cause not found.
 
 ## The next three
 
@@ -75,7 +75,7 @@ Two, in `docs/QUESTIONS-FOR-PLANNING.md` (123 answered (b) and 122 answered by A
 
 ## Builds and the site
 
-- **Last nightly:** 1.0.0-nightly.277 (2026-12-24), the public wishes and report 93. The stores follow by their workflows. GitHub had few
+- **Last nightly:** 1.0.0-nightly.278 (2026-12-24), reports 93's rectangle and 94. The stores follow by their workflows. GitHub had few
   Mac runners: a Mac job cancelled with no steps is that, and is rerun.
 - **The site** follows main by itself (website.yml), and after the Store's version, a changed App Store or Mac App Store line (entry 530) and
   either screenshot job (entry 476).
