@@ -4,11 +4,11 @@
     "samples/gl-cf25-ltr-d-25-shots-600-dpi.png": "c52412d88677e28d1b73ccc84a79027f210e695398b835a7985a77196d3b58c4",
     "docs/figures/screens/current/analysis-dark-1400x900.png": "96c79e8d46f663edb2c2f0d68c5a4674038c063c8f964c48f1c8fb5b8216cbc1",
     "docs/figures/screens/phone/fold-result-dark.png": "a8e303fbfe809bd1bb14cdf69a456eee210548075a7ca313c060e1e53c0c52e1",
-    "docs/figures/screens/current/targets-dark-1400x900.png": "6ad82217961c42f98afe491ee019274ce149245cea85ec56dfb7665696cbc93d",
+    "docs/figures/screens/current/targets-dark-1400x900.png": "f5dd765908c7a5138444a0f2ca3c2f3d9a128ad01dff25fdcb6ef546a8b6b39b",
     "docs/figures/screens/phone/fold-capture-dark.png": "af92cb6baa94f5fdbbb627023acc3a28e6e6055b7dd53fd7af56702d23d32b34",
     "docs/figures/screens/current/marking-dark-1400x900.png": "5338b328c8ae739ea2ea52c05cc03d5e05cab4f89cf09d76babeecf52bddc914",
     "docs/figures/screens/current/analysis-open-dark-1400x900.png": "616548f5fc0e6a01e6f742432cdf48264761da8d33de5f5db0a0c3b621a99ea5",
-    "docs/figures/screens/current/compare-dark-1400x900.png": "ad24f5cd2c35a397f091efe076b71adf83bdbf9698e7e031118a90e689b30abb",
+    "docs/figures/screens/current/compare-dark-1400x900.png": "233ace2dc7bd282e460b385de572a57286bc308474af75d6a2eaa9783d3f0fc5",
     "docs/figures/screens/current/ballistics-hit-dark-1400x900.png": "21bc21367533a195f1514ebdd3b8d0481e32af3fce2a855bea27fc717d9cbd31",
     "docs/figures/screens/current/analysis-light-1400x900.png": "e9864bc82c39605ad3ed1dfb5702c7f53c4da7b475d24e612313eca4fd561a29",
     "docs/figures/screens/phone/fold-result-light.png": "6ee71f5c3805a85300a5fb7fd1b2591d3ebbec0888eda51aba5ec590c7d7fe03",
@@ -16,7 +16,7 @@
     "docs/figures/screens/phone/fold-capture-light.png": "df1047587736bdf8070f9e313ddc65c49063a226e2d0d56895d5668485e2f4a1",
     "docs/figures/screens/current/marking-light-1400x900.png": "c97f9f60d7daf8f67ef25e1870c1c24645418ae61daf03e9982392140d4915c1",
     "docs/figures/screens/current/analysis-open-light-1400x900.png": "00934c544ff28bcc3d222fed4fb40826207450275e80ec870ba24c913923462b",
-    "docs/figures/screens/current/compare-light-1400x900.png": "de4a1f004d978509e1e561d8f82c8746815c3789f4438c9ccfdd7fd42b85613e",
+    "docs/figures/screens/current/compare-light-1400x900.png": "63b4408d6f2c723ab891711f8ea6d24c7e897dff375407eaf6c3eba5e5b32c3f",
     "docs/figures/screens/current/ballistics-hit-light-1400x900.png": "d4113f4540410dc371d1e8b1b6884a01d955fe8455e2fc45bdfcafc8fab4dc06",
     "scripts/readme-images.py": "faa267cfad5a99e6c6341fc5d853f068f49117ebc52b34b7f119233658941a3a"
   }
