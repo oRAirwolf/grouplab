@@ -1,0 +1,53 @@
+name: screen reader speech
+
+# NOTES-FROM-PLANNING.md entry 531 section 2, request 105: what NVDA, the free screen reader for Windows, says aloud on GroupLab's screens,
+# in the order it says it, written down on a machine nobody sits at (scripts/nvda-speech.py). Once a week on the newest nightly, and by hand.
+# The transcript is for reading: Code reads it and fixes what is silent or makes no sense. NVDA is downloaded from its makers, runs from a
+# folder and is not installed; nothing of it is kept or shipped.
+on:
+  schedule:
+    - cron: "40 9 * * 3"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  nvda:
+    name: NVDA over GroupLab's screens
+    runs-on: windows-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: NVDA and the newest nightly
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag=$(gh release list -R "$GITHUB_REPOSITORY" --limit 20 --json tagName --jq '.[].tagName' | grep '^v' | head -1)
+          gh release download "$tag" -R "$GITHUB_REPOSITORY" -p '*win-x64*.zip' -D "$RUNNER_TEMP/zip"
+          python -m zipfile -e "$RUNNER_TEMP"/zip/*.zip "$RUNNER_TEMP/grouplab"
+          asset=$(gh release view -R nvaccess/nvda --json assets --jq '.assets[].name' | grep -E '^nvda_[0-9.]+\.exe$' | head -1)
+          gh release download -R nvaccess/nvda -p "$asset" -D "$RUNNER_TEMP/nvda-setup"
+          echo "GroupLab $tag, $asset"
+          python -m pip install --quiet --disable-pip-version-check uiautomation
+      - name: Walk and listen
+        shell: pwsh
+        run: |
+          $setup = Get-ChildItem "$env:RUNNER_TEMP\nvda-setup\*.exe" | Select-Object -First 1
+          $sig = Get-AuthenticodeSignature $setup
+          if ($sig.Status -ne 'Valid' -or $sig.SignerCertificate.Subject -notmatch 'NV Access') { Write-Output "::error::the NVDA download is not signed by NV Access"; exit 1 }
+          Start-Process $setup -ArgumentList '--create-portable-silent', "--portable-path=$env:RUNNER_TEMP\nvda", '--minimal' -Wait
+          $app = Get-ChildItem "$env:RUNNER_TEMP\grouplab" -Recurse -Filter GroupLab.App.exe | Select-Object -First 1
+          python scripts/nvda-speech.py run --nvda "$env:RUNNER_TEMP\nvda\nvda.exe" --app $app.FullName --out out/speech
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screen-reader-speech
+          path: out/speech
+          retention-days: 30

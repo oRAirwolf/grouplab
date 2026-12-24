@@ -120,7 +120,7 @@ public class DesktopSweepTests
             {
                 found.Add($"{where}: {Describe(c)} is not a tab stop");
             }
-            else if (!reached.Contains(c))
+            else if (!reached.Contains(c) && !GroupLab.Tests.Support.ScreenReaderAudit.BehindAQuestion(c, reached))
             {
                 found.Add($"{where}: {Describe(c)} is never reached by Tab");
             }

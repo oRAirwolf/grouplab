@@ -54,7 +54,8 @@ internal static class SelfCheck
             window.Analyse();
             Dispatcher.UIThread.RunJobs();
             int after = window.Sessions?.List().Count ?? -1;
-            Step("saved", after == before + 1, $"{before} sessions before, {after} after");
+            // Opened again, it reads the same sheet and keeps the session it saved the first time, so the count stays (entry 531).
+            Step("saved", before == 0 ? after == 1 : after == before || after == before + 1, $"{before} sessions before, {after} after");
 
             if (AppInfo.Sandboxed)
             {

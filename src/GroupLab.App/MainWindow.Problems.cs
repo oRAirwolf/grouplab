@@ -47,6 +47,8 @@ public sealed partial class MainWindow
     private Panel BuildProblemLayer()
     {
         problemLayer.Background = new SolidColorBrush(Tokens.Scrim);
+        // Entry 531: Tab stays among the dialog's own buttons, since nothing behind it can be pressed.
+        Avalonia.Input.KeyboardNavigation.SetTabNavigation(problemLayer, Avalonia.Input.KeyboardNavigationMode.Cycle);
         return problemLayer;
     }
 

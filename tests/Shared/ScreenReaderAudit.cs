@@ -49,7 +49,7 @@ internal static class ScreenReaderAudit
                 findings.Add(what + ": its control type is " + type + ", which does not say what it does");
             }
 
-            if (stops is not null && !Reached(c, stops))
+            if (stops is not null && !Reached(c, stops) && !BehindAQuestion(c, stops))
             {
                 findings.Add(what + ": Tab never reaches it");
             }
@@ -61,6 +61,19 @@ internal static class ScreenReaderAudit
         }
 
         return findings;
+    }
+
+    /// <summary>
+    /// Entry 531: whether a control is behind a question or a dialog that keeps Tab to itself, where nothing can be pressed and Tab must not
+    /// go: every stop is inside one part of the window that cycles, and the control is not. What is inside it is still held to every rule.
+    /// </summary>
+    public static bool BehindAQuestion(Control c, IEnumerable<object> stops)
+    {
+        var reached = stops.OfType<Control>().Where(s => s is not TopLevel).ToList();
+        return reached.Count > 0 && reached[0].GetVisualAncestors().OfType<Control>()
+            .Any(a => a is not TopLevel && a.IsSet(Avalonia.Input.KeyboardNavigation.TabNavigationProperty)
+                && Avalonia.Input.KeyboardNavigation.GetTabNavigation(a) == Avalonia.Input.KeyboardNavigationMode.Cycle
+                && reached.All(s => a == s || a.IsVisualAncestorOf(s)) && !a.IsVisualAncestorOf(c));
     }
 
     /// <summary>

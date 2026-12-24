@@ -1,4 +1,4 @@
-**Open: 28.** Most urgent: **125**, nothing to do but wait: you applied for Play production again on 23 December, and Google's answer comes by email and in Play Console; paste its words into the planning session. Then **111**, open GroupLab for Mac from TestFlight on a Mac (ten minutes, whenever you have one to hand; possible now with Mac build 275, which Apple approved for the Mac testers group, so copy the Public Link from App Store Connect (Apps, GroupLab, TestFlight, Mac testers, Public Link) and send it to your friend privately; never post it). Most urgent today: **104**, the point blank card on your M220 (five minutes; nightly 206 or later has it). Then **83**, the M834 printing from the computer (twenty minutes), **56**, your printer's scale from one scan (ten minutes), and turn off the photo correction meanwhile, then **50**, the camera test of 33 inside it. **46**, one look at the Oracle backups, one minute whenever suits. **54** the store-bought target and **74**, a photo of a target on your kitchen table, whenever suits. **75**, redo two reference files and measure two sheets, fifteen minutes. **76**, scale markers on real paper, half an hour. **61**, the Apple steps for GroupLab Dev, whenever suits. **62**, Firebase Test Lab, ten minutes whenever you choose. **57** and **58**, red bulls and store-bought targets, at the range. Then **33**, ten minutes with the Fold 7. Then 9, 16 and 20 (rewritten: eight sheets, and a page to print).
+**Open: 24.** Most urgent: nothing with a deadline. Quickest are the one-word answers under "Entry 531: which requests no longer need you" below: **61**, **70**, **16** and the iPad's driver; then the two pastes, **106** and **62**. **125** waits on Google's answer; paste its words into the planning session when they come.
 **Reading a photo, faster** (not a request, 2026-12-23, your item c): finding the holes takes about half as long on a photo of a diamond sheet, and the two new torn-hole rules no longer slow your weekend photo down (they had, before any nightly carried them). The holes found are the same on all 472 readings of the pictures kept here.
 **Your targets of the weekend, the missed and invented holes** (not a request, 2026-12-23; the photo you sent on 20 December, 25 shots of .264): GroupLab missed the hole above bull 1, because hairline tears stretched its outline, and counted a staple beside the load block as a shot. That made 25 marks for 25 bulls, so it also moved four good shots to the wrong bulls to fit the staple in. Both faults are fixed: your sheet now reads all 25 shots at their own bulls, and its mean radius goes from 0.826 in to 0.274 in. Over every picture here, read at its own caliber and again as a .338, 68 missed holes are found and 53 false marks go (shadows, creases, handwriting, slivers of printed line, that staple), every one looked at, with no real hole lost. The matching now refuses such a chain as well: with both faults put back, every good shot stays at its own bull, and the result says "Bull 1 has no hole and bull 25 has two" and where to look, on the phone and the computer, instead of putting the moved shots down to the zero. (Your rifle's group on that sheet really is about half an inch low and a quarter inch right, so the zero correction itself stays.) Two corrections to what the log suggested: the marker beside bull 1's hole was not why it was dropped, its torn outline was; and the mark by the data block was on the paper, the staple itself. The photo is now a standing test with all 25 holes on their own bulls. I then tried one missed hole and one false mark on every sheet here and fixed two more cases: a false mark could switch on a zero that was not there, and one mark more than bulls could lose a zero that was. Your sheet with the lines drawn from bull to impact, and scan 6's table, are now tests. In the next nightly. The folder grouplab-local/weekend-2026-12-20 did not exist, so if other sheets read badly, send them from the app.
 **Zeroing sheets were badly misread, fixed** (not a request, 2026-12-24, error report 94): on GroupLab's four zeroing grids the title and the numbers along the axes were counted as shots, so somebody's scan with five holes gave 69 and 79. It is fixed in nightly 278. If you analyzed a scan of a zeroing grid before that, read it again. I do not have that person's scans, so it is proven on drawn sheets; **a scan of one of yours with a few holes in it would settle it**, whenever you next zero.
@@ -381,6 +381,43 @@ and once the sheet's corner codes are seen, the sheet's own angle decides, so a 
 sitting: both positions, and the phone turned sideways. Also new: "Find holes (Experimental)" when marking a target GroupLab did not
 print, on the computer and in GroupLab Dev; and a mark much bigger than your bullet is ringed in amber on the result for you to check.
 
+## Entry 531: which requests no longer need you
+
+Your rule of 24 December: Code does device and platform checks itself, and asks you only for what no machine can do.
+
+**Closed, nothing for you:**
+- **127**, iPhone HEIC photos on Windows: two photos from real iPhones open whole and upright on this computer.
+- **111**, GroupLab on a Mac: GitHub's Mac opens it twice and reads a sample after every nightly.
+- **129**, the iPad: done, and now repeated by itself for each new build while the iPad is on the cable and unlocked.
+- **59**, GroupLab on your iPad mini: it is there and opens.
+- **46**, the Oracle backups: folded into 106.
+
+**One word from you:**
+- **61**, GroupLab Dev on the iPad: say yes. Code asks Apple by machine instead of your twenty minutes.
+- **70** and **16**, Fenix's two: Code recommends closing both.
+- **The iPad's cable driver**: A or B, below.
+
+**One paste each, about three minutes:** **106** (Oracle) and **62** (Firebase).
+
+**Shrunk; Code does the rest:**
+- **33** and **50**, the phones: pair each once; then only holding the Fold 7 over a sheet is yours.
+- **83**, **56**, **57**, **20**: say "paper is in" and Code prints; lay a sheet on the glass and Code scans it.
+- **104**, **54**, **58**: lay it on the glass and Code scans it.
+- **76**, **77**, **86**: only the photos; Code reads them.
+- **105**, a screen reader: a real one now runs every week by machine and found two faults, both fixed; your listen is optional.
+- **72**: only the printer's model number. **67**: one minute, and it can be left.
+
+**Still wholly yours:** **74**, one photo; **75**, a tape measure and two photos; **9**, your own eye on one scan. **125** waits on Google.
+
+**The iPad's cable driver: A or B.** Windows Update put Apple's newer driver on this computer, and with it the iPad does not answer Code.
+It was taken off on 24 December with your yes, for that one time, and Windows may bring it back.
+- **A, recommended:** a standing yes to take that one driver off again, the same way, whenever it returns (it is copied to
+  `C:\Dev\grouplab-trash` first; you may have to unplug the iPad and plug it in again). To undo it: Code puts the copied driver back.
+- **B:** a Windows policy that forbids new drivers for the iPad's hardware identifier. Nothing else on the computer is affected, but another
+  iPad of the same model would get no driver here either. To undo it: Code deletes that one policy entry.
+
+**A good answer:** "driver: A", "driver: B", or "driver: ask me each time".
+
 ## 130. The four posts on the public GitHub page: how should they be answered? One minute, whenever suits (entry 529 finding 8)
 
 **Answered 2026-12-23: (b).** Code posts the replies itself, each after the nightly that carries its fix. Opened 2026-12-23. Between 31 October and 15 November four posts with fourteen wishes were left on GroupLab's public GitHub page, and
@@ -440,6 +477,8 @@ phone and the computer alike:
 A good answer is "yes", or the words you want instead. Unholy may want a say, since the page's words are his and yours (entry 281).
 
 ## 127. A HEIC photo from your iPhone on your Windows computer, two minutes, once the next nightly is out (suggestion 74)
+
+**Answered 2026-12-24 by Code (entry 531), nothing for you to do.** Two photos taken on real iPhones (an 11 Pro Max and a 13 Pro Max, from a public collection of sample photos) opened in GroupLab's own reader on this computer, whole and upright, with Microsoft's two extensions installed; without them GroupLab says what to install and Try again works, which is tested on every build.
 
 **Opened 2026-12-11.** Windows reads HEIC only with Microsoft's HEIF Image Extensions and HEVC Video Extensions; GroupLab was tested here
 with both installed and with them made to look missing, but never with a real iPhone photo on your machine.
@@ -627,6 +666,8 @@ sheets printed in gray, a caliber question that cannot be mistaken for the page,
 
 ## 111. Open GroupLab for Mac from TestFlight on a Mac, about ten minutes, whenever you have a Mac to hand (entry 501 section 3.3; a check only since entry 513)
 
+**Answered 2026-12-24 by Code (entry 531).** After every nightly, GitHub's Mac opens the Mac App Store copy inside Apple's sandbox, reads and analyzes a sample sheet, saves it, closes, opens it a second time and finds the saved session again; GroupLab's own log of it is kept 30 days. The one thing it cannot do is install from TestFlight, which Apple allows only on a signed-in Mac; the copy in the Mac App Store has been live since 18 December. Your friend's MacBook is welcome and no longer needed.
+
 **Possible now (2026-12-23):** possible now with Mac build 275, the newest in the Mac testers group and the same build as the Mac App Store's, so installing GroupLab from the Mac App Store checks the same thing. Copy the Public Link from App Store Connect (Apps, GroupLab, TestFlight, Mac testers, Public Link) and send it to your friend privately; never post it.
 
 **Entry 504 (2026-11-20): your friend's MacBook, through the Mac testers group.** The TestFlight run makes an outside group named
@@ -662,27 +703,24 @@ error report it offers, or say so. Entry 513: this no longer holds the Mac App S
 
 **Changed 2026-11-26 (request 121):** use Mac build 248 or later; every Mac App Store and TestFlight build up to 247 closes the moment it opens.
 
-## 106. A weekly look at the Oracle backups without you, about fifteen minutes once, whenever suits (entry 462 section 5)
+## 106. A weekly look at the Oracle backups without you: one paste, about three minutes, whenever suits (entries 462 and 531)
 
-**Opened 2026-10-21.** Request 46 asks you to look at the boot volume backups in the Oracle console. Entry 462 section 5 asks for that to
-be automated: `.github/workflows/oracle-backups.yml` (prepared, off) would list the backups each Monday with a read-only key and open an
-issue only when the newest Full is older than eight days or none will outlast the next one. It needs a key that can only read backups,
-which only you can make. It changes nothing on the server and cannot delete anything.
+**Your part now (entry 531): one paste into Oracle Cloud Shell.** It replaces fifteen minutes of clicking, and request 46 with it.
 
-In the Oracle console: **Identity & Security**, **Domains**, Default, **Users**, **Create user** `grouplab-backup-reader` (no email
-needed); **Groups**, **Create group** `BackupReaders` with that user in it; **Policies**, **Create Policy** in the root compartment,
-name `grouplab-backup-reader`, with the one statement `Allow group BackupReaders to read boot-volume-backups in tenancy`. Then the user's
-**API keys**, **Add API key**, **Generate API key pair**, **Download private key**, **Add**. The page then shows a short configuration;
-keep it open. In PowerShell, in `C:\Dev\grouplab`, paste this; it asks for each value from that page and the downloaded key's path,
-then deletes nothing:
+It makes one user that can only list the boot volume backups, one group, one policy and one key, and puts the key straight into GitHub's
+secrets; nobody sees the key, and nothing on the server is touched. **To undo it,** paste the same line with ` undo` at its end: the user,
+key, group, policy and secrets go. The script is `scripts/setup/oracle-reader.sh`; it was rehearsed here against stand-ins for Oracle and
+GitHub, never against your account, so if it stops it says STOP and why, and nothing after that step was done.
 
-```
-foreach ($n in 'OCI_USER','OCI_TENANCY','OCI_FINGERPRINT','OCI_REGION') { $v = Read-Host "$n (user, tenancy, fingerprint, region from the page)"; $v | gh secret set $n -R oRAirwolf/grouplab; if (-not $?) { echo "STOP: $n was not set"; break } }; $k = Read-Host "Path of the downloaded .pem key"; Get-Content -Raw $k | gh secret set OCI_KEY -R oRAirwolf/grouplab; if ($?) { echo "OK: five secrets set; move the .pem into your password manager or delete it" } else { echo "STOP: the key was not set" }
-```
+1. Sign in at cloud.oracle.com and open **Cloud Shell** (the `>_` icon in the top bar).
+2. Paste the line. **It is written here as soon as the script is on GitHub, today.**
+3. It shows a short code and an address: open the address on any device, type the code, approve.
 
-A good result: `OK: five secrets set`. **A good answer**: "done", and request 46 closes with the first green Monday run.
+**A good answer:** the last line, `OK: five secrets set`, and "request 106 done".
 
 ## 105. For later, not urgent: twenty minutes with a real screen reader (entry 461 section 2.1)
+
+**Your part (entry 531): optional now, five minutes, never urgent.** A machine now runs NVDA, a real screen reader, over GroupLab on Windows every week, using only the keyboard, and writes down every word it says (`screen-reader-speech.yml`). The first listen, on 24 December, found two real faults, both fixed for the next nightly: on a first start Tab walked the buttons behind the four questions and never read the question, and the picture said nothing. The buttons, settings and targets it walked are named and in a sensible order. What is left for a person is whether it is pleasant to listen to, and TalkBack and VoiceOver, whose names and sizes are checked by machine but whose speech is not yet written down.
 
 **Why:** GroupLab's screens are now checked by machine on every build for what a screen reader needs (every control named, a role,
 large enough to tap, reachable with Tab). What a machine cannot judge is whether it makes sense aloud: the order things are read in,
@@ -694,6 +732,8 @@ screen dimmed. Note anything read in a strange order, anything silent, and anyth
 
 ## 104. The point blank card on your M220, five minutes, once the nightly with it is out (entry 455)
 
+**Your part (entry 531): press Print a card once, then lay the card on the Brother's glass and say "on the glass".** Code scans it and checks every line and edge. The card is made on the Ballistics screen from your own rifle and load, so that one press stays yours.
+
 **Why:** Ballistics is getting a third view, Point blank, which can print a 50 by 30 mm card for the rifle: the rifle, bullet, velocity
 and BC, the dead-on distances, the zone and the certainty, and how far high to zero at 100 yards with the clicks. No real label has been
 printed from it yet. It is in 0.2.0-nightly.206 and later (2026-10-19).
@@ -702,6 +742,8 @@ the phone. Put a photo of the label in `C:\Dev\grouplab-local\point-blank-card\`
 **A good answer:** the photo, and whether every line is readable and nothing is cut off at the edges.
 
 ## 86. For later, at the range: aim points through a red dot, a prism and a medium power scope, about forty minutes (entry 392)
+
+**Your part (entry 531): the range only.** The cards are ready in the range kit; Code reads the score sheet from its photo.
 
 **Why:** the article "Aim points for 1x to high power optics" cannot be finished until the classes not yet shot are in. The high power
 scopes and the PLxC were scored on 26 September; the red dots (ROMEO 5, the two MRS), the SLx prism and the medium power scopes (Venom
@@ -717,6 +759,8 @@ scopes and the PLxC were scored on 26 September; the red dots (ROMEO 5, the two 
 **A good answer:** the score sheet, with the optic, the magnification and the distance on every row.
 
 ## 83. The M834 printing from the computer, about twenty minutes, whenever suits (entry 389; ready since request 85, 2026-10-10)
+
+**Your part now (entry 531): steps 2 to 4 below, once** (let the phone go of the M834, turn it on with paper in, pair it in Windows), then say "M834 is paired". Code sends the print itself, and you put the printed sheet on the Brother's glass and say "on the glass"; Code scans and measures it (`scripts/Scan-Sheet.ps1`). No caliper.
 
 **Why:** the computer can print a sheet straight to the M834 over Bluetooth, sending exactly the bytes the phone sends, but no real
 M834 has printed from a computer yet. Request 85 showed the phone's prints now come out true both ways (150.0 by 150.0 mm), so this
@@ -742,6 +786,8 @@ problem**, so the log comes with it.
 
 ## 76. Scale markers on real paper, about half an hour, whenever suits (entry 365)
 
+**Your part now (entry 531): print, cut out and take the four photos.** You need not open them in GroupLab or write anything down; Code reads the lines itself from the photos in the folder.
+
 **Why:** every accuracy figure for the four scale markers comes from computer-made photos with a perfect print; real paper, a real
 printer and a real card decide whether they hold.
 **Steps,** with nightly 167 or later (Targets, Scale markers, on the computer):
@@ -755,6 +801,8 @@ printer and a real card decide whether they hold.
 4 corner brackets in the photo: good to about 0.15 percent."
 
 ## 77. Scale labels on your M220, twenty minutes, whenever suits (entries 372 and 380)
+
+**Your part (entry 531): print the four labels from the Phomemo app, stick them on and take the photos.** Code cannot send to the M220 from this computer; it reads the photos by itself once they are in the folder.
 
 **Why:** the labels are measured on computer-made photos only; your printer, your roll and your camera decide whether that holds. On the
 50 x 30 mm roll you keep loaded, a label's two codes are 40 mm apart rather than the 70 x 80 label's 60, so its scale is about one and
@@ -770,6 +818,8 @@ measured on its own).
 
 ## 75. Two reference files again, and a tape measure on two sheets, fifteen minutes, whenever suits (entry 364)
 
+**Your part now (entry 531): the four tape measurements in step 2, and the two targets in step 1 photographed once more.** Nothing in it can be done by machine.
+
 **Why:** the Allen splash bull and the Eze-Scorer bullseye files took their scale from two points an inch apart, so they are only good
 to about 7 percent and cannot go in the library; and two sheets need their real size to settle what the photos say.
 **Steps:**
@@ -783,6 +833,8 @@ to about 7 percent and cannot go in the library; and two sheets need their real 
 
 ## 74. One or two photos of a target on your kitchen table, five minutes, whenever suits (entry 362)
 
+**Your part (entry 531): one photo.** A machine cannot take it; two are not needed.
+
 **Changed 2026-10-12 (entry 412):** this used to ask for the photos you took earlier of a blank target on the wood table. Those are treated as gone, so it now asks for new ones.
 
 **What:** one or two new photos of a blank, unshot target (any store-bought one) lying on your natural wood table, all four corners in view, sent the way the counter photos came: into `C:\Dev\grouplab-local\commercial-targets\`, any folder name. No range trip needed.
@@ -793,6 +845,8 @@ lines, which is exactly what could fool it, so one real wooden photo is worth mo
 **A good answer:** one or two photos, all four corners of the target in each. Nothing else needed.
 
 ## 72. For Unholy's 4x6 label printer: steps to pass to him, once you have its model number (entries 358 and 359)
+
+**Your part (entry 531): only the printer's model number from Unholy.** Code writes the steps for that model.
 
 **Opened 2026-10-03, rewritten 2026-10-04 (entry 359: the 4x6 printer is Unholy's, not one you are buying).** Nothing to buy. **Waits
 until** you have the printer's model number from Unholy; then send him the steps below, and his three answers come back to this folder.
@@ -813,6 +867,8 @@ appear in the scan".
 
 ## 70. Fenix's report package from the desktop, five minutes for him, whenever suits (entry 354 section 4)
 
+**Recommended (entry 531): close it.** It was about 2 October, and GroupLab has sent error reports by itself since. Code found no error report from a Mac on the desktop since then, so nothing proves what happened that day, and nothing says it still does. Say "70: close", or pass the steps on.
+
 **Opened 2026-10-03.** **Why:** nothing he read on the desktop on 2 October reached the server, and no error report did either. The code
 says a target goes only after Accept and analyze, so the likeliest reason is that he never got that far; his log would prove it, and show
 whether anything was tried and refused. **Steps for Fenix:** on the desktop, the gear at the bottom left, **Report a problem**, then send
@@ -821,67 +877,49 @@ computer, and its path.
 
 ## 67. Turn off GroupLab Team's automatic distribution in TestFlight, about one minute, whenever suits (entries 319, 320 and 335)
 
+**Your part (checked 2026-12-24, entry 531): still one minute, and it can be left.** Apple's own programming interface can read this setting (it is on) but offers no way to change it, so only the page can. Leaving it on does no harm: both groups have had every build.
+
 **Opened 2026-10-01.** **Why:** both TestFlight groups now get each build by themselves: build 148 reached GroupLab Team and the Public
 Beta with nobody touching App Store Connect, so the group's own automatic distribution, which you left on while Apple reviewed the first
 build, is no longer needed, and with it off the two groups can never drift apart. **Steps:** in App Store Connect open Apps, GroupLab,
 TestFlight; under Internal Testing choose GroupLab Team; in the group's settings turn off automatic distribution of new builds. **A good
 answer:** "done". If the setting is named differently, a screenshot of the group's page is enough.
 
-## 62. Firebase Test Lab: GroupLab Dev on real phones every day, free, about ten minutes, whenever you choose (entry 318)
+## 62. Firebase Test Lab: GroupLab Dev on real phones every day, free: one paste, about three minutes, whenever you choose (entries 318 and 531)
 
-**Opened 2026-09-30.** **Why:** once this is done, every day GroupLab Dev reads the sample scan and walks every tab on three real phones
-(a Samsung, a Pixel, and a Xiaomi or Oppo, whichever Test Lab has) and one virtual phone, and I read the screenshots and logs. That is
-where differences between phone makers show up, without you buying phones. It stays on the free plan, which has no billing at all, so
-nothing can be charged. The workflow is ready and waits for these steps; until then it says "not set up" and tests nothing.
+**Your part now (entry 531): one paste into Google Cloud Shell.** It replaces the seven steps of 30 September.
 
-1. Open https://console.firebase.google.com signed in with your Google account. **Add project**, name it `grouplab-testlab`, and turn
-   Google Analytics **off**. Leave it on the free Spark plan; never choose Upgrade.
-2. In the project, open **Test Lab** (under Run or Release and monitor) once, so it is switched on.
-3. Open https://console.cloud.google.com/apis/library/testing.googleapis.com with the `grouplab-testlab` project chosen at the top and
-   press **Enable**; then the same for https://console.cloud.google.com/apis/library/toolresults.googleapis.com.
-4. Open https://console.cloud.google.com/iam-admin/serviceaccounts (same project), **Create service account**, name `grouplab-ci`.
-   Give it exactly two roles: **Firebase Test Lab Admin** and **Firebase Analytics Viewer**. Nothing else. (Those two are what Google
-   documents for running tests from CI; they can also see this project's storage, which holds only test results.)
-5. Open the new account, **Keys**, **Add key**, **Create new key**, **JSON**. A file downloads.
-6. In PowerShell, with the file's real name in the first line (the project ID is shown on the project's home page; it may have a
-   short suffix, such as `grouplab-testlab-a1b2c`):
+**Why:** every day GroupLab Dev then reads the sample scan and walks every tab on three real phones and one virtual one, and Code reads the
+pictures and logs. It makes a project of its own on the free plan with no billing, so nothing can be charged, and an account that can only
+run tests there; its key goes straight into GitHub's secrets. **To undo it,** paste the same line with ` undo` at its end. The script is
+`scripts/setup/firebase-testlab.sh`; it was rehearsed here against stand-ins, never against your account.
 
-```
-Get-Content -Raw "$HOME\Downloads\grouplab-testlab-XXXXXXXX.json" | gh secret set FIREBASE_TESTLAB_KEY -R oRAirwolf/grouplab
-gh variable set FIREBASE_PROJECT_ID -R oRAirwolf/grouplab --body "grouplab-testlab"
-Remove-Item "$HOME\Downloads\grouplab-testlab-XXXXXXXX.json"
-```
+1. Open https://shell.cloud.google.com signed in with your Google account.
+2. Paste the line. **It is written here as soon as the script is on GitHub, today.**
+3. Approve the short code on GitHub. If it says to open the Firebase console once and accept its terms, do that and paste it again.
 
-   A good result: the first two print nothing or a line saying the secret or variable was set; the key file is then gone from Downloads.
-7. Tell planning "request 62 done". I start the first run by hand and put what the phones showed here.
+**A good answer:** the last line, `OK: Test Lab is ready`, and "request 62 done". Every run after that is Code's.
 
-## 61. iOS: the Apple steps for GroupLab Dev, about twenty minutes, whenever suits (entry 315)
+## 61. GroupLab Dev on your iPad by cable: a yes, nothing to do by hand (entries 315 and 531)
 
-**Opened 2026-09-30.** **Why:** entry 315 builds everything that lets me drive and watch the app without your hands (the automation
-bridge, scenario files, the replay camera) into a separate iOS app, GroupLab Dev, so the GroupLab that Apple reviews carries none of it.
-Until these exist it is built and tested on the simulator only. The distribution certificate and the App Store Connect key you already
-set are reused. At developer.apple.com, Certificates, Identifiers & Profiles:
+**Your part now (entry 531): one yes or no.** The twenty minutes at developer.apple.com are not needed for this.
 
-1. Identifiers, the + button, App Groups: create `group.org.grouplab.app.dev` (description: GroupLab Dev).
-2. Identifiers, the + button, App IDs, App: Description `GroupLab Dev`, Bundle ID **Explicit** `org.grouplab.app.dev`, turn on App
-   Groups, Configure, tick `group.org.grouplab.app.dev`, Continue, Register.
-3. The same again for the share extension: Description `GroupLab Dev Share`, Bundle ID `org.grouplab.app.dev.share`, App Groups with
-   `group.org.grouplab.app.dev`, Register.
-4. Profiles, the + button, Distribution, **App Store Connect**: App ID `org.grouplab.app.dev`, the same distribution certificate, name
-   it `GroupLab Dev App Store`, Generate, Download. Then the same for `org.grouplab.app.dev.share`, named `GroupLab Dev Share App Store`.
-5. In Git Bash, in the folder with the two downloads:
-   ```
-   base64 -w0 "GroupLab_Dev_App_Store.mobileprovision" | gh secret set IOS_DEV_PROFILE -R oRAirwolf/grouplab
-   base64 -w0 "GroupLab_Dev_Share_App_Store.mobileprovision" | gh secret set IOS_DEV_SHARE_PROFILE -R oRAirwolf/grouplab
-   ```
-   (use the downloaded files' own names if they differ).
-6. In App Store Connect, Apps, the + button, New App: iOS, name **GroupLab Dev** (or **GroupLab Dev Build** if that is taken), Bundle ID
-   `org.grouplab.app.dev`, SKU `grouplab-dev`, full access. Then in its TestFlight tab add an internal group named **GroupLab Team**. It
-   is never added to an external group, so Apple never reviews it.
+**What Code found on 2026-12-24:** the App Store Connect key you already gave can see GroupLab's identifiers, certificates, devices and
+profiles, so the steps can be asked of Apple by machine. No device is registered there yet. Reading was all that was done, so whether the
+key may also make things is known only at the first try; if Apple refuses, the one step left is raising the key's role.
 
-**A good answer:** "done", and `gh secret list -R oRAirwolf/grouplab` shows IOS_DEV_PROFILE and IOS_DEV_SHARE_PROFILE.
+**With your yes, Code will:** register your iPad mini in your Apple developer account (one of 100 iPad places a year; a place is freed only
+at the yearly renewal); make two identifiers, `org.grouplab.app.dev` and `org.grouplab.app.dev.share`, and one profile each; add two
+GitHub secrets, the iPad's identifier and a password that keeps the signed build private while it is fetched; and install GroupLab Dev
+beside GroupLab over the cable. **To undo it:** Code deletes the profiles, identifiers and secrets the same way, disables the iPad there,
+and removes GroupLab Dev from the iPad. GroupLab itself, its App Store listing and TestFlight are not touched.
+**One limit:** Apple lets nobody make an app group by machine, so sharing a photo into GroupLab Dev from another app will not work there.
+
+**A good answer:** "61: yes", or no.
 
 ## 59. TestFlight: GroupLab on your iPad mini, and the two testers' invitations, whenever suits (entries 290 and 310)
+
+**Answered 2026-12-24 (entry 531): done.** GroupLab from TestFlight is on your iPad mini and opens; Code opened it there by cable. If you ever want Unholy or Fenix in GroupLab Team rather than the public beta, say so.
 
 **Updated 2026-10-01: mostly done.** Both groups exist, Apple approved the public beta, and the invitation is published (entries 335 to
 337); each new build reaches both groups by itself, and request 67 covers turning the team group's own distribution off. What may be
@@ -890,6 +928,8 @@ rather than the public beta, invite Unholy and Fenix in Users and Access with th
 the group. **A good answer:** "GroupLab is on the iPad" and whether it opened, or "nothing left".
 
 ## 58. Store-bought targets for the detector, whenever suits you, about ten minutes a target (entry 308)
+
+**Your part (entry 531): shoot the five targets whose blanks you already scanned.** Afterwards lay each on the glass and say which it is; Code scans it. That scan is 300 dpi where the blanks are 600, so Code will first check the two can be compared.
 
 **Updated 2026-10-01 (entries 325 and 327): in part. Thank you for the five Birchwood Casey blanks** (the 6 in and 8 in Shoot-N-C
 bullseyes, the sight-in grid, the crosshair, and the Eze-Scorer), each scanned at 600 dpi with its package photographed. They are on this
@@ -916,6 +956,8 @@ Put each target's files in its own folder under `C:\Dev\grouplab-local\commercia
 
 ## 57. Red bulls on paper, about fifteen minutes (entry 297)
 
+**Your part now (entry 531): say "paper is in" and Code prints the red sheet.** You poke or shoot five holes and take the three photos.
+
 **Opened 2026-09-30.** **Why:** the sheets can now be printed with red or blue bulls, and GroupLab finds the color from the photo; the
 made-up tests read red and blue as well as black, and a real sheet under real light is the proof. **Needed,** once the next nightly is out:
 
@@ -931,6 +973,8 @@ three, with no marks where there is no hole, is the result hoped for.
 ---
 
 ## 56. Your printer's scale, measured properly: one sheet printed now, scanned at 600 dpi (entry 291), about ten minutes
+
+**Your part now (entry 531): say "paper is in", then put the page that comes out on the glass, face down, and say "on the glass".** Code prints it, scans it and works out the printer's scale. The scan this computer can start by itself is 300 dpi, half of what your scanner's own program gives; if that is not good enough Code will say so.
 
 **Opened 2026-09-29.** **Why:** the scale test is done (request 53 has the results). Your three scans show your printer printed those pages
 at its true size, within a tenth of a percent. The card photos read it about 0.4% large, and that is the figure GroupLab saved, so photos
@@ -949,6 +993,8 @@ since then read groups about 0.4% small. The card method is what needs work, not
 
 ## 54. A plain target for the home page's picture, five shots, about fifteen minutes at the range (entries 278 and 308)
 
+**Your part (entry 531): five shots on one plain target, then lay it on the glass and say so;** Code scans it.
+
 **Opened 2026-09-28; clarified 2026-09-30 (entry 308).** **Wanted:** a store-bought target with no brand name or logo printed on it, or
 one whose logo sits where it can be cropped off (a plain bull or diamond on white is ideal). Shoot five shots at it, then scan it at 600
 dpi or take one square-on phone photo in daylight, and put the files in `C:\Dev\grouplab-local\store-target\`. **Why:** the home page's
@@ -957,6 +1003,8 @@ site, so your 20 September photos of the orange target stay test material for th
 it is scanned or photographed and the files are in that folder. **A good answer:** "done", and the distance and caliber if you know them.
 
 ## 50. One more short sitting with the Fold 7 and the tablet, later (nothing to do yet)
+
+**Your part now (entry 531): request 61's yes for the iPad and request 33's pairing for the phone.** Code then does the timings, the pictures and the checks that need no hand, whenever the devices are on. What is left for you is holding the Fold 7 over a printed sheet, about five minutes.
 
 **Added 2026-11-25 (question 120 (b)), about five minutes, only if an iPhone or iPad is to hand at the sitting:** GroupLab Dev reads
 its sweep picture on a build compiled with LLVM and on one without it (GroupLab Dev on an iPhone waits on request 61; until then the
@@ -991,6 +1039,8 @@ then they can stay put away.
 
 ## 46. On or after Sunday 2026-10-04 12:00 UTC: one look at the Oracle backups
 
+**Answered 2026-12-24 (entry 531): folded into request 106**, whose one paste makes a machine look every Monday instead of you.
+
 **Opened 2026-09-27 (entry 235). Not before Sunday 4 October, 12:00 UTC; then one minute.** In the Oracle console, **Storage**, **Block
 Storage**, **Boot Volume Backups**: is there a backup of type **Full** created on 4 October, a little after 12:00 UTC, that expires about
 **17 October**? That is the first Full of the schedule you changed on 27 September, and it is all that is needed to know the change worked.
@@ -998,6 +1048,8 @@ Storage**, **Boot Volume Backups**: is there a backup of type **Full** created o
 A good answer: "Full, 4 October, expires 17 October", or what the list shows instead.
 
 ## 33. The Fold 7's camera: ten minutes with a printed sheet
+
+**Your part now (entry 531): pair the Fold 7 once, then stand it on a sheet.** On the phone: Settings, Developer options, Wireless debugging on, **Pair device with pairing code**. In PowerShell: `C:\Dev\tools\android-sdk\platform-tools\adb.exe pair <the address and port it shows>`, then type the code; good is "Successfully paired". The same once for the tablet. Code installs, starts, watches and reads the logs by itself after that, while Wireless debugging is on and both are on your Wi-Fi. Your hands are needed only to hold the phone over the sheet. The steps below are the old ones.
 
 **2026-09-28 (entry 255): this is now done in request 50's sitting**, while the Fold 7 is connected anyway, with GroupLab Dev rather than
 the spike. The steps below are kept as the record; you will be given shorter ones at the time.
@@ -1051,6 +1103,8 @@ The phone can then be put away again.
 
 ## 20. The hole size test, when you can shoot it
 
+**Your part (entry 531): the shooting.** Say "paper is in" the day before and Code prints the eight sheets and the plan; afterwards lay each on the glass and Code scans it.
+
 **Opened 2026-09-24. Entry 158 program B. Nothing waits on it but the article it would make.**
 
 **Rewritten 2026-09-27 (entry 235):** the smallest useful set first, and a page to print.
@@ -1078,6 +1132,8 @@ here will say when they can go.
 ---
 
 ## 16. The macOS tester: a name for the thanks, and ten minutes on a newer build
+
+**Recommended (entry 531): close it.** Command Z and pinch have been in every Mac build since September, and a person using GroupLab on a Mac has filed many posts on the Discord since; none Code found mentions either. That is not proof: only his trackpad could give the measurement. Say "16: close", or pass the steps on.
 
 **Opened 2026-09-24. Entry 166. Waiting, half of it. Not urgent.** The first half came back on 2026-09-24, entry 189: the
 tester is Fenix, and he is thanked in the README with Unholy. The trackpad half below is still open.

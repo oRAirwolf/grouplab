@@ -116,6 +116,50 @@ public class Suggestion74HeicTests
         Assert.True(ImageLoader.HeicReadable);
     }
 
+    /// <summary>
+    /// Request 127 (entry 531): photos taken on a real iPhone, many tiles and a turn in the file, through this computer's own reader and then
+    /// GroupLab's loader, whole and upright. GROUPLAB_REAL_HEIC names a folder of them; they are never committed, so without it this is skipped.
+    /// GROUPLAB_REAL_HEIC_OUT, where set, takes each as GroupLab saw it, to be looked at.
+    /// </summary>
+    [Fact]
+    public void RealIphonePhotosReadWholeAndUpright()
+    {
+        string? folder = Environment.GetEnvironmentVariable("GROUPLAB_REAL_HEIC");
+        Assert.SkipUnless(folder is not null, "no folder of real iPhone photos was given");
+        var files = Directory.EnumerateFiles(folder!).Where(HeicPictures.Named).ToList();
+        Assert.NotEmpty(files);
+        foreach (string file in files)
+        {
+            byte[] heic = File.ReadAllBytes(file);
+            var said = HeicPictures.Transforms(heic);
+            byte[]? jpeg = OperatingSystem.IsWindows() ? WindowsHeif.ToJpeg(heic) : OperatingSystem.IsLinux() ? LinuxHeif.ToJpeg(heic) : AppleImageIO.ToJpeg(heic);
+            Assert.True(jpeg is not null, Path.GetFileName(file) + " could not be read");
+            using var picture = OpenCvSharp.Cv2.ImDecode(jpeg!, OpenCvSharp.ImreadModes.Color);
+            Assert.Equal(said.Quarters % 2 == 0 ? (said.Width, said.Height) : (said.Height, said.Width), (picture.Width, picture.Height));
+            // Every sixteenth of the picture holds something: a tile the codec left out comes back one flat color.
+            for (int y = 0; y < 4; y++)
+            {
+                for (int x = 0; x < 4; x++)
+                {
+                    using var part = new OpenCvSharp.Mat(picture, new OpenCvSharp.Rect(x * picture.Width / 4, y * picture.Height / 4, picture.Width / 4, picture.Height / 4));
+                    OpenCvSharp.Cv2.MeanStdDev(part, out _, out var spread);
+                    Assert.True(spread.Val0 + spread.Val1 + spread.Val2 > 1, $"{Path.GetFileName(file)}: part {x},{y} is one flat color");
+                }
+            }
+
+            var kept = ImageMetadataReader.Read(jpeg!);
+            Assert.Equal("Apple", kept.CameraMake);
+            Assert.Equal(1, kept.Orientation ?? 1);
+            Assert.DoesNotContain("GPS", System.Text.Encoding.ASCII.GetString(jpeg!), StringComparison.Ordinal);
+            if (Environment.GetEnvironmentVariable("GROUPLAB_REAL_HEIC_OUT") is { } to)
+            {
+                using var small = new OpenCvSharp.Mat();
+                OpenCvSharp.Cv2.Resize(picture, small, new OpenCvSharp.Size(picture.Width / 6, picture.Height / 6), 0, 0, OpenCvSharp.InterpolationFlags.Area);
+                OpenCvSharp.Cv2.ImWrite(Path.Combine(to, Path.GetFileNameWithoutExtension(file) + ".png"), small);
+            }
+        }
+    }
+
     [Fact]
     public void LinuxReadsAHeicUprightWithLibheif()
     {

@@ -141,6 +141,35 @@ jobs:
           test -f "$result" || { echo "::error::no self-check.json in the container, so the copy did not run inside the sandbox"; why; exit 1; }
           cat "$result"
           grep -q '"ok": true' "$result" || { echo "::error::a step of the self-check failed; the summary says which"; why; exit 1; }
+          # Entry 531, request 111: opened a second time, with everything the first run saved, as a person opens it the next day.
+          rm -f "$result"
+          set +e
+          ( open -W -n --stdout "$PWD/out/self-check-2.out" --stderr "$PWD/out/self-check-2.err" "$app" --args --self-check ) &
+          pid=$!
+          for i in $(seq 1 120); do kill -0 $pid 2>/dev/null || break; sleep 5; done
+          if kill -0 $pid 2>/dev/null; then kill $pid; pkill -f "GroupLab.App --self-check"; echo "::error::the second start did not finish in ten minutes"; tail -40 out/self-check-2.out out/self-check-2.err; exit 1; fi
+          wait $pid
+          set -e
+          { echo "### Opened a second time"; echo '```'; cat "$result" 2>/dev/null || tail -40 out/self-check-2.out; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          test -f "$result" || { echo "::error::the second start wrote no result"; why; exit 1; }
+          cat "$result"
+          # The same sheet read again keeps its one session, so the count stays at one. Builds to nightly 279 call that "False", because the
+          # check was written for a first start; so each step is asked for here by itself, and "ok" is not.
+          for want in '"database": true' '"read": "True: ' '"kept": true' ': 1 sessions before, 1 after"' '"bookmark": "True: '; do
+            grep -qF "$want" "$result" || { echo "::error::the second start did not say $want"; why; exit 1; }
+          done
+          if grep -q '"exception"' "$result"; then echo "::error::the second start met an error"; why; exit 1; fi
+          mkdir -p out/mac-logs
+          find "$HOME/Library/Containers/org.grouplab.app/Data" -name "grouplab-*.log" -exec cp {} out/mac-logs/ \;
+
+      # Kept so a fault on a Mac can be read without a Mac: GroupLab's own log of the two runs on the sample sheet.
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.which.outputs.tag != ''
+        with:
+          name: mac-store-logs
+          path: out/mac-logs
+          if-no-files-found: ignore
+          retention-days: 30
 
       - name: The store secrets
         id: secrets

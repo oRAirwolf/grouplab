@@ -9,7 +9,7 @@ him is mirrored in `docs/notes/panel.md` (local, not committed), and what needs 
 
 If something here disagrees with the logs, the logs are right and this file is out of date. Say so.
 
-**Last rewritten:** 2026-12-24, after request 129, the iPad check of build 278, and issues 95 and 96 before it.
+**Last rewritten:** 2026-12-24, after entry 531 (device checks by machine; the open requests reviewed).
 
 ---
 
@@ -52,7 +52,7 @@ If something here disagrees with the logs, the logs are right and this file is o
 - **Deferred on purpose**: the designer's canvas and automatic detection on a bought target; nine are recognized by fingerprint.
 - **A numbered release** (made by release.yml from a tag): only when Alan asks, after the eight checks in `docs/RELEASE-PLAN.md`.
 
-1. Entry 531 (in the inbox): do the device checks by machine; then Google's answer (125).
+1. Alan's one-word answers from entry 531 (61, 70, 16, the iPad's driver) and two pastes (106, 62); then Google's answer (125).
 2. The pale .338 holes over a white backer still missed (report 60): three on two photos, the only ones like them; it needs more such photos.
 3. Request 83, the M834 printing from the computer; request 50's sitting, when Alan has it.
 
@@ -60,12 +60,12 @@ If something here disagrees with the logs, the logs are right and this file is o
 
 - **Google Play production**: Google's answer to the application of 2026-12-23 (125).
 - **The iPhone Duo's inner screen** waits on Xcode 27.2; **the M220 labels** (entry 380) on request 77's photos.
-- **The iOS GroupLab Dev upload**: request 61 (its App ID, profiles and record).
-- **The phones**: not reachable over adb since 2026-09-30 (requests 9 and 16).
+- **GroupLab Dev on the iPad**: a yes to request 61; Code then makes its App ID and profiles by machine.
+- **The phones**: not reachable over adb since 2026-09-30; one pairing each (request 33).
 
-Open requests in `docs/notes/for-alan.md`: **28**; waiting on him: 127 (a HEIC photo on Windows), 125 (only when Google writes), 111 (GroupLab on a real Mac, build 275), 105 (a screen reader sitting, later), 83, 70, 72, 74 to 77, 104 (104 the point blank card on the M220; 86 aim points through the other optics, for later; 83 the M834 from the computer; 77 M220 labels; 76 scale markers on real paper; 75 two reference files and a tape measure; 74 a kitchen table photo; 70 Fenix's report package; 67 TestFlight team distribution off; 59 TestFlight groups; 62 Firebase Test Lab; 56 printer scale; 50 the device sitting,
-now with a look at the velocity card; 54, 57, 58 at the range; 46 backups on 4 October; 61 GroupLab Dev's Apple
-steps; then 33, 9, 16 and 20).
+Open requests in `docs/notes/for-alan.md`: **24**, sorted by what each needs under "Entry 531: which requests no longer need you".
+**Before any device or platform request, Code does it itself** (entry 531; CLAUDE.md has the tools); a request is only for a secret, a
+physical object, a decision or another person, and Windows settings, the cloud account and the server are asked first with the undo.
 
 ## Open questions
 

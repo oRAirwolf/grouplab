@@ -412,8 +412,9 @@ down it.
 **With a screen reader** (Narrator, TalkBack or VoiceOver): every button, box and choice is checked by machine for what a screen reader
 needs. Each has a name in words and says what it is, a button holding words and a picture is read by its words, and on the computer
 Tab reaches each one. On the phone each is at least 48 by 48 to touch, and the emulator and the simulator read the screens the way
-TalkBack and VoiceOver do. Whether the order things are read in makes sense aloud is something only a person can judge, and nobody
-using a screen reader has tried GroupLab yet.
+TalkBack and VoiceOver do. On Windows, NVDA, a free screen reader, is also run over GroupLab by machine and what it says is written down
+and read. On a first start it reads each question before its answers, and Tab stays among them. Nobody who uses a screen reader every day
+has tried GroupLab yet.
 
 ### Click a hole to edit it
 

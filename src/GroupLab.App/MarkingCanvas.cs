@@ -155,6 +155,21 @@ public sealed class MarkingCanvas : Control, ICustomHitTest
         Committed,
     }
 
+    /// <summary>
+    /// Entry 531, request 105: a control Avalonia draws nothing for has no part in what a screen reader is told, so NVDA said nothing when Tab
+    /// reached the picture, whatever its name. It is told of as an image, with that name.
+    /// </summary>
+    protected override Avalonia.Automation.Peers.AutomationPeer OnCreateAutomationPeer() => new PicturePeer(this);
+
+    private sealed class PicturePeer(MarkingCanvas owner) : Avalonia.Automation.Peers.ControlAutomationPeer(owner)
+    {
+        protected override Avalonia.Automation.Peers.AutomationControlType GetAutomationControlTypeCore() => Avalonia.Automation.Peers.AutomationControlType.Image;
+
+        protected override bool IsContentElementCore() => true;
+
+        protected override bool IsControlElementCore() => true;
+    }
+
     public MarkingCanvas()
     {
         ClipToBounds = true;

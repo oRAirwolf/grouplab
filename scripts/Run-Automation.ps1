@@ -4,7 +4,8 @@
 
 .DESCRIPTION
     -Job Nightly: scripts\Get-DiscordAttachments.ps1, which copies the Discord worker's kept attachments here (entry 419), then
-                  scripts\backup.py, which copies the archive's submissions here, backs up, and prunes old backups.
+                  scripts\backup.py, which copies the archive's submissions here, backs up, and prunes old backups, then
+                  scripts\ipad-check.py, which opens a new build on the iPad on the cable and reads a sample (entry 531).
     -Job Weekly:  scripts\backup.py --restore-test, scripts\cleanup.py, then scripts\automation-report.py for the line in for-alan.md.
 
     Everything each job prints goes to C:\Dev\grouplab-local\automation.log, the newest thousand lines kept. A failure is also sent as an
@@ -41,6 +42,8 @@ try {
     if ($Job -eq 'Nightly') {
         ScriptStep 'Discord attachments' 'Get-DiscordAttachments.ps1'
         Step 'backup' @('scripts\backup.py')
+        # Entry 531: the iPad on the cable, only where a new build is on it; it never fails the night's backup.
+        Step 'iPad check' @('scripts\ipad-check.py')
     } else {
         Step 'restore test' @('scripts\backup.py', '--restore-test')
         Step 'cleanup' @('scripts\cleanup.py')

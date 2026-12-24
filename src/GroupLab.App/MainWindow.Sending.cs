@@ -302,6 +302,8 @@ public sealed partial class MainWindow
     private Border BuildFirstRun()
     {
         firstRun.Background = new SolidColorBrush(Tokens.Scrim);
+        // Entry 531, request 105: heard with NVDA, Tab walked the whole window behind the questions, which nobody can press there.
+        Avalonia.Input.KeyboardNavigation.SetTabNavigation(firstRun, Avalonia.Input.KeyboardNavigationMode.Cycle);
         return firstRun;
     }
 
@@ -406,6 +408,15 @@ public sealed partial class MainWindow
             skip.IsEnabled = flow.CanSkip;
             next.IsEnabled = flow.CanNext;
             body.Offset = default;
+            // Entry 531: the question itself takes the focus, so a screen reader reads it first and the next Tab is its first answer. It is
+            // no stop of its own, and shows no ring.
+            if (asked[flow.At].Children.OfType<TextBlock>().FirstOrDefault() is { } question)
+            {
+                question.Focusable = true;
+                question.IsTabStop = false;
+                Avalonia.Automation.AutomationProperties.SetName(question, $"{flow.Of}. {question.Text}");
+                Avalonia.Threading.Dispatcher.UIThread.Post(() => question.Focus());
+            }
         }
 
         void Answered()
@@ -662,6 +673,9 @@ public sealed partial class MainWindow
     internal bool SendEnabled => sendButton?.IsEnabled == true;
 
     internal bool FirstRunShown => firstRun.IsVisible;
+
+    /// <summary>The layer the first run's questions are on, for the headless tests.</summary>
+    internal Control FirstRunLayer => firstRun;
 
     /// <summary>Presses a button on the question or the first run screen by its words, as a person would, for the headless tests.</summary>
     internal void PressSend(string words)

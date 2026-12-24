@@ -54,6 +54,15 @@ public class IpadLogsTests
     }
 
     [Fact]
+    public void TheIpadCheckPassesItsOwnSelfTest()
+    {
+        if (Python("scripts/ipad-check.py --self-test") is { } run)
+        {
+            Assert.True(run.Exit == 0, "scripts/ipad-check.py --self-test failed:\n" + run.Said);
+        }
+    }
+
+    [Fact]
     public void ADryRunTouchesNoDeviceAndNeedsNoPymobiledevice3()
     {
         if (Python("scripts/ipad-logs.py --pull --dry-run --only logs,sitting") is { } run)

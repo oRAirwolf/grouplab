@@ -1016,7 +1016,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 47 0 R >>
 endobj
 47 0 obj
-<< /Length 6827 >>
+<< /Length 6832 >>
 stream
 q
 0.141732 0 0 -0.141732 0 792 cm
@@ -1026,58 +1026,58 @@ BT /F1 71 Tf 1 0 0 -1 381 540 Tm (arrows and Page Down read down it.) Tj ET
 BT /F1 71 Tf 1 0 0 -1 381 663 Tm (With a screen reader \(Narrator, TalkBack or VoiceOver\): every button, box and choice is checked by machine for) Tj ET
 BT /F1 71 Tf 1 0 0 -1 381 751 Tm (what a screen reader needs. Each has a name in words and says what it is, a button holding words and a picture) Tj ET
 BT /F1 71 Tf 1 0 0 -1 381 839 Tm (is read by its words, and on the computer Tab reaches each one. On the phone each is at least 48 by 48 to) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 927 Tm (touch, and the emulator and the simulator read the screens the way TalkBack and VoiceOver do. Whether the) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 1015 Tm (order things are read in makes sense aloud is something only a person can judge, and nobody using a screen) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 1103 Tm (reader has tried GroupLab yet.) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 927 Tm (touch, and the emulator and the simulator read the screens the way TalkBack and VoiceOver do. On Windows,) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 1015 Tm (NVDA, a free screen reader, is also run over GroupLab by machine and what it says is written down and read.) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 1103 Tm (On a first start it reads each question before its answers, and Tab stays among them. Nobody who uses a screen) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 1191 Tm (reader every day has tried GroupLab yet.) Tj ET
 0.078431 0.078431 0.078431 rg
-BT /F1 81 Tf 1 0 0 -1 381 1292 Tm (Click a hole to edit it) Tj ET
+BT /F1 81 Tf 1 0 0 -1 381 1380 Tm (Click a hole to edit it) Tj ET
 0.27451 0.27451 0.27451 rg
-BT /F1 71 Tf 1 0 0 -1 381 1418 Tm (A small editor opens beside it, not a dialog over the page. From it you can move the hole with the arrow keys, a) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 1506 Tm (hundredth of an inch a press and a tenth with Shift held; give it to another bull, either from the list or by clicking a) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 1594 Tm (bull on the sheet; set its size by hand where the detector read it wrong; leave a note on it; and mark it:) Tj ET
-BT /F1 71 Tf 1 0 0 -1 395 1717 Tm (-) Tj ET
-BT /F1 71 Tf 1 0 0 -1 494 1717 Tm (Sighter, which sets it aside from the group, as a shot on a sighter bull already is;) Tj ET
-BT /F1 71 Tf 1 0 0 -1 395 1819 Tm (-) Tj ET
-BT /F1 71 Tf 1 0 0 -1 494 1819 Tm (Flyer, which calls it out on the sheet and in the list and changes no figure;) Tj ET
-BT /F1 71 Tf 1 0 0 -1 395 1921 Tm (-) Tj ET
-BT /F1 71 Tf 1 0 0 -1 494 1921 Tm (Leave out of the figures, which does change them and asks no reason \(a reason stored earlier is shown, read) Tj ET
-BT /F1 71 Tf 1 0 0 -1 494 2009 Tm (only, and still printed in reports\): every figure, the report and the saved session then leave the shot out, it) Tj ET
-BT /F1 71 Tf 1 0 0 -1 494 2097 Tm (stays on the sheet drawn hollow, and each figure's detail gives the figure again with every shot;) Tj ET
-BT /F1 71 Tf 1 0 0 -1 395 2199 Tm (-) Tj ET
-BT /F1 71 Tf 1 0 0 -1 494 2199 Tm (Delete, not a hole, for a staple, a tear or a pen mark. The mark stays at the end of the Shots list with It is a) Tj ET
-BT /F1 71 Tf 1 0 0 -1 494 2287 Tm (hole, and Undo works. Remove the mark deletes it fully.) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 2389 Tm (In the Shots list each shot is a short row \(across, up and down, distance from its own bull\). Click a row, or the) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 2477 Tm (shot on the sheet, to open it in place: the bull \(nearest first\), its place in the firing order, Counted, and where it) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 2565 Tm (came from \(Found by GroupLab, moved by you, or added by you\). The firing order is what In the order fired uses) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 2653 Tm (when there is no chronograph string.) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 2776 Tm (A click on the sheet moves the side panel to what it changed and flashes that part twice: a hole opens its row) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 2864 Tm (under Shots, a bull goes to Which bull each shot belongs to, and Shift or Command on a bull goes to Loads on) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 2952 Tm (this sheet. The line under the picture says in a sentence what the click did. Where your computer is set to reduce) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 3040 Tm (motion, the part is tinted for a moment instead of flashing.) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 3163 Tm (Flyer and "leave out" are deliberately two different things. Pointing at a shot and dropping it from the group are) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 3251 Tm (two different decisions, and GroupLab will not quietly make the second one for you because you made the first.) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 3374 Tm (Every edit shows a small message at the bottom of the screen saying what changed, with Undo on it. Ctrl+Z and) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 3462 Tm (Ctrl+Y work everywhere, Command Z and Shift Command Z on a Mac, and the Undo on the message is the) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 3550 Tm (same undo.) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 1506 Tm (A small editor opens beside it, not a dialog over the page. From it you can move the hole with the arrow keys, a) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 1594 Tm (hundredth of an inch a press and a tenth with Shift held; give it to another bull, either from the list or by clicking a) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 1682 Tm (bull on the sheet; set its size by hand where the detector read it wrong; leave a note on it; and mark it:) Tj ET
+BT /F1 71 Tf 1 0 0 -1 395 1805 Tm (-) Tj ET
+BT /F1 71 Tf 1 0 0 -1 494 1805 Tm (Sighter, which sets it aside from the group, as a shot on a sighter bull already is;) Tj ET
+BT /F1 71 Tf 1 0 0 -1 395 1907 Tm (-) Tj ET
+BT /F1 71 Tf 1 0 0 -1 494 1907 Tm (Flyer, which calls it out on the sheet and in the list and changes no figure;) Tj ET
+BT /F1 71 Tf 1 0 0 -1 395 2009 Tm (-) Tj ET
+BT /F1 71 Tf 1 0 0 -1 494 2009 Tm (Leave out of the figures, which does change them and asks no reason \(a reason stored earlier is shown, read) Tj ET
+BT /F1 71 Tf 1 0 0 -1 494 2097 Tm (only, and still printed in reports\): every figure, the report and the saved session then leave the shot out, it) Tj ET
+BT /F1 71 Tf 1 0 0 -1 494 2185 Tm (stays on the sheet drawn hollow, and each figure's detail gives the figure again with every shot;) Tj ET
+BT /F1 71 Tf 1 0 0 -1 395 2287 Tm (-) Tj ET
+BT /F1 71 Tf 1 0 0 -1 494 2287 Tm (Delete, not a hole, for a staple, a tear or a pen mark. The mark stays at the end of the Shots list with It is a) Tj ET
+BT /F1 71 Tf 1 0 0 -1 494 2375 Tm (hole, and Undo works. Remove the mark deletes it fully.) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 2477 Tm (In the Shots list each shot is a short row \(across, up and down, distance from its own bull\). Click a row, or the) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 2565 Tm (shot on the sheet, to open it in place: the bull \(nearest first\), its place in the firing order, Counted, and where it) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 2653 Tm (came from \(Found by GroupLab, moved by you, or added by you\). The firing order is what In the order fired uses) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 2741 Tm (when there is no chronograph string.) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 2864 Tm (A click on the sheet moves the side panel to what it changed and flashes that part twice: a hole opens its row) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 2952 Tm (under Shots, a bull goes to Which bull each shot belongs to, and Shift or Command on a bull goes to Loads on) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 3040 Tm (this sheet. The line under the picture says in a sentence what the click did. Where your computer is set to reduce) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 3128 Tm (motion, the part is tinted for a moment instead of flashing.) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 3251 Tm (Flyer and "leave out" are deliberately two different things. Pointing at a shot and dropping it from the group are) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 3339 Tm (two different decisions, and GroupLab will not quietly make the second one for you because you made the first.) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 3462 Tm (Every edit shows a small message at the bottom of the screen saying what changed, with Undo on it. Ctrl+Z and) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 3550 Tm (Ctrl+Y work everywhere, Command Z and Shift Command Z on a Mac, and the Undo on the message is the) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 3638 Tm (same undo.) Tj ET
 0.078431 0.078431 0.078431 rg
-BT /F1 81 Tf 1 0 0 -1 381 3739 Tm (Words underlined with dots) Tj ET
+BT /F1 81 Tf 1 0 0 -1 381 3827 Tm (Words underlined with dots) Tj ET
 0.27451 0.27451 0.27451 rg
-BT /F1 71 Tf 1 0 0 -1 381 3865 Tm (Every word you may not know is underlined with dots, a figure's name or a word like sigma, MOA or bull, here) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 3953 Tm (and on the website. Hold the pointer over it, or tab to it, for two or three plain sentences saying what it means;) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 4041 Tm (click it or press Enter for the whole entry, with More in the glossary. For a figure the sentences say what it is good) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 4129 Tm (for and what the number of shots does to it. Every explanation says something about sample size, because every) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 4217 Tm (one of these figures depends on it, and the commonest mistake in group shooting is treating one five shot group) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 4305 Tm (as a measurement of a rifle.) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 3953 Tm (Every word you may not know is underlined with dots, a figure's name or a word like sigma, MOA or bull, here) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 4041 Tm (and on the website. Hold the pointer over it, or tab to it, for two or three plain sentences saying what it means;) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 4129 Tm (click it or press Enter for the whole entry, with More in the glossary. For a figure the sentences say what it is good) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 4217 Tm (for and what the number of shots does to it. Every explanation says something about sample size, because every) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 4305 Tm (one of these figures depends on it, and the commonest mistake in group shooting is treating one five shot group) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 4393 Tm (as a measurement of a rifle.) Tj ET
 0.078431 0.078431 0.078431 rg
-BT /F1 81 Tf 1 0 0 -1 381 4494 Tm (Six figures stay in view) Tj ET
+BT /F1 81 Tf 1 0 0 -1 381 4582 Tm (Six figures stay in view) Tj ET
 0.27451 0.27451 0.27451 rg
-BT /F1 71 Tf 1 0 0 -1 381 4620 Tm (Six figures stay in view: center from aim, extreme spread, group width by height, mean radius, and CEP 50 and) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 4708 Tm (90. With the shot distance set, each is an angle first, in your scope's unit \(the session's rifle's, or the one in) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 4796 Tm (Settings, Units and figures\), and its size on the paper at that distance is beneath it in smaller type: an angle is) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 4884 Tm (what lets a group shot at 25 yards be compared with one shot at 100. Mil and MOA are the two a scope is) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 4972 Tm (marked in; SMOA, an inch at 100 yards, is there for those who think in it, so a 0.422 inch group at 25.4 yards) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 5060 Tm (reads 0.46 mil, 1.59 MOA or 1.66 SMOA. Without a distance the figures are sizes on the paper, and the panel) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 5148 Tm (says an angle needs the distance, with a button to set it. A setting puts the size on the paper first, for a shooter) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 4708 Tm (Six figures stay in view: center from aim, extreme spread, group width by height, mean radius, and CEP 50 and) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 4796 Tm (90. With the shot distance set, each is an angle first, in your scope's unit \(the session's rifle's, or the one in) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 4884 Tm (Settings, Units and figures\), and its size on the paper at that distance is beneath it in smaller type: an angle is) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 4972 Tm (what lets a group shot at 25 yards be compared with one shot at 100. Mil and MOA are the two a scope is) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 5060 Tm (marked in; SMOA, an inch at 100 yards, is there for those who think in it, so a 0.422 inch group at 25.4 yards) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 5148 Tm (reads 0.46 mil, 1.59 MOA or 1.66 SMOA. Without a distance the figures are sizes on the paper, and the panel) Tj ET
 BT /F1 56 Tf 1 0 0 -1 3594 5398 Tm (page 22 of 53) Tj ET
 Q
 endstream
@@ -1086,55 +1086,56 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 49 0 R >>
 endobj
 49 0 obj
-<< /Length 6317 >>
+<< /Length 6476 >>
 stream
 q
 0.141732 0 0 -0.141732 0 792 cm
 0.27451 0.27451 0.27451 rg
-BT /F1 71 Tf 1 0 0 -1 381 452 Tm (who only shoots one distance. Every figure carries its interval, the range the true value is likely to lie in, and the) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 540 Tm (percentage it covers: hold the pointer over a figure to see it, with its angle at the distance shot. When you have) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 628 Tm (excluded a shot, the tooltip also gives the figure without the exclusion, so an exclusion is never hidden. From two) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 716 Tm (shots every figure is shown; one shot is not a group. Below five shots a plain warning comes first, saying how far) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 804 Tm (the true group size could be from what so few shots measure, and each figure's range is in view beneath it, not) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 892 Tm (only when you hold the pointer over it. The shape and the worst shot need three. The corrections and Compare) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 980 Tm (loads work from two shots too, and Compare loads gives each of its tests with its p-value: the chance of seeing a) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 1068 Tm (difference at least that large if the loads really shot alike.) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 1191 Tm (Advanced holds everything else, closed until you open it: sigma, the strips across and up and down, the order the) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 1279 Tm (shots were fired in, the two cards below, the full CEP table, the sighters, and carrying the correction to another) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 1367 Tm (distance. GroupLab remembers whether you opened it. Where the rifle and load are known, Advanced also) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 1455 Tm (carries one line from Bryan Litz's Top Gun trend, the average group a rifle of that weight and load tends to shoot,) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 1543 Tm (labeled as a trend and not a limit, with your shots beside it as the average five-shot group they imply \(see Scope) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 1631 Tm (and mount\).) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 452 Tm (says an angle needs the distance, with a button to set it. A setting puts the size on the paper first, for a shooter) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 540 Tm (who only shoots one distance. Every figure carries its interval, the range the true value is likely to lie in, and the) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 628 Tm (percentage it covers: hold the pointer over a figure to see it, with its angle at the distance shot. When you have) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 716 Tm (excluded a shot, the tooltip also gives the figure without the exclusion, so an exclusion is never hidden. From two) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 804 Tm (shots every figure is shown; one shot is not a group. Below five shots a plain warning comes first, saying how far) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 892 Tm (the true group size could be from what so few shots measure, and each figure's range is in view beneath it, not) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 980 Tm (only when you hold the pointer over it. The shape and the worst shot need three. The corrections and Compare) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 1068 Tm (loads work from two shots too, and Compare loads gives each of its tests with its p-value: the chance of seeing a) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 1156 Tm (difference at least that large if the loads really shot alike.) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 1279 Tm (Advanced holds everything else, closed until you open it: sigma, the strips across and up and down, the order the) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 1367 Tm (shots were fired in, the two cards below, the full CEP table, the sighters, and carrying the correction to another) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 1455 Tm (distance. GroupLab remembers whether you opened it. Where the rifle and load are known, Advanced also) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 1543 Tm (carries one line from Bryan Litz's Top Gun trend, the average group a rifle of that weight and load tends to shoot,) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 1631 Tm (labeled as a trend and not a limit, with your shots beside it as the average five-shot group they imply \(see Scope) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 1719 Tm (and mount\).) Tj ET
 0.078431 0.078431 0.078431 rg
-BT /F1 81 Tf 1 0 0 -1 381 1820 Tm (Velocity and the vertical) Tj ET
+BT /F1 81 Tf 1 0 0 -1 381 1908 Tm (Velocity and the vertical) Tj ET
 0.27451 0.27451 0.27451 rg
-BT /F1 71 Tf 1 0 0 -1 381 1946 Tm (Velocity and the vertical, directly under the group's figures, says how much of the group's up-and-down spread) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 2034 Tm (comes from velocity alone. It needs the session's chronograph readings \(Ballistics, Chronograph\), the shot) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 2122 Tm (distance and the load's BC; without one of them it says which, with a button to it. The share is in amber with its) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 2210 Tm (range, at the confidence it states, then a meter from none to all of it and two bars on one scale: the vertical) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 2298 Tm (spread measured on the shots, and the spread velocity alone would make at that distance by the solver, flown in) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 2386 Tm (the conditions on the day. Conditions on the day \(1\), under the block once it has readings, holds them: closed,) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 2474 Tm (one line says what is in use and where it came from; open, the temperature, the altitude \(or Use station pressure) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 2562 Tm (instead of altitude\), the humidity and the shot angle, in your own units, with Fill from Ballistics for this rifle and) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 2650 Tm (load, Standard day to clear them, a link to the rifle's page for its sight height and zero, and Remember for my) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 2738 Tm (next sheet, which offers them to your next sheet of the same day. Each one left blank comes from Ballistics,) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 2826 Tm (when that screen has the session's rifle and load chosen, and then from the standard day; a line compares) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 2914 Tm (velocity alone with these against a standard day. On the phone the card's Conditions row opens the same as a) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 3002 Tm (sheet, with Use these. Nothing is ever filled from a location or a weather service. Where the range reaches all of) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 3090 Tm (it, it says the data cannot tell, and more readings and shots narrow it. Where each reading was paired with its) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 3178 Tm (shot when the readings were accepted, a chart of height against velocity draws the measured slope and the) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 3266 Tm (solver's, and a sentence says whether they agree, and if not, to check the distance, the BC or the order the) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 3354 Tm (readings were paired in. Its why lists the readings' own spread, the solver's height per 10 fps, both vertical) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 3442 Tm (spreads, and that the range errs wide, never narrow. It also says which conditions were used and where they) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 3530 Tm (came from, or that the standard day was assumed. Velocity band \(2\), beside the plot's other toggles, draws the) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 3618 Tm (band velocity alone would make about the group center in amber, with the measured spread as dotted lines; it) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 3706 Tm (starts on and is remembered. On the phone the same is a card above All figures, with Velocity band under the) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 3794 Tm (plot; with no readings its Import a file and Type them in open a page to import your chronograph's file or type the) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 3882 Tm (readings. On the computer, with no readings the block says what readings add and offers Import a file, Type) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 3970 Tm (them in and a place to drop a Garmin Xero, LabRadar or CSV file. Type them in opens a box for the speeds in) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 4058 Tm (the order fired \("12 of 23 entered"\), and Match to shots pairs them as Ballistics proposes. Ballistics' Chronograph) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 4146 Tm (section is still there: import a file from your chronograph \(CSV, TXT or Excel\), or paste the velocities, then Accept) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 4234 Tm (the mapping.) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 2034 Tm (Velocity and the vertical, directly under the group's figures, says how much of the group's up-and-down spread) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 2122 Tm (comes from velocity alone. It needs the session's chronograph readings \(Ballistics, Chronograph\), the shot) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 2210 Tm (distance and the load's BC; without one of them it says which, with a button to it. The share is in amber with its) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 2298 Tm (range, at the confidence it states, then a meter from none to all of it and two bars on one scale: the vertical) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 2386 Tm (spread measured on the shots, and the spread velocity alone would make at that distance by the solver, flown in) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 2474 Tm (the conditions on the day. Conditions on the day \(1\), under the block once it has readings, holds them: closed,) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 2562 Tm (one line says what is in use and where it came from; open, the temperature, the altitude \(or Use station pressure) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 2650 Tm (instead of altitude\), the humidity and the shot angle, in your own units, with Fill from Ballistics for this rifle and) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 2738 Tm (load, Standard day to clear them, a link to the rifle's page for its sight height and zero, and Remember for my) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 2826 Tm (next sheet, which offers them to your next sheet of the same day. Each one left blank comes from Ballistics,) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 2914 Tm (when that screen has the session's rifle and load chosen, and then from the standard day; a line compares) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 3002 Tm (velocity alone with these against a standard day. On the phone the card's Conditions row opens the same as a) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 3090 Tm (sheet, with Use these. Nothing is ever filled from a location or a weather service. Where the range reaches all of) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 3178 Tm (it, it says the data cannot tell, and more readings and shots narrow it. Where each reading was paired with its) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 3266 Tm (shot when the readings were accepted, a chart of height against velocity draws the measured slope and the) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 3354 Tm (solver's, and a sentence says whether they agree, and if not, to check the distance, the BC or the order the) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 3442 Tm (readings were paired in. Its why lists the readings' own spread, the solver's height per 10 fps, both vertical) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 3530 Tm (spreads, and that the range errs wide, never narrow. It also says which conditions were used and where they) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 3618 Tm (came from, or that the standard day was assumed. Velocity band \(2\), beside the plot's other toggles, draws the) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 3706 Tm (band velocity alone would make about the group center in amber, with the measured spread as dotted lines; it) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 3794 Tm (starts on and is remembered. On the phone the same is a card above All figures, with Velocity band under the) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 3882 Tm (plot; with no readings its Import a file and Type them in open a page to import your chronograph's file or type the) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 3970 Tm (readings. On the computer, with no readings the block says what readings add and offers Import a file, Type) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 4058 Tm (them in and a place to drop a Garmin Xero, LabRadar or CSV file. Type them in opens a box for the speeds in) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 4146 Tm (the order fired \("12 of 23 entered"\), and Match to shots pairs them as Ballistics proposes. Ballistics' Chronograph) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 4234 Tm (section is still there: import a file from your chronograph \(CSV, TXT or Excel\), or paste the velocities, then Accept) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 4322 Tm (the mapping.) Tj ET
 BT /F1 56 Tf 1 0 0 -1 3594 5398 Tm (page 23 of 53) Tj ET
 Q
 endstream
@@ -28745,16 +28746,16 @@ endobj
 << /Title (From the keyboard) /Parent 178 0 R /Prev 179 0 R /Next 181 0 R /Dest [44 0 R /XYZ 0 343.84252 null] >>
 endobj
 181 0 obj
-<< /Title (Click a hole to edit it) /Parent 178 0 R /Prev 180 0 R /Next 182 0 R /Dest [46 0 R /XYZ 0 620.362205 null] >>
+<< /Title (Click a hole to edit it) /Parent 178 0 R /Prev 180 0 R /Next 182 0 R /Dest [46 0 R /XYZ 0 607.889764 null] >>
 endobj
 182 0 obj
-<< /Title (Words underlined with dots) /Parent 178 0 R /Prev 181 0 R /Next 183 0 R /Dest [46 0 R /XYZ 0 273.543307 null] >>
+<< /Title (Words underlined with dots) /Parent 178 0 R /Prev 181 0 R /Next 183 0 R /Dest [46 0 R /XYZ 0 261.070866 null] >>
 endobj
 183 0 obj
-<< /Title (Six figures stay in view) /Parent 178 0 R /Prev 182 0 R /Next 184 0 R /Dest [46 0 R /XYZ 0 166.535433 null] >>
+<< /Title (Six figures stay in view) /Parent 178 0 R /Prev 182 0 R /Next 184 0 R /Dest [46 0 R /XYZ 0 154.062992 null] >>
 endobj
 184 0 obj
-<< /Title (Velocity and the vertical) /Parent 178 0 R /Prev 183 0 R /Next 185 0 R /Dest [48 0 R /XYZ 0 545.527559 null] >>
+<< /Title (Velocity and the vertical) /Parent 178 0 R /Prev 183 0 R /Next 185 0 R /Dest [48 0 R /XYZ 0 533.055118 null] >>
 endobj
 185 0 obj
 << /Title (The zero correction) /Parent 178 0 R /Prev 184 0 R /Next 186 0 R /Dest [50 0 R /XYZ 0 189.212598 null] >>
@@ -28941,190 +28942,190 @@ xref
 0000084746 00000 n 
 0000088376 00000 n 
 0000088504 00000 n 
-0000095384 00000 n 
-0000095512 00000 n 
-0000101882 00000 n 
-0000102038 00000 n 
-0000105926 00000 n 
-0000106054 00000 n 
-0000112134 00000 n 
-0000112290 00000 n 
-0000116158 00000 n 
-0000116314 00000 n 
-0000119734 00000 n 
-0000119890 00000 n 
-0000123341 00000 n 
-0000123469 00000 n 
-0000130595 00000 n 
-0000130751 00000 n 
-0000133611 00000 n 
-0000133767 00000 n 
-0000136833 00000 n 
-0000136989 00000 n 
-0000140052 00000 n 
-0000140208 00000 n 
-0000143630 00000 n 
-0000143758 00000 n 
-0000149939 00000 n 
-0000150067 00000 n 
-0000156341 00000 n 
-0000156497 00000 n 
-0000160480 00000 n 
-0000160608 00000 n 
-0000167829 00000 n 
-0000167957 00000 n 
-0000174772 00000 n 
-0000174900 00000 n 
-0000178759 00000 n 
-0000178915 00000 n 
-0000180728 00000 n 
-0000180884 00000 n 
-0000184374 00000 n 
-0000184530 00000 n 
-0000188184 00000 n 
-0000188340 00000 n 
-0000191622 00000 n 
-0000191778 00000 n 
-0000192244 00000 n 
-0000192400 00000 n 
-0000193895 00000 n 
-0000194051 00000 n 
-0000198166 00000 n 
-0000198322 00000 n 
-0000201258 00000 n 
-0000201386 00000 n 
-0000205268 00000 n 
-0000205426 00000 n 
-0000208489 00000 n 
-0000208619 00000 n 
-0000215680 00000 n 
-0000215838 00000 n 
-0000219260 00000 n 
-0000219418 00000 n 
-0000222100 00000 n 
-0000222258 00000 n 
-0000225704 00000 n 
-0000328152 00000 n 
-0000430646 00000 n 
-0000551611 00000 n 
-0000818422 00000 n 
-0001088407 00000 n 
-0001232143 00000 n 
-0001439811 00000 n 
-0001591704 00000 n 
-0001797561 00000 n 
-0002008621 00000 n 
-0002208466 00000 n 
-0002332523 00000 n 
-0002553773 00000 n 
-0002823675 00000 n 
-0003068903 00000 n 
-0003343414 00000 n 
-0003442907 00000 n 
-0003589049 00000 n 
-0003801785 00000 n 
-0004003672 00000 n 
-0004261064 00000 n 
-0004496669 00000 n 
-0004772054 00000 n 
-0004888053 00000 n 
-0005023396 00000 n 
-0005162787 00000 n 
-0005273578 00000 n 
-0005374182 00000 n 
-0005473168 00000 n 
-0005734753 00000 n 
-0005818613 00000 n 
-0005880545 00000 n 
-0005955865 00000 n 
-0006034117 00000 n 
-0006088305 00000 n 
-0006088383 00000 n 
-0006088531 00000 n 
-0006088655 00000 n 
-0006088797 00000 n 
-0006088926 00000 n 
-0006089043 00000 n 
-0006089214 00000 n 
-0006089356 00000 n 
-0006089496 00000 n 
-0006089656 00000 n 
-0006089816 00000 n 
-0006089975 00000 n 
-0006090109 00000 n 
-0006090244 00000 n 
-0006090379 00000 n 
-0006090506 00000 n 
-0006090646 00000 n 
-0006090788 00000 n 
-0006090916 00000 n 
-0006091061 00000 n 
-0006091190 00000 n 
-0006091307 00000 n 
-0006091433 00000 n 
-0006091610 00000 n 
-0006091763 00000 n 
-0006091923 00000 n 
-0006092053 00000 n 
-0006092245 00000 n 
-0006092373 00000 n 
-0006092517 00000 n 
-0006092648 00000 n 
-0006092794 00000 n 
-0006092938 00000 n 
-0006093112 00000 n 
-0006093241 00000 n 
-0006093372 00000 n 
-0006093510 00000 n 
-0006093651 00000 n 
-0006093790 00000 n 
-0006093930 00000 n 
-0006094064 00000 n 
-0006094192 00000 n 
-0006094343 00000 n 
-0006094498 00000 n 
-0006094629 00000 n 
-0006094750 00000 n 
-0006094930 00000 n 
-0006095032 00000 n 
-0006095204 00000 n 
-0006095354 00000 n 
-0006095489 00000 n 
-0006095634 00000 n 
-0006095850 00000 n 
-0006095970 00000 n 
-0006096110 00000 n 
-0006096239 00000 n 
-0006096373 00000 n 
-0006096503 00000 n 
-0006096621 00000 n 
-0006096805 00000 n 
-0006096926 00000 n 
-0006097116 00000 n 
-0006097256 00000 n 
-0006097384 00000 n 
-0006097565 00000 n 
-0006097682 00000 n 
-0006097848 00000 n 
-0006097967 00000 n 
-0006098133 00000 n 
-0006098262 00000 n 
-0006098397 00000 n 
-0006098553 00000 n 
-0006098676 00000 n 
-0006098833 00000 n 
-0006098958 00000 n 
-0006099080 00000 n 
-0006099226 00000 n 
-0006099373 00000 n 
-0006099506 00000 n 
-0006099672 00000 n 
-0006099805 00000 n 
-0006099931 00000 n 
-0006100075 00000 n 
-0006100223 00000 n 
+0000095389 00000 n 
+0000095517 00000 n 
+0000102046 00000 n 
+0000102202 00000 n 
+0000106090 00000 n 
+0000106218 00000 n 
+0000112298 00000 n 
+0000112454 00000 n 
+0000116322 00000 n 
+0000116478 00000 n 
+0000119898 00000 n 
+0000120054 00000 n 
+0000123505 00000 n 
+0000123633 00000 n 
+0000130759 00000 n 
+0000130915 00000 n 
+0000133775 00000 n 
+0000133931 00000 n 
+0000136997 00000 n 
+0000137153 00000 n 
+0000140216 00000 n 
+0000140372 00000 n 
+0000143794 00000 n 
+0000143922 00000 n 
+0000150103 00000 n 
+0000150231 00000 n 
+0000156505 00000 n 
+0000156661 00000 n 
+0000160644 00000 n 
+0000160772 00000 n 
+0000167993 00000 n 
+0000168121 00000 n 
+0000174936 00000 n 
+0000175064 00000 n 
+0000178923 00000 n 
+0000179079 00000 n 
+0000180892 00000 n 
+0000181048 00000 n 
+0000184538 00000 n 
+0000184694 00000 n 
+0000188348 00000 n 
+0000188504 00000 n 
+0000191786 00000 n 
+0000191942 00000 n 
+0000192408 00000 n 
+0000192564 00000 n 
+0000194059 00000 n 
+0000194215 00000 n 
+0000198330 00000 n 
+0000198486 00000 n 
+0000201422 00000 n 
+0000201550 00000 n 
+0000205432 00000 n 
+0000205590 00000 n 
+0000208653 00000 n 
+0000208783 00000 n 
+0000215844 00000 n 
+0000216002 00000 n 
+0000219424 00000 n 
+0000219582 00000 n 
+0000222264 00000 n 
+0000222422 00000 n 
+0000225868 00000 n 
+0000328316 00000 n 
+0000430810 00000 n 
+0000551775 00000 n 
+0000818586 00000 n 
+0001088571 00000 n 
+0001232307 00000 n 
+0001439975 00000 n 
+0001591868 00000 n 
+0001797725 00000 n 
+0002008785 00000 n 
+0002208630 00000 n 
+0002332687 00000 n 
+0002553937 00000 n 
+0002823839 00000 n 
+0003069067 00000 n 
+0003343578 00000 n 
+0003443071 00000 n 
+0003589213 00000 n 
+0003801949 00000 n 
+0004003836 00000 n 
+0004261228 00000 n 
+0004496833 00000 n 
+0004772218 00000 n 
+0004888217 00000 n 
+0005023560 00000 n 
+0005162951 00000 n 
+0005273742 00000 n 
+0005374346 00000 n 
+0005473332 00000 n 
+0005734917 00000 n 
+0005818777 00000 n 
+0005880709 00000 n 
+0005956029 00000 n 
+0006034281 00000 n 
+0006088469 00000 n 
+0006088547 00000 n 
+0006088695 00000 n 
+0006088819 00000 n 
+0006088961 00000 n 
+0006089090 00000 n 
+0006089207 00000 n 
+0006089378 00000 n 
+0006089520 00000 n 
+0006089660 00000 n 
+0006089820 00000 n 
+0006089980 00000 n 
+0006090139 00000 n 
+0006090273 00000 n 
+0006090408 00000 n 
+0006090543 00000 n 
+0006090670 00000 n 
+0006090810 00000 n 
+0006090952 00000 n 
+0006091080 00000 n 
+0006091225 00000 n 
+0006091354 00000 n 
+0006091471 00000 n 
+0006091597 00000 n 
+0006091774 00000 n 
+0006091927 00000 n 
+0006092087 00000 n 
+0006092217 00000 n 
+0006092409 00000 n 
+0006092537 00000 n 
+0006092681 00000 n 
+0006092812 00000 n 
+0006092958 00000 n 
+0006093102 00000 n 
+0006093276 00000 n 
+0006093405 00000 n 
+0006093536 00000 n 
+0006093674 00000 n 
+0006093815 00000 n 
+0006093954 00000 n 
+0006094094 00000 n 
+0006094228 00000 n 
+0006094356 00000 n 
+0006094507 00000 n 
+0006094662 00000 n 
+0006094793 00000 n 
+0006094914 00000 n 
+0006095094 00000 n 
+0006095196 00000 n 
+0006095368 00000 n 
+0006095518 00000 n 
+0006095653 00000 n 
+0006095798 00000 n 
+0006096014 00000 n 
+0006096134 00000 n 
+0006096274 00000 n 
+0006096403 00000 n 
+0006096537 00000 n 
+0006096667 00000 n 
+0006096785 00000 n 
+0006096969 00000 n 
+0006097090 00000 n 
+0006097280 00000 n 
+0006097420 00000 n 
+0006097548 00000 n 
+0006097729 00000 n 
+0006097846 00000 n 
+0006098012 00000 n 
+0006098131 00000 n 
+0006098297 00000 n 
+0006098426 00000 n 
+0006098561 00000 n 
+0006098717 00000 n 
+0006098840 00000 n 
+0006098997 00000 n 
+0006099122 00000 n 
+0006099244 00000 n 
+0006099390 00000 n 
+0006099537 00000 n 
+0006099670 00000 n 
+0006099836 00000 n 
+0006099969 00000 n 
+0006100095 00000 n 
+0006100239 00000 n 
+0006100387 00000 n 
 trailer
 << /Size 230 /Root 1 0 R >>
 startxref
-6100356
+6100520
 %%EOF

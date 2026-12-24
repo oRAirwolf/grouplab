@@ -75,6 +75,7 @@ return args switch
     ["photo-parts", .. var rest] => GroupLab.Cli.Spike.PhotoParts.Run(rest, Console.Out, Console.Error),
     ["surface-trial", .. var rest] => GroupLab.Cli.Spike.SurfaceTrial.Run(rest, Console.Out, Console.Error),
     ["outline-trial", .. var rest] => GroupLab.Cli.Spike.OutlineTrial.Run(rest, Console.Out, Console.Error),
+    ["print", .. var rest] => GroupLab.Cli.PrintVerb.Run(rest, Console.Out, Console.Error),
     ["sample", .. var rest] => GroupLab.Cli.SampleVerb.Run(rest, Console.Out, Console.Error),
     ["bench", .. var rest] => GroupLab.Cli.BenchVerb.Run(rest, Console.Out, Console.Error),
     ["update-key"] => GroupLab.Cli.UpdateVerbs.Key(Console.Out),
@@ -541,6 +542,7 @@ static int Usage()
         grouplab library build <layouts.json> <targets-directory>
         grouplab library verify <layouts.json> <targets-directory>
         grouplab render <file.gltd.json> [-o <out.pdf>] [--filled] [--tile <n>] [--scale <s>] [--bulls black|red|blue] [--allow-invalid]
+        grouplab print <file.gltd.json> --printer "<name>" [--output <file>] | --m834 roll|fanfold [--bulls black|red|blue] [--dry-run]
         grouplab selftest [<targets-directory>]
         grouplab intake <submission-directory> <public-directory> [--accept <file>]... [--submissions <directory>]
         grouplab scrub <input-image> <output-image>

@@ -9121,6 +9121,12 @@
    "match": "Price per shot",
    "kind": "code",
    "where": "src/GroupLab.Core/Marking/Records.cs (Load.PricePerShot, BatchNumber) and EquipmentForm.cs; mobile/GroupLab.Mobile/BallisticsPage.cs LoadForm; held by EquipmentFormTests, SessionStoreTests and PublicIssuesPhoneTests (GitHub issue 2 point 5, Alan's yes of 2026-12-23)"
+  },
+  {
+   "surface": "^docs/USER-GUIDE\\.md$|^site:guides/user-guide/",
+   "match": "NVDA, a free screen reader|On a first start it reads each question",
+   "kind": "code",
+   "where": ".github/workflows/screen-reader-speech.yml and scripts/nvda-speech.py (first transcript 2026-12-24, nightly 278, entry 531); src/GroupLab.App/MainWindow.Sending.cs ShowStep, held by Entry531SpokenTests"
   }
  ]
 }

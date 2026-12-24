@@ -613,6 +613,28 @@ Add a load there asks only a name, on a sheet over the page, so the keyboard nev
 Ballistics' own words. The computer is unchanged. Held by
 `ResultScreenTests.MoreThanOneLoadOpensTheLoadsAndALoadIsAddedThere`. Later, on his word: a bull set aside as a sighter, one bull marked by hand.
 
+## Entry 531: device checks by machine, and what the open requests still need (2026-12-24)
+
+- **The iPad, `scripts/ipad-check.py`**: opens GroupLab twice over the cable, then once with `--check-sample`
+  (`mobile/GroupLab.Mobile/SampleCheck.cs`), which reads the demo's sample and keeps nothing. Build 278 passed two starts on Alan's iPad
+  mini; builds from 279 have the sample check. It runs in `Run-Automation.ps1 -Job Nightly` and at the start of a run; a locked iPad says so
+  and is tried again.
+- **The sample's 24 of 25**: the demo's sheet is drawn with 25 holes and the computer and the phone both find 24, in every Mac run looked at
+  back to 2026-12-13. Bull 23's is a pale hole over white with hardly an edge. Not a new fault; the check holds a device to the same 24.
+- **The Mac**: `mac-store.yml` opens the store copy a second time after every nightly and requires the first run's session to be there.
+- **iPhone HEIC on Windows (127)**: two public photos, an iPhone 11 Pro Max's and a 13 Pro Max's, read whole and upright through Windows' own
+  codecs; both were looked at. `RealIphonePhotosReadWholeAndUpright` repeats it on any folder named in `GROUPLAB_REAL_HEIC`; the
+  photos are not in the repository.
+- **NVDA (105)**: `screen-reader-speech.yml` walks GroupLab with the keyboard and keeps what NVDA says. First listen, nightly 278, 118 stops:
+  on a first start Tab walked the window behind the four questions and the question was never read; the picture was silent. Both fixed
+  (`Entry531SpokenTests`).
+- **App Store Connect**: the key reads identifiers, certificates, devices (none registered) and profiles. GroupLab Team takes every build by
+  itself, and Apple's interface has no way to change that (its update request has no such field), so 67 stays a click.
+- **`grouplab print`** sends a sheet to one named printer or the M834; proven into a PDF, nothing printed on paper.
+  **`scripts/Scan-Sheet.ps1`** scans the flatbed; the scanner answers, at most 300 dpi this way; no scan was made.
+- **`scripts/setup/oracle-reader.sh` and `firebase-testlab.sh`**: rehearsed against stand-ins for `oci`, `gcloud`, `gh` and `curl`, making,
+  refusing and undoing; never run against an account.
+
 ## Decision log
 
 One line per method choice where there was a real alternative: what was rejected, and why.

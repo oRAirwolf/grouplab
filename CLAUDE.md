@@ -85,6 +85,17 @@ last week or failed a check (the issue lists them), fix what is wrong ahead of f
 saying "looked at, nothing to fix"; then one line in `for-alan.md`: how many steps and combinations, and what was found and fixed. A look
 or flow question is a DESIGN NEEDED line, never a change to the look. `docs/TOUR-AUDIT.md` says what is checked and where.
 
+**Do it yourself first** (entry 531, Alan, 2026-12-24). Before any request that is a device or platform step (install, launch, open twice,
+read a sheet, look at a screen, pull a log, a store or console setting), I do it with what exists: the iPad on the cable
+(`scripts/ipad-check.py`, `scripts/ipad-logs.py`), Android over adb or wireless debugging, GroupLab Dev's bridge (`scripts/app-bridge.py`),
+GitHub's Windows, macOS and Linux machines, the simulators and emulators, the App Store Connect, Play and Partner Center interfaces, a
+device test service, `grouplab print` and `scripts/Scan-Sheet.ps1`. If it cannot be done yet, I say whether automation could make it
+possible, and build that and ship it in the nightlies. A request is only for what no machine can do: a secret or an account sign-up, a
+physical object, a decision, or another person, and it is made as small as possible ("put the sheet on the scanner", not "print, scan and
+measure"). A print goes to one named printer, and only after he has said paper is in it. **A change to Windows settings, drivers or
+policy, the cloud account or the server is asked first, with its undo.** At the start of a run, `python scripts/ipad-check.py` checks a new
+iPhone build if the iPad is there.
+
 **The one exception is a command he has to paste into a shell**, because he runs those from the panel. It goes
 in the panel written out in full, with which shell it goes into and what a good result looks like. He works
 inside MobaXterm and does not need the connection commands. **No step in a chained paste may fail without printing something** (entry
@@ -396,7 +407,7 @@ So: **run them one after the other**, and when a test fails on a temp file, re-r
 - Never change a repository setting or permission without being asked to.
 - Never push `refs/original`.
 - CI stays on all three operating systems.
-- Printing goes only to drivers that write a file silently. Never print to every installed printer.
+- Printing goes only to drivers that write a file silently, except a sheet Alan has just said paper is in for, to the one printer named (entry 531). Never print to every installed printer.
 - Everything that reaches outside the process goes through `IOutsideWorld`, so a test cannot open a browser or start an installer on somebody's machine.
 - Documents here carry no em dashes.
 

@@ -86,12 +86,22 @@ def logs() -> str:
     return "logs: " + (said[-1] if said else "split-logs.py --check said nothing")
 
 
+def ipad() -> str:
+    """Entry 531: the newest check of GroupLab on the iPad on the cable (scripts/ipad-check.py), as it was last written."""
+    kept = Path(__file__).resolve().parents[2] / "grouplab-local" / "ipad-check.json"
+    if not kept.is_file():
+        return "iPad check: never run (python scripts/ipad-check.py)"
+    last = json.loads(kept.read_text(encoding="utf-8"))
+    return (f"iPad check: build {last.get('build')} {'passed' if last.get('passed') else 'FAILED, ' + str(last.get('why'))}, {last.get('when')}"
+            " (python scripts/ipad-check.py checks a newer one)")
+
+
 def main(argv: list[str]) -> int:
     folder = next((a for a in argv if not a.startswith("--")), None)
     lines = [open_requests()]
     if "--no-network" not in argv:
         lines += error_reports()
-    lines += scratch(folder) + external_status() + [inbox(), usage(), logs()]
+    lines += scratch(folder) + external_status() + [inbox(), usage(), logs(), ipad()]
     print("\n".join(lines))
     return 0
 

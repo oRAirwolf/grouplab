@@ -39,6 +39,11 @@ internal static class SelfTest
 
     internal static bool IdleAsked() => Has(IdleArgument);
 
+    /// <summary>Entry 531: the sample read once and nothing kept, for scripts/ipad-check.py over the cable (<see cref="SampleCheck"/>).</summary>
+    internal static bool SampleAsked() => Has(SampleCheck.Argument);
+
+    internal static void StartSample() => DispatcherTimer.RunOnce(() => _ = Task.Run(SampleCheck.Run), TimeSpan.FromSeconds(3));
+
     /// <summary>
     /// Whether the application was started with <paramref name="argument"/>: iOS gives the arguments of <c>xcrun simctl launch</c> to
     /// NSProcessInfo, and not always to Main; GROUPLAB_ARGUMENTS in the environment (SIMCTL_CHILD_GROUPLAB_ARGUMENTS) is read too.

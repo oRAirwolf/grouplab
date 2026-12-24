@@ -18,13 +18,13 @@ one that matters.
 
 | backing | claims |
 |---|---|
-| code | 2220 |
+| code | 2221 |
 | measured | 2601 |
-| decided | 1587 |
+| decided | 1591 |
 | unbacked | 0 |
-| **total** | **6408** |
+| **total** | **6413** |
 
-**1751** of them were read one sentence at a time and their backing written against the sentence. The other **4657** are classified by a rule that says what their document is: a dated record, a specification the code implements, a generated page, or a research article backed by the evidence in its own front matter. A rule is not a reading, and a sentence a rule covers is only as checked as its document.
+**1751** of them were read one sentence at a time and their backing written against the sentence. The other **4662** are classified by a rule that says what their document is: a dated record, a specification the code implements, a generated page, or a research article backed by the evidence in its own front matter. A rule is not a reading, and a sentence a rule covers is only as checked as its document.
 
 ## The claims
 
@@ -46,6 +46,9 @@ one that matters.
 - *decided* (working rules, each naming the NOTES-FROM-PLANNING.md entry that set it): **Feature requests:** what GroupLab does already and that it is written up; never a yes until Alan answers, then a reply saying so.
 - *decided* (working rules, each naming the NOTES-FROM-PLANNING.md entry that set it): A message asking the bot to do anything but answer about GroupLab gets an answer about GroupLab only, noted on the issue.
 - *decided* (working rules, each naming the NOTES-FROM-PLANNING.md entry that set it): **The guided demo is audited every week** (entry 526).
+- *decided* (working rules, each naming the NOTES-FROM-PLANNING.md entry that set it): **Do it yourself first** (entry 531, Alan, 2026-12-24).
+- *decided* (working rules, each naming the NOTES-FROM-PLANNING.md entry that set it): If it cannot be done yet, I say whether automation could make it possible, and build that and ship it in the nightlies.
+- *decided* (working rules, each naming the NOTES-FROM-PLANNING.md entry that set it): **A change to Windows settings, drivers or policy, the cloud account or the server is asked first, with its undo.** At the start of a run, `python scripts/ipad-check.py` checks a new iPhone build if the iPad is there.
 - *decided* (working rules, each naming the NOTES-FROM-PLANNING.md entry that set it): **No step in a chained paste may fail without printing something** (entry 406 section 3): a check ends in `|| { echo "STOP: "; false; }`, and anything reading a change backup's folder runs under sudo, because the folder is root's only (`ForAlanTests.NoPasteReadsABackupFolderWithoutSudo`).
 - *decided* (working rules, each naming the NOTES-FROM-PLANNING.md entry that set it): **A shot sheet that will be needed afterwards is named on the page that sends him to shoot it** (entry 411 section 1.4: the three sheets from 4 October were thrown away because nothing said they were still wanted).
 - *decided* (working rules, each naming the NOTES-FROM-PLANNING.md entry that set it): ## Alan does not read the panel; the planning session reads the files NOTES-FROM-PLANNING.md entry 180.
@@ -102,6 +105,7 @@ one that matters.
 - *decided* (working rules, each naming the NOTES-FROM-PLANNING.md entry that set it): Entry 128 moved the site into this repository; that folder is now a record of how it was first set up.
 - *decided* (working rules, each naming the NOTES-FROM-PLANNING.md entry that set it): Entry 178: request 1's own instructions did it to pissinhot.com.
 - *decided* (working rules, each naming the NOTES-FROM-PLANNING.md entry that set it): - **A sample over about 10 MB is never committed.** Entry 171 section 6: it is attached to the `test-data` release, listed with its SHA-256 in `tests/test-data.json`, and fetched and checked by CI.
+- *decided* (working rules, each naming the NOTES-FROM-PLANNING.md entry that set it): - Printing goes only to drivers that write a file silently, except a sheet Alan has just said paper is in for, to the one printer named (entry 531).
 
 ### CONTRIBUTING.md
 
@@ -4302,6 +4306,7 @@ one that matters.
 - *code* (src/GroupLab.App/MainWindow.cs OnShotKey and SameBullOnSheet, src/GroupLab.App/KeyboardFocus.cs Beside and Keeper; tests Entry442Tests (entry 442 sections 1 and 2)): ![The analysis, with every "why" open](figures/screens/current/analysis-open-light-1400x900.png) ### From the keyboard Tab and Shift+Tab move through every button, box and list, Space or Enter presses what has the focus, and a ring shows where the focus is.
 - *code* (src/GroupLab.App/MainWindow.cs OnShotKey and SameBullOnSheet, src/GroupLab.App/KeyboardFocus.cs Beside and Keeper; tests Entry442Tests (entry 442 sections 1 and 2)): In a pooled set, Left and Right go to the same bull on the sheet before and after, from 1.6 to 2.6, since a bull holds one shot from each sheet.
 - *code* (tests/GroupLab.Mobile.Tests/Entry461PhoneAccessibilityTests.cs EveryPlaceReadsAsAScreenReaderNeedsIt (48 by 48 on every place, tests/Shared/ScreenReaderAudit.cs); scripts/screen-reader-audit.py (Android's node tree from uiautomator, 48 dp; XCTest's performAccessibilityAudit through scripts/touch/ios/Tests/TouchTests.swift Audit), run by android-emulator.yml and ios-app.yml "Screen reader audit" on scripts/scenarios/phone-audit.json (entry 461 section 2.1)): On the phone each is at least 48 by 48 to touch, and the emulator and the simulator read the screens the way TalkBack and VoiceOver do.
+- *code* (.github/workflows/screen-reader-speech.yml and scripts/nvda-speech.py (first transcript 2026-12-24, nightly 278, entry 531); src/GroupLab.App/MainWindow.Sending.cs ShowStep, held by Entry531SpokenTests): On Windows, NVDA, a free screen reader, is also run over GroupLab by machine and what it says is written down and read.
 - *code* (MainWindow.Refresh's kept figures, src/GroupLab.App/MainWindow.cs (entry 169)): ### Six figures stay in view Six figures stay in view: center from aim, extreme spread, group width by height, mean radius, and CEP 50 and 90.
 - *code* (src/GroupLab.Core/Marking/Units.cs UnitSettings.Aiming, ScopeQuestion and Unanswered; src/GroupLab.App/AppSettings.cs SaveScopeAnswer; src/GroupLab.Core/Marking/Records.cs ScopeClicks; ResultWords.ZeroFrom; tests Entry294Tests in the Core, App and Mobile suites (entry 294 section 1)): **With the shot distance set, each is an angle first,** in your scope's unit (the session's rifle's, or the one in Settings, Units and figures), and its size on the paper at that distance is beneath it in smaller type: an angle is what lets a group shot at 25 yards be compared with one shot at 100.
 - *code* (src/GroupLab.Core/Marking/Units.cs UnitSettings.Aiming, ScopeQuestion and Unanswered; src/GroupLab.App/AppSettings.cs SaveScopeAnswer; src/GroupLab.Core/Marking/Records.cs ScopeClicks; ResultWords.ZeroFrom; tests Entry294Tests in the Core, App and Mobile suites (entry 294 section 1)): Mil and MOA are the two a scope is marked in; SMOA, an inch at 100 yards, is there for those who think in it, so a 0.422 inch group at 25.4 yards reads 0.46 mil, 1.59 MOA or 1.66 SMOA.

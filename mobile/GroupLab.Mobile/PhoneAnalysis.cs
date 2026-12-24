@@ -230,7 +230,8 @@ internal static class PhoneAnalysis
     /// could not be read (entry 115 section 4, as the desktop asks).
     /// </summary>
     /// <param name="picture">The picture as the camera saved it, where GroupLab Dev keeps it with its trace (entry 291 section 7.5).</param>
-    public static PhoneResult Detect(WorkingImage working, TargetDefinition? chosen, ShotSetup setup, UnitSettings units, SurveyQueue? survey, CancellationToken token, Action<string>? progress = null, bool torch = false, string? picture = null)
+    /// <param name="save">False only for <see cref="SampleCheck"/>, whose sheet is nobody's session.</param>
+    public static PhoneResult Detect(WorkingImage working, TargetDefinition? chosen, ShotSetup setup, UnitSettings units, SurveyQueue? survey, CancellationToken token, Action<string>? progress = null, bool torch = false, string? picture = null, bool save = true)
     {
         var clock = Stopwatch.StartNew();
         ReadStage.Began("load");
@@ -365,7 +366,7 @@ internal static class PhoneAnalysis
             session.SetConditions(carried);
         }
 
-        long? id = Save(session.State, definition, units, null);
+        long? id = save ? Save(session.State, definition, units, null) : null;
         return new PhoneResult(session.State, definition, null, id, working, Check: check, Measured: result.Measurement.Scale, Paper: result.Paper);
     }
 

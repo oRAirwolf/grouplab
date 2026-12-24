@@ -258,6 +258,23 @@ jobs:
 
       # Entry 290 section 6: the dark theme, which every shot above is not in. Capture with the bar along the bottom, as a person starts it
       # with the phone set to dark; the first run's questions were answered by the self-test.
+      # Entry 531: the check scripts/ipad-check.py makes on a real iPad over the cable, so a build whose check is broken is seen here first.
+      - name: The sample, read as the cable check reads it
+        run: |
+          xcrun simctl terminate "$UDID" org.grouplab.app > /dev/null 2>&1 || true
+          logs="$(xcrun simctl get_app_container "$UDID" org.grouplab.app data)/Documents/logs"
+          touch "$RUNNER_TEMP/before-sample"
+          SIMCTL_CHILD_GROUPLAB_ARGUMENTS=--check-sample xcrun simctl launch "$UDID" org.grouplab.app --check-sample
+          line=""
+          for i in $(seq 1 60); do
+            line=$(find "$logs" -name '*.log' -newer "$RUNNER_TEMP/before-sample" -exec grep -h " check.sample .*passed=" {} + | tail -1 || true)
+            [ -n "$line" ] && break
+            sleep 5
+          done
+          xcrun simctl terminate "$UDID" org.grouplab.app > /dev/null 2>&1 || true
+          echo "The cable check's sample: ${line:-no answer in five minutes}" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "$line" | grep -qi "passed=true" || { echo "::error::the sample did not read as the computer reads it"; exit 1; }
+
       - name: The dark theme
         run: |
           xcrun simctl ui "$UDID" appearance dark

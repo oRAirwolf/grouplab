@@ -26,6 +26,89 @@ only written record of why much of this project is the way it is.
 
 ---
 
+## 2026-12-24, entry 531: run device and platform checks yourself, and automate every open request that a machine can do
+
+**Status: actioned 2026-12-24.** 1: the rule is in CLAUDE.md and STATE.md. 2: every open request reviewed; 28 became 24 (127, 111, 59 and 46
+closed, 129 closed earlier the same day), each other one shrunk or marked as wholly Alan's, listed in for-alan.md. 3: built and proven: the
+iPad check, the Mac copy opened twice, NVDA's speech, `grouplab print`, the flatbed scan step, the two one-paste set-ups (rehearsed on
+stand-ins only). **Not done, waiting on Alan:** GroupLab Dev on the iPad (61: changes his Apple account), the driver guard (A or B), the two
+pastes (106, 62), the phones' pairing (33, 50). **Not built:** TalkBack's speech; printing to the M220 from this computer. 4: done.
+
+**From the planning session, on Alan's word (2026-12-24, in the planning chat):** "Remember for this project that tasks such as this for
+Windows, iOS, or Android can be run automatically by code and to prefer to do that over asking me to do things. Also go back through any
+outstanding tasks or asks and see if they can be run automatically. If not, could they be if additional automation was built in? If so,
+it should be built and deployed in new versions."
+
+Take this after request 129's iPad check (the driver change waits on Alan's yes at your prompt). Weekly guard as usual (85%).
+
+### 1. The standing rule (write it into CLAUDE.md and STATE.md)
+
+Before any request to Alan that is a device or platform step (install, launch, open twice, read a sheet, look at a screen, pull a log, a
+store or console setting), first do it yourself with what exists: the iPad mini over USB (`scripts/ipad-logs.py`, pymobiledevice3,
+paired 2026-09-30; launching through pymobiledevice3's developer services with Developer Mode on), Android over adb or wireless debugging,
+GroupLab Dev's bridge (`scripts/app-bridge.py`), GitHub's Windows, macOS and Linux runners, the simulators and emulators, the App Store
+Connect, Play and Partner Center APIs, and any device test service. If it cannot be done yet, say whether automation could make it
+possible, and build that automation and ship it in the nightlies. A request to Alan is only for what no machine can do: a secret or an
+account sign-up, a physical object (printing paper, a caliper, a scanner bed, the range), a decision, or another person. When one is
+still needed, make it as small as possible (for example "put the sheet on the scanner" rather than "print, scan and measure").
+
+### 2. Review every open request in for-alan.md
+
+For each, decide: (A) you can do it now, so do it and close it; (B) automation would make it possible, so build it, ship it, then do it
+and close it; (C) it truly needs Alan, so shrink it to the smallest step. Write one line per request into for-alan.md under a heading
+"Entry 531: which requests no longer need you", in plain words, and update the open count. The planning session's first reading, for you
+to check, not to follow blindly (you know the code; prove each before relying on it):
+
+- **129 (iPhone and iPad build compiled ahead of time on a real device):** A, now, over the cable (in progress). Then B: make it a
+  standing check. Each night that a new iPhone build reaches TestFlight and the iPad is on the cable, launch it twice and read a sample
+  through what the release build allows, and record the result in compile-all.json without Alan. Also guard against Windows Update
+  putting oem23.inf back (it did between September and now); propose the guard and its undo to Alan before changing any Windows policy.
+- **61 (GroupLab Dev's Apple steps) and 50 (the device sitting):** B. See whether the App Store Connect key you hold can make GroupLab
+  Dev's bundle ID, development certificate and profile through the API (bundleIds, certificates, profiles, devices); if its role allows,
+  do it and register the iPad mini's device. Then GroupLab Dev installs over the cable and the bridge drives every step of request 50's
+  iPad part, and the LLVM timings, without hands. If the role does not allow it, the one step left for Alan is raising the key's role.
+- **62 (Firebase Test Lab):** C then B. Only the project sign-up and the service account key are Alan's (one paste, written out in
+  full); every daily run after that is yours. Shrink the request to exactly that.
+- **Android phones (adb not reachable since 2026-09-30; 33 and the Android part of 50):** B. Wireless debugging (Android 11 and later):
+  Alan pairs the Fold 7 and the tablet once with the pairing code; after that you reach them over Wi-Fi. Write the one-time steps, then
+  drive GroupLab Dev's bridge yourself. What needs a hand on the phone (holding the camera at a sheet) stays C, shrunk to "stand the
+  phone on the sheet"; the bridge takes the picture.
+- **111 (GroupLab for Mac on a real Mac):** B. GitHub's macOS runners are Macs: extend `mac-launch.yml` so each nightly installs the Mac
+  App Store build (or its identical signed app), launches it twice, opens a sample target and analyzes it, and keeps the log. Then
+  close 111; the friend's MacBook becomes optional.
+- **127 (a real iPhone HEIC on Windows):** A or B. A HEIC from a real iPhone can come off the iPad over the cable (a photo taken through
+  GroupLab Dev, or one GroupLab kept in its Documents), or from a public sample shot on an iPhone; run it on a Windows runner and on this
+  computer with and without Microsoft's two extensions. Close 127 when proven.
+- **67 (GroupLab Team's automatic distribution in TestFlight):** A if the API allows (betaGroups); otherwise C, one minute, as now.
+- **106 and 46 (the Oracle backups):** C, shrunk. The read-only key is Alan's to make (never read or store any key), but give him one
+  Oracle Cloud Shell paste that makes the user, group, policy and key and sets the five GitHub secrets, instead of fifteen minutes of
+  console clicks. Second look before it is handed over: it touches the cloud account.
+- **105 (a screen reader):** B in part. Record what NVDA (Windows runner) and TalkBack (Android emulator) actually speak, in what order,
+  over the tour's screens, and judge the transcript yourself; leave Alan only a five-minute listen if anything reads oddly.
+- **83, 104, 77, 76, 56, 75 (printing and measuring):** B in part. You can send the print yourself (the M834 over Bluetooth from this
+  computer, the M220, the PC's printer) and, if a scanner is attached, start the scan. What stays with Alan is putting paper in and, where
+  a caliper or tape is the point, the one measurement. Rewrite each as that one step.
+- **57, 58, 54, 74, 20, 86 (photos of real targets, the range):** C, physical. Shrink: print what can be printed for him, and let the
+  phone or iPad take the photo through GroupLab Dev's bridge where it is on a stand.
+- **9 (a person's own clicks on one scan):** C; the point is a human's judgment. Leave as is.
+- **70, 16, 72 (Fenix's and Unholy's parts):** another person; the automatic error reports since then may answer 70 and 16. Recommend
+  closing whatever they already answer.
+- **125 (Google's answer):** already watched by the store step. Nothing for Alan until Google writes.
+- **128, 130, 126, 59:** answered or done; close them if not yet closed.
+
+### 3. Build and ship
+
+Each piece of automation in section 2 that is B: build it, prove it (a green run, or the device's log), ship it in the nightlies, write
+how to undo it in RESTORE.md where it changes anything outside the repo, and close the request it replaces. Commit after each piece.
+Anything that changes Windows settings, drivers or policy, the cloud account or the server goes to Alan as a yes first, with the undo.
+
+### 4. Report
+
+When done, one line in for-alan.md per request closed or shrunk, and the new open count. Fold this entry into NOTES-FROM-PLANNING.md as
+usual.
+
+---
+
 ## 2026-12-19, entry 530: consistency audit, 2026-12-19
 
 **Status: actioned 2026-12-23. Every section done; nothing waits.** 1: every public page says GroupLab is in the Mac App Store, with a button; the card can no longer go back to "not yet" while a newer version is with Apple; testflight.yml asks for a publish when the Mac's line changes too, and the weekly check compares the page with the status. 2: Alan applied, so entry 529 finding 2's waiting words were used instead of the fallback. 3: STATE and for-alan.md corrected.

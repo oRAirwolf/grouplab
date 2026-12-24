@@ -155,6 +155,10 @@ public sealed class App : Avalonia.Application
         {
             SelfTest.StartIdle();
         }
+        else if (SelfTest.SampleAsked())
+        {
+            SelfTest.StartSample();
+        }
 #if GROUPLAB_DEV
         else if (scenario)
         {
