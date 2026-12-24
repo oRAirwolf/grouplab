@@ -25,14 +25,16 @@ If something here disagrees with the logs, the logs are right and this file is o
   testers opted in and showed no count, so none is written anywhere. The `status:play` block in external-status.md stops saying
   "Precondition check failed" the night Google approves. **That day** the public words change: `website/build.py` (download page, Android
   test page), README, PLATFORM-SUPPORT.md, ANDROID.md; a "no" goes into 125 the same day with Google's words.
-- **Alan's weekend targets (2026-12-20)**: a torn hole is found by its solid dark middle, and on a photo a long mark with no part as wide as a hole is
-  refused (`RenderDifferenceHoleDetector.SolidCore.cs`), and the matching refuses a long chain of shots each moved to the
-  next bull (`ShotAssignment.RefuseChain`, question 122), all in nightly 276. The photo is `LoadBlockOnOsbTests`.
-- **Report 92, closed** (89 again): the baseline that counts is the server's `private/learning/baseline.jsonl`, moved to 6 on 2026-12-23. The next
-  loop is the proof. It will also flag the weekend photo once, a false alarm explained in error-reports.md.
+- **Alan's weekend targets (2026-12-20)**, in nightly 276: a torn hole is found by its solid dark middle, a long mark on a photo is refused
+  (`RenderDifferenceHoleDetector.SolidCore.cs`), and a long chain of moved shots is refused (`ShotAssignment.RefuseChain`, question 122).
+- **Report 92, closed**: the learning baseline that counts is the server's, moved to 6 on 2026-12-23; the next loop is the proof, and will flag
+  the weekend photo once, a false alarm (error-reports.md).
 - **Built 2026-12-23, in nightly 277:** public issues 3, 4, 5 and 2 (points 4 and 5), Capture and Result as tabs (90, 91), and report 93 (across and
   up exchanged on a turned, hand-marked photo). The four public replies are posted; look there for answers (issue 2 asks which build).
-  Question 123 (b), a rectangle's figures turn with the photo, and report 94, a zeroing grid's words counted as holes, are in nightly 278. **95 and 96** (two loads on one sheet, phone): built 2026-12-24 for the nightly after 278; sighters and one bull by hand are for later. **85**: no photo, cause not found.
+  Question 123 (b), a rectangle's figures turn with the photo, and report 94, a zeroing grid's words counted as holes, are in nightly 278. **95 and 96** (two loads on one sheet, phone): in nightly 279; sighters and one bull by hand are for later. **85**: no photo, cause not found.
+
+- **Report 97** (2026-12-24): Export all my data failed on every trimmed Android build; fixed for the nightly after 279, with
+  entry 531's screen reader fixes and the sample check. The emulator's walk now exports.
 
 ## The next three
 
@@ -111,7 +113,6 @@ Inbox files are never committed, so CI sees an empty inbox and this line says no
   come, or it carries `"reworded"` naming that nightly; a widened feature reads "Since nightly.N, changed in nightly.M".
 - **`docs/notes/external-status.md`** holds TestFlight's, the App Store version's and the Store's state, written by their workflows when it
   changes; read it at the start of a run (entries 335, 336 and 491).
-- **The public repository's own issues** (2 to 5) are listed by `run-start.py`; Code answers there, after the nightly with the fix.
 - **Any push to main cancels the running build and nightly**, and a push headed `[notes] ` then builds nothing, so the last commit of a
   push that should make a nightly must not be one.
 - **A failing site check holds back only its pages** (entry 387): whole-site checks still stop it; held pages keep grouplab.org's copy and

@@ -617,11 +617,12 @@ Ballistics' own words. The computer is unchanged. Held by
 
 - **The iPad, `scripts/ipad-check.py`**: opens GroupLab twice over the cable, then once with `--check-sample`
   (`mobile/GroupLab.Mobile/SampleCheck.cs`), which reads the demo's sample and keeps nothing. Build 278 passed two starts on Alan's iPad
-  mini; builds from 279 have the sample check. It runs in `Run-Automation.ps1 -Job Nightly` and at the start of a run; a locked iPad says so
+  mini; builds from 280 have the sample check. It runs in `Run-Automation.ps1 -Job Nightly` and at the start of a run; a locked iPad says so
   and is tried again.
 - **The sample's 24 of 25**: the demo's sheet is drawn with 25 holes and the computer and the phone both find 24, in every Mac run looked at
   back to 2026-12-13. Bull 23's is a pale hole over white with hardly an edge. Not a new fault; the check holds a device to the same 24.
-- **The Mac**: `mac-store.yml` opens the store copy a second time after every nightly and requires the first run's session to be there.
+- **The Mac**: `mac-store.yml` opens the store copy a second time after every nightly and requires the first run's session to be there and still to be the only one: the same
+  sheet read again keeps its session (the first proof run failed on the check itself, which expected a second).
 - **iPhone HEIC on Windows (127)**: two public photos, an iPhone 11 Pro Max's and a 13 Pro Max's, read whole and upright through Windows' own
   codecs; both were looked at. `RealIphonePhotosReadWholeAndUpright` repeats it on any folder named in `GROUPLAB_REAL_HEIC`; the
   photos are not in the repository.

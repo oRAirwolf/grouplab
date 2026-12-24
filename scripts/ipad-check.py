@@ -33,7 +33,7 @@ COMPILE_ALL = REPO / "docs" / "store" / "apple" / "compile-all.json"
 # pymobiledevice3 lives in a Python of its own on this computer (request 129).
 PMD3 = Path("C:/Dev/pmd3/Scripts/python.exe")
 # The first nightly whose GroupLab knows --check-sample; an older one is only opened.
-SAMPLE_FROM = 279
+SAMPLE_FROM = 280
 LEAVE = 4          # seconds for GroupLab to leave the screen, which is how it closes properly
 SETTLE = 20        # seconds a start is given; a second launch within a few seconds kills the first (2026-12-24)
 SAMPLE_WAIT = 120
