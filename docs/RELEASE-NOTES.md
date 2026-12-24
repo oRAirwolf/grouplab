@@ -12,6 +12,21 @@ GroupLab 1.0 is ready to use and still in active development, so a new build arr
 
 ---
 
+## 1.0.0-nightly.278
+
+**2026-12-24**, commit `0da52b7`. Nightly.
+
+**What you will notice**
+
+- On GroupLab's zeroing sheets, the title and the numbers along the edges are no longer counted as holes; a scan with five holes could give 60 or more. Analyze an earlier scan of one again to correct it (found from an error report sent from GroupLab).
+- Turning a photo after you set its scale from a rectangle now turns the group's plot and the zero correction with it; you no longer have to set the rectangle again (found from an error report sent from GroupLab).
+
+From your reports and targets in this build: 2 fixes from 2 error reports.
+
+[Downloads for this build](https://github.com/oRAirwolf/grouplab/releases/tag/v1.0.0-nightly.278)
+
+---
+
 ## 1.0.0-nightly.277
 
 **2026-12-24**, commit `7e18e3b`. Nightly.
