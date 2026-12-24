@@ -87,4 +87,36 @@ public class TurnedPhotoTests
             s.SetScale(new RectangleReference(shown, odd ? 5 : 6, odd ? 6 : 5));
             return true;
         }, onBull: false).State);
+
+    /// <summary>
+    /// Question 123 (b): the rectangle tapped before the photo was turned, whose first corner is then no longer the top left shown; on a
+    /// photo a little off square too, where the middle's slope decides.
+    /// </summary>
+    [Theory]
+    [InlineData(0)]
+    [InlineData(1)]
+    [InlineData(2)]
+    [InlineData(3)]
+    public void ARectangleTappedBeforeThePhotoWasTurnedGivesTheGroupAsItIsSeen(int turns)
+    {
+        PointD[] tapped = [new(100, 100), new(700, 100), new(700, 600), new(100, 600)];
+        IsHighAndRight(Marked(turns, (_, s) => { s.SetScale(new RectangleReference(tapped, 6, 5)); return true; }, onBull: false).State);
+
+        PointD[] leaning = [new(130, 100), new(700, 140), new(660, 600), new(100, 560)];
+        var state = Marked(turns, (_, s) => { s.SetScale(new RectangleReference(leaning, 6, 5)); return true; }, onBull: false).State;
+        Assert.All(GroupAnalysis.CompositeOffsets(state, state.Shots), o => Assert.True(o.X > 0 && o.Y < 0, $"{o} is not high and right"));
+        var zero = Zeroing.For(state)!;
+        Assert.Equal(("down", "left"), (zero.Elevation.Dial, zero.Windage.Dial));
+    }
+
+    /// <summary>A recognized store-bought target's own top is known, so its figures keep it however the photo is turned.</summary>
+    [Fact]
+    public void ARecognizedTargetKeepsItsOwnTop()
+    {
+        PointD[] corners = [new(100, 100), new(700, 100), new(700, 600), new(100, 600)];
+        var session = Marked(0, (_, s) => { s.SetScale(new RectangleReference(corners, 6, 5) { PrintedTarget = "a printed target" }); return true; }, onBull: false);
+        IsHighAndRight(session.State);
+        session.Rotate(1);
+        IsHighAndRight(session.State);
+    }
 }

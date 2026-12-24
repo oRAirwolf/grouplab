@@ -30,8 +30,9 @@ If something here disagrees with the logs, the logs are right and this file is o
   next bull (`ShotAssignment.RefuseChain`, question 122), all in nightly 276. The photo is `LoadBlockOnOsbTests`.
 - **Report 92, closed** (89 again): the baseline that counts is the server's `private/learning/baseline.jsonl`, moved to 6 on 2026-12-23. The next
   loop is the proof. It will also flag the weekend photo once, a false alarm explained in error-reports.md.
-- **Built 2026-12-23, first nightly after 276:** public issues 3, 4, 5 and 2 (points 4 and 5), and Capture and Result as tabs (90, 91). Replies on
-  the public issues are posted by Code only once that nightly is out (request 130, b); then 90, 91 and 93 (across and up exchanged on a turned, hand-marked photo) close. **85**: no photo, cause not found.
+- **Built 2026-12-23, in nightly 277:** public issues 3, 4, 5 and 2 (points 4 and 5), Capture and Result as tabs (90, 91), and report 93 (across and
+  up exchanged on a turned, hand-marked photo). The four public replies are posted; look there for answers (issue 2 asks which build).
+  Question 123 (b), a rectangle's figures turn with the photo, is in the next nightly. **85**: no photo, cause not found.
 
 ## The next three
 
@@ -69,14 +70,13 @@ steps; then 33, 9, 16 and 20).
 
 ## Open questions
 
-Three, in `docs/QUESTIONS-FOR-PLANNING.md` (122 answered by Alan, 2026-12-23; 121 answered (b), 2026-12-14; 120 answered (b); 118 answered (a); 119 withdrawn):
-- **123** a rectangle scale and a photo turned after it (report 93); **67** the printer check page as grid style 4 (with Alan); **51** which hole center to report, waits on request 9
+Two, in `docs/QUESTIONS-FOR-PLANNING.md` (123 answered (b) and 122 answered by Alan, 2026-12-23; 121 answered (b), 2026-12-14; 120 answered (b); 118 answered (a); 119 withdrawn):
+- **67** the printer check page as grid style 4 (with Alan); **51** which hole center to report, waits on request 9
 
 ## Builds and the site
 
-- **Last nightly:** 1.0.0-nightly.276 (2026-12-23), with the weekend's detection fix and the faster hole stage. The stores follow by their workflows.
-  GitHub had few Mac runners that day: a Mac job cancelled with no steps is that, and is rerun. 276's first iPhone launch check stalled on
-  the launch screen at its first start (no crash, second start 0.4 s) and passed on the same code when rerun (1.2 s and 0.5 s).
+- **Last nightly:** 1.0.0-nightly.277 (2026-12-24), the public wishes and report 93. The stores follow by their workflows. GitHub had few
+  Mac runners: a Mac job cancelled with no steps is that, and is rerun.
 - **The site** follows main by itself (website.yml), and after the Store's version, a changed App Store or Mac App Store line (entry 530) and
   either screenshot job (entry 476).
 

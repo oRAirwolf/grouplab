@@ -591,7 +591,9 @@ back. **Seen on the way, not changed:** on the smallest screen checked, 320 by 5
 end 12 units under the bar until the question is scrolled.
 **Error report 93, found and fixed while waiting for this work's checks:** a photo turned with Rotate left, or by its own tag, and scaled by hand had
 across and up exchanged on the plot and in the zero correction. `GroupAnalysis.CompositeOffsets` now turns the offsets once for everything;
-the cause and what was never wrong are in error-reports.md. Question 123 asks about a rectangle turned after it is tapped.
+the cause and what was never wrong are in error-reports.md. Question 123, answered (b) by Alan the same day:
+a rectangle's figures now turn too, to the quarter turn nearest what is shown (`RectangleReference.AsShown`), except a recognized store-bought
+target's, which keeps its own top. This amends entry 26. `TurnedPhotoTests` holds it at all four turns, on a photo off square as well.
 
 ## Decision log
 

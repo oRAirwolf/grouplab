@@ -350,7 +350,8 @@ public static class GroupAnalysis
             var at = scale.ToTarget(s.Image);
             PointD? origin = s.Bull is { } b && bulls.TryGetValue(b, out var bull) ? scale.ToTarget(bull.Image) : aim;
             var offset = origin is { } o ? new PointD(at.X - o.X, at.Y - o.Y) : at;
-            return scale.AxesFollowImage ? ViewRotation.VectorToDisplay(offset, state.ViewQuarterTurns) : offset;
+            return scale is RectangleReference rectangle ? rectangle.AsShown(offset, state.ViewQuarterTurns)
+                : scale.AxesFollowImage ? ViewRotation.VectorToDisplay(offset, state.ViewQuarterTurns) : offset;
         })];
     }
 

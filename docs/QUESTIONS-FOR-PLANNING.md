@@ -23,7 +23,10 @@ number is never reused and a question is never lost:
 
 ## 2026-12-23, question 123: when a photo is turned after its rectangle scale is set, should the figures turn with it?
 
-**Status: open.** Error report 93 fixed the figures of a turned photo for a length, a scale at each bull and the paper's found edges. Entry 26 says
+**Status: answered 2026-12-23, by Alan directly: (b).** Built the same day (`RectangleReference.AsShown`, read by `GroupAnalysis.CompositeOffsets`;
+`TurnedPhotoTests`). Corners tapped the other way round, which no turn puts right, are left as they were.
+
+Error report 93 fixed the figures of a turned photo for a length, a scale at each bull and the paper's found edges. Entry 26 says
 "a rectangle's axes are its own tapped sides", so a rectangle tapped at the top left of what was on screen, on a photo that is turned
 only afterward, keeps the directions it was tapped in: the plot and the zero correction then do not match what is shown.
 

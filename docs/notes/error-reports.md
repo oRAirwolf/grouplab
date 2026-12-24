@@ -22,8 +22,8 @@ before anything else. The Mac's copy carries no LLVM, so a Mac report that looks
 - **Fixed, 2026-12-23:** the turn is made once, in `GroupAnalysis.CompositeOffsets`, which every one of them reads; also for a scale drawn
   at each bull and for the paper's edges found by GroupLab. `TurnedPhotoTests` (all four turns; it fails with the turn taken out). Saved
   sessions are right as soon as they are opened again, since these figures are worked out from the marks.
-- **Left as it was, asked in question 123:** a rectangle tapped first and the photo turned afterward.
-- **Status:** fixed, ships in the first nightly after 276; closed once it is out.
+- **A rectangle tapped first and the photo turned afterward** (question 123, Alan's (b), 2026-12-23): its figures turn too, from the nightly after 277.
+- **Status:** fixed in nightly 277, closed 2026-12-24.
 
 ## 92, 2026-12-23 (the learning loop's own): issue 89 again, because its baseline was moved in the wrong place
 

@@ -25,7 +25,8 @@ public abstract record ScaleReference
 
     /// <summary>
     /// True when the target axes are the stored image's axes, so "right" and "low" mean the image's as stored and
-    /// <see cref="GroupAnalysis.CompositeOffsets"/> turns them with the view (NOTES-FROM-PLANNING.md entry 26, error report 93). A rectangle's axes are its own tapped sides, and a sheet's its page.
+    /// <see cref="GroupAnalysis.CompositeOffsets"/> turns them with the view (NOTES-FROM-PLANNING.md entry 26, error report 93). A rectangle's axes are its own tapped sides,
+    /// which <see cref="RectangleReference.AsShown"/> turns, and a sheet's its page.
     /// </summary>
     public virtual bool AxesFollowImage => false;
 }
@@ -95,6 +96,36 @@ public sealed record RectangleReference : ScaleReference
     public StoreTargets.StoreTarget? Printed => PrintedTarget is { } id ? StoreTargets.StoreTargetLibrary.Find(id) : null;
 
     public override PointD ToTarget(PointD image) => mapping.ToPage(image);
+
+    /// <summary>
+    /// Question 123 answered (b) (Alan, 2026-12-23): an offset in the rectangle's own axes, right and down as the photo is shown, to the
+    /// quarter turn nearest it. A person who turns the photo after tapping the rectangle means what they now see is right side up. A
+    /// recognized store-bought target keeps its own top, which is known, and corners tapped the other way round, which no turn makes
+    /// right, are left as they are.
+    /// </summary>
+    public PointD AsShown(PointD offset, int viewQuarterTurns)
+    {
+        if (PrintedTarget is not null)
+        {
+            return offset;
+        }
+
+        // The slope at the rectangle's middle, so one turn holds for the whole photo however far off square it is.
+        var middle = new PointD(Corners.Average(c => c.X), Corners.Average(c => c.Y));
+        var at = ToTarget(middle);
+        var x = ToTarget(new PointD(middle.X + 1, middle.Y));
+        var y = ToTarget(new PointD(middle.X, middle.Y + 1));
+        double a = x.X - at.X, b = y.X - at.X, c = x.Y - at.Y, d = y.Y - at.Y;
+        if (!((a * d) - (b * c) > 0))
+        {
+            return offset;
+        }
+
+        // The picture's direction that is down the rectangle, as shown.
+        var down = ViewRotation.VectorToDisplay(new PointD(-b, a), viewQuarterTurns);
+        int turns = Enumerable.Range(0, 4).MaxBy(k => ViewRotation.VectorToDisplay(new PointD(0, 1), k) is var v ? (v.X * down.X) + (v.Y * down.Y) : 0);
+        return ViewRotation.VectorToDisplay(offset, turns);
+    }
 
     public override string Description => Printed is { } printed
         ? $"the printed size of the {printed.Title}, which GroupLab recognized; it removes perspective but assumes the sheet flat, and printed targets vary a little from sheet to sheet"
