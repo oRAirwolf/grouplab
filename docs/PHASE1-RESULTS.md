@@ -660,7 +660,9 @@ Ballistics' own words. The computer is unchanged. Held by
   Options read from Oracle's own command line, 3.99.1; the flow rehearsed against stand-ins.
 - **Firebase**: project and key set. The run chose four phones, then 403 on Google's results bucket, which needs `roles/editor`; the
   script gives that now. Test Lab shuts down on 2027-09-30 (Google's notice in gcloud); a replacement is needed before then.
-- Neither workflow has had a green run yet; each waits on one line from Alan.
+- **Oracle, green** (run 51730117676) once Alan added the permission: four backups. It also raised a false alarm, public issue 10: the look was
+  written for a weekly Full, which Alan's schedule of 2026-10-09 dropped. It now asks for a backup in the last twenty-six hours and at most five.
+- **Request 131**: production reads 177 countries and rest of world. **Report 98**: the baseline moved on Alan's yes, two numbers, the copy kept.
 
 ## Decision log
 

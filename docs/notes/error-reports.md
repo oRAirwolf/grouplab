@@ -19,8 +19,7 @@ before anything else. The Mac's copy carries no LLVM, so a Mac report that looks
   That one distance is what raised the median. The loop has already taken this line as its new baseline.
 - **Still wrong there, before and after, and not new:** three false marks on bull 3's solid blue, the hole on its tip marked 0.09 in low, and
   the hole on a corner marker not found. Handwriting still gives four false marks in 56595860. Kept as examples for the next detection work.
-- **Status:** no fault in 279. The first two lines come back every night until the server's baseline is moved to 7 and 9, which waits for Alan's
-  yes (for-alan.md, entry 531's list), because he asked to be asked before any change to the server.
+- **Status: closed.** No fault in 279. The server's baseline was moved to 7 and 9 on Alan's yes, 2026-12-24; the next nightly loop is the proof.
 
 ## 97, 2026-12-24, nightly 278 on Android (diagnostics, no note): Export all my data failed
 

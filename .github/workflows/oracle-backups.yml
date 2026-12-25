@@ -1,8 +1,8 @@
 name: oracle backups
 
-# NOTES-FROM-PLANNING.md entry 462 section 5, request 106: the weekly look at the server's Oracle boot volume backups that request 46 asks
-# Alan to make by hand. Prepared and off: with no OCI_* secrets it says so and does nothing. With them (a key that can only read boot
-# volume backups) it lists them on Mondays and keeps one issue labelled backups open while something is wrong, closing it when all is well.
+# NOTES-FROM-PLANNING.md entry 462 section 5, request 106: the weekly look at the server's Oracle boot volume backups, on since 2026-12-24.
+# With a key that can only read them it lists them on Mondays and keeps one issue labelled backups open while something is wrong, closing
+# it when all is well. With no OCI_* secrets it says so and does nothing.
 # It changes nothing on the server and in Oracle.
 
 on:

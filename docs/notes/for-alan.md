@@ -1,4 +1,4 @@
-**Open: 21.** Most urgent: **131**, the countries for the public Google Play listing, about two minutes; the first public Android release probably waits on it. Then one line each for **106** and **62**, under a minute, and one word on the learning loop's baseline, under "Entry 531: which requests no longer need you" below.
+**Open: 19.** Most urgent: nothing with a deadline, and nothing quick is waiting on you. **62** is Code's now: its first run on real phones is going.
 **Reading a photo, faster** (not a request, 2026-12-23, your item c): finding the holes takes about half as long on a photo of a diamond sheet, and the two new torn-hole rules no longer slow your weekend photo down (they had, before any nightly carried them). The holes found are the same on all 472 readings of the pictures kept here.
 **Your targets of the weekend, the missed and invented holes** (not a request, 2026-12-23; the photo you sent on 20 December, 25 shots of .264): GroupLab missed the hole above bull 1, because hairline tears stretched its outline, and counted a staple beside the load block as a shot. That made 25 marks for 25 bulls, so it also moved four good shots to the wrong bulls to fit the staple in. Both faults are fixed: your sheet now reads all 25 shots at their own bulls, and its mean radius goes from 0.826 in to 0.274 in. Over every picture here, read at its own caliber and again as a .338, 68 missed holes are found and 53 false marks go (shadows, creases, handwriting, slivers of printed line, that staple), every one looked at, with no real hole lost. The matching now refuses such a chain as well: with both faults put back, every good shot stays at its own bull, and the result says "Bull 1 has no hole and bull 25 has two" and where to look, on the phone and the computer, instead of putting the moved shots down to the zero. (Your rifle's group on that sheet really is about half an inch low and a quarter inch right, so the zero correction itself stays.) Two corrections to what the log suggested: the marker beside bull 1's hole was not why it was dropped, its torn outline was; and the mark by the data block was on the paper, the staple itself. The photo is now a standing test with all 25 holes on their own bulls. I then tried one missed hole and one false mark on every sheet here and fixed two more cases: a false mark could switch on a zero that was not there, and one mark more than bulls could lose a zero that was. Your sheet with the lines drawn from bull to impact, and scan 6's table, are now tests. In the next nightly. The folder grouplab-local/weekend-2026-12-20 did not exist, so if other sheets read badly, send them from the app.
 **Zeroing sheets were badly misread, fixed** (not a request, 2026-12-24, error report 94): on GroupLab's four zeroing grids the title and the numbers along the axes were counted as shots, so somebody's scan with five holes gave 69 and 79. It is fixed in nightly 278. If you analyzed a scan of a zeroing grid before that, read it again. I do not have that person's scans, so it is proven on drawn sheets; **a scan of one of yours with a few holes in it would settle it**, whenever you next zero.
@@ -396,10 +396,7 @@ Your rule of 24 December: Code does device and platform checks itself, and asks 
 - **The iPad's cable driver**: A, 24 December, a standing yes; below.
 - **125**, Google Play: approved on 24 December.
 
-**One word from you:**
-- **The learning loop's baseline on the server**: yes or no, below.
-
-**One short line each, under a minute:** **106** (Oracle) and **62** (Firebase): you ran both scripts, and each left out one permission.
+**Done since, 24 December:** **106**, **131** and the learning loop's baseline. **62** waits only on its first green run, which is Code's.
 
 **Shrunk; Code does the rest:**
 - **33** and **50**, the phones: pair each once; then only holding the Fold 7 over a sheet is yours.
@@ -418,9 +415,9 @@ It was taken off on 24 December with your yes, for that one time, and Windows ma
 - **B:** a Windows policy that forbids new drivers for the iPad's hardware identifier. Nothing else on the computer is affected, but another
   iPad of the same model would get no driver here either. To undo it: Code deletes that one policy entry.
 
-**The learning loop's baseline, yes or no.** It reported three photos as read worse (report 98). Code looked at every mark: what is no longer
+**The learning loop's baseline: yes, 24 December, and done** (the copy made first is `2026-12-25T051356Z-baseline-98` on the server). As it was asked: it reported three photos as read worse (report 98). Code looked at every mark: what is no longer
 found is handwriting and shadows, so nothing is worse. A yes lets Code change two numbers in one file on the server, `baseline.jsonl` (10 to
-7 and 11 to 9), so it stops raising them. To undo it: Code puts back the dated copy it makes first. **A good answer:** "baseline: yes" or "no".
+7 and 11 to 9), so it stops raising them. To undo it: Code puts back the dated copy it makes first.
 
 ## 130. The four posts on the public GitHub page: how should they be answered? One minute, whenever suits (entry 529 finding 8)
 
@@ -572,7 +569,8 @@ say so too: it would mean the crash needs something Apple's device has, and Code
 
 ## 131. Choose the countries for GroupLab's public Google Play listing, about two minutes
 
-**Opened 2026-12-24. Needed before the first public Android release.** Google's interface lists 177 countries and regions for the closed test and
+**Answered 2026-12-24: done, all 177 countries and rest of world, sent for review.** Code read it back from Google: 177, and rest of world. While
+Google reviews anything, a nightly sends nothing to Play and the next one tries again. **As it was asked:** Google's interface lists 177 countries and regions for the closed test and
 answers with nothing at all for production, which most likely means none is chosen there yet. Google lets only the Play Console set
 it, so Code cannot. Until it is set, Google will probably refuse the public release, or offer it to nobody; the testing tracks go on.
 
@@ -725,9 +723,11 @@ error report it offers, or say so. Entry 513: this no longer holds the Mac App S
 
 **Changed 2026-11-26 (request 121):** use Mac build 248 or later; every Mac App Store and TestFlight build up to 247 closes the moment it opens.
 
-## 106. The weekly look at the Oracle backups: one more line, under a minute (entries 462 and 531)
+## 106. The weekly look at the Oracle backups: on (entries 462 and 531)
 
-**Your part now (2026-12-24): one line into Oracle Cloud Shell.** You ran the script and the five secrets are set, but the first look was
+**Answered 2026-12-24: done, and closed on its first green run.** Four daily backups are there. That first look raised a false alarm on the public
+GitHub page, because it still expected the weekly Full you removed on 9 October; Code corrected the look to the schedule you chose: one a
+day, kept four days. **As it was asked last:** one line into Oracle Cloud Shell. You ran the script and the five secrets are set, but the first look was
 refused, and the fault was the script's: listing boot volume backups also needs "inspect volumes", which its policy left out. **The
 user's key is not refused:** Oracle's words are 404 NotAuthorizedOrNotFound, where a refused key gets 401, so a user never activated is
 fine as it is. The new permission lets that user see the volumes' names and sizes, and change nothing.

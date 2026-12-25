@@ -1,9 +1,8 @@
-"""The weekly look at the server's Oracle boot volume backups, prepared and off until Alan adds a read-only key (NOTES-FROM-PLANNING.md entry
-462 section 5, request 106).
+"""The weekly look at the server's Oracle boot volume backups, NOTES-FROM-PLANNING.md entry 462 section 5,
+request 106, on since 2026-12-24.
 
-Request 46 asks Alan to look in the Oracle console for a recent Full backup. This lists the boot volume backups with a key that can only
-read them (Oracle's policy "read boot-volume-backups"), and says what is wrong in plain words: no Full backup in the last eight days, or no
-backup that will still be kept a week from now. It changes nothing and cannot delete anything; the key cannot either.
+This lists the server's boot volume backups with a key that can only read them, and says what is wrong in plain words: no backup in the
+last twenty-six hours, or more than Oracle's free tier covers. It changes nothing and cannot delete anything; the key cannot either.
 
     python3 scripts/oracle-backups.py            reads OCI_USER, OCI_TENANCY, OCI_FINGERPRINT, OCI_REGION, OCI_KEY (and optionally
                                                  OCI_COMPARTMENT, the tenancy by default) from the environment
@@ -19,22 +18,24 @@ import sys
 import tempfile
 from datetime import datetime, timedelta, timezone
 
+MOST = 5
 NEEDED = ["OCI_USER", "OCI_TENANCY", "OCI_FINGERPRINT", "OCI_REGION", "OCI_KEY"]
 
 
 def judge(backups: list[dict], now: datetime) -> list[str]:
-    """What is wrong with these backups, each {type, created, expires} with datetimes (expires may be None, kept until deleted)."""
-    wrong = []
-    fulls = [b for b in backups if b["type"].upper() == "FULL"]
-    newest = max((b["created"] for b in fulls), default=None)
-    if newest is None:
-        wrong.append("There is no Full boot volume backup at all.")
-    elif now - newest > timedelta(days=8):
-        wrong.append(f"The newest Full backup is from {newest:%Y-%m-%d}, more than eight days ago; the weekly schedule should have made a newer one.")
-    if backups and not any(b["expires"] is None or b["expires"] - now > timedelta(days=7) for b in backups):
-        wrong.append("Every backup expires within a week, so none will outlast the next one if the schedule has stopped.")
+    """What is wrong with these backups, each {type, created, expires} with datetimes (expires may be None, kept until deleted).
+
+    The schedule since 2026-10-09 (docs/RESTORE.md, entry 398): one a day at 09:00 UTC, kept four days, no weekly Full, so never more than
+    the five Oracle's free tier covers. Oracle keeps the chain whole, so the newest restores everything whatever its type.
+    """
     if not backups:
-        wrong.append("Oracle lists no boot volume backups at all.")
+        return ["Oracle lists no boot volume backups at all."]
+    wrong = []
+    newest = max(b["created"] for b in backups)
+    if now - newest > timedelta(hours=26):
+        wrong.append(f"The newest backup is from {newest:%Y-%m-%d %H:%M} UTC, more than twenty-six hours ago; one is due every day at 09:00 UTC.")
+    if len(backups) > MOST:
+        wrong.append(f"There are {len(backups)} backups, more than the {MOST} Oracle's free tier covers, so it is keeping them longer than four days.")
     return wrong
 
 
@@ -72,22 +73,26 @@ def main() -> int:
         return 2
     now = datetime.now(timezone.utc)
     wrong = judge(backups, now)
-    fulls = sorted((b["created"] for b in backups if b["type"].upper() == "FULL"), reverse=True)
-    print(f"Oracle backups: {len(backups)} available, newest Full {fulls[0]:%Y-%m-%d %H:%M} UTC." if fulls else f"Oracle backups: {len(backups)} available.")
+    newest = max((b["created"] for b in backups), default=None)
+    print(f"Oracle backups: {len(backups)} available" + (f", newest {newest:%Y-%m-%d %H:%M} UTC." if newest else "."))
     for line in wrong:
         print("- " + line)
     return 1 if wrong else 0
 
 
 def self_test() -> int:
-    now = datetime(2026, 10, 21, tzinfo=timezone.utc)
-    week = timedelta(days=7)
-    good = [{"type": "FULL", "created": now - timedelta(days=2), "expires": now + 2 * week}, {"type": "INCREMENTAL", "created": now, "expires": now + week}]
+    now = datetime(2026, 10, 21, 13, 30, tzinfo=timezone.utc)
+    day = timedelta(days=1)
+
+    def daily(count: int, newest: datetime) -> list[dict]:
+        return [{"type": "INCREMENTAL", "created": newest - i * day, "expires": newest + (4 - i) * day} for i in range(count)]
+
+    today = now - timedelta(hours=4)
     checks = [
-        ("a recent Full kept two weeks is well", judge(good, now) == []),
-        ("an old Full is said", any("eight days" in w for w in judge([{"type": "FULL", "created": now - 3 * week, "expires": now + 3 * week}], now))),
-        ("no Full is said", any("no Full" in w for w in judge([{"type": "INCREMENTAL", "created": now, "expires": now + 3 * week}], now))),
-        ("all expiring soon is said", any("expires within a week" in w for w in judge([{"type": "FULL", "created": now, "expires": now + timedelta(days=3)}], now))),
+        ("four days of daily backups are well, with no Full", judge(daily(4, today), now) == []),
+        ("five in the minutes between are well", judge(daily(5, today), now) == []),
+        ("a day missed is said", any("twenty-six hours" in w for w in judge(daily(4, today - day), now))),
+        ("more than the free tier covers is said", any("free tier" in w for w in judge(daily(6, today), now))),
         ("none at all is said", any("no boot volume backups" in w for w in judge([], now))),
     ]
     for name, ok in checks:

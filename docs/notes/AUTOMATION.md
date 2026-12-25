@@ -51,9 +51,8 @@ should say what it is.
 - **Tester notes in the Discord** (request 107, answered "not for now" by Alan on 2026-10-21, entry 466: it stays off, no webhook is asked for, and the notes are passed on by hand): `scripts/tester-notes.py`, a step in nightly.yml. Posts each new "For <tester>" note
   once its fix is published, opening "Hey <name>,", through `DISCORD_TESTERS_WEBHOOK`; without it, the nightly's summary shows drafts.
   The notes in for-alan.md on 2026-10-21 are recorded as already passed on (`.github/tester-notes-posted.txt`). Undo: delete the secret.
-- **The weekly Oracle backup look** (request 106, replacing request 46's look by hand): `scripts/oracle-backups.py` and
-  `.github/workflows/oracle-backups.yml`, Mondays, with a key that can only read boot volume backups; keeps one issue labelled backups
-  open while the newest Full is over eight days old or every backup expires within a week. The five OCI secrets
-  were set on 2026-12-24; it is green once request 106's one line adds a permission. Undo: delete the secrets, or the Oracle user.
+- **The weekly Oracle backup look** is on since 2026-12-24 (request 106): `scripts/oracle-backups.py` and
+  `.github/workflows/oracle-backups.yml`, Mondays, with a key that can only read; keeps one issue labelled backups open while the newest
+  backup is over twenty-six hours old or more than five exist. Undo: delete the secrets, or the Oracle user.
 - **Thanking testers** goes with the tester notes: each note already opens with the thanks.
 - **The whole-server restore test** stays by hand: restoring needs more than read access, and nothing here should hold a key that can.
