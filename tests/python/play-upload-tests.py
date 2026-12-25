@@ -117,8 +117,8 @@ class Reply(Response):
 class Google:
     """A stand-in for the Play API: records each commit's tracks; refuses a commit with production in it when told to."""
 
-    def __init__(self, refusal: str | None = None):
-        self.refusal, self.puts, self.commits = refusal, [], []
+    def __init__(self, refusal: str | None = None, symbols: str | None = None):
+        self.refusal, self.symbols, self.puts, self.commits = refusal, symbols, [], []
 
     def post(self, url: str, **_) -> Reply:
         if url.endswith("/edits"):
@@ -126,6 +126,8 @@ class Google:
             return Reply(200, {"id": "e"})
         if "/bundles" in url:
             return Reply(200, {"versionCode": 281})
+        if "deobfuscationFiles" in url and self.symbols:
+            return Reply(400, {"error": {"message": self.symbols}})
         if ":commit" in url:
             if self.refusal and "production" in self.puts:
                 return Reply(400, {"error": {"message": self.refusal}})
@@ -143,19 +145,27 @@ class Google:
         return Reply(204, {})
 
 
-def sent(google: Google) -> list[list[str]]:
+def sent(google: Google, symbols: str | None = None) -> list[list[str]]:
     def ok(response, what):
         if response.status_code >= 300:
             raise SystemExit(what)
         return response.json()
 
     play.session = lambda: (google, {}, ok)
-    play.send(__file__, None, "1.0.0-nightly.281", ["internal", "alpha", "production"])
+    play.send(__file__, symbols, "1.0.0-nightly.281", ["internal", "alpha", "production"])
     return google.commits
 
 
 check("the three tracks go in one commit", sent(Google()) == [["internal", "alpha", "production"]])
 check("production refused, the testing tracks still get the build", sent(Google("Precondition check failed.")) == [["internal", "alpha"]])
+check("a build whose symbols Google already has still goes to production",
+      sent(Google(symbols="The App Bundle with version code 280 is added previously - the Deobfuscation File can't be modified."), __file__)
+      == [["internal", "alpha", "production"]])
+try:
+    sent(Google(symbols="Something else is wrong."), __file__)
+    check("any other refusal of the symbols still stops", False)
+except SystemExit:
+    check("any other refusal of the symbols still stops", True)
 check("a review in progress sends nothing", sent(Google("CHANGES_ALREADY_IN_REVIEW")) == [])
 
 

@@ -150,6 +150,9 @@ def production(dry_run: bool) -> int:
     requests.delete(f"{API}/edits/{edit}", headers=headers, timeout=60)
     if in_review(response):
         print("Production: Google is still reviewing earlier changes, so nothing was sent; the next nightly tries again.")
+    elif response.status_code == 403:
+        print(f"Production, {day}: blocked: the upload key may release to the testing tracks only (HTTP 403). In Play Console, Users and "
+              "permissions, it needs the right to release to production (request 132); then it goes by itself.")
     else:
         print(f"Production, {day}: blocked: Google refused it (HTTP {response.status_code}: {response.text[:300]}). It goes by itself the "
               "first night Google allows it.")
@@ -254,9 +257,14 @@ def send(aab: str, symbols: str | None, version: str, tracks: list[str]) -> int:
     print(f"bundle uploaded as version code {code}")
     if symbols:
         with open(symbols, "rb") as zipped:
-            ok(requests.post(f"{UPLOAD}/edits/{edit}/apks/{code}/deobfuscationFiles/nativeCode?uploadType=media",
-                             headers={**headers, "Content-Type": "application/octet-stream"}, data=zipped, timeout=900), "the native symbols")
-        print("native debug symbols uploaded")
+            response = requests.post(f"{UPLOAD}/edits/{edit}/apks/{code}/deobfuscationFiles/nativeCode?uploadType=media",
+                                     headers={**headers, "Content-Type": "application/octet-stream"}, data=zipped, timeout=900)
+        if response.status_code == 400 and "is added previously" in response.text:
+            # A build sent before keeps the symbols it came with, and still goes to the tracks that lack it.
+            print("native debug symbols are there already, from when this build was first sent")
+        else:
+            ok(response, "the native symbols")
+            print("native debug symbols uploaded")
     text = notes(version)
     for track in sending:
         body = {"track": track, "releases": [{"name": release_name(version), "versionCodes": [str(code)], "status": "completed",
