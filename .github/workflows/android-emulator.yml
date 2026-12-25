@@ -284,7 +284,7 @@ jobs:
             || echo "::warning::the site could not be asked to publish; the next push that touches it will"
 
       - name: Summary
-        if: success()
+        if: ${{ success() && !inputs.only_testlab }}
         run: |
           echo "### The screen sweep visited every place and its pages on the Android emulator, plain, at the largest text size and dark." >> "$GITHUB_STEP_SUMMARY"
           echo "### Real taps on the emulator: Take a picture, Choose a photo, Done and Continue each did their job, with the keyboard up and down." >> "$GITHUB_STEP_SUMMARY"
