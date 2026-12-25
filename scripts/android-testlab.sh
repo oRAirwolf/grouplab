@@ -30,10 +30,11 @@ closed=no
 for _ in $(seq 1 180); do
   sleep 5
   # Closed is its screen gone, as Test Lab sees it; the process may stay a while.
-  if ! adb shell dumpsys activity activities | grep -q "ActivityRecord.*$PKG/"; then closed=yes; break; fi
+  [ "$(adb shell dumpsys activity activities | grep -c "ActivityRecord.*$PKG/")" = 0 ] && { closed=yes; break; }
 done
 adb logcat -d > "$OUT/logcat.txt" 2>&1 || true
-adb pull "$RESULTS" "$OUT/$PHONE/" > /dev/null 2>&1 || true
+adb shell ls -laR "$RESULTS" > "$OUT/on-the-phone.txt" 2>&1 || true
+adb pull "$RESULTS" "$OUT/$PHONE/" > "$OUT/pull.log" 2>&1 || { echo "the results could not be pulled:"; tail -3 "$OUT/pull.log"; head -5 "$OUT/on-the-phone.txt"; }
 adb shell rm -f "${PUSHED}scenario-1.json" "${PUSHED}sample.png" || true
 
 echo "model=emulator,version=34,locale=en,orientation=portrait" > "$OUT/devices.txt"

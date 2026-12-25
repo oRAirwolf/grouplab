@@ -21,6 +21,10 @@ on:
         description: "Measuring only: build GroupLab Dev without Mono's LLVM code generator, which Release builds use since Alan's queue of 2026-11-24, to compare"
         type: boolean
         default: false
+      only_testlab:
+        description: "Request 62: only the rehearsal of Test Lab's game loop, none of the sweeps"
+        type: boolean
+        default: false
 
 concurrency:
   group: android-emulator-${{ github.ref }}
@@ -119,7 +123,7 @@ jobs:
           script: bash scripts/android-testlab.sh apk/grouplab-dev-x86_64.apk android-testlab
 
       - name: The screen sweep
-        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        if: ${{ !cancelled() && !inputs.only_testlab && steps.build.outcome == 'success' }}
         uses: reactivecircus/android-emulator-runner@v2
         timeout-minutes: 75
         with:
@@ -137,7 +141,7 @@ jobs:
       # Entry 353 step 2: real taps, adb's input where GroupLab Dev says each control is (scripts/android-touch.sh). Its own emulator start,
       # so it runs even when the sweep failed and the two answers come apart.
       - name: Real taps
-        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        if: ${{ !cancelled() && !inputs.only_testlab && steps.build.outcome == 'success' }}
         uses: reactivecircus/android-emulator-runner@v2
         timeout-minutes: 40
         with:
@@ -155,7 +159,7 @@ jobs:
       # Entry 461 section 2.1: what TalkBack would find, by machine: Android's accessibility node tree on the sweep's screens, every node
       # that can be tapped named, with a role and 48 dp to touch, and nothing that can be tapped missing (scripts/android-audit.sh).
       - name: Screen reader audit
-        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        if: ${{ !cancelled() && !inputs.only_testlab && steps.build.outcome == 'success' }}
         uses: reactivecircus/android-emulator-runner@v2
         timeout-minutes: 40
         with:
@@ -173,7 +177,7 @@ jobs:
       # Entry 414 section 2: GroupLab Dev stopped by Android in the middle of a reading, five times at different points, and started again
       # each time; a start that runs nothing fails here with Android's log kept (scripts/android-force-stop.sh).
       - name: Started again after a stop in the middle of a reading
-        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        if: ${{ !cancelled() && !inputs.only_testlab && steps.build.outcome == 'success' }}
         uses: reactivecircus/android-emulator-runner@v2
         timeout-minutes: 40
         with:
@@ -192,7 +196,7 @@ jobs:
       # when they changed, with the nightly they were taken on. A push made with this job's token starts no workflow.
       - name: The phone's screenshots
         id: screens
-        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        if: ${{ !cancelled() && !inputs.only_testlab && steps.build.outcome == 'success' }}
         continue-on-error: true
         uses: reactivecircus/android-emulator-runner@v2
         timeout-minutes: 60
@@ -212,7 +216,7 @@ jobs:
 
       # Entry 388 section 2: the quality sweep, only when asked for; its report is the step summary and the artifact, never a failure.
       - name: The quality sweep
-        if: ${{ !cancelled() && steps.build.outcome == 'success' && inputs.quality }}
+        if: ${{ !cancelled() && !inputs.only_testlab && steps.build.outcome == 'success' && inputs.quality }}
         continue-on-error: true
         uses: reactivecircus/android-emulator-runner@v2
         timeout-minutes: 90
@@ -234,7 +238,7 @@ jobs:
 
       # Entry 388 section 4: Phase 9's baseline on the emulator, only when asked for; a record of the emulator, never a gate.
       - name: The baseline on the emulator
-        if: ${{ !cancelled() && steps.build.outcome == 'success' && inputs.baseline }}
+        if: ${{ !cancelled() && !inputs.only_testlab && steps.build.outcome == 'success' && inputs.baseline }}
         continue-on-error: true
         uses: reactivecircus/android-emulator-runner@v2
         timeout-minutes: 90
@@ -251,7 +255,7 @@ jobs:
           script: bash scripts/android-perf.sh apk/grouplab-dev-x86_64.apk android-perf
 
       - name: Commit the phone's screenshots if they changed
-        if: ${{ !cancelled() && steps.build.outcome == 'success' && github.ref == 'refs/heads/main' }}
+        if: ${{ !cancelled() && !inputs.only_testlab && steps.build.outcome == 'success' && github.ref == 'refs/heads/main' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
