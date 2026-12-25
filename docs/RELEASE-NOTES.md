@@ -12,6 +12,27 @@ GroupLab 1.0 is ready to use and still in active development, so a new build arr
 
 ---
 
+## 1.0.0-nightly.281
+
+**2026-12-25**, commit `d07cf17`. Nightly.
+
+**What you will notice**
+
+- You can now set a bull aside as a sighter, so its shots count in no load and no figure, on the phone and the computer.
+- You can now mark one bull by hand on a sheet GroupLab read, without touching any other bull, where its holes were missed or misread.
+
+**Under the hood**
+
+- The check of a picture's sharpness and light before it is read now takes about a fifth of the time it did on the computer, with every result the same; phones run the same check.
+- GroupLab now writes the first lines of its log at once, so a start that is cut off still shows what happened.
+- The daily check on Google's test phones no longer runs twice at once when a phone changes a setting while it starts.
+- The phone test on Google's service can now fetch what each phone recorded; the files were readable by the development app alone.
+- GroupLab Dev, the test version, now runs its daily check on Google's test phones; before, it started there and did nothing.
+
+[Downloads for this build](https://github.com/oRAirwolf/grouplab/releases/tag/v1.0.0-nightly.281)
+
+---
+
 ## 1.0.0-nightly.280
 
 **2026-12-24**, commit `72cd31a`. Nightly.
