@@ -3,12 +3,17 @@ name: test lab
 # NOTES-FROM-PLANNING.md entry 318 section 3: GroupLab Dev's scenario on real and virtual phones in Firebase Test Lab, once a day, inside the
 # free plan (five real-phone and ten virtual runs a day; this uses three and one). Test Lab starts GroupLab Dev as a "game loop"; GroupLab Dev
 # runs scenario 1 (android/testlab/scenario-1.json) on the committed sample scan, whose consent is in samples/PROVENANCE.md, writes its
-# screenshots, control trees, results and log, and closes. Until Alan makes the Firebase project and sets its key (request 62), every run
+# screenshots, control trees, results and log, and closes. Test Lab's own "Passed" only means nothing crashed, so each phone's results are
+# fetched and judged by scripts/testlab-results.py. Until Alan makes the Firebase project and sets its key (request 62), every run
 # says so in one line and tests nothing. Nothing here can spend money: the Spark plan has no billing.
 on:
   schedule:
     - cron: "40 17 * * *"
   workflow_dispatch:
+    inputs:
+      look_at:
+        description: "Only read an earlier run's results, no phones: <bucket>/grouplab-<run id>, from its gcloud.log"
+        default: ""
 
 permissions:
   contents: read
@@ -49,7 +54,7 @@ jobs:
         if: steps.ready.outputs.ready == 'yes'
 
       - name: GroupLab Dev from the newest nightly
-        if: steps.ready.outputs.ready == 'yes'
+        if: steps.ready.outputs.ready == 'yes' && inputs.look_at == ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release download nightly -R "$GITHUB_REPOSITORY" -p grouplab-android-dev.apk -D apk
@@ -63,7 +68,7 @@ jobs:
           { echo "### Test Lab's phones today"; echo; sed 's/^/- /' devices.txt; } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Run the scenario
-        if: steps.ready.outputs.ready == 'yes'
+        if: steps.ready.outputs.ready == 'yes' && inputs.look_at == ''
         run: |
           args=()
           while read -r device; do args+=(--device "$device"); done < devices.txt
@@ -90,6 +95,31 @@ jobs:
           grep -o 'https://console.firebase.google.com[^ ]*' gcloud.log | head -1 | sed 's/^/Results in the Firebase console: /' >> "$GITHUB_STEP_SUMMARY" || true
           exit $status
 
+      - name: What GroupLab Dev did on each phone
+        if: always() && steps.ready.outputs.ready == 'yes'
+        env:
+          LOOK_AT: ${{ inputs.look_at }}
+        run: |
+          python3 scripts/testlab-results.py --self-test
+          if [ -n "$LOOK_AT" ]; then
+            [[ "$LOOK_AT" =~ ^test-lab-[a-z0-9-]+/grouplab-[0-9]+$ ]] || { echo "::error::look_at is not <bucket>/grouplab-<run id>"; exit 1; }
+            where="$LOOK_AT"
+          else
+            where=$(grep -oE 'test-lab-[a-z0-9-]+/grouplab-[0-9]+' gcloud.log | head -1)
+          fi
+          [ -n "$where" ] || { echo "::error::gcloud.log does not say where the results are"; exit 1; }
+          mkdir -p phones
+          gcloud storage cp -r "gs://$where/*" phones/ > fetch.log 2>&1 || { tail -5 fetch.log; echo "::error::the results could not be fetched"; exit 1; }
+          if [ -n "$LOOK_AT" ]; then
+            # The phones of that run, not today's.
+            for d in phones/*/; do basename "$d"; done | sed -E 's/^(.+)-([0-9]+)-([a-z]+)-([a-z]+)$/model=\1,version=\2,locale=\3,orientation=\4/' > devices.txt
+          fi
+          find phones -type f | sort
+          status=0
+          python3 scripts/testlab-results.py phones devices.txt > verdict.md || status=$?
+          cat verdict.md; cat verdict.md >> "$GITHUB_STEP_SUMMARY"
+          exit $status
+
       - uses: actions/upload-artifact@v6
         if: always() && steps.ready.outputs.ready == 'yes'
         with:
@@ -98,4 +128,8 @@ jobs:
             outcome.json
             gcloud.log
             devices.txt
+            verdict.md
+            phones
+            !phones/**/*.mp4
+            !phones/**/*.apk
           if-no-files-found: ignore
