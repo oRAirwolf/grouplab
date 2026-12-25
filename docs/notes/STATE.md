@@ -51,11 +51,11 @@ If something here disagrees with the logs, the logs are right and this file is o
 - **Performance** (Phase 9): the photo's marker search once, cut-outs side by side (2026-12-13); cut-outs within 8,000 px (2026-12-14);
   each place's reads are OpenCV's fixed work (question 106 (b)); the hole stage on a photo (2026-12-23), to be read off a phone's log next.
 - **Proof of the 31 "built, not proven" features**: docs/PROOF-CHECKLIST.md, one checklist of material; question 79 on five met.
-- **Stores**: Microsoft follows the nightlies (entry 369); Play's closed test is open (entry 490); Test Lab waits on request 62.
+- **Stores**: Microsoft follows the nightlies (entry 369); Play's closed test is open (entry 490); Test Lab is set up and waits on one role (request 62).
 - **Deferred on purpose**: the designer's canvas and automatic detection on a bought target; nine are recognized by fingerprint.
 - **A numbered release** (made by release.yml from a tag): only when Alan asks, after the eight checks in `docs/RELEASE-PLAN.md`.
 
-1. Request 61, GroupLab Dev on the iPad (yes, 2026-12-24), when the iPad is on the cable; Alan's two pastes (106, 62).
+1. Request 61, GroupLab Dev on the iPad (yes, 2026-12-24), when the iPad is on the cable; Alan's one line each for 106 and 62: then `gh workflow run` oracle-backups.yml and testlab.yml, and each closes on its first green run.
 2. The pale .338 holes over a white backer still missed (report 60): three on two photos, the only ones like them; it needs more such photos.
 3. Request 83, the M834 printing from the computer; request 50's sitting, when Alan has it.
 

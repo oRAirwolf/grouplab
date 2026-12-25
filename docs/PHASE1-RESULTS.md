@@ -651,6 +651,17 @@ Ballistics' own words. The computer is unchanged. Held by
 - **Nightly 280 had published** (16:37 UTC) and is on the internal and closed tracks; nothing needed rerunning.
 - **Request 61: yes**, waiting for the iPad on the cable. **70 and 16: closed.** **The iPad's driver: A**, a standing yes for that driver.
 
+## Requests 106 and 62: the first real runs of the two setup scripts (2026-12-24)
+
+- **Oracle**: secrets set. The look got 404 NotAuthorizedOrNotFound: ListBootVolumeBackups also needs VOLUME_INSPECT (Oracle's policy
+  reference), which the policy left out. The key of the never activated user was accepted; a refused one gets 401.
+- **`oracle-reader.sh`**: asks for an email where an identity domain wants one, turns off every capability but API keys (Alan did both by hand
+  first), gives both permissions, and finds its policy on a second run: `oci iam policy list` needs `--compartment-id`, and the error was hidden.
+  Options read from Oracle's own command line, 3.99.1; the flow rehearsed against stand-ins.
+- **Firebase**: project and key set. The run chose four phones, then 403 on Google's results bucket, which needs `roles/editor`; the
+  script gives that now. Test Lab shuts down on 2027-09-30 (Google's notice in gcloud); a replacement is needed before then.
+- Neither workflow has had a green run yet; each waits on one line from Alan.
+
 ## Decision log
 
 One line per method choice where there was a real alternative: what was rejected, and why.

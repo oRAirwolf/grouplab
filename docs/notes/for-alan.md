@@ -1,4 +1,4 @@
-**Open: 21.** Most urgent: **131**, the countries for the public Google Play listing, about two minutes; the first public Android release probably waits on it. Then the two pastes, **106** and **62**, and one word on the learning loop's baseline, under "Entry 531: which requests no longer need you" below.
+**Open: 21.** Most urgent: **131**, the countries for the public Google Play listing, about two minutes; the first public Android release probably waits on it. Then one line each for **106** and **62**, under a minute, and one word on the learning loop's baseline, under "Entry 531: which requests no longer need you" below.
 **Reading a photo, faster** (not a request, 2026-12-23, your item c): finding the holes takes about half as long on a photo of a diamond sheet, and the two new torn-hole rules no longer slow your weekend photo down (they had, before any nightly carried them). The holes found are the same on all 472 readings of the pictures kept here.
 **Your targets of the weekend, the missed and invented holes** (not a request, 2026-12-23; the photo you sent on 20 December, 25 shots of .264): GroupLab missed the hole above bull 1, because hairline tears stretched its outline, and counted a staple beside the load block as a shot. That made 25 marks for 25 bulls, so it also moved four good shots to the wrong bulls to fit the staple in. Both faults are fixed: your sheet now reads all 25 shots at their own bulls, and its mean radius goes from 0.826 in to 0.274 in. Over every picture here, read at its own caliber and again as a .338, 68 missed holes are found and 53 false marks go (shadows, creases, handwriting, slivers of printed line, that staple), every one looked at, with no real hole lost. The matching now refuses such a chain as well: with both faults put back, every good shot stays at its own bull, and the result says "Bull 1 has no hole and bull 25 has two" and where to look, on the phone and the computer, instead of putting the moved shots down to the zero. (Your rifle's group on that sheet really is about half an inch low and a quarter inch right, so the zero correction itself stays.) Two corrections to what the log suggested: the marker beside bull 1's hole was not why it was dropped, its torn outline was; and the mark by the data block was on the paper, the staple itself. The photo is now a standing test with all 25 holes on their own bulls. I then tried one missed hole and one false mark on every sheet here and fixed two more cases: a false mark could switch on a zero that was not there, and one mark more than bulls could lose a zero that was. Your sheet with the lines drawn from bull to impact, and scan 6's table, are now tests. In the next nightly. The folder grouplab-local/weekend-2026-12-20 did not exist, so if other sheets read badly, send them from the app.
 **Zeroing sheets were badly misread, fixed** (not a request, 2026-12-24, error report 94): on GroupLab's four zeroing grids the title and the numbers along the axes were counted as shots, so somebody's scan with five holes gave 69 and 79. It is fixed in nightly 278. If you analyzed a scan of a zeroing grid before that, read it again. I do not have that person's scans, so it is proven on drawn sheets; **a scan of one of yours with a few holes in it would settle it**, whenever you next zero.
@@ -399,7 +399,7 @@ Your rule of 24 December: Code does device and platform checks itself, and asks 
 **One word from you:**
 - **The learning loop's baseline on the server**: yes or no, below.
 
-**One paste each, about three minutes:** **106** (Oracle) and **62** (Firebase).
+**One short line each, under a minute:** **106** (Oracle) and **62** (Firebase): you ran both scripts, and each left out one permission.
 
 **Shrunk; Code does the rest:**
 - **33** and **50**, the phones: pair each once; then only holding the Fold 7 over a sheet is yours.
@@ -725,9 +725,23 @@ error report it offers, or say so. Entry 513: this no longer holds the Mac App S
 
 **Changed 2026-11-26 (request 121):** use Mac build 248 or later; every Mac App Store and TestFlight build up to 247 closes the moment it opens.
 
-## 106. A weekly look at the Oracle backups without you: one paste, about three minutes, whenever suits (entries 462 and 531)
+## 106. The weekly look at the Oracle backups: one more line, under a minute (entries 462 and 531)
 
-**Your part now (entry 531): one paste into Oracle Cloud Shell.** It replaces fifteen minutes of clicking, and request 46 with it.
+**Your part now (2026-12-24): one line into Oracle Cloud Shell.** You ran the script and the five secrets are set, but the first look was
+refused, and the fault was the script's: listing boot volume backups also needs "inspect volumes", which its policy left out. **The
+user's key is not refused:** Oracle's words are 404 NotAuthorizedOrNotFound, where a refused key gets 401, so a user never activated is
+fine as it is. The new permission lets that user see the volumes' names and sizes, and change nothing.
+
+```
+p=$(oci iam policy list --all --compartment-id "$OCI_TENANCY" --name grouplab-backup-reader --query 'data[0].id' --raw-output) && oci iam policy update --policy-id "$p" --statements '["Allow group BackupReaders to read boot-volume-backups in tenancy", "Allow group BackupReaders to inspect volumes in tenancy"]' --version-date "" --force > /dev/null && echo "OK: the policy is changed" || { echo "STOP: the policy was not changed; the words above say why"; false; }
+```
+
+**A good answer:** `OK: the policy is changed`, and "106 changed". Code starts the look again and closes this on its first green run. The
+script itself now does this, asks for an email where Oracle wants one, and turns off every way to sign in but the key, as you did by hand.
+
+**As it was first asked:**
+
+One paste into Oracle Cloud Shell. It replaces fifteen minutes of clicking, and request 46 with it.
 
 It makes one user that can only list the boot volume backups, one group, one policy and one key, and puts the key straight into GitHub's
 secrets; nobody sees the key, and nothing on the server is touched. **To undo it,** paste the same line with ` undo` at its end: the user,
@@ -743,7 +757,7 @@ GitHub, never against your account, so if it stops it says STOP and why, and not
 
 3. It shows a short code and an address: open the address on any device, type the code, approve.
 
-**A good answer:** the last line, `OK: five secrets set`, and "request 106 done".
+A good answer was the last line, `OK: five secrets set`, and "request 106 done".
 
 ## 105. For later, not urgent: twenty minutes with a real screen reader (entry 461 section 2.1)
 
@@ -912,9 +926,25 @@ build, is no longer needed, and with it off the two groups can never drift apart
 TestFlight; under Internal Testing choose GroupLab Team; in the group's settings turn off automatic distribution of new builds. **A good
 answer:** "done". If the setting is named differently, a screenshot of the group's page is enough.
 
-## 62. Firebase Test Lab: GroupLab Dev on real phones every day, free: one paste, about three minutes, whenever you choose (entries 318 and 531)
+## 62. Firebase Test Lab: GroupLab Dev on real phones every day, free: one more line, under a minute (entries 318 and 531)
 
-**Your part now (entry 531): one paste into Google Cloud Shell.** It replaces the seven steps of 30 September.
+**Your part now (2026-12-24): one line into Google Cloud Shell.** You ran the script and Test Lab is set up (project
+grouplab-testlab-121216, Analytics off). The first run chose its four phones, then could not upload the app: Google's own results bucket
+takes a run only from an account that is Editor of the project, and the script had given it less. **What the line changes:** GroupLab's
+account becomes Editor of that one project, which holds nothing else and has no billing, so its key could do anything there and nothing
+anywhere else. A bucket of our own would avoid that, but needs a billing account.
+
+```
+gcloud projects add-iam-policy-binding grouplab-testlab-121216 --member="serviceAccount:grouplab-ci@grouplab-testlab-121216.iam.gserviceaccount.com" --role=roles/editor --condition=None > /dev/null && echo "OK: Test Lab may take the runs" || { echo "STOP: the role was not given; the words above say why"; false; }
+```
+
+**A good answer:** `OK: Test Lab may take the runs`, and "62 changed". Code starts the run; after that it goes every day by itself.
+**Worth knowing:** Google says it shuts Firebase Test Lab down on 30 September 2027, and names its Developer Device Platform as the
+replacement. Code looks at that well before then.
+
+**As it was first asked:**
+
+One paste into Google Cloud Shell. It replaces the seven steps of 30 September.
 
 **Why:** every day GroupLab Dev then reads the sample scan and walks every tab on three real phones and one virtual one, and Code reads the
 pictures and logs. It makes a project of its own on the free plan with no billing, so nothing can be charged, and an account that can only
@@ -930,7 +960,7 @@ run tests there; its key goes straight into GitHub's secrets. **To undo it,** pa
 
 3. Approve the short code on GitHub. If it says to open the Firebase console once and accept its terms, do that and paste it again.
 
-**A good answer:** the last line, `OK: Test Lab is ready`, and "request 62 done". Every run after that is Code's.
+A good answer was the last line, `OK: Test Lab is ready`, and "request 62 done". Every run after that is Code's.
 
 ## 61. GroupLab Dev on your iPad by cable: a yes, nothing to do by hand (entries 315 and 531)
 

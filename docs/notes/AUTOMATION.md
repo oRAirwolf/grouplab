@@ -53,7 +53,7 @@ should say what it is.
   The notes in for-alan.md on 2026-10-21 are recorded as already passed on (`.github/tester-notes-posted.txt`). Undo: delete the secret.
 - **The weekly Oracle backup look** (request 106, replacing request 46's look by hand): `scripts/oracle-backups.py` and
   `.github/workflows/oracle-backups.yml`, Mondays, with a key that can only read boot volume backups; keeps one issue labelled backups
-  open while the newest Full is over eight days old or every backup expires within a week. Without the five OCI secrets it says so and
-  does nothing. Undo: delete the secrets, or the Oracle user.
+  open while the newest Full is over eight days old or every backup expires within a week. The five OCI secrets
+  were set on 2026-12-24; it is green once request 106's one line adds a permission. Undo: delete the secrets, or the Oracle user.
 - **Thanking testers** goes with the tester notes: each note already opens with the thanks.
 - **The whole-server restore test** stays by hand: restoring needs more than read access, and nothing here should hold a key that can.
