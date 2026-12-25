@@ -31,7 +31,7 @@ If something here disagrees with the logs, the logs are right and this file is o
 - **Built 2026-12-23, in nightly 277:** public issues 3, 4, 5 and 2 (points 4 and 5), Capture and Result as tabs (90, 91), and report 93 (across and
   up exchanged on a turned, hand-marked photo). The four public replies are posted; look there for answers (issue 2 asks which build).
   Question 123 (b), a rectangle's figures turn with the photo, and report 94, a zeroing grid's words counted as holes, are in nightly 278. **95 and 96**: two loads on one sheet, in 279. **85**: no photo, cause not found.
-- **Entry 532**, for the nightly after 280: the picture check, first log lines, sighters and one bull by hand (plain look, DESIGN NEEDED). **Owed:**
+- **Entry 532**, in nightly 281: the picture check, first log lines, sighters and one bull by hand (plain look, DESIGN NEEDED). **Owed:**
   the iPad's own `read.capture` time in PERFORMANCE.md.
 - **Report 97** (2026-12-24): Export all my data failed on every trimmed Android build; fixed in nightly 280, with
   entry 531's screen reader fixes and the sample check. The emulator's walk now exports.
@@ -50,11 +50,11 @@ If something here disagrees with the logs, the logs are right and this file is o
 - **Performance** (Phase 9): the photo's marker search once, cut-outs side by side (2026-12-13); cut-outs within 8,000 px (2026-12-14);
   each place's reads are OpenCV's fixed work (question 106 (b)); the hole stage on a photo (2026-12-23), to be read off a phone's log next.
 - **Proof of the 31 "built, not proven" features**: docs/PROOF-CHECKLIST.md, one checklist of material; question 79 on five met.
-- **Stores**: Microsoft follows the nightlies (entry 369); Play's closed test is open (entry 490); Test Lab is set up; its fix passed the emulator rehearsal and awaits a nightly (62).
+- **Stores**: Microsoft follows the nightlies (entry 369); Play's closed test is open (entry 490); Test Lab checks each day's build on three real phones and one virtual (62, closed).
 - **Deferred on purpose**: the designer's canvas and automatic detection on a bought target; nine are recognized by fingerprint.
 - **A numbered release** (made by release.yml from a tag): only when Alan asks, after the eight checks in `docs/RELEASE-PLAN.md`.
 
-1. Request 61, GroupLab Dev on the iPad (yes, 2026-12-24), when the iPad is on the cable; 62: once a nightly carries the fix, run testlab.yml; close on every step passed.
+1. Request 61, GroupLab Dev on the iPad (yes, 2026-12-24), when the iPad is on the cable.
 2. The pale .338 holes over a white backer still missed (report 60): three on two photos, the only ones like them; it needs more such photos.
 3. Request 83, the M834 printing from the computer; request 50's sitting, when Alan has it.
 
@@ -65,7 +65,7 @@ If something here disagrees with the logs, the logs are right and this file is o
 - **GroupLab Dev on the iPad** (61, yes): the iPad on the cable; Code then makes its App ID and profiles by machine.
 - **The phones**: not reachable over adb since 2026-09-30; one pairing each (request 33).
 
-Open requests in `docs/notes/for-alan.md`: **20**, sorted by what each needs under "Entry 531: which requests no longer need you".
+Open requests in `docs/notes/for-alan.md`: **19**, sorted by what each needs under "Entry 531: which requests no longer need you".
 **Before any device or platform request, Code does it itself** (entry 531; CLAUDE.md has the tools); a request is only for a secret, a
 physical object, a decision or another person, and Windows settings, the cloud account and the server are asked first with the undo.
 
@@ -76,7 +76,7 @@ Two, in `docs/QUESTIONS-FOR-PLANNING.md` (123 answered (b) and 122 answered by A
 
 ## Builds and the site
 
-- **Last nightly:** 1.0.0-nightly.280 (2026-12-24), report 97 and entry 531. The stores follow by their workflows. GitHub had few
+- **Last nightly:** 1.0.0-nightly.281 (2026-12-25), entry 532. The stores follow by their workflows. GitHub had few
   Mac runners: a Mac job cancelled with no steps is that, and is rerun.
 - **The site** follows main by itself (website.yml), and after the Store's version, a changed App Store or Mac App Store line (entry 530) and
   either screenshot job (entry 476).

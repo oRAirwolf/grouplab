@@ -1,9 +1,10 @@
-**Open: 20.** Most urgent: **132**, one tick in Play Console, a minute; no public Google Play release can go out before it. **62** is Code's: its first run was green but tested nothing; the fix now passes a rehearsal, and the next nightly carries it to the real phones.
+**Open: 19.** Most urgent: **132**, one tick in Play Console, a minute; no public Google Play release can go out before it.
 **Entry 532, your five for the week** (not a request, 2026-12-25), one line each:
-- **1. The picture check, faster:** its four steps take about a fifth of the time they did on the computer (85 ms to 17), and all 357 different photographs kept here read exactly as before. Your iPad's own time comes from the first build that carries it, when the iPad is next on the cable.
+- **1. The picture check, faster:** its four steps take about a fifth of the time they did on the computer (85 ms to 17), and all 357 different photographs kept here read exactly as before. Your iPad's own time comes from the next photo of a sheet you take on it with the new build; Code reads it from the log when the iPad is on the cable.
 - **2. The first log lines at once:** a start cut off in its first seconds now leaves its lines, so an empty log no longer hides whether GroupLab crashed or was closed.
 - **3. Sighters, and one bull by hand:** you can set any bull aside as a sighter, so its shots count in no load and no figure, and mark one bull by hand without touching the others, on the phone and the computer.
 - **4. The audit:** five documents had something out of date and are put right (the Mac App Store in the testing guide, Oracle's weekly check and the two scripts in RESTORE.md, how builds reach Microsoft's Store, what Test Lab proves so far); RESTORE.md now has a row for Google Play's public release. The site and the README were right.
+- **Nightly 281 carries all of it** (2026-12-25), and is the first build checked on Google's real phones (request 62, closed).
 - **5. Google Play's launch day:** every sentence that changes is written and waiting. Every six hours GitHub looks at the public store page as a stranger would; the day it opens, the words go in by themselves and this file tells you, with the link.
 **DESIGN NEEDED** (entry 532 section 3): how setting a bull aside as a sighter, and marking one bull by hand, should look. What is there now is a plain first look: on the phone a button "Set bulls aside as sighters" on How you shot this sheet, with **S** before a bull set aside, and "Mark this bull by hand" under a chosen bull in Fix holes; on the computer two buttons under "I will pick bulls" and one under "Which bull each shot belongs to". A sighter's bull and a bull marked by hand do not look different on the picture yet. For a canvas; the working parts do not wait for it.
 **Reading a photo, faster** (not a request, 2026-12-23, your item c): finding the holes takes about half as long on a photo of a diamond sheet, and the two new torn-hole rules no longer slow your weekend photo down (they had, before any nightly carried them). The holes found are the same on all 472 readings of the pictures kept here.
@@ -947,9 +948,9 @@ build, is no longer needed, and with it off the two groups can never drift apart
 TestFlight; under Internal Testing choose GroupLab Team; in the group's settings turn off automatic distribution of new builds. **A good
 answer:** "done". If the setting is named differently, a screenshot of the group's page is enough.
 
-## 62. Firebase Test Lab: GroupLab Dev on real phones every day, free: nothing to do, Code finishes it (entries 318 and 531)
+## 62. Firebase Test Lab: GroupLab Dev on real phones every day, free (entries 318 and 531)
 
-**Nothing for you now: Code closes this with the first run whose every step passed on every phone.** Test Lab is set up (project
+**Answered 2026-12-25, closed:** nightly 281 ran on three real phones and one virtual one, and all 20 steps passed on each: the sample read with its 25 holes, the same result on all four, and every tab opened. It runs every day by itself now and goes red if any step fails on any phone. Test Lab is set up (project
 grouplab-testlab-121216, Analytics off). GroupLab's account is Editor of that one project, which holds nothing else and has no billing. To
 undo that: in Google Cloud Shell, the line you ran with `add-iam-policy-binding` changed to `remove-iam-policy-binding`.
 

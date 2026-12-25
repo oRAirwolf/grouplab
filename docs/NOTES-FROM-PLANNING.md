@@ -28,7 +28,7 @@ only written record of why much of this project is the way it is.
 
 ## 2026-12-25, entry 532: a queue for the week: iPhone picture check speed, the first log lines, sighters and one bull by hand, an audit, and the Play launch day
 
-**Status: actioned 2026-12-25.** 1: done on the computer, every result the same; **waiting:** the iPad's own time, from the first build that carries it, when the iPad is on the cable. 2: done. 3: done behind a plain first look, with a DESIGN NEEDED line. 4: done; nothing on the site or in the README was wrong. 5: ready and held; `play-launch.yml` puts it in the day the listing opens, which waits on request 132.
+**Status: actioned 2026-12-25.** 1: done on the computer, every result the same; **waiting:** the iPad's own time, from the first photo read there on a build that carries it; the simulator reads a scan, which skips this check. 2: done. 3: done behind a plain first look, with a DESIGN NEEDED line. 4: done; nothing on the site or in the README was wrong. 5: ready and held; `play-launch.yml` puts it in the day the listing opens, which waits on request 132.
 
 **From the planning session, on Alan's word (2026-12-25 about 06:25 UTC, in the planning chat):** Alan chose all five of the
 candidates offered for the week ("1 2 3 4 5"), in this order. Code was idle at the time, the week was at 2%, and it resets 2026-12-31

@@ -50,7 +50,7 @@ so a record of the emulator rather than a phone, and never a gate. Its figures a
 
 ## Entry 532 section 1, 2026-12-25: the picture check, about five times sooner, every result the same
 
-On Alan's iPad mini, nightly 278 read the sample photo in 11.3 s, of which the picture check (`S4.capture`) took 8.1 s and finding the holes 1.1 s.
+On Alan's iPad mini, nightly 278 read a photo of a real sheet in 11.3 s, of which the picture check (`S4.capture`) took 8.1 s and finding the holes 1.1 s.
 The check has four steps, and each was timed on TACIT-BLUE on a real photo made 12 MP:
 
 | On TACIT-BLUE, in ms | Before (b08d572f) | After |
@@ -68,8 +68,9 @@ The check has four steps, and each was timed on TACIT-BLUE on a real photo made 
 
 Proof: `CaptureQualitySpeedTests` compares the counting with the old sorting, and the flattening with one row at a time, to the bit; and all 357
 different photographs kept here were read by b08d572f and by this code with the same words, and the same written reading to the byte for each of
-the 141 that wrote one. **No iPhone or iPad has timed it yet**: the log now has the four steps on a line `read.capture`, and the iPad's own figure
-goes here from the first build that carries it.
+the 141 that wrote one. On the iPhone simulator 30 readings gave the same four `result=` fingerprints before and after (ios-app runs 51568779933 and 51745550454),
+but what it reads is a scan, which skips this check, so it gives no time. **No iPhone or iPad has timed it yet**: the log now has the four steps
+on a line `read.capture`, and the iPad's own figure goes here from the first photo read there on a build that carries it.
 
 ## Alan's queue of 2026-12-23, item c: the hole stage on a photo, every result the same
 

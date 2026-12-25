@@ -695,6 +695,8 @@ Ballistics' own words. The computer is unchanged. Held by
 - **Request 62's fix, rehearsed on the emulator.** The first two found that the results could not be fetched: a file GroupLab Dev copies out
   could be read by GroupLab Dev alone. The third (run 51742003287) passed all 20 steps with the results fetched by adb. A fourth, on the entry's own code, ran the
   scenario twice at once, because Android made the screen again three seconds in; the loop is now taken once, and run 51747292025 passed.
+- **Request 62 closed on the real phones, nightly 281.** Test Lab run 51764005997: all 20 steps passed on three real phones and one virtual one,
+  read from each phone's own results, 25 holes on each and the same `result=65620ff3f590e8a8`, in 1.0 to 1.9 seconds.
 
 ## Decision log
 

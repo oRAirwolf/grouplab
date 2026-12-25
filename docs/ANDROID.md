@@ -456,8 +456,9 @@ scenario folder, runs `scenario-N.json`, copies the results to `Android/data/org
 pull, and closes. `scripts/android-testlab.sh` rehearses that order on the emulator. `.github/workflows/testlab.yml` runs scenario 1
 (`android/testlab/scenario-1.json`, the committed sample scan read and every tab photographed) once a day on three real phones and one
 virtual phone chosen from Test Lab's own list by `scripts/testlab-devices.py`, inside the free plan, and
-`scripts/testlab-results.py` fails the run unless every step passed on every phone. Test Lab does not check GroupLab yet: its first green
-run tested nothing, and no run on its phones has passed with the fix (request 62).
+`scripts/testlab-results.py` fails the run unless every step passed on every phone. The first run that
+tested anything was nightly 281's, on 2026-12-25: all 20 steps passed on all four, each reading the sample's 25 holes with one `result=`
+fingerprint (request 62).
 
 **The emulator's screen sweep** (entry 352 item 1): `.github/workflows/android-emulator.yml` builds GroupLab Dev for x86_64
 (`-p:GroupLabDev=true -p:GroupLabEmulator=true`, with OpenCV built for x86_64 from the phone's own build script), starts an x86_64

@@ -8709,9 +8709,9 @@
    "kind": "decided",
    "where": "website/build.py (mac_store_card) and docs/notes/external-status.md: GroupLab has been in the Mac App Store since 1.0.275 on 18 December 2026 (entry 530, entry 532 section 4)."
   },
-  "Test Lab does not check GroupLab yet: its first green run tested nothing, and no run on its phones has passed with the fix (request 62).": {
-   "kind": "measurement",
-   "where": "docs/PHASE1-RESULTS.md, the section on request 62: run 51730120523 was green with no results from any phone, and scripts/testlab-results.py failed it afterwards."
+  "The first run that tested anything was nightly 281's, on 2026-12-25: all 20 steps passed on all four, each reading the sample's 25 holes with one `result=` fingerprint (request 62).": {
+   "kind": "measured",
+   "where": "Test Lab run 51764005997, 2026-12-25: each phone's own results.json and log, judged by scripts/testlab-results.py (docs/PHASE1-RESULTS.md, entry 532)."
   }
  },
  "rules": [
