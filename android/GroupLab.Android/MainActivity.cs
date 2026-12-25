@@ -381,6 +381,7 @@ public class MainActivity : AvaloniaMainActivity
             {
                 Directory.CreateDirectory(back);
                 File.WriteAllText(Path.Combine(back, "results.json"), new System.Text.Json.Nodes.JsonObject { ["ok"] = false, ["error"] = why }.ToJsonString());
+                LetOut(Path.Combine(back, "results.json"));
             }
             catch (Exception e) when (e is IOException or UnauthorizedAccessException)
             {
@@ -401,6 +402,7 @@ public class MainActivity : AvaloniaMainActivity
                     string to = Path.Combine(back, Path.GetRelativePath(results, file));
                     Directory.CreateDirectory(Path.GetDirectoryName(to)!);
                     File.Copy(file, to, overwrite: true);
+                    LetOut(to);
                 }
             }
             catch (Exception e) when (e is IOException or UnauthorizedAccessException)
@@ -411,6 +413,10 @@ public class MainActivity : AvaloniaMainActivity
             RunOnUiThread(FinishAndRemoveTask);
         };
         return name;
+
+        // A file made here is the application's alone, and the rehearsal on 2026-12-25 found adb, which is how the results are fetched, refused
+        // every one of them; adb is in the folder's group, so the group may read.
+        static void LetOut(string file) => File.SetUnixFileMode(file, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.GroupRead | UnixFileMode.GroupWrite);
     }
 
     /// <summary>The extra that shows GroupLab Dev's black idle screen (entry 268), with any value.</summary>
