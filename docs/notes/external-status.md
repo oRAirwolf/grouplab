@@ -46,16 +46,9 @@ Written by scripts/status-note.py from the testflight and store status workflows
 <!-- /status:store-search -->
 
 <!-- status:play -->
-## Google Play production, 2026-12-25 06:16 UTC
+## Google Play production, 2026-12-25 10:56 UTC
 
-- Production, 2026-12-25: blocked: Google refused it (HTTP 403: {
--   "error": {
--     "code": 403,
--     "message": "The caller does not have permission",
--     "status": "PERMISSION_DENIED"
--   }
-- }
-- ). It goes by itself the first night Google allows it.
+- Production, 2026-12-25: blocked: the upload key may release to the testing tracks only (HTTP 403). In Play Console, Users and permissions, it needs the right to release to production (request 132); then it goes by itself.
 <!-- /status:play -->
 
 ## Google Play production application, written by hand (request 125, not a status block)
