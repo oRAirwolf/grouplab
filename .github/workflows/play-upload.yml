@@ -79,7 +79,8 @@ jobs:
         env:
           VERSION: ${{ steps.files.outputs.version }}
         run: |
-          set -eu
+          # pipefail: a refusal used to be hidden by tee and the step called green.
+          set -euo pipefail
           pip install --quiet google-auth requests
           aab=$(ls play/*.aab | head -1)
           symbols=$(ls play/*native-symbols*.zip 2>/dev/null | head -1 || true)

@@ -30,7 +30,10 @@ jobs:
     env:
       KEY: ${{ secrets.FIREBASE_TESTLAB_KEY }}
       PROJECT: ${{ vars.FIREBASE_PROJECT_ID }}
-      DEVICE_FOLDER: /sdcard/Android/data/org.grouplab.app.dev/files/testlab
+      # What is pushed goes through the shared temporary folder: Test Lab pushes before it installs, and Android gives an application no
+      # right to a folder of its own that somebody else made first. scripts/android-testlab.sh rehearses the same order on an emulator.
+      PUSHED: /data/local/tmp/grouplab-testlab-
+      RESULTS: /sdcard/Android/data/org.grouplab.app.dev/files/testlab-results
     steps:
       - name: Is Test Lab set up
         id: ready
@@ -75,8 +78,8 @@ jobs:
           status=0
           gcloud firebase test android run --project "$PROJECT" --type game-loop --app apk/grouplab-android-dev.apk --scenario-numbers 1 \
             "${args[@]}" \
-            --other-files "$DEVICE_FOLDER/scenario-1.json=android/testlab/scenario-1.json,$DEVICE_FOLDER/sample.png=samples/gl-cf25-ltr-d-25-shots-600-dpi.png" \
-            --directories-to-pull "$DEVICE_FOLDER/results" \
+            --other-files "${PUSHED}scenario-1.json=android/testlab/scenario-1.json,${PUSHED}sample.png=samples/gl-cf25-ltr-d-25-shots-600-dpi.png" \
+            --directories-to-pull "$RESULTS" \
             --timeout 15m --results-dir "grouplab-$GITHUB_RUN_ID" --format=json > outcome.json 2> gcloud.log || status=$?
           # Each phone's outcome; the full log is kept as an artifact. The key never reaches either.
           python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
@@ -112,7 +115,7 @@ jobs:
           gcloud storage cp -r "gs://$where/*" phones/ > fetch.log 2>&1 || { tail -5 fetch.log; echo "::error::the results could not be fetched"; exit 1; }
           if [ -n "$LOOK_AT" ]; then
             # The phones of that run, not today's.
-            for d in phones/*/; do basename "$d"; done | sed -E 's/^(.+)-([0-9]+)-([a-z]+)-([a-z]+)$/model=\1,version=\2,locale=\3,orientation=\4/' > devices.txt
+            for d in phones/*/; do basename "$d"; done | sed -nE 's/^(.+)-([0-9]+)-([a-z]+)-([a-z]+)$/model=\1,version=\2,locale=\3,orientation=\4/p' > devices.txt
           fi
           find phones -type f | sort
           status=0

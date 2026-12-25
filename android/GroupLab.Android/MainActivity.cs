@@ -338,12 +338,16 @@ public class MainActivity : AvaloniaMainActivity
     /// <summary>The action Firebase Test Lab starts a game loop test with (entry 318 section 3).</summary>
     internal const string TestLoopAction = "com.google.intent.action.TEST_LOOP";
 
+    /// <summary>What Test Lab pushes for a game loop, in Android's shared temporary folder, with this in front of each name.</summary>
+    internal const string TestLoopPushed = "/data/local/tmp/grouplab-testlab-";
+
     /// <summary>
-    /// GroupLab Dev only, entry 318 section 3: a Test Lab game loop. Test Lab pushes the scenarios and the picture they read into this
-    /// application's own folder on shared storage (<c>Android/data/org.grouplab.app.dev/files/testlab</c>, which it reads with no permission),
-    /// and starts GroupLab Dev with this action and a loop number. Scenario N is <c>scenario-N.json</c> there. Everything in that folder is
-    /// copied into the scenario folder, the results are copied back to <c>testlab/results</c> when the run ends, for Test Lab to pull, and
-    /// GroupLab Dev then closes, which is how a game loop says it has finished. Returns the scenario's name, or null for any other start.
+    /// GroupLab Dev only, entry 318 section 3: a Test Lab game loop. Test Lab pushes the scenario and the picture it reads, then installs
+    /// GroupLab Dev and starts it with this action and a loop number. They come through the shared temporary folder, because a folder of
+    /// this application's own that exists before it is installed belongs to somebody else and cannot be read (request 62, the first run).
+    /// They are copied into the scenario folder, the results are copied to <c>testlab-results</c> in this application's folder on shared
+    /// storage when the run ends, for Test Lab to pull, and GroupLab Dev then closes, which is how a game loop says it has finished. With no
+    /// scenario to run it says so in the results and closes too. Returns the scenario's name, or null for any other start.
     /// </summary>
     private string? TestLoop(Intent? intent)
     {
@@ -353,26 +357,44 @@ public class MainActivity : AvaloniaMainActivity
         }
 
         int loop = intent.GetIntExtra("scenario", 1);
-        string from = Path.Combine(shared, "testlab"), into = Path.Combine(FilesDir!.AbsolutePath, "scenario");
+        string name = string.Create(System.Globalization.CultureInfo.InvariantCulture, $"scenario-{loop}.json");
+        string into = Path.Combine(FilesDir!.AbsolutePath, "scenario"), back = Path.Combine(shared, "testlab-results");
+        string? why = null;
         try
         {
             Directory.CreateDirectory(into);
-            foreach (string file in Directory.Exists(from) ? Directory.GetFiles(from) : [])
+            foreach (string file in new[] { "sample.png", name })
             {
-                File.Copy(file, Path.Combine(into, Path.GetFileName(file)), overwrite: true);
+                File.Copy(TestLoopPushed + file, Path.Combine(into, file), overwrite: true);
             }
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
         {
             GroupLab.App.Diagnostics.DiagnosticLog.Exception(GroupLab.App.Diagnostics.LogLevel.Warn, "testlab.copy", e);
+            why = "what Test Lab pushed could not be read: " + e.GetType().Name;
         }
 
-        GroupLab.App.Diagnostics.DiagnosticLog.Info("testlab.loop", ("scenario", loop));
+        GroupLab.App.Diagnostics.DiagnosticLog.Info("testlab.loop", ("scenario", loop), ("ready", why is null));
+        if (why is not null)
+        {
+            try
+            {
+                Directory.CreateDirectory(back);
+                File.WriteAllText(Path.Combine(back, "results.json"), new System.Text.Json.Nodes.JsonObject { ["ok"] = false, ["error"] = why }.ToJsonString());
+            }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+            {
+                GroupLab.App.Diagnostics.DiagnosticLog.Exception(GroupLab.App.Diagnostics.LogLevel.Warn, "testlab.results", e);
+            }
+
+            new Handler(Looper.MainLooper!).PostDelayed(FinishAndRemoveTask, 5000);
+            return name;
+        }
+
         GroupLab.Mobile.Dev.Scenario.Finished += results =>
         {
             try
             {
-                string back = Path.Combine(from, "results");
                 Directory.CreateDirectory(back);
                 foreach (string file in Directory.GetFiles(results, "*", SearchOption.AllDirectories))
                 {
@@ -388,7 +410,7 @@ public class MainActivity : AvaloniaMainActivity
 
             RunOnUiThread(FinishAndRemoveTask);
         };
-        return string.Create(System.Globalization.CultureInfo.InvariantCulture, $"scenario-{loop}.json");
+        return name;
     }
 
     /// <summary>The extra that shows GroupLab Dev's black idle screen (entry 268), with any value.</summary>

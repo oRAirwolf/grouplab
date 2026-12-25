@@ -101,7 +101,25 @@ jobs:
           sudo udevadm trigger --name-match=kvm
           ls -l /dev/kvm
 
+      # Request 62: the first run on Test Lab's phones never ran the scenario and was called passed, so its order of doing things (push, then
+      # install, then start with the game loop's action) is done here first.
+      - name: Test Lab's game loop, rehearsed
+        uses: reactivecircus/android-emulator-runner@v2
+        timeout-minutes: 25
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          ram-size: 4096M
+          disk-size: 6000M
+          force-avd-creation: false
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back emulated
+          disable-animations: true
+          script: bash scripts/android-testlab.sh apk/grouplab-dev-x86_64.apk android-testlab
+
       - name: The screen sweep
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         uses: reactivecircus/android-emulator-runner@v2
         timeout-minutes: 75
         with:
@@ -272,6 +290,7 @@ jobs:
         with:
           name: android-emulator-sweep
           path: |
+            android-testlab
             android-sweep
             android-touch
             android-audit
