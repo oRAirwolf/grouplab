@@ -646,6 +646,8 @@ Ballistics' own words. The computer is unchanged. Held by
 - **The upload would have been put off.** Production was sent as a second submission seconds after the closed track's, with a rule to
   send nothing while Google reviews anything. `scripts/play-upload.py` now sends all three tracks in one submission, and sends the testing
   tracks alone if Google refuses production. Tested against a stand-in; the first real proof is the next nightly.
+- **Production seems to have no countries.** `play-upload.py --read-only` reads 177 for the closed track and an empty reply (HTTP 204) for
+  production. Only Play Console can set them: request 131.
 - **Nightly 280 had published** (16:37 UTC) and is on the internal and closed tracks; nothing needed rerunning.
 - **Request 61: yes**, waiting for the iPad on the cable. **70 and 16: closed.** **The iPad's driver: A**, a standing yes for that driver.
 

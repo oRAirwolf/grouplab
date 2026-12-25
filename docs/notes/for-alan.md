@@ -1,4 +1,4 @@
-**Open: 20.** Most urgent: nothing with a deadline. Quickest are the two pastes, **106** and **62**, and one word on the learning loop's baseline, under "Entry 531: which requests no longer need you" below.
+**Open: 21.** Most urgent: **131**, the countries for the public Google Play listing, about two minutes; the first public Android release probably waits on it. Then the two pastes, **106** and **62**, and one word on the learning loop's baseline, under "Entry 531: which requests no longer need you" below.
 **Reading a photo, faster** (not a request, 2026-12-23, your item c): finding the holes takes about half as long on a photo of a diamond sheet, and the two new torn-hole rules no longer slow your weekend photo down (they had, before any nightly carried them). The holes found are the same on all 472 readings of the pictures kept here.
 **Your targets of the weekend, the missed and invented holes** (not a request, 2026-12-23; the photo you sent on 20 December, 25 shots of .264): GroupLab missed the hole above bull 1, because hairline tears stretched its outline, and counted a staple beside the load block as a shot. That made 25 marks for 25 bulls, so it also moved four good shots to the wrong bulls to fit the staple in. Both faults are fixed: your sheet now reads all 25 shots at their own bulls, and its mean radius goes from 0.826 in to 0.274 in. Over every picture here, read at its own caliber and again as a .338, 68 missed holes are found and 53 false marks go (shadows, creases, handwriting, slivers of printed line, that staple), every one looked at, with no real hole lost. The matching now refuses such a chain as well: with both faults put back, every good shot stays at its own bull, and the result says "Bull 1 has no hole and bull 25 has two" and where to look, on the phone and the computer, instead of putting the moved shots down to the zero. (Your rifle's group on that sheet really is about half an inch low and a quarter inch right, so the zero correction itself stays.) Two corrections to what the log suggested: the marker beside bull 1's hole was not why it was dropped, its torn outline was; and the mark by the data block was on the paper, the staple itself. The photo is now a standing test with all 25 holes on their own bulls. I then tried one missed hole and one false mark on every sheet here and fixed two more cases: a false mark could switch on a zero that was not there, and one mark more than bulls could lose a zero that was. Your sheet with the lines drawn from bull to impact, and scan 6's table, are now tests. In the next nightly. The folder grouplab-local/weekend-2026-12-20 did not exist, so if other sheets read badly, send them from the app.
 **Zeroing sheets were badly misread, fixed** (not a request, 2026-12-24, error report 94): on GroupLab's four zeroing grids the title and the numbers along the axes were counted as shots, so somebody's scan with five holes gave 69 and 79. It is fixed in nightly 278. If you analyzed a scan of a zeroing grid before that, read it again. I do not have that person's scans, so it is proven on drawn sheets; **a scan of one of yours with a few holes in it would settle it**, whenever you next zero.
@@ -570,11 +570,25 @@ nothing in it is published). Then install the newest build in TestFlight once it
 **A good answer:** "258 closed on the iPad, the log is saved" (or "258 opened fine"), and "259 opens". If 258 opens fine on your iPad,
 say so too: it would mean the crash needs something Apple's device has, and Code looks again.
 
+## 131. Choose the countries for GroupLab's public Google Play listing, about two minutes
+
+**Opened 2026-12-24. Needed before the first public Android release.** Google's interface lists 177 countries and regions for the closed test and
+answers with nothing at all for production, which most likely means none is chosen there yet. Google lets only the Play Console set
+it, so Code cannot. Until it is set, Google will probably refuse the public release, or offer it to nobody; the testing tracks go on.
+
+1. In Play Console, open GroupLab, then Test and release, **Production**, and the **Countries / regions** tab.
+2. Add countries and regions. **Recommended: all of them**, as the closed test has. Save, and send the change for review if it asks.
+3. Do not make a release there: Code's upload does that.
+
+If countries are already chosen there, change nothing and say so.
+
+**A good answer:** "131: done, all countries", or which ones you left out, or "they were already there".
+
 ## 125. Play production: approved by Google on 24 December 2026 (declined once, 4 December)
 
 **Answered 2026-12-24: Google approved GroupLab for production.** The public pages say so, and that the listing opens to everyone once
-Google has reviewed the first public release. Each nightly now goes to production in the same submission as the testing tracks; nothing is
-needed from you. Nightly 280 was refused at 18:24 UTC that day, the last try before this was written.
+Google has reviewed the first public release. Each nightly now goes to production in the same submission as the testing tracks; the
+one thing left is request 131. Nightly 280 was refused at 18:24 UTC that day, the last try before this was written.
 
 **23 December 2026: you applied again.** Play Console checked that at least 12 testers were opted in and showed no exact count, so none is
 written anywhere. The download page, the Android test page, the README, PLATFORM-SUPPORT.md and ANDROID.md say GroupLab applied again on

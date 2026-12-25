@@ -22,7 +22,7 @@ If something here disagrees with the logs, the logs are right and this file is o
   they go to App Review again. The cable tool needs Apple's old driver; Windows Update brings the wrong one back; Alan's standing yes (driver: A) is to take it off again (RESTORE.md).
 - **LLVM on for the iPhone and iPad** (question 120 (b), `GroupLabAppleLlvm`; RESTORE.md has the undo).
 - **Google approved Play production on 2026-12-24** (request 125). Each nightly goes to production with the testing tracks in one submission
-  (`scripts/play-upload.py`); the next nightly is the first proof, in external-status.md's `status:play` block. The public words say the
+  (`scripts/play-upload.py`); the next nightly is the first proof, in external-status.md's `status:play` block, but production seems to have no countries chosen (request 131). The public words say the
   listing opens once Google has reviewed that release. **The day it opens** they change again, with the Features entry
   `play-closed-test`, the user guide (and its PDF), TESTING-GUIDE.md and PHONE-PARITY.md.
 - **Alan's weekend targets (2026-12-20)**, in nightly 276: a torn hole is found by its solid dark middle, a long mark on a photo is refused
@@ -61,11 +61,12 @@ If something here disagrees with the logs, the logs are right and this file is o
 
 ## Blocked, and on what
 
+- **The first public Play release**: the countries, set only in Play Console (request 131).
 - **The iPhone Duo's inner screen** waits on Xcode 27.2; **the M220 labels** (entry 380) on request 77's photos.
 - **GroupLab Dev on the iPad** (61, yes): the iPad on the cable; Code then makes its App ID and profiles by machine.
 - **The phones**: not reachable over adb since 2026-09-30; one pairing each (request 33).
 
-Open requests in `docs/notes/for-alan.md`: **20**, sorted by what each needs under "Entry 531: which requests no longer need you".
+Open requests in `docs/notes/for-alan.md`: **21**, sorted by what each needs under "Entry 531: which requests no longer need you".
 **Before any device or platform request, Code does it itself** (entry 531; CLAUDE.md has the tools); a request is only for a secret, a
 physical object, a decision or another person, and Windows settings, the cloud account and the server are asked first with the undo.
 
