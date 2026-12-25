@@ -158,6 +158,18 @@ check("the three tracks go in one commit", sent(Google()) == [["internal", "alph
 check("production refused, the testing tracks still get the build", sent(Google("Precondition check failed.")) == [["internal", "alpha"]])
 check("a review in progress sends nothing", sent(Google("CHANGES_ALREADY_IN_REVIEW")) == [])
 
+
+
+class Blank(Response):
+    headers: dict = {}
+
+    def json(self) -> dict:
+        raise ValueError("no JSON")
+
+
+check("a reply that is not a list of countries is not read as none", "could not be read" in play.countries_line("production", Blank(200, "")))
+check("the countries are counted", "offered in 2 countries" in play.countries_line("alpha", Reply(200, {"countries": [{}, {}]})))
+
 for f in failed:
     print("FAILED", f)
 print(f"play upload: {passed} passed, {len(failed)} failed")

@@ -191,6 +191,18 @@ def session():
     return requests, headers, ok
 
 
+def countries_line(track: str, response) -> str:
+    """Where one track is offered, in words; a reply that is not the list is shown as it came, never read as no countries."""
+    try:
+        data = response.json() if response.status_code < 300 else None
+    except ValueError:
+        data = None
+    if not isinstance(data, dict):
+        kind = response.headers.get("Content-Type", "no type")
+        return f"{track}: its countries could not be read, HTTP {response.status_code}, {kind}, {len(response.text)} characters: {response.text[:200]!r}"
+    return f"{track}: offered in {len(data.get('countries') or [])} countries and regions, rest of world {bool(data.get('restOfWorld'))}"
+
+
 def read_only() -> int:
     requests, headers, ok = session()
     edit = ok(requests.post(f"{API}/edits", headers=headers, timeout=60), "a new edit")["id"]
@@ -201,13 +213,11 @@ def read_only() -> int:
                 print(f"{track}: {r.get('name')} codes {','.join(r.get('versionCodes') or [])} {r.get('status')}")
             ready, why = (production_ready if track == "production" else closed_track_ready)(data)
             print(f"{track}: {'would send' if ready else 'would skip'}, {why}")
-        # Where production is offered is set in Play Console; with no country a public release reaches nobody.
-        where = requests.get(f"{API}/edits/{edit}/countryAvailability/production", headers=headers, timeout=60)
-        if where.status_code < 300:
-            data = where.json()
-            print(f"production: offered in {len(data.get('countries') or [])} countries and regions, rest of world {bool(data.get('restOfWorld'))}")
-        else:
-            print(f"production: its countries could not be read, HTTP {where.status_code} {where.text[:300]}")
+        # Where production is offered is set in Play Console; with no country a public release reaches nobody. The closed track beside it
+        # shows whether the question itself was answered.
+        for track in ("alpha", "production"):
+            where = requests.get(f"{API}/edits/{edit}/countryAvailability/{track}", headers=headers, timeout=60)
+            print(countries_line(track, where))
         listing = ok(requests.get(f"{API}/edits/{edit}/listings/en-US", headers=headers, timeout=60), "the en-US listing")
         print(json.dumps({k: listing.get(k) for k in ("title", "shortDescription", "fullDescription")}, ensure_ascii=False, indent=1))
     finally:
