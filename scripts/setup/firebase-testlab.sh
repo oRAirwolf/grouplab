@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Request 62 as one paste into Google Cloud Shell (NOTES-FROM-PLANNING.md entry 531): a Firebase project of its own for Test Lab on the free
-# plan, an account that can only run tests there, and the secret and variable .github/workflows/testlab.yml waits for. Alan runs it.
+# plan, an account that can act in that project and nowhere else, and the secret and variable .github/workflows/testlab.yml waits for. Alan runs it.
+# The account is Editor there, because Google's own results bucket takes a run from nobody less, and a bucket of ours needs billing.
 # No billing account is attached, so nothing can be charged. The key exists only in this run's temporary folder and in GitHub's secret.
 #   bash firebase-testlab.sh          makes them
 #   bash firebase-testlab.sh undo     deletes the project (Google keeps it 30 days, then it is gone) and the secret and variable
@@ -40,7 +41,7 @@ esac
 account="grouplab-ci@$project.iam.gserviceaccount.com"
 gcloud iam service-accounts describe "$account" --project "$project" > /dev/null 2>&1 \
   || gcloud iam service-accounts create grouplab-ci --display-name="GroupLab CI" --project "$project" || stop "the account was not made"
-for role in roles/cloudtestservice.testAdmin roles/firebase.analyticsViewer; do
+for role in roles/editor; do
   done=""
   # A new account takes a few seconds to be known.
   for _ in 1 2 3 4 5 6; do

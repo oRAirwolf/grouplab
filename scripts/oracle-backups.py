@@ -54,6 +54,12 @@ def listed() -> list[dict]:
     return [{"type": b.type, "created": b.time_created, "expires": b.expiration_time} for b in items if b.lifecycle_state == "AVAILABLE"]
 
 
+def refusal(error: Exception) -> str:
+    """The error's kind with Oracle's status and one-word code; never its message, which can name the account."""
+    said = [type(error).__name__] + [str(x) for x in (getattr(error, "status", None), getattr(error, "code", None)) if x]
+    return " ".join(said)
+
+
 def main() -> int:
     missing = [n for n in NEEDED if not os.environ.get(n)]
     if missing:
@@ -62,7 +68,7 @@ def main() -> int:
     try:
         backups = listed()
     except Exception as error:  # the SDK raises its own kinds; the message is Oracle's and carries no secret
-        print(f"Oracle backups: Oracle could not be asked ({type(error).__name__}).")
+        print(f"Oracle backups: Oracle could not be asked ({refusal(error)}).")
         return 2
     now = datetime.now(timezone.utc)
     wrong = judge(backups, now)
