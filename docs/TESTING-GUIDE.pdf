@@ -217,7 +217,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 11 0 R >>
 endobj
 11 0 obj
-<< /Length 7116 >>
+<< /Length 7137 >>
 stream
 q
 0.141732 0 0 -0.141732 0 792 cm
@@ -288,8 +288,8 @@ BT /F1 71 Tf 1 0 0 -1 494 4374 Tm (been proved against a large body of real targ
 BT /F1 71 Tf 1 0 0 -1 395 4476 Tm (-) Tj ET
 BT /F1 71 Tf 1 0 0 -1 494 4476 Tm (Linux and macOS are built and tested on every push. Nobody uses Linux day to day, and the Apple silicon) Tj ET
 BT /F1 71 Tf 1 0 0 -1 494 4564 Tm (Mac build has been run on two Macs with Apple silicon, by two testers; the platform statement on the) Tj ET
-BT /F1 71 Tf 1 0 0 -1 494 4652 Tm (download page says exactly what has been checked. The Mac copy is not in the Mac App Store yet; it goes) Tj ET
-BT /F1 71 Tf 1 0 0 -1 494 4740 Tm (there once Apple approves it, and the download page says where its review stands.) Tj ET
+BT /F1 71 Tf 1 0 0 -1 494 4652 Tm (download page says exactly what has been checked. The Mac App Store has carried GroupLab too since 18) Tj ET
+BT /F1 71 Tf 1 0 0 -1 494 4740 Tm (December 2026; that copy follows the nightlies one review at a time, and the download page has the link.) Tj ET
 0.078431 0.078431 0.078431 rg
 BT /F1 99 Tf 1 0 0 -1 381 4926 Tm (Telling somebody when it is wrong) Tj ET
 0.745098 0.745098 0.745098 rg
@@ -1450,23 +1450,23 @@ xref
 0000014056 00000 n 
 0000017709 00000 n 
 0000017837 00000 n 
-0000025006 00000 n 
-0000025134 00000 n 
-0000027028 00000 n 
-0000291866 00000 n 
-0000291940 00000 n 
-0000292066 00000 n 
-0000292186 00000 n 
-0000292307 00000 n 
-0000292480 00000 n 
-0000292604 00000 n 
-0000292730 00000 n 
-0000292871 00000 n 
-0000293006 00000 n 
-0000293149 00000 n 
-0000293280 00000 n 
+0000025027 00000 n 
+0000025155 00000 n 
+0000027049 00000 n 
+0000291887 00000 n 
+0000291961 00000 n 
+0000292087 00000 n 
+0000292207 00000 n 
+0000292328 00000 n 
+0000292501 00000 n 
+0000292625 00000 n 
+0000292751 00000 n 
+0000292892 00000 n 
+0000293027 00000 n 
+0000293170 00000 n 
+0000293301 00000 n 
 trailer
 << /Size 27 /Root 1 0 R >>
 startxref
-293411
+293432
 %%EOF

@@ -450,12 +450,14 @@ whether it worked, its time and the memory held), the screenshots, the trees and
 `mobile/GroupLab.Mobile/Dev/Scenario.cs`. The older extras stay as shortcuts. The Play build is built without any of it.
 
 **Firebase Test Lab** (entry 318 section 3), in GroupLab Dev only: Test Lab starts GroupLab Dev as a "game loop" test, with the action
-`com.google.intent.action.TEST_LOOP` and a loop number N. GroupLab Dev copies what Test Lab pushed into its own folder on shared storage,
-`Android/data/org.grouplab.app.dev/files/testlab/` (read with no permission), into the scenario folder, runs `scenario-N.json`, copies the
-results back to `testlab/results/` for Test Lab to pull, and closes. `.github/workflows/testlab.yml` runs scenario 1
+`com.google.intent.action.TEST_LOOP` and a loop number N. GroupLab Dev copies what Test Lab pushed into the
+shared temporary folder (`/data/local/tmp/grouplab-testlab-*`; a folder of its own made before it is installed cannot be read) into the
+scenario folder, runs `scenario-N.json`, copies the results to `Android/data/org.grouplab.app.dev/files/testlab-results/` for Test Lab to
+pull, and closes. `scripts/android-testlab.sh` rehearses that order on the emulator. `.github/workflows/testlab.yml` runs scenario 1
 (`android/testlab/scenario-1.json`, the committed sample scan read and every tab photographed) once a day on three real phones and one
-virtual phone chosen from Test Lab's own list by `scripts/testlab-devices.py`, inside the free plan; until request 62's project and key
-exist it says so and tests nothing.
+virtual phone chosen from Test Lab's own list by `scripts/testlab-devices.py`, inside the free plan, and
+`scripts/testlab-results.py` fails the run unless every step passed on every phone. Test Lab does not check GroupLab yet: its first green
+run tested nothing, and no run on its phones has passed with the fix (request 62).
 
 **The emulator's screen sweep** (entry 352 item 1): `.github/workflows/android-emulator.yml` builds GroupLab Dev for x86_64
 (`-p:GroupLabDev=true -p:GroupLabEmulator=true`, with OpenCV built for x86_64 from the phone's own build script), starts an x86_64

@@ -55,8 +55,16 @@ public static class AimedBulls
     /// </summary>
     public static IReadOnlyList<IReadOnlyList<int>> Rows(IEnumerable<BullAim> bulls)
     {
+        var all = bulls.ToList();
+        var counted = all.Where(b => b.Scoring).Select(b => b.Index).ToHashSet();
+        return [.. Printed(all).Select(r => (IReadOnlyList<int>)[.. r.Where(counted.Contains)]).Where(r => r.Count > 0)];
+    }
+
+    /// <summary>The rows as printed, a bull set aside as a sighter still in its place (entry 532 section 3), so no row or column changes its number.</summary>
+    public static IReadOnlyList<IReadOnlyList<int>> Printed(IEnumerable<BullAim> bulls)
+    {
         ArgumentNullException.ThrowIfNull(bulls);
-        var scoring = bulls.Where(b => b.Scoring).Select(b => (b.Index, At: b.Declared ?? b.Image)).OrderBy(b => b.At.Y).ToList();
+        var scoring = bulls.Where(b => b.Scoring || b.SetAside).Select(b => (b.Index, At: b.Declared ?? b.Image)).OrderBy(b => b.At.Y).ToList();
         if (scoring.Count == 0)
         {
             return [];

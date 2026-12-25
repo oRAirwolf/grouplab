@@ -76,16 +76,17 @@ public partial class WebsiteWorkflowTests
     }
 
     /// <summary>
-    /// Nothing else may start it, which is the other half of the same rule, with five exceptions, each a job that pushes content the site
+    /// Nothing else may start it, which is the other half of the same rule, with six exceptions, each a job that pushes content the site
     /// is built from with its own token, which starts no workflow, so the paths filter never sees it: entry 459 section 7, the nightly's
     /// notes and README; entry 476 finding 1, the Store's version on /download/ and the phone's screenshots; entry 479 section 7, the
-    /// weekly screenshots; entry 516 section 1, the App Store's version on /download/. Each dispatches it once, after its push, and still
+    /// weekly screenshots; entry 516 section 1, the App Store's version on /download/; entry 532 section 5, the words of the day Google Play
+    /// opens. Each dispatches it once, after its push, and still
     /// through the same group, so a burst still publishes once.
     /// </summary>
     [Fact]
     public void NoOtherWorkflowStartsTheWebsiteWorkflow()
     {
-        string[] allowed = ["nightly.yml", "screenshots.yml", "android-emulator.yml", "store-status.yml", "testflight.yml"];
+        string[] allowed = ["nightly.yml", "screenshots.yml", "android-emulator.yml", "store-status.yml", "testflight.yml", "play-launch.yml"];
         var found = new List<string>();
         foreach (string file in OtherWorkflows())
         {
@@ -99,7 +100,7 @@ public partial class WebsiteWorkflowTests
 
         bool Allowed(string f) => allowed.Any(a => f == a + ": gh workflow run website.yml");
         Assert.True(found.Count(f => !Allowed(f)) == 0 && found.GroupBy(f => f).All(g => g.Count() <= 1),
-            "only a person, a change to its content, and the four jobs that push its content with their own token may publish the website: "
+            "only a person, a change to its content, and the six jobs that push its content with their own token may publish the website: "
             + string.Join(", ", found));
     }
 

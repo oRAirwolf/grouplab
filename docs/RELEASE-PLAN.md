@@ -46,9 +46,9 @@ Alan wants GroupLab in the Microsoft Store, with new releases pushed to it autom
   `gh secret set AZURE_AD_APPLICATION_SECRET -R oRAirwolf/grouplab`. Until then, a release whose Store login fails says "the Store secret may
   have expired", with Entra's error code, and never the secret.
 - **Versions only go up.** The Store refuses a package whose version is not above the last one it accepted. The first submission is the
-  draft's `0.2.0.0`, so the next stable release sent to the Store has to be `0.2.1` or later.
-- **What goes where:** stable releases go to the Store's public listing when Alan asks for one by name, as today. Nightlies stay on GitHub
-  only. If a beta train exists later, its builds can go to a Store package flight for testers; nothing is built for that until it exists.
+  draft's `0.2.0.0`; the nightlies sent since 1.0 are `1.0.<build>.0`, so a numbered release sent to the Store has to be above the newest.
+- **What goes where:** every nightly that passes its checks and publishes its notes goes to the Store by itself (entry 513,
+  `store-follow.yml`). If a beta train exists later, its builds can go to a Store package flight for testers; nothing is built for that until it exists.
 - The Store needs Windows 10 version 1809 or later for an MSIX, later than the downloaded version's 1607, and the minimums table says so.
 - The listing, ready to paste, is `docs/store/LISTING.md`. Alan's part is request 38.
 

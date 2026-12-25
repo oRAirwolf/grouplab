@@ -26,6 +26,49 @@ only written record of why much of this project is the way it is.
 
 ---
 
+## 2026-12-25, entry 532: a queue for the week: iPhone picture check speed, the first log lines, sighters and one bull by hand, an audit, and the Play launch day
+
+**Status: actioned 2026-12-25.** 1: done on the computer, every result the same; **waiting:** the iPad's own time, from the first build that carries it, when the iPad is on the cable. 2: done. 3: done behind a plain first look, with a DESIGN NEEDED line. 4: done; nothing on the site or in the README was wrong. 5: ready and held; `play-launch.yml` puts it in the day the listing opens, which waits on request 132.
+
+**From the planning session, on Alan's word (2026-12-25 about 06:25 UTC, in the planning chat):** Alan chose all five of the
+candidates offered for the week ("1 2 3 4 5"), in this order. Code was idle at the time, the week was at 2%, and it resets 2026-12-31
+02:00 UTC. Weekly guard as usual (85%; 88% for a finishing block). Error reports and suggestions first, as always. Each item ships in the
+nightlies as it is done, with its own line in for-alan.md. Anything that can be judged by looking becomes a DESIGN NEEDED line, not a
+decision.
+
+### 1. The picture check on iPhone and iPad, faster
+
+On Alan's iPad mini with build 278 (request 129), a real sheet took 11.3 s in all; the hole finding was 1.1 s of it and the picture check
+(`S4.capture`) 8.1 s. Measure where those 8.1 s go, on the simulator and over the cable on the iPad (the iPad check now repeats by itself
+for each build), and make the slowest parts faster without changing any result (the same `result=` fingerprint on every local picture).
+Record the before and after in PERFORMANCE.md, and the iPad's own figure from the first build that carries it.
+
+### 2. The first log lines out at once (issue 6)
+
+The log reaches its file every two seconds, so an empty log only says a run ended in its first two seconds, whether it crashed or was
+closed. Write the first lines (start, `app.shown`) out at once, on iPhone and iPad first and on the other platforms where it costs
+nothing, so the two can be told apart. Prove it with a start cut off on purpose, as the 24 December false sighting was.
+
+### 3. The two later parts of issues 95 and 96 (Alan's yes, brought forward)
+
+(a) Set a bull aside as a sighter, so its shot is not counted in any load's figures, on the phone and the computer. (b) On a GroupLab
+sheet, mark one bull by hand when its holes were not found or were misread, without marking the whole sheet by hand. Where and how
+they look is a DESIGN NEEDED line for a canvas; build the working parts and the tests behind a plain first look, and say so.
+
+### 4. A consistency and tour audit after 24 and 25 December
+
+Google's production approval, the 177 countries, the iPhone hold lifted (1.0.279 with Apple), the Mac 1.0.276 review, the Microsoft
+Store, nightlies 277 to 280, requests 106 and 62 closing: check that the README, grouplab.org, the guides, the release notes and the
+assets all agree with what is true now. Fix what is wrong in the same change; anything visual is a DESIGN NEEDED line.
+
+### 5. The Play launch day, ready ahead
+
+STATE lists what changes the day the public listing opens (the Features entry `play-closed-test`, the user guide and its PDF,
+TESTING-GUIDE.md, PHONE-PARITY.md, the download page, the Android test page, the README, PLATFORM-SUPPORT.md, ANDROID.md). Prepare every
+one of those changes now, held so they go out the same day by one switch, and have the read-only Play check say when the listing is
+public (the public store page answers for a signed-out visitor). Alan will post his own Discord announcement that day; tell him in
+for-alan.md the moment it is public, with the public link.
+
 ## 2026-12-24, entry 531: run device and platform checks yourself, and automate every open request that a machine can do
 
 **Status: actioned 2026-12-24.** 1: the rule is in CLAUDE.md and STATE.md. 2: every open request reviewed; 28 became 24 (127, 111, 59 and 46

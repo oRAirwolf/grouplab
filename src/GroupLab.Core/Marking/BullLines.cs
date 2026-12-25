@@ -205,6 +205,18 @@ public static class BullChoosing
         };
     }
 
+    /// <summary>Entry 532 section 3(b): the button for the chosen bull, which starts marking it by hand or stops.</summary>
+    public static string ByHandButton(bool byHand) => byHand ? "Stop marking this bull by hand" : "Mark this bull by hand";
+
+    /// <summary>What a bull marked by hand is told beside its shots; empty for any other.</summary>
+    public static string ByHandSays(MarkingState state, int bull)
+    {
+        ArgumentNullException.ThrowIfNull(state);
+        return state.Bulls.FirstOrDefault(b => b.Index == bull) is { ByHand: true } aim
+            ? $"{(aim.Label.All(char.IsDigit) ? "Bull " + aim.Label : aim.Label)} is marked by hand: it holds only the holes you add to it. The other bulls stay as GroupLab read them."
+            : "";
+    }
+
     /// <summary>"No unsure holes", "1 unsure hole", "3 unsure holes".</summary>
     public static string UnsureCount(int count) => count switch
     {

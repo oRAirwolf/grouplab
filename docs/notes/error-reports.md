@@ -38,7 +38,10 @@ before anything else. The Mac's copy carries no LLVM, so a Mac report that looks
 - **Not a fault.** During request 129's check Code launched GroupLab again within about two seconds of a start, which ended the first run; the next start
   reported it (reference 2026-12-24_12b890c6). iPadOS has no crash report for it, and the five other starts of 278 there are ordinary.
 - **What it teaches about issue 6:** the log reaches its file every two seconds, so an empty log says only that the run ended in its first two
-  seconds, whatever the reason. The sighting of 19 December may be the same. Writing the first lines out at once would tell the two apart; not built.
+  seconds, whatever the reason. The sighting of 19 December may be the same. Writing the first lines out at once would tell the two apart.
+- **Built 2026-12-25** (entry 532 section 2): for its first 20 seconds GroupLab writes each line out as it is logged, on every platform. A test cuts a
+  run off at its start and finds its lines, and the emulator run does the same to a real start. From the first build after nightly 280, an empty
+  log means the run ended before GroupLab's own code began. The issue stays open for the next sighting.
 
 ## 94, 2026-12-24, nightly 276 on Windows (diagnostics with a note): a zeroing sheet with five holes gave 69 and 79
 

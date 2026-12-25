@@ -80,10 +80,11 @@ public static class CaptureQualities
     /// the sheet is <paramref name="widthInches"/> by <paramref name="heightInches"/>. Markings are the markers or codes read against those the
     /// sheet has, null for a sheet with none.
     /// </summary>
-    public static CaptureQuality Measure(GrayImage image, Homography pageToImage, double widthInches, double heightInches, double offAxisDegrees, int? markingsRead = null, int? markingsExpected = null)
+    public static CaptureQuality Measure(GrayImage image, Homography pageToImage, double widthInches, double heightInches, double offAxisDegrees, int? markingsRead = null, int? markingsExpected = null, Action<string>? took = null)
     {
         ArgumentNullException.ThrowIfNull(image);
         ArgumentNullException.ThrowIfNull(pageToImage);
+        var clock = System.Diagnostics.Stopwatch.StartNew();
         double least = LeastPixelsPerInch(pageToImage, widthInches, heightInches);
         double ppi = Math.Clamp(least, 20, RectifiedCap);
 
@@ -95,9 +96,19 @@ public static class CaptureQualities
         {
             var toRectified = Homography.Compose(pageToImage.Inverse(), new Homography([ppi, 0, -inset * ppi, 0, ppi, -inset * ppi, 0, 0, 1]));
             var sheet = PortableImaging.WarpPerspective(image, toRectified, w, h);
+            Took("flatten");
             blur = Blur(sheet) is var sigma && !double.IsNaN(sigma) ? sigma / ppi : null;
+            Took("focus");
             worst = DirectionalBlur(sheet) is var along && !double.IsNaN(along) ? along / ppi : null;
+            Took("shake");
             (clipped, level) = Exposure(sheet);
+            Took("exposure");
+        }
+
+        void Took(string step)
+        {
+            took?.Invoke(string.Create(CultureInfo.InvariantCulture, $"{step}={clock.ElapsedMilliseconds}"));
+            clock.Restart();
         }
 
         static double Part(double value, double fine, double useless) =>
@@ -146,45 +157,86 @@ public static class CaptureQualities
     {
         ArgumentNullException.ThrowIfNull(image);
         int w = image.Width, h = image.Height;
-        var slopes = new List<(double Slope, int X, int Y)>();
+        var px = image.Pixels;
+
+        // The slope is half the root of a whole number, the two differences' squares added, so the steepest are found by counting how many
+        // pixels have each number instead of sorting every edge in the picture: the same edges, and nothing kept for the rest (entry 532).
+        // 24 squared is a slope of 12.
+        const int Least = 24 * 24;
+        var counts = new int[(2 * 255 * 255) + 1];
+        int edges = 0;
         for (int y = 5; y < h - 5; y++)
         {
-            for (int x = 5; x < w - 5; x++)
+            for (int i = (y * w) + 5, end = (y * w) + w - 5; i < end; i++)
             {
-                double gx = (image[x + 1, y] - image[x - 1, y]) / 2.0, gy = (image[x, y + 1] - image[x, y - 1]) / 2.0;
-                double g = Math.Sqrt((gx * gx) + (gy * gy));
-                if (g >= 12)
+                int dx = px[i + 1] - px[i - 1], dy = px[i + w] - px[i - w];
+                int n = (dx * dx) + (dy * dy);
+                if (n >= Least)
                 {
-                    slopes.Add((g, x, y));
+                    counts[n]++;
+                    edges++;
                 }
             }
         }
 
-        if (slopes.Count < 50)
+        if (edges < 50)
         {
             return double.NaN;
         }
 
-        var strongest = slopes.OrderByDescending(s => s.Slope).Take(Math.Max(50, slopes.Count / 50)).ToList();
-        var sigmas = new List<double>();
-        foreach (var (slope, x, y) in strongest)
+        int take = Math.Max(50, edges / 50);
+        var (cut, atCut) = Cut(counts, take);
+        var sigmas = new double[take];
+        int found = 0;
+        for (int y = 5; y < h - 5 && found < take; y++)
         {
-            int low = 255, high = 0;
-            for (int dy = -4; dy <= 4; dy++)
+            for (int i = (y * w) + 5, end = (y * w) + w - 5; i < end; i++)
             {
-                for (int dx = -4; dx <= 4; dx++)
+                int dx = px[i + 1] - px[i - 1], dy = px[i + w] - px[i - w];
+                int n = (dx * dx) + (dy * dy);
+                if (n < cut || (n == cut && atCut-- <= 0))
                 {
-                    int v = image[x + dx, y + dy];
-                    low = Math.Min(low, v);
-                    high = Math.Max(high, v);
+                    continue;
                 }
-            }
 
-            sigmas.Add((high - low) / (slope * Math.Sqrt(2 * Math.PI)));
+                int low = 255, high = 0;
+                for (int row = i - (4 * w); row <= i + (4 * w); row += w)
+                {
+                    for (int k = row - 4; k <= row + 4; k++)
+                    {
+                        int v = px[k];
+                        low = Math.Min(low, v);
+                        high = Math.Max(high, v);
+                    }
+                }
+
+                sigmas[found++] = (high - low) / (Math.Sqrt(n / 4.0) * Math.Sqrt(2 * Math.PI));
+            }
         }
 
-        sigmas.Sort();
-        double median = sigmas[sigmas.Count / 2], floor = 2 / Math.Sqrt(2 * Math.PI);
+        return Middle(sigmas);
+    }
+
+    /// <summary>
+    /// The steepness the steepest <paramref name="take"/> edges reach down to, and how many of the edges exactly that steep are among them:
+    /// the first of those in reading order, as a stable sort would take them.
+    /// </summary>
+    private static (int Cut, int AtCut) Cut(int[] counts, int take)
+    {
+        int cut = counts.Length - 1, above = 0;
+        while (above + counts[cut] < take)
+        {
+            above += counts[cut--];
+        }
+
+        return (cut, take - above);
+    }
+
+    /// <summary>The middle edge's blur, with the part a perfectly sharp step reads taken out.</summary>
+    private static double Middle(double[] sigmas)
+    {
+        Array.Sort(sigmas);
+        double median = sigmas[sigmas.Length / 2], floor = 2 / Math.Sqrt(2 * Math.PI);
         return Math.Sqrt(Math.Max(0, (median * median) - (floor * floor)));
     }
 
@@ -198,52 +250,80 @@ public static class CaptureQualities
     {
         ArgumentNullException.ThrowIfNull(image);
         int w = image.Width, h = image.Height;
-        var across = new List<(double Slope, int X, int Y)>();
-        var down = new List<(double Slope, int X, int Y)>();
+        var px = image.Pixels;
+
+        // Counted as Blur counts, each direction by its own whole difference, twice the slope; 24 is a slope of 12.
+        int[] across = new int[256], down = new int[256];
         for (int y = 5; y < h - 5; y++)
         {
-            for (int x = 5; x < w - 5; x++)
-            {
-                double gx = (image[x + 1, y] - image[x - 1, y]) / 2.0, gy = (image[x, y + 1] - image[x, y - 1]) / 2.0;
-                double ax = Math.Abs(gx), ay = Math.Abs(gy);
-                if (ax >= 12 && ax >= 2 * ay)
-                {
-                    across.Add((ax, x, y));
-                }
-                else if (ay >= 12 && ay >= 2 * ax)
-                {
-                    down.Add((ay, x, y));
-                }
-            }
+            CountEdges(px, (y * w) + 5, (y * w) + w - 5, w, across, down);
         }
 
-        double Sigma(List<(double Slope, int X, int Y)> slopes)
+        // Math.Max gives NaN where either is, so one direction with too few edges answers for both.
+        int acrossEdges = across.Sum(), downEdges = down.Sum();
+        if (acrossEdges < 50 || downEdges < 50)
         {
-            if (slopes.Count < 50)
-            {
-                return double.NaN;
-            }
-
-            var sigmas = new List<double>();
-            foreach (var (slope, x, y) in slopes.OrderByDescending(s => s.Slope).Take(Math.Max(50, slopes.Count / 50)))
-            {
-                int low = 255, high = 0;
-                for (int d = -4; d <= 4; d++)
-                {
-                    int v = ReferenceEquals(slopes, across) ? image[x + d, y] : image[x, y + d];
-                    low = Math.Min(low, v);
-                    high = Math.Max(high, v);
-                }
-
-                sigmas.Add((high - low) / (slope * Math.Sqrt(2 * Math.PI)));
-            }
-
-            sigmas.Sort();
-            double median = sigmas[sigmas.Count / 2], floor = 2 / Math.Sqrt(2 * Math.PI);
-            return Math.Sqrt(Math.Max(0, (median * median) - (floor * floor)));
+            return double.NaN;
         }
 
-        return Math.Max(Sigma(across), Sigma(down));
+        double[] acrossSigmas = new double[Math.Max(50, acrossEdges / 50)], downSigmas = new double[Math.Max(50, downEdges / 50)];
+        var (cutAcross, atAcross) = Cut(across, acrossSigmas.Length);
+        var (cutDown, atDown) = Cut(down, downSigmas.Length);
+        int foundAcross = 0, foundDown = 0;
+        for (int y = 5; y < h - 5; y++)
+        {
+            for (int i = (y * w) + 5, end = (y * w) + w - 5; i < end; i++)
+            {
+                int ax = Size(px[i + 1] - px[i - 1]), ay = Size(px[i + w] - px[i - w]);
+                if (ax >= cutAcross && ax >= 2 * ay && (ax > cutAcross || atAcross-- > 0))
+                {
+                    acrossSigmas[foundAcross++] = Along(px, i, 1, ax);
+                }
+                else if (ay >= cutDown && ay >= 2 * ax && (ay > cutDown || atDown-- > 0))
+                {
+                    downSigmas[foundDown++] = Along(px, i, w, ay);
+                }
+            }
+        }
+
+        return Math.Max(Middle(acrossSigmas), Middle(downSigmas));
+    }
+
+    /// <summary>
+    /// A difference without its sign, and without asking which sign it has: on paper that is noise at every pixel, and Math.Abs on whole
+    /// numbers asks, which took four times as long.
+    /// </summary>
+    private static int Size(int difference) => (difference ^ (difference >> 31)) - (difference >> 31);
+
+    /// <summary>One row's edges, counted by how steep they are: those facing across and those facing down, each at least twice the other way.</summary>
+    private static void CountEdges(byte[] px, int from, int end, int w, int[] across, int[] down)
+    {
+        for (int i = from; i < end; i++)
+        {
+            int ax = Size(px[i + 1] - px[i - 1]), ay = Size(px[i + w] - px[i - w]);
+            if (ax >= 24 && ax >= 2 * ay)
+            {
+                across[ax]++;
+            }
+            else if (ay >= 24 && ay >= 2 * ax)
+            {
+                down[ay]++;
+            }
+        }
+    }
+
+    /// <summary>One edge's blur from the contrast along the line across it, four pixels each way, and its whole difference.</summary>
+    private static double Along(byte[] px, int at, int step, int difference)
+    {
+        int low = 255, high = 0;
+        for (int k = at - (4 * step); k <= at + (4 * step); k += step)
+        {
+            int v = px[k];
+            low = Math.Min(low, v);
+            high = Math.Max(high, v);
+        }
+
+        return (high - low) / (difference / 2.0 * Math.Sqrt(2 * Math.PI));
     }
 
     /// <summary>The share of the paper's pixels at 250 or above, and the paper's median level: the paper being the light side of Otsu's threshold.</summary>
@@ -251,14 +331,32 @@ public static class CaptureQualities
     {
         ArgumentNullException.ThrowIfNull(image);
         byte threshold = SheetOutline.Otsu(image.Pixels);
-        var paper = image.Pixels.Where(p => p > threshold).ToArray();
-        if (paper.Length == 0)
+        var counts = new int[256];
+        foreach (byte p in image.Pixels)
+        {
+            counts[p]++;
+        }
+
+        int paper = 0, blown = 0;
+        for (int v = threshold + 1; v < 256; v++)
+        {
+            paper += counts[v];
+            blown += v >= 250 ? counts[v] : 0;
+        }
+
+        if (paper == 0)
         {
             return (0, 0);
         }
 
-        Array.Sort(paper);
-        return ((double)paper.Count(p => p >= 250) / paper.Length, paper[paper.Length / 2]);
+        // The middle pixel of the paper from dark to light.
+        int level = threshold + 1;
+        for (int below = counts[level]; below <= paper / 2; below += counts[level])
+        {
+            level++;
+        }
+
+        return ((double)blown / paper, level);
     }
 }
 

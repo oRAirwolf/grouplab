@@ -24,7 +24,8 @@ public enum LogLevel
 /// quoted only when a value holds a space. An exception's stack follows on indented continuation lines.</item>
 /// <item><b>Rotation at startup:</b> the newest twenty files or 20 MB in total, whichever bites first. Never unbounded.</item>
 /// <item><b>A background writer</b> behind a bounded queue. When the queue is full, DEBUG lines are dropped first; what is dropped is
-/// counted and recorded in one WARN. ERROR is flushed at once; everything else within two seconds.</item>
+/// counted and recorded in one WARN. ERROR is flushed at once, and so is every line of a run's first seconds, <see cref="FirstLines"/>;
+/// everything else within two seconds.</item>
 /// <item><b>Failure is silent and total.</b> If the directory cannot be created or written, logging is off, <see cref="DisabledReason"/>
 /// says why for the settings panel, and nothing inside the logger can throw into the application.</item>
 /// </list>
@@ -40,6 +41,13 @@ public sealed partial class DiagnosticLog : IDisposable
     public const long KeepBytes = 20L * 1024 * 1024;
     private const int QueueCapacity = 4096;
     private static readonly TimeSpan FlushInterval = TimeSpan.FromSeconds(2);
+
+    /// <summary>
+    /// How long after a run starts its lines go out as they are written, NOTES-FROM-PLANNING.md entry 532 section 2 (error report 6): held
+    /// for two seconds, a run cut off in its first two left an empty file, which looks the same whether GroupLab failed to start or was
+    /// closed. The writer's own thread does it, so nothing waits.
+    /// </summary>
+    internal static readonly TimeSpan FirstLines = TimeSpan.FromSeconds(20);
 
     private readonly BlockingCollection<(LogLevel Level, string Text)>? queue;
     private readonly Thread? writer;
@@ -336,6 +344,7 @@ public sealed partial class DiagnosticLog : IDisposable
     private void WriteQueued()
     {
         var sinceFlush = Stopwatch.StartNew();
+        var running = Stopwatch.StartNew();
         try
         {
             while (!queue!.IsCompleted)
@@ -345,7 +354,7 @@ public sealed partial class DiagnosticLog : IDisposable
                     lock (gate)
                     {
                         stream!.WriteLine(item.Text);
-                        if (item.Level == LogLevel.Error)
+                        if (item.Level == LogLevel.Error || (running.Elapsed < FirstLines && queue.Count == 0))
                         {
                             stream.Flush();
                             sinceFlush.Restart();

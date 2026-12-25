@@ -1,0 +1,184 @@
+{
+  "about": "Entry 532 section 5: what the public pages say the day GroupLab's Google Play listing opens to everyone. scripts/play-launch.py puts it in and .github/workflows/play-launch.yml is the switch. {DATE} is that day and {NIGHTLY} the newest nightly then. Editing a sentence listed under old means editing it here too; tests/python/play-launch-tests.py says so.",
+  "applied": null,
+  "backing": "scripts/play-launch.py: Google's public store page answered a visitor who was not signed in on {DATE} (entry 532 section 5); the rest of the sentence as docs/ANDROID.md section 12 and .github/workflows/play-upload.yml have it.",
+  "claims": [
+    "Android Join the Android test GroupLab has been on Google Play for everyone since {DATE}, so you no longer need the test to get it: install it from Google Play .",
+    "3 Install from Google Play Install GroupLab from its page on Google Play , or from the opt-in page's own link.",
+    "iPhone and iPad on iOS 26 or later are supported through the App Store, and Android 10 or later through Google Play and the APK.",
+    "What happens once the application settles Android is on Google Play for everyone since {DATE} , and it is the mobile platform in daily use here.",
+    "Every nightly carries a signed APK, it runs on a Galaxy Z Fold 7 and a Galaxy Tab S8 Ultra, and it installs from https://play.google.com/store/apps/details?id=org.grouplab.app.",
+    "On Android, from Google Play GroupLab is on Google Play for everyone since {DATE}, and Google Play keeps your copy up to date with each build&#x27;s own notes.",
+    "In Brazil, Indonesia, Singapore and Thailand, certified Android phones have refused apps from outside Google Play since 30 September 2026 unless their developer has registered them with Google; GroupLab Dev and the plain APK were registered with Google on 7 October 2026; if a phone there still refuses one, take GroupLab from Google Play instead.",
+    "**In Brazil, Indonesia, Singapore and Thailand, certified Android phones have refused apps from outside Google Play since 30 September 2026 unless their developer has registered them with Google**; GroupLab Dev and the plain APK were registered with Google on 7 October 2026; if a phone there still refuses one, take GroupLab from Google Play instead.",
+    "GroupLab 1.0 went to the App Store and the Microsoft Store from nightly builds on Alan's word on 2026-11-17, not from a numbered release; since then the nightlies that pass their checks go to each store by themselves: the Microsoft Store and Google Play take every one, and Apple one review at a time.",
+    "- **Built, not proven.** A signed APK with every nightly, a development build that installs beside it, and Google Play, public since {DATE}.",
+    "**Where it stands now.** GroupLab for Android is on Google Play for everyone since {DATE}, a signed APK, GroupLab Dev and Google Play's internal and closed tests, each updated with every nightly.",
+    "Production access was applied for on 2026-12-03 (request 119), declined on 2026-12-04, applied for again on 2026-12-23 and approved by Google on 2026-12-24 (request 125), and the public listing opened on {DATE}.",
+    "**Android developer verification (entry 378).** In Brazil, Indonesia, Singapore and Thailand, certified Android phones have refused apps from outside Google Play since 30 September 2026 unless their developer has registered them with Google; GroupLab Dev and the plain APK were registered with Google on 7 October 2026; if a phone there still refuses one, take GroupLab from Google Play instead.",
+    "--- **Windows is where GroupLab is developed and tested by hand.** iPhone and iPad on iOS 26 or later are supported through the App Store, and Android 10 or later through Google Play and the APK.",
+    "## What happens once the application settles **Android is on Google Play for everyone since {DATE}**, and it is the mobile platform in daily use here."
+  ],
+  "changes": [
+    {
+      "file": "website/features.json",
+      "old": "\"name\": \"Google Play's closed test, open to anyone\",",
+      "new": "\"name\": \"On Android, from Google Play\","
+    },
+    {
+      "file": "website/features.json",
+      "old": "\"sentence\": \"Anyone can join GroupLab's closed test on Google Play in three steps, which the download page and grouplab.org/android-test/ give, and a tester then gets each nightly build through Google Play with that build's own notes.\",",
+      "new": "\"sentence\": \"GroupLab is on Google Play for everyone since {DATE}, and Google Play keeps your copy up to date with each build's own notes.\",\n      \"reworded\": \"{NIGHTLY}\","
+    },
+    {
+      "file": "website/features.json",
+      "old": "on Android the same job is Google Play's closed test.",
+      "new": "on Android the same job is Google Play's."
+    },
+    {
+      "file": "website/build.py",
+      "old": "For testing GroupLab on Android until it is published on the Play Store. An arm64 phone",
+      "new": "For testing: each fix the same day it is made, before Google Play has it. An arm64 phone"
+    },
+    {
+      "file": "website/build.py",
+      "old": "Installs beside the Google Play test copy without replacing it",
+      "new": "Installs beside the Google Play copy without replacing it"
+    },
+    {
+      "file": "website/build.py",
+      "old": "        \"Google Play, closed test\",\n        btn(\"Join the Android test\", ANDROID_TEST_PATH),\n        f'GroupLab\\'s closed test on Google Play is open, and anyone can join: join <a href=\"https://groups.google.com/g/grouplab-testers\">the GroupLab testers group</a>, then <a href=\"{PLAY_TEST_LINK}\">opt in to the test</a> with the same Google account, and Google Play brings you every nightly and updates your copy as it does any app. Google approved GroupLab for the public Google Play listing on 24 December 2026. The first public release goes out with a coming nightly, and the listing opens to everyone once Google has reviewed it; until then the closed test is the way in, and no date is promised. After that, nightlies that pass their checks go to the public listing too. The internal test stays open by invitation",
+      "new": "        \"Google Play\",\n        btn(\"Get GroupLab on Google Play\", PLAY_LISTING_LINK, True),\n        f'GroupLab has been on Google Play for everyone since {DATE}: install it as you would any app, and Google Play keeps it up to date. Nightlies that pass their checks go there by themselves, and each reaches you once Google has let it through. The <a href=\"{ANDROID_TEST_PATH}\">closed test</a> stays open to anyone who wants to test. The internal test stays open by invitation"
+    },
+    {
+      "file": "website/build.py",
+      "old": "[\"Each nightly reaches Play by itself\", \"Three steps, on the Join the Android test page\",",
+      "new": "[\"Each nightly reaches Play by itself\", \"No test to join\","
+    },
+    {
+      "file": "website/build.py",
+      "old": "\"Take GroupLab Dev: it keeps itself on the newest build and installs beside the Play copy. The Play copy gets every nightly through Google Play, the plain APK",
+      "new": "\"Take GroupLab from Google Play. GroupLab Dev is for testing: it gets each fix the same day and installs beside the Play copy. The plain APK"
+    },
+    {
+      "file": "website/build.py",
+      "old": "take GroupLab from Google Play's closed test instead, which anyone can join (the testers group, then the test). The rest",
+      "new": "take GroupLab from Google Play instead. The rest"
+    },
+    {
+      "file": "website/build.py",
+      "old": "<p class=\"lead\">Google approved GroupLab for the public Google Play listing on 24 December 2026. The first public release goes out with a coming nightly, and the listing opens to everyone once Google has reviewed it; until then the closed test is the way in, and no date is promised. Testers are still welcome afterwards. Joining takes",
+      "new": "<p class=\"lead\">GroupLab has been on Google Play for everyone since {DATE}, so you no longer need the test to get it: <a href=\"{PLAY_LISTING_LINK}\">install it from Google Play</a>. Testers are still welcome, and what they write reaches the developer alone. Joining takes"
+    },
+    {
+      "file": "website/build.py",
+      "old": "its page on Google Play</a>, which opens for you once you have opted in, or from the opt-in page's own link.",
+      "new": "its page on Google Play</a>, or from the opt-in page's own link."
+    },
+    {
+      "file": "scripts/readme.py",
+      "old": "f\" · Google Play closed test, open to anyone: [how to join]({ANDROID_TEST}) ([the testers group]({PLAY_GROUP}), then [opt in]({PLAY_OPT_IN})) · [internal test]({PLAY_TEST}), by invitation\"",
+      "new": "f\" · [Google Play](https://play.google.com/store/apps/details?id=org.grouplab.app), which updates itself · [closed test]({ANDROID_TEST}), open to anyone ([the testers group]({PLAY_GROUP}), then [opt in]({PLAY_OPT_IN})) · [internal test]({PLAY_TEST}), by invitation\""
+    },
+    {
+      "file": "README.md",
+      "old": "**GroupLab Dev, `grouplab-android-dev.apk`, is the recommended download for testing until GroupLab's public Google Play listing opens**: after",
+      "new": "**[Google Play](https://play.google.com/store/apps/details?id=org.grouplab.app) is the way to get GroupLab, open to everyone since {DATE}.** GroupLab Dev, `grouplab-android-dev.apk`, is the download for testing: after"
+    },
+    {
+      "file": "README.md",
+      "old": "installs beside the Google Play test copy without replacing it",
+      "new": "installs beside the Google Play copy without replacing it"
+    },
+    {
+      "file": "README.md",
+      "old": "take GroupLab from Google Play's closed test instead, which anyone can join. The rest",
+      "new": "take GroupLab from Google Play instead. The rest"
+    },
+    {
+      "file": "README.md",
+      "old": "the Microsoft Store and Google Play's tests take every one",
+      "new": "the Microsoft Store and Google Play take every one"
+    },
+    {
+      "file": "README.md",
+      "old": "and Google Play's internal and closed tests.",
+      "new": "and Google Play, public since {DATE}."
+    },
+    {
+      "file": "README.md",
+      "old": "to Google Play's internal test and its closed test, open to anyone (the closed track only when Google is not reviewing an earlier one)",
+      "new": "to Google Play's public listing, its closed test and its internal test (the first two only when Google is not reviewing an earlier one)"
+    },
+    {
+      "file": "docs/PLATFORM-SUPPORT.md",
+      "old": "Android 10 or later through the APK and Google Play's test.",
+      "new": "Android 10 or later through Google Play and the APK."
+    },
+    {
+      "file": "docs/PLATFORM-SUPPORT.md",
+      "old": "an APK with every nightly, and Google Play's closed test, open to anyone |",
+      "new": "Google Play, and an APK with every nightly |"
+    },
+    {
+      "file": "docs/PLATFORM-SUPPORT.md",
+      "old": "**Android is built and in testing**, because that is the mobile platform in daily use here.",
+      "new": "**Android is on Google Play for everyone since {DATE}**, and it is the mobile platform in daily use here."
+    },
+    {
+      "file": "docs/PLATFORM-SUPPORT.md",
+      "old": "and Google Play's closed test is open: anyone can join by joining the GroupLab testers group, https://groups.google.com/g/grouplab-testers, then opting in at https://play.google.com/apps/testing/org.grouplab.app, and installing from https://play.google.com/store/apps/details?id=org.grouplab.app; https://grouplab.org/android-test/ has the three steps. Google approved GroupLab for the public Google Play listing on 24 December 2026. The first public release goes out with a coming nightly, and the listing opens to everyone once Google has reviewed it; until then the closed test is the way in, and no date is promised.",
+      "new": "and it installs from https://play.google.com/store/apps/details?id=org.grouplab.app. The closed test stays open to anyone; https://grouplab.org/android-test/ has the three steps."
+    },
+    {
+      "file": "docs/USER-GUIDE.md",
+      "old": "**GroupLab Dev is the recommended download for\ntesting until GroupLab is on the Play Store**: from the [download page](https://grouplab.org/download/), it updates",
+      "new": "**Get it from\n[Google Play](https://play.google.com/store/apps/details?id=org.grouplab.app)**, which keeps it up to date. GroupLab Dev, from the\n[download page](https://grouplab.org/download/), is for testing: it updates"
+    },
+    {
+      "file": "docs/USER-GUIDE.md",
+      "old": "installs beside the Google Play test copy without replacing it",
+      "new": "installs beside the Google Play copy without replacing it"
+    },
+    {
+      "file": "docs/USER-GUIDE.md",
+      "old": "the Google Play copy (from the closed test, or the internal test if you are invited) are signed",
+      "new": "the Google Play copy are signed"
+    },
+    {
+      "file": "docs/TESTING-GUIDE.md",
+      "old": "GroupLab for Android is the APK on the [download page](https://grouplab.org/download/), or Google Play's closed test, open to anyone\n(the three",
+      "new": "GroupLab for Android is on [Google Play](https://play.google.com/store/apps/details?id=org.grouplab.app) and as an APK on the\n[download page](https://grouplab.org/download/). Testers can also join Google Play's closed test, open to anyone (the three"
+    },
+    {
+      "file": "docs/TESTING-GUIDE.md",
+      "old": "take GroupLab from Google Play's closed test instead, which anyone can join (the three steps are at https://grouplab.org/android-test/). The rest",
+      "new": "take GroupLab from Google Play instead. The rest"
+    },
+    {
+      "file": "docs/PHONE-PARITY.md",
+      "old": "on Android the same job is Google Play's closed test, `play-closed-test`",
+      "new": "on Android the same job is Google Play's, `play-closed-test`"
+    },
+    {
+      "file": "docs/PHONE-PARITY.md",
+      "old": "| Google Play's closed test, open to anyone | `play-closed-test` | on the phone | entry 490: the three steps at grouplab.org/android-test/, then every nightly through Google Play |",
+      "new": "| On Android, from Google Play | `play-closed-test` | on the phone | entry 532: public since {DATE}, every nightly through Google Play; the closed test's three steps stay at grouplab.org/android-test/ |"
+    },
+    {
+      "file": "docs/ANDROID.md",
+      "old": "is a signed APK, GroupLab Dev and Google Play's internal and closed tests, each updated",
+      "new": "is on Google Play for everyone since {DATE}, a signed APK, GroupLab Dev and Google Play's internal and closed tests, each updated"
+    },
+    {
+      "file": "docs/ANDROID.md",
+      "old": "approved by Google on 2026-12-24 (request 125). The first public release goes out\nwith a coming nightly, and the listing opens to everyone once Google has reviewed it; until then the closed test is the way in, and no date is promised.",
+      "new": "approved by Google on 2026-12-24 (request 125), and the public\nlisting opened on {DATE}."
+    },
+    {
+      "file": "docs/ANDROID.md",
+      "old": "take GroupLab from Google Play's closed test instead, which anyone can join (the three steps are at https://grouplab.org/android-test/). The rest",
+      "new": "take GroupLab from Google Play instead. The rest"
+    }
+  ]
+}

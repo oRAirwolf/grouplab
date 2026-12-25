@@ -125,7 +125,20 @@ public sealed record MarkedShot(int Id, PointD Image, ShotProvenance Provenance,
 /// its declared centre in page dmm. The image centre is where the bull was located, and offsets are measured from it; the declared centre
 /// is the definition's exact geometry, and assignment classifies against it (NOTES-FROM-PLANNING.md entry 70 section 5).
 /// </summary>
-public sealed record BullAim(int Index, string Label, PointD Image, bool Scoring = true, PointD? Declared = null);
+public sealed record BullAim(int Index, string Label, PointD Image, bool Scoring = true, PointD? Declared = null)
+{
+    /// <summary>
+    /// Entry 532 section 3(a): a scoring bull a person set aside as a sighter. <see cref="Scoring"/> is false with it, which is what every
+    /// figure goes by, so it counts exactly as a printed sighter does; this says it was a person's choice and can be taken back.
+    /// </summary>
+    public bool SetAside { get; init; }
+
+    /// <summary>
+    /// Entry 532 section 3(b): a person marks this bull's holes themselves. Its holes are only the ones they placed on it: none is matched to
+    /// it, and reading the picture again puts none back.
+    /// </summary>
+    public bool ByHand { get; init; }
+}
 
 /// <summary>
 /// Entry 376 section A2: one answer to "Which bulls did you fire at?": the bulls in words ("bulls 1 to 15"), where the group landed on that
@@ -377,6 +390,8 @@ public sealed class MarkingSession
     public int AddShot(PointD image, int? bull = null)
     {
         int id = State.NextId;
+        // A hole placed at a bull marked by hand is that bull's: nothing is matched to such a bull, so it is chosen here.
+        bull ??= NearestBull(State, image) is { } near && State.Bulls.Any(b => b.Index == near && b.ByHand) ? near : null;
         Apply(Rematch(State with { Shots = State.Shots.Add(new MarkedShot(id, image, ShotProvenance.Manual, Bull: bull ?? NearestBull(State, image), BullChosen: bull is not null)), NextId = id + 1 }));
         return id;
     }
@@ -759,6 +774,68 @@ public sealed class MarkingSession
     }
 
     /// <summary>
+    /// Entry 532 section 3(a): sets bulls aside as sighters, or counts them again, as one step. The shots on them now stay on them; a bull set
+    /// aside carries no load and is no longer one of the bulls fired at for the group, and a number of rounds said that counted its shots
+    /// is lowered with them, since that number leaves sighters out. A printed sighter is left as it is.
+    /// </summary>
+    public void SetAsSighters(IEnumerable<int> bulls, bool aside)
+    {
+        ArgumentNullException.ThrowIfNull(bulls);
+        var asked = bulls.ToHashSet();
+        var changing = State.Bulls.Where(b => asked.Contains(b.Index) && (aside ? b.Scoring : b.SetAside)).Select(b => b.Index).ToHashSet();
+        if (changing.Count == 0)
+        {
+            return;
+        }
+
+        int before = Group(State);
+        var rule = State.Rule;
+        if (rule is not null)
+        {
+            var per = rule.PerBull;
+            foreach (int bull in changing)
+            {
+                per = aside || rule.Aimed is null ? per.Remove(bull) : per.SetItem(bull, 1);
+            }
+
+            rule = rule with { PerBull = per, Aimed = rule.Aimed is { } aimed ? aside ? aimed.Except(changing) : aimed.Union(changing) : null };
+        }
+
+        var next = State with
+        {
+            Bulls = [.. State.Bulls.Select(b => changing.Contains(b.Index) ? b with { Scoring = !aside, SetAside = aside } : b)],
+            Shots = [.. State.Shots.Select(s => s.IsShot && s.Bull is { } b && changing.Contains(b) ? s with { BullChosen = true } : s)],
+            Subgroups = aside && State.Subgroups?.ByBull.RemoveRange(changing) is { } left ? left.IsEmpty ? null : new SubgroupMap(left) : State.Subgroups,
+            Rule = rule,
+        };
+        Apply(Rematch(next with { ExpectedShots = State.ExpectedShots == before ? Group(next) : State.ExpectedShots }));
+
+        static int Group(MarkingState state) => state.Shots.Count(s => s.IsShot && !GroupAnalysis.OnSighter(state, s));
+    }
+
+    /// <summary>
+    /// Entry 532 section 3(b): one bull marked by hand on a sheet that was read. The holes GroupLab found on it and nobody has touched are taken
+    /// off, every other bull keeps its own, and from now on it holds only what is placed on it. With false it is GroupLab's again: the holes
+    /// placed on it stay, and reading the picture again may add to them. One step.
+    /// </summary>
+    public void MarkByHand(int bull, bool byHand)
+    {
+        if (State.Bulls.FirstOrDefault(b => b.Index == bull) is not { } aim || aim.ByHand == byHand)
+        {
+            return;
+        }
+
+        bool shifted = WholeSheetShift() is { Certain: true, Moved: true };
+        Apply(Rematch(State with
+        {
+            Bulls = State.Bulls.Replace(aim, aim with { ByHand = byHand }),
+            Shots = byHand
+                ? [.. State.Shots.Where(s => s.Provenance != ShotProvenance.Automatic || !(s.Bull == bull || (!shifted && !s.BullChosen && NearestBull(State, s.Image) == bull))).Select(s => s.IsShot && s.Bull == bull ? s with { BullChosen = true } : s)]
+                : State.Shots,
+        }));
+    }
+
+    /// <summary>
     /// How the sheet's shots are read against its bulls, NOTES-FROM-PLANNING.md entry 113 section 4: by nearest bull, or matched with named
     /// bulls taking more than one, or null for the default one-to-one matching. Every shot whose bull nobody chose is matched again under it.
     /// </summary>
@@ -883,6 +960,14 @@ public sealed class MarkingSession
     private void Load(ScaleReference scale, IEnumerable<BullAim> bulls, IReadOnlyList<(PointD Image, int? Bull, double? Diameter, DetectedOversize? Oversize, MarkSize? Size)> detections, string summary, DetectionRecord? detection, GroupLab.Core.Capture.CaptureRecord? capture, int? setSheet, Func<int, IReadOnlyList<int>, AssignmentReview?> review)
     {
         int id = State.NextId;
+
+        // Entry 532 section 3: what a person said of a bull survives a second reading of the same sheet, and a bull they mark by hand takes
+        // none of the holes found again. The same bull is the same place in the design with the same label.
+        var said = State.Bulls.Where(b => b.SetAside || b.ByHand).ToList();
+        bulls = [.. bulls.Select(b => said.FirstOrDefault(s => s.Index == b.Index && s.Label == b.Label && s.Declared == b.Declared) is { } s
+            ? b with { Scoring = b.Scoring && !s.SetAside, SetAside = s.SetAside, ByHand = s.ByHand } : b)];
+        var byHand = bulls.Where(b => b.ByHand).Select(b => b.Index).ToHashSet();
+        bool shifted = byHand.Count > 0 && WholeSheetShift() is { Certain: true, Moved: true };
         var registered = State with { Scale = scale, Bulls = [.. bulls], RegistrationSummary = summary, Detection = detection, Capture = capture, SetSheet = setSheet };
 
         // Entry 143, question 42: a correction survives a second detection. Only shots placed by hand used to be kept, so every hole a
@@ -895,7 +980,8 @@ public sealed class MarkingSession
         // The person's position and their chosen bull win over the detector's, so a detection they have already corrected is dropped rather
         // than added beside it. One hole never becomes two marks.
         var superseded = Superseded(scale, kept, detections, HoleWidth(detection, detections)).ToHashSet();
-        var surviving = Enumerable.Range(0, detections.Count).Where(i => !superseded.Contains(i)).ToList();
+        var surviving = Enumerable.Range(0, detections.Count).Where(i => !superseded.Contains(i) && !OnByHand(detections[i].Image, detections[i].Bull)).ToList();
+        bool OnByHand(PointD at, int? bull) => byHand.Count > 0 && ((bull is { } on && byHand.Contains(on)) || (!shifted && NearestBull(registered, at) is { } near && byHand.Contains(near)));
 
         int firstId = id;
         var detected = surviving.Select(i => detections[i])
@@ -1046,7 +1132,7 @@ public sealed class MarkingSession
         int Room(int bull) => (rule?.For(bull) ?? 1) - held.GetValueOrDefault(bull);
         var taken = held.Keys.ToHashSet();
         var free = state.Shots.Where(s => s.IsShot && !s.BullChosen).ToList();
-        var open = state.Bulls.Where(b => rule is { NearestOnly: true } || Room(b.Index) > 0).ToList();
+        var open = state.Bulls.Where(b => !b.ByHand && (rule is { NearestOnly: true } || Room(b.Index) > 0)).ToList();
 
         var placed = free.Select(s => sheet.Mapping.ToPage(s.Image)).ToList();
         var impact = SheetOffset(state, rule, open, placed);
@@ -1058,12 +1144,30 @@ public sealed class MarkingSession
             placed = [.. placed.Select(p => new PointD(p.X - impact.Shift.X, p.Y - impact.Shift.Y))];
         }
 
+        // Entry 532 section 3(a): a bull set aside as a sighter takes every hole nearest it, however many, and the rest are matched without it.
+        var bulls = new Dictionary<int, int?>();
+        if (state.Bulls.Any(b => b.SetAside))
+        {
+            for (int i = free.Count - 1; i >= 0; i--)
+            {
+                var at = placed[i];
+                var nearest = state.Bulls.MinBy(b => Math.Pow(b.Declared!.Value.X - at.X, 2) + Math.Pow(b.Declared!.Value.Y - at.Y, 2))!;
+                if (nearest is { SetAside: true, ByHand: false })
+                {
+                    bulls[free[i].Id] = nearest.Index;
+                    free.RemoveAt(i);
+                    placed.RemoveAt(i);
+                }
+            }
+
+            open = [.. open.Where(b => !b.SetAside)];
+        }
+
         var result = ShotAssignment.Assign([.. placed], [.. open.Select(b => b.Declared!.Value)], scoring: [.. open.Select(b => b.Scoring)],
             capacity: rule is null ? ShotAssignment.OneBullTakesAll([.. open.Select(b => b.Scoring)], placed.Count) : [.. open.Select(b => Math.Max(1, Room(b.Index)))],
             nearestOnly: rule?.NearestOnly == true);
         int? Index(int? position) => position is { } p && p >= 0 ? open[p].Index : null;
 
-        var bulls = new Dictionary<int, int?>();
         var details = new List<ShotAssignmentDetail>(free.Count);
         for (int i = 0; i < free.Count; i++)
         {

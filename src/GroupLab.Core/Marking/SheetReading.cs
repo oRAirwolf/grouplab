@@ -182,11 +182,28 @@ public static class SheetReading
     public static IReadOnlyList<IReadOnlyList<int>> Rows(IReadOnlyList<BullAim> bulls) => AimedBulls.Rows(bulls);
 
     /// <summary>The scoring bulls by column: the bulls at the same place in every row.</summary>
-    public static IReadOnlyList<IReadOnlyList<int>> Columns(IReadOnlyList<BullAim> bulls)
+    public static IReadOnlyList<IReadOnlyList<int>> Columns(IReadOnlyList<BullAim> bulls) => [.. Lines(bulls, byRow: false).Select(l => l.Bulls)];
+
+    /// <summary>
+    /// The rows or the columns with the number each has on the paper, counting from one, and the bulls in it that count. A bull set aside as a
+    /// sighter is left out of its line without moving any other bull to another line, and a line of nothing else is left out whole.
+    /// </summary>
+    public static IReadOnlyList<(int Number, IReadOnlyList<int> Bulls)> Lines(IReadOnlyList<BullAim> bulls, bool byRow)
     {
-        var rows = AimedBulls.Rows(bulls);
-        int widest = rows.Count == 0 ? 0 : rows.Max(r => r.Count);
-        return [.. Enumerable.Range(0, widest).Select(c => (IReadOnlyList<int>)[.. rows.Where(r => r.Count > c).Select(r => r[c])])];
+        ArgumentNullException.ThrowIfNull(bulls);
+        var printed = AimedBulls.Printed(bulls);
+        var counted = bulls.Where(b => b.Scoring).Select(b => b.Index).ToHashSet();
+        var lines = byRow ? printed
+            : [.. Enumerable.Range(0, printed.Count == 0 ? 0 : printed.Max(r => r.Count)).Select(c => (IReadOnlyList<int>)[.. printed.Where(r => r.Count > c).Select(r => r[c])])];
+        return [.. lines.Select((line, i) => (i + 1, (IReadOnlyList<int>)[.. line.Where(counted.Contains)])).Where(l => l.Item2.Count > 0)];
+    }
+
+    /// <summary>The bulls a person set aside as sighters, in words, or empty: "Set aside as sighters, not counted in any load: bulls 1 to 5."</summary>
+    public static string SightersLine(MarkingState state)
+    {
+        ArgumentNullException.ThrowIfNull(state);
+        var aside = state.Bulls.Where(b => b.SetAside).Select(b => b.Label).ToList();
+        return aside.Count == 0 ? "" : $"Set aside as {(aside.Count == 1 ? "a sighter" : "sighters")}, not counted in any load: {AimedBulls.Words(aside)}.";
     }
 
     /// <summary>The layout a sheet's loads already have, so the screen opens on it: one load, one a row, one a column, or picked bulls.</summary>
@@ -258,7 +275,9 @@ public static class SheetReading
                 : string.Create(CultureInfo.InvariantCulture, $"{bulls}, {two.Count} of them with two shots and the rest one");
         }
 
-        return $"GroupLab will read it as: {shots}{Loads(state)}.";
+        int aside = state.Bulls.Count(b => b.SetAside);
+        string sighters = aside == 0 ? "" : aside == 1 ? ", 1 bull set aside as a sighter" : string.Create(CultureInfo.InvariantCulture, $", {aside} bulls set aside as sighters");
+        return $"GroupLab will read it as: {shots}{Loads(state)}{sighters}.";
     }
 
     /// <summary>The loads part of the read-back, starting with a comma, or empty where no bull has one.</summary>
@@ -278,8 +297,7 @@ public static class SheetReading
             case LoadLayout.OneARow:
             case LoadLayout.OneAColumn:
                 bool byRow = LayoutOf(state) == LoadLayout.OneARow;
-                var lines = byRow ? Rows(state.Bulls) : Columns(state.Bulls);
-                var named = lines.Select((line, i) => (Number: i + 1, Load: map.For(line[0]))).Where(x => x.Load is not null).ToList();
+                var named = Lines(state.Bulls, byRow).Select(line => (line.Number, Load: map.For(line.Bulls[0]))).Where(x => x.Load is not null).ToList();
                 if (named.Count == 0)
                 {
                     return ", no load named";

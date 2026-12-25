@@ -69,6 +69,7 @@ again() {
 }
 
 failed=0
+failed_log=0
 adb shell am force-stop "$PKG"
 control=$(again control)
 echo "control: stopped while idle, started again: $control" | tee "$OUT/rounds.txt"
@@ -99,8 +100,28 @@ for after in 2 5 9 14 20; do
   esac
 done
 
+# Entry 532 section 2: a start cut off within its first two seconds used to leave an empty log, which looks the same whether GroupLab failed
+# to start or was closed. So one is cut off on purpose the moment Android's own log has its first line, and the file must hold that line.
+adb shell am force-stop "$PKG"
+adb shell run-as "$PKG" sh -c "'find . -name \"grouplab-*.log\" -exec rm {} +'"
+adb logcat -c || true
+adb shell am start -n "$COMPONENT" > "$OUT/start-cut-off.txt" 2>&1
+for _ in $(seq 1 200); do adb logcat -d -s GroupLab:I | grep -q "app\.start" && break; sleep 0.1; done
+adb shell am force-stop "$PKG"
+adb logcat -d -s GroupLab:I > "$OUT/cut-off-logcat.txt" 2>&1 || true
+adb exec-out "run-as $PKG find . -name 'grouplab-*.log' -exec cat {} +" > "$OUT/cut-off-grouplab.log" 2>&1 || true
+lines=$(grep -c "INFO" "$OUT/cut-off-grouplab.log" || true)
+if grep -q "app\.start" "$OUT/cut-off-grouplab.log"; then
+  echo "a start cut off at its first line: its log file holds $lines lines, app.start among them" | tee -a "$OUT/rounds.txt"
+else
+  echo "a start cut off at its first line: its log file does not hold app.start ($lines lines)" | tee -a "$OUT/rounds.txt"
+  echo "::error::A start cut off on purpose left no first line in GroupLab's log file"
+  failed_log=1
+fi
+
 adb shell am force-stop "$PKG"
 if [ "$failed" = 1 ]; then
   echo "::error::GroupLab Dev, stopped in the middle of a reading, did not run anything when started again; rounds.txt and the logcat files say which"
 fi
+[ "$failed_log" = 1 ] && failed=1
 exit $failed

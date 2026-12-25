@@ -259,6 +259,10 @@ jobs:
       - name: The Play upload's rules
         run: python3 tests/python/play-upload-tests.py
 
+      # Entry 532 section 5: the words held for the day the Google Play listing opens still fit their files.
+      - name: The Google Play launch day's words
+        run: python3 tests/python/play-launch-tests.py
+
       # Entry 222: the nightly backup's rules for what it keeps and what it may never read.
       - name: The backup's rules
         run: python3 tests/python/backup-tests.py

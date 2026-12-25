@@ -53,6 +53,8 @@ public sealed partial class MainWindow
         pickBulls.Children.Add(FieldLabel("Load on the chosen bulls"));
         pickBulls.Children.Add(bullLoad);
         pickBulls.Children.Add(Row(Button("Set", () => SetLoadOnChosenBulls(bullLoad.SelectedIndex > 0 ? bullLoad.SelectedItem as string : null)), Button("Clear", () => SetLoadOnChosenBulls(null))));
+        pickBulls.Children.Add(Row(Button("Set aside as sighters", () => SetChosenAside(true)), Button("Count them again", () => SetChosenAside(false))));
+        panel.Children.Add(sightersSay);
         panel.Children.Add(ruleSays);
 
         canvas.BullClicked += (_, chosen) =>
@@ -105,6 +107,29 @@ public sealed partial class MainWindow
         Refresh();
     }
 
+    private readonly TextBlock sightersSay = new() { TextWrapping = Avalonia.Media.TextWrapping.Wrap };
+
+    /// <summary>
+    /// Entry 532 section 3(a): sets the chosen bulls aside as sighters, so no figure and no load counts their shots, or counts them again. A
+    /// plain first look; its design is to come.
+    /// </summary>
+    internal void SetChosenAside(bool aside)
+    {
+        if (bullSelection.Count == 0)
+        {
+            problem.Text = "Choose the bulls first: hold shift and click each bull on the sheet.";
+            return;
+        }
+
+        session.SetAsSighters(bullSelection, aside);
+        DiagnosticLog.Info("marking.sighters", ("bulls", bullSelection.Count), ("aside", aside));
+        status.Text = SheetReading.SightersLine(session.State) is { Length: > 0 } line ? line : "No bull is set aside as a sighter.";
+        Refresh();
+    }
+
+    /// <summary>For the headless tests: the line naming the bulls set aside.</summary>
+    internal string SightersText => sightersSay.Text ?? "";
+
     /// <summary>Puts one load on a group of bulls, a whole row, a whole column or the whole sheet, from that group's list.</summary>
     internal void SetLoadOn(IReadOnlyList<int> bulls, string? load)
     {
@@ -134,9 +159,18 @@ public sealed partial class MainWindow
         loadsBody.Children.Clear();
         bullLoadLines.Children.Clear();
         canvas.SideLabels = [];
+        sightersSay.Text = SheetReading.SightersLine(state);
+        sightersSay.IsVisible = sightersSay.Text.Length > 0;
         var scoring = state.Bulls.Where(b => b.Scoring).ToList();
         if (scoring.Count == 0)
         {
+            if (state.Bulls.Any(b => b.SetAside))
+            {
+                // Every bull is a sighter now; the buttons that count them again stay.
+                loadsBody.Children.Add(pickBulls);
+                return;
+            }
+
             loadsBody.Children.Add(Line("This marking has no bulls, so there is nothing to put a load on."));
             return;
         }
@@ -151,13 +185,13 @@ public sealed partial class MainWindow
             case LoadLayout.OneARow:
             case LoadLayout.OneAColumn:
                 bool byRow = layout == LoadLayout.OneARow;
-                var lines = byRow ? SheetReading.Rows(state.Bulls) : SheetReading.Columns(state.Bulls);
+                var lines = SheetReading.Lines(state.Bulls, byRow);
                 var labels = new List<(PointD, string)>();
                 for (int i = 0; i < lines.Count; i++)
                 {
-                    var line = lines[i];
+                    var (number, line) = lines[i];
                     string? load = line.Select(b => map?.For(b)).Distinct().Count() == 1 ? map?.For(line[0]) : null;
-                    loadsBody.Children.Add(LoadList(string.Create(CultureInfo.InvariantCulture, $"{(byRow ? "Row" : "Column")} {i + 1}"), line, load, loads));
+                    loadsBody.Children.Add(LoadList(string.Create(CultureInfo.InvariantCulture, $"{(byRow ? "Row" : "Column")} {number}"), line, load, loads));
                     if (load is not null && state.Bulls.FirstOrDefault(b => b.Index == line[0]) is { } first)
                     {
                         labels.Add((Beside(state, first, byRow), load));

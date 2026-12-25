@@ -37,7 +37,9 @@ public static class PortableImaging
         var pixels = new byte[width * height];
         int sw = image.Width, sh = image.Height;
         var src = image.Pixels;
-        for (int y = 0; y < height; y++)
+        // Each row is its own, so they are shared between the processors, and a point with all four neighbors in the picture reads them
+        // straight; the figures are the same as one row after another (entry 532).
+        Parallel.For(0, height, y =>
         {
             for (int x = 0; x < width; x++)
             {
@@ -46,13 +48,23 @@ public static class PortableImaging
                 double sy = ((m10 * x) + (m11 * y) + m12) / w;
                 int x0 = (int)Math.Floor(sx), y0 = (int)Math.Floor(sy);
                 double fx = sx - x0, fy = sy - y0;
-                double v00 = At(x0, y0), v01 = At(x0 + 1, y0), v10 = At(x0, y0 + 1), v11 = At(x0 + 1, y0 + 1);
+                double v00, v01, v10, v11;
+                if (x0 >= 0 && y0 >= 0 && x0 < sw - 1 && y0 < sh - 1)
+                {
+                    int at = (y0 * sw) + x0;
+                    (v00, v01, v10, v11) = (src[at], src[at + 1], src[at + sw], src[at + sw + 1]);
+                }
+                else
+                {
+                    (v00, v01, v10, v11) = (At(x0, y0), At(x0 + 1, y0), At(x0, y0 + 1), At(x0 + 1, y0 + 1));
+                }
+
                 double top = v00 + ((v01 - v00) * fx);
                 double bottom = v10 + ((v11 - v10) * fx);
                 double v = top + ((bottom - top) * fy);
                 pixels[(y * width) + x] = (byte)Math.Clamp((int)Math.Floor(v + 0.5), 0, 255);
             }
-        }
+        });
 
         return new GrayImage(width, height, pixels);
 

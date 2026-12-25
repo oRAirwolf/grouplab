@@ -31,7 +31,11 @@ public sealed record AutomaticResult(
     TargetDefinition? Definition = null,
     GroupLab.Core.Capture.CaptureRecord? Capture = null,
     int? SetSheet = null,
-    PaperEdge? Paper = null);
+    PaperEdge? Paper = null)
+{
+    /// <summary>Where the picture check spent its time, step by step in milliseconds, for a phone's log only (entry 532); null for a scan.</summary>
+    public string? CaptureTook { get; init; }
+}
 
 /// <summary>
 /// The automatic path for a GroupLab sheet, as NOTES-FROM-PLANNING.md entry 21 section 3 frames it: a way of pre-filling the marks
@@ -160,10 +164,11 @@ public static class AutomaticMarking
         // NOTES-FROM-PLANNING.md entry 157 sections 3 and 5: a photograph's off-axis angle and quality, kept with it, and a photograph beyond the
         // angle GroupLab corrects is refused with the angle and the limit named, before anything is measured from it.
         GroupLab.Core.Capture.CaptureRecord? capture = null;
+        var captureTook = new List<string>();
         if (metadata.IsCamera)
         {
             using var stage = trace.Begin("S4.capture");
-            capture = GroupLab.Core.Capture.CaptureRecord.Of(grey, metadata, mapping, definition.Page.Width, definition.Page.Height, fiducials.Matches.Count, fiducials.Expected, measurement.Lens?.K1, measurement.Lens?.K2);
+            capture = GroupLab.Core.Capture.CaptureRecord.Of(grey, metadata, mapping, definition.Page.Width, definition.Page.Height, fiducials.Matches.Count, fiducials.Expected, measurement.Lens?.K1, measurement.Lens?.K2, captureTook.Add);
             stage.Metric("off axis", capture.OffAxisDegrees, "degrees");
             stage.Metric("quality", capture.Quality.Score, "of 100");
             stage.Parameter("focal length", capture.FocalSource);
@@ -315,7 +320,10 @@ public static class AutomaticMarking
         int? setSheet = definition.Tiling is { } set && set.Cols * set.Rows > 1 ? fiducials.TileIndex : null;
         return new AutomaticResult(measurement, new SheetReference(mapping, summary) { MarkersFound = fiducials.Matches.Count, MarkersExpected = fiducials.Expected, PrintScale = chosenScale, PrintScaleAcross = scaleFrom is null ? null : printer?.Across, PrintScaleDown = scaleFrom is null ? null : printer?.Down, ScaleFrom = scaleFrom }, bulls, detections, missing, summary, null, holes.Expected, assignment, rejected, holes, detection, definition, capture, setSheet,
             // Entry 273 section 5: on a photograph, what the paper's own edge says about the print scale, as a check.
-            measurement.Scale?.Scale is null ? PaperEdgeCheck.Measure(grey, mapping) : null);
+            measurement.Scale?.Scale is null ? PaperEdgeCheck.Measure(grey, mapping) : null)
+        {
+            CaptureTook = capture is null ? null : string.Join(" ", captureTook),
+        };
     }
 }
 

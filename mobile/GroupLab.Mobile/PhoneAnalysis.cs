@@ -333,6 +333,12 @@ internal static class PhoneAnalysis
             DiagnosticLog.Info("read.holes", ("steps", took), ("cores", Environment.ProcessorCount),
                 ("jit", System.Runtime.CompilerServices.RuntimeFeature.IsDynamicCodeCompiled));
         }
+        // Entry 532 section 1: the picture check's own steps, which took 8.1 of 11.3 seconds on an iPad mini when only the whole was known.
+        if (result.CaptureTook is { } checkTook)
+        {
+            DiagnosticLog.Info("read.capture", ("steps", checkTook));
+        }
+
         // Entry 291 section 3.3: the markers the picture read, at its own size and field of view, against those the last live frame read and
         // foretold (camera.live), so the two can be compared picture by picture.
         DiagnosticLog.Info("phone.markers", ("read", result.Measurement.Fiducials?.Matches.Count), ("of", result.Measurement.Fiducials?.Expected),

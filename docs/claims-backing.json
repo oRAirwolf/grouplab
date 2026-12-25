@@ -5369,9 +5369,9 @@
    "kind": "code",
    "where": "android/GroupLab.Android/MainActivity.cs TestLoop and its TEST_LOOP intent filter (GroupLab Dev only); mobile/GroupLab.Mobile/Dev/Scenario.cs Finished; NOTES-FROM-PLANNING.md entry 318 section 3"
   },
-  "`.github/workflows/testlab.yml` runs scenario 1 (`android/testlab/scenario-1.json`, the committed sample scan read and every tab photographed) once a day on three real phones and one virtual phone chosen from Test Lab's own list by `scripts/testlab-devices.py`, inside the free plan; until request 62's project and key exist it says so and tests nothing.": {
+  "`.github/workflows/testlab.yml` runs scenario 1 (`android/testlab/scenario-1.json`, the committed sample scan read and every tab photographed) once a day on three real phones and one virtual phone chosen from Test Lab's own list by `scripts/testlab-devices.py`, inside the free plan, and `scripts/testlab-results.py` fails the run unless every step passed on every phone.": {
    "kind": "code",
-   "where": ".github/workflows/testlab.yml and scripts/testlab-devices.py (its --self-test holds the choice of three real phones and one virtual one); android/testlab/scenario-1.json; request 62 in docs/notes/for-alan.md"
+   "where": ".github/workflows/testlab.yml and scripts/testlab-devices.py (its --self-test holds the choice of three real phones and one virtual one); android/testlab/scenario-1.json; scripts/testlab-results.py judge and report (its --self-test: a failed step, no steps, an error and no results all fail)"
   },
   "- **Built, not proven.** Marking a target by hand on the phone: the scale, the aim points and the holes placed under a fixed crosshair, on Android and iOS (entry 279, Marking A).": {
    "kind": "code",
@@ -8704,6 +8704,14 @@
   "It is offered once after the first questions, and any time from Settings, **General**, **Walk me through a demo**, which also says **Carry on from step N of 12** when you left one part way.": {
    "kind": "code",
    "where": "PhoneDemo.Steps, PhoneDemo.Slim and SideBySide in mobile/GroupLab.Mobile; Entry446Tests and Entry526AnswersTests (Alan's answers to entry 526, 2026-12-10)"
+  },
+  "The Mac App Store has carried GroupLab too since 18 December 2026; that copy follows the nightlies one review at a time, and the download page has the link.": {
+   "kind": "decided",
+   "where": "website/build.py (mac_store_card) and docs/notes/external-status.md: GroupLab has been in the Mac App Store since 1.0.275 on 18 December 2026 (entry 530, entry 532 section 4)."
+  },
+  "Test Lab does not check GroupLab yet: its first green run tested nothing, and no run on its phones has passed with the fix (request 62).": {
+   "kind": "measurement",
+   "where": "docs/PHASE1-RESULTS.md, the section on request 62: run 51730120523 was green with no results from any phone, and scripts/testlab-results.py failed it afterwards."
   }
  },
  "rules": [

@@ -34,6 +34,7 @@ import argparse
 import json
 import os
 import re
+import subprocess
 import sys
 import zipfile
 from pathlib import Path
@@ -226,6 +227,9 @@ def read_only() -> int:
     finally:
         requests.delete(f"{API}/edits/{edit}", headers=headers, timeout=60)
         print("the edit was deleted; nothing changed")
+    # Entry 532 section 5: what anybody sees, asked without the key; play-launch.yml acts on the same answer.
+    said = subprocess.run([sys.executable, str(Path(__file__).with_name("play-launch.py")), "--public"], capture_output=True, text=True)
+    print("the public store page: " + (said.stdout.strip() or "no answer"))
     return 0
 
 

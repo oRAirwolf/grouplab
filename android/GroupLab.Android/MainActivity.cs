@@ -342,6 +342,12 @@ public class MainActivity : AvaloniaMainActivity
     internal const string TestLoopPushed = "/data/local/tmp/grouplab-testlab-";
 
     /// <summary>
+    /// Whether a game loop has been taken and has not finished. Android makes this activity again with the same intent when a setting of the
+    /// phone changes, and on 2026-12-25 it did so three seconds into a rehearsal, which ran the scenario twice at once.
+    /// </summary>
+    private static bool testLoopRunning;
+
+    /// <summary>
     /// GroupLab Dev only, entry 318 section 3: a Test Lab game loop. Test Lab pushes the scenario and the picture it reads, then installs
     /// GroupLab Dev and starts it with this action and a loop number. They come through the shared temporary folder, because a folder of
     /// this application's own that exists before it is installed belongs to somebody else and cannot be read (request 62, the first run).
@@ -351,10 +357,12 @@ public class MainActivity : AvaloniaMainActivity
     /// </summary>
     private string? TestLoop(Intent? intent)
     {
-        if (intent?.Action != TestLoopAction || GetExternalFilesDir(null)?.AbsolutePath is not { } shared)
+        if (testLoopRunning || intent?.Action != TestLoopAction || GetExternalFilesDir(null)?.AbsolutePath is not { } shared)
         {
             return null;
         }
+
+        testLoopRunning = true;
 
         int loop = intent.GetIntExtra("scenario", 1);
         string name = string.Create(System.Globalization.CultureInfo.InvariantCulture, $"scenario-{loop}.json");
@@ -388,7 +396,7 @@ public class MainActivity : AvaloniaMainActivity
                 GroupLab.App.Diagnostics.DiagnosticLog.Exception(GroupLab.App.Diagnostics.LogLevel.Warn, "testlab.results", e);
             }
 
-            new Handler(Looper.MainLooper!).PostDelayed(FinishAndRemoveTask, 5000);
+            new Handler(Looper.MainLooper!).PostDelayed(Close, 5000);
             return name;
         }
 
@@ -410,9 +418,16 @@ public class MainActivity : AvaloniaMainActivity
                 GroupLab.App.Diagnostics.DiagnosticLog.Exception(GroupLab.App.Diagnostics.LogLevel.Warn, "testlab.results", e);
             }
 
-            RunOnUiThread(FinishAndRemoveTask);
+            RunOnUiThread(Close);
         };
         return name;
+
+        // The activity there now, which is not this one where Android has made it again since.
+        void Close()
+        {
+            testLoopRunning = false;
+            (Current ?? this).FinishAndRemoveTask();
+        }
 
         // A file made here is the application's alone, and the rehearsal on 2026-12-25 found adb, which is how the results are fetched, refused
         // every one of them; adb is in the folder's group, so the group may read.

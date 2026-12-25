@@ -662,7 +662,39 @@ Ballistics' own words. The computer is unchanged. Held by
   script gives that now. Test Lab shuts down on 2027-09-30 (Google's notice in gcloud); a replacement is needed before then.
 - **Oracle, green** (run 51730117676) once Alan added the permission: four backups. It also raised a false alarm, public issue 10: the look was
   written for a weekly Full, which Alan's schedule of 2026-10-09 dropped. It now asks for a backup in the last twenty-six hours and at most five.
+- **Test Lab, green and empty** (run 51730120523): "Passed" on four phones, and no results from any. Test Lab makes `files/testlab` before the
+  install, so `TestLoop` got permission denied, ran nothing and idled to the time limit. The files now come through `/data/local/tmp`,
+  results go to `testlab-results`, a start with no scenario says so and closes, and `scripts/testlab-results.py` judges every phone's steps.
+- **Play production** (run 51737993621): 403, the upload key holds "Release apps to testing tracks" only (request 80's steps); request 132. The
+  same run showed a second fault: sending a build again stopped at its symbols, which Google already had, and `tee` hid it. Both fixed.
 - **Request 131**: production reads 177 countries and rest of world. **Report 98**: the baseline moved on Alan's yes, two numbers, the copy kept.
+
+## Entry 532: five things for the week (2026-12-25)
+
+- **1, the picture check.** docs/PERFORMANCE.md has the figures and the proof: `CaptureQuality` counts where it sorted, `PortableImaging.WarpPerspective`
+  shares its rows, and `CaptureRecord` times its four steps for the log's `read.capture`. The first try at the shake step was slower (27 to 30 ms
+  against 8), because `Math.Abs` on whole numbers guesses its branch wrong on picture noise; `Size()` has no branch. The first comparison of the 357
+  photographs called 118 different: only the width of a printed time had changed, checked on every one of the 118.
+- **2, the first log lines.** `DiagnosticLog.FirstLines` is 20 seconds: until then the writer flushes whenever it has nothing left to write. After that
+  every two seconds, as before. `DiagnosticsTests.ARunCutOffAtItsStartLeavesItsFirstLines`; `scripts/android-force-stop.sh` cuts a real start off.
+- **3, sighters and one bull by hand.** `BullAim.SetAside` goes with `Scoring` false, which every figure already goes by, so nothing else had to learn
+  it. `MarkingSession.SetAsSighters` is one step: the bulls leave their load and the bulls fired at, and a round count that included their shots
+  goes down with them. A bull set aside takes every hole nearest it when the shots are matched again; one hole a bull, the rule before, would
+  have handed a sighter's second hole to its neighbor. Rows and columns keep the numbers they have on the paper (`SheetReading.Lines`).
+  `BullAim.ByHand` and `MarkByHand`: the found holes on that bull go, nothing is matched to it, and a second reading puts none back. An older
+  GroupLab opens such a file with the bull as a printed sighter and the same figures. `SightersAndByHandTests`, and one screen test for each on
+  the phone and one on the computer. The look is a plain first one (DESIGN NEEDED in for-alan.md).
+- **4, the audit** (docs-sonnet read, each finding checked before it was changed): TESTING-GUIDE.md said the Mac copy was not in the Mac App Store;
+  RESTORE.md said Alan checks Oracle's backups by eye and that two scripts had not been run; RELEASE-PLAN.md said nightlies stay off the Store;
+  ANDROID.md now says Test Lab does not check GroupLab yet. RESTORE.md had no row for Google Play's public release and has one. No open tour-audit
+  or consistency issue. Pictures were not looked at.
+- **5, the launch day.** `docs/play-launch.json` holds 32 changes in nine files and the backing for 15 new sentences; `scripts/play-launch.py` puts them
+  in, all or none; `play-launch.yml` asks the public page every six hours with no key and does the rest by itself. Rehearsed on a copy of the
+  repository: the site built and every generated section agreed. `tests/python/play-launch-tests.py` fails when somebody edits a sentence it replaces.
+  Google answers 404 for GroupLab today and 200 for a public app.
+- **Request 62's fix, rehearsed on the emulator.** The first two found that the results could not be fetched: a file GroupLab Dev copies out
+  could be read by GroupLab Dev alone. The third (run 51742003287) passed all 20 steps with the results fetched by adb. A fourth, on the entry's own code, ran the
+  scenario twice at once, because Android made the screen again three seconds in; the loop is now taken once, and run 51747292025 passed.
 
 ## Decision log
 

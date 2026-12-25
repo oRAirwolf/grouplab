@@ -1,9 +1,16 @@
-**Open: 19.** Most urgent: nothing with a deadline, and nothing quick is waiting on you. **62** is Code's now: its first run on real phones is going.
+**Open: 20.** Most urgent: **132**, one tick in Play Console, a minute; no public Google Play release can go out before it. **62** is Code's: its first run was green but tested nothing; the fix now passes a rehearsal, and the next nightly carries it to the real phones.
+**Entry 532, your five for the week** (not a request, 2026-12-25), one line each:
+- **1. The picture check, faster:** its four steps take about a fifth of the time they did on the computer (85 ms to 17), and all 357 different photographs kept here read exactly as before. Your iPad's own time comes from the first build that carries it, when the iPad is next on the cable.
+- **2. The first log lines at once:** a start cut off in its first seconds now leaves its lines, so an empty log no longer hides whether GroupLab crashed or was closed.
+- **3. Sighters, and one bull by hand:** you can set any bull aside as a sighter, so its shots count in no load and no figure, and mark one bull by hand without touching the others, on the phone and the computer.
+- **4. The audit:** five documents had something out of date and are put right (the Mac App Store in the testing guide, Oracle's weekly check and the two scripts in RESTORE.md, how builds reach Microsoft's Store, what Test Lab proves so far); RESTORE.md now has a row for Google Play's public release. The site and the README were right.
+- **5. Google Play's launch day:** every sentence that changes is written and waiting. Every six hours GitHub looks at the public store page as a stranger would; the day it opens, the words go in by themselves and this file tells you, with the link.
+**DESIGN NEEDED** (entry 532 section 3): how setting a bull aside as a sighter, and marking one bull by hand, should look. What is there now is a plain first look: on the phone a button "Set bulls aside as sighters" on How you shot this sheet, with **S** before a bull set aside, and "Mark this bull by hand" under a chosen bull in Fix holes; on the computer two buttons under "I will pick bulls" and one under "Which bull each shot belongs to". A sighter's bull and a bull marked by hand do not look different on the picture yet. For a canvas; the working parts do not wait for it.
 **Reading a photo, faster** (not a request, 2026-12-23, your item c): finding the holes takes about half as long on a photo of a diamond sheet, and the two new torn-hole rules no longer slow your weekend photo down (they had, before any nightly carried them). The holes found are the same on all 472 readings of the pictures kept here.
 **Your targets of the weekend, the missed and invented holes** (not a request, 2026-12-23; the photo you sent on 20 December, 25 shots of .264): GroupLab missed the hole above bull 1, because hairline tears stretched its outline, and counted a staple beside the load block as a shot. That made 25 marks for 25 bulls, so it also moved four good shots to the wrong bulls to fit the staple in. Both faults are fixed: your sheet now reads all 25 shots at their own bulls, and its mean radius goes from 0.826 in to 0.274 in. Over every picture here, read at its own caliber and again as a .338, 68 missed holes are found and 53 false marks go (shadows, creases, handwriting, slivers of printed line, that staple), every one looked at, with no real hole lost. The matching now refuses such a chain as well: with both faults put back, every good shot stays at its own bull, and the result says "Bull 1 has no hole and bull 25 has two" and where to look, on the phone and the computer, instead of putting the moved shots down to the zero. (Your rifle's group on that sheet really is about half an inch low and a quarter inch right, so the zero correction itself stays.) Two corrections to what the log suggested: the marker beside bull 1's hole was not why it was dropped, its torn outline was; and the mark by the data block was on the paper, the staple itself. The photo is now a standing test with all 25 holes on their own bulls. I then tried one missed hole and one false mark on every sheet here and fixed two more cases: a false mark could switch on a zero that was not there, and one mark more than bulls could lose a zero that was. Your sheet with the lines drawn from bull to impact, and scan 6's table, are now tests. In the next nightly. The folder grouplab-local/weekend-2026-12-20 did not exist, so if other sheets read badly, send them from the app.
 **Zeroing sheets were badly misread, fixed** (not a request, 2026-12-24, error report 94): on GroupLab's four zeroing grids the title and the numbers along the axes were counted as shots, so somebody's scan with five holes gave 69 and 79. It is fixed in nightly 278. If you analyzed a scan of a zeroing grid before that, read it again. I do not have that person's scans, so it is proven on drawn sheets; **a scan of one of yours with a few holes in it would settle it**, whenever you next zero.
 
-**Two loads on one sheet, on the phone, built** (not a request; your yes of 2026-12-24 to issues 95 and 96): the result has a row "More than one load on this sheet?" that opens Loads on this sheet, and Add a load there keeps a new load by its name without leaving the page. In the next nightly after 278. Setting sighter bulls aside and marking one bull by hand stay for later, as you said.
+**Two loads on one sheet, on the phone, built** (not a request; your yes of 2026-12-24 to issues 95 and 96): the result has a row "More than one load on this sheet?" that opens Loads on this sheet, and Add a load there keeps a new load by its name without leaving the page. In the next nightly after 278. Setting sighter bulls aside and marking one bull by hand came next (entry 532 above).
 
 **Error report 93, fixed** (not a request, 2026-12-23): on a photo turned with Rotate left or right, or one the camera saved on its side, with the scale set by hand, the plot and the zero correction had across and up exchanged, so **the zero correction could tell you to dial the wrong way**. Group sizes were always right, and so was every GroupLab sheet. Fixed in nightly 277; saved sessions are right as soon as you open them in it. If you dialed from a hand-marked photo that was turned, look at that one again. Your answer to question 123 (b) is built too: turning a photo after tapping a rectangle now turns its figures with it, in nightly 278.
 **The phone's Capture and Result are tabs now** (not a request; your answer of 2026-12-23 to issues 90 and 91): no fill, the one showing in orange words with a thick orange line under it, the other plain, on Android and iPhone. **The wishes you chose from the public GitHub page are built too**, in the same nightly: the bull by bull table follows the unit setting; shots left out of the count can be hidden, off by default, with how many are hidden shown; Session records sorts by the heading you click; the session lists show the mean radius in mil or MOA; and a load carries a price per shot and a batch number. That is nightly 277, and the four replies went up after it (2026-12-24, 00:32 UTC): https://github.com/oRAirwolf/grouplab/issues/2#issuecomment-8014621281 (all ten points; it asks which build they have for the uneven pointer), https://github.com/oRAirwolf/grouplab/issues/3#issuecomment-8014619492, https://github.com/oRAirwolf/grouplab/issues/4#issuecomment-8014620058, https://github.com/oRAirwolf/grouplab/issues/5#issuecomment-8014620598. The four posts are left open for you or them to close.
@@ -396,7 +403,7 @@ Your rule of 24 December: Code does device and platform checks itself, and asks 
 - **The iPad's cable driver**: A, 24 December, a standing yes; below.
 - **125**, Google Play: approved on 24 December.
 
-**Done since, 24 December:** **106**, **131** and the learning loop's baseline. **62** waits only on its first green run, which is Code's.
+**Done since, 24 December:** **106**, **131** and the learning loop's baseline. **62** waits only on its first run that really tests something, which is Code's.
 
 **Shrunk; Code does the rest:**
 - **33** and **50**, the phones: pair each once; then only holding the Fold 7 over a sheet is yours.
@@ -566,6 +573,20 @@ nothing in it is published). Then install the newest build in TestFlight once it
 
 **A good answer:** "258 closed on the iPad, the log is saved" (or "258 opened fine"), and "259 opens". If 258 opens fine on your iPad,
 say so too: it would mean the crash needs something Apple's device has, and Code looks again.
+
+## 132. Let GroupLab's upload key release to the public Google Play listing, about one minute
+
+**Your part: one tick in Play Console, then "132 done".**
+
+**Why:** on 25 December at 06:16 UTC Google answered GroupLab's public release with "The caller does not have permission". The key that sends
+the nightlies was invited in October with the testing tracks only, because that was all it needed then (request 80). Only you can
+change what it may do. **What it changes:** the key could then publish GroupLab to everyone on Google Play, which is what every nightly is meant
+to do now. It gets no other app and no account rights. To undo it, untick the same box.
+**Steps:**
+1. In Play Console: **Users and permissions**, and open the user whose address begins grouplab-play-upload.
+2. Under **App permissions**, open GroupLab, and tick **Release to production, exclude devices, and use Play App Signing**. Leave the rest as it is.
+3. **Apply**, then **Save changes**.
+**A good answer:** "132 done". Code then sends the newest build again and reads Google's answer.
 
 ## 131. Choose the countries for GroupLab's public Google Play listing, about two minutes
 
@@ -926,18 +947,16 @@ build, is no longer needed, and with it off the two groups can never drift apart
 TestFlight; under Internal Testing choose GroupLab Team; in the group's settings turn off automatic distribution of new builds. **A good
 answer:** "done". If the setting is named differently, a screenshot of the group's page is enough.
 
-## 62. Firebase Test Lab: GroupLab Dev on real phones every day, free: one more line, under a minute (entries 318 and 531)
+## 62. Firebase Test Lab: GroupLab Dev on real phones every day, free: nothing to do, Code finishes it (entries 318 and 531)
 
-**Your part now (2026-12-24): one line into Google Cloud Shell.** You ran the script and Test Lab is set up (project
-grouplab-testlab-121216, Analytics off). The first run chose its four phones, then could not upload the app: Google's own results bucket
-takes a run only from an account that is Editor of the project, and the script had given it less. **What the line changes:** GroupLab's
-account becomes Editor of that one project, which holds nothing else and has no billing, so its key could do anything there and nothing
-anywhere else. A bucket of our own would avoid that, but needs a billing account.
+**Nothing for you now: Code closes this with the first run whose every step passed on every phone.** Test Lab is set up (project
+grouplab-testlab-121216, Analytics off). GroupLab's account is Editor of that one project, which holds nothing else and has no billing. To
+undo that: in Google Cloud Shell, the line you ran with `add-iam-policy-binding` changed to `remove-iam-policy-binding`.
 
-```
-gcloud projects add-iam-policy-binding grouplab-testlab-121216 --member="serviceAccount:grouplab-ci@grouplab-testlab-121216.iam.gserviceaccount.com" --role=roles/editor --condition=None > /dev/null && echo "OK: Test Lab may take the runs" || { echo "STOP: the role was not given; the words above say why"; false; }
-```
-
+**25 December: your line worked, and nothing more is needed from you.** The run was green on all four phones, but no phone ran GroupLab's
+test: Test Lab makes GroupLab Dev's folder before installing it, and Android then keeps GroupLab Dev out of it. It waited fifteen minutes
+and Google called that passed. Code changed where the files go, and the run now fails unless every step passed on every phone. The same
+order now passes on an emulator, all 20 steps, and the next nightly takes it to the real phones.
 **A good answer:** `OK: Test Lab may take the runs`, and "62 changed". Code starts the run; after that it goes every day by itself.
 **Worth knowing:** Google says it shuts Firebase Test Lab down on 30 September 2027, and names its Developer Device Platform as the
 replacement. Code looks at that well before then.

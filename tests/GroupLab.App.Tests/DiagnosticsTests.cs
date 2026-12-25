@@ -205,6 +205,41 @@ public partial class DiagnosticsTests
         }
     }
 
+    /// <summary>
+    /// NOTES-FROM-PLANNING.md entry 532 section 2: a run that is cut off never closes its log, so what the file holds a moment after the first
+    /// lines, with nothing flushed or closed, is what such a run leaves behind. The wait is far under the two seconds a line may be held later.
+    /// </summary>
+    [Fact]
+    public void ARunCutOffAtItsStartLeavesItsFirstLines()
+    {
+        string directory = Path.Combine(Path.GetTempPath(), $"grouplab-first-lines-{Guid.NewGuid():N}");
+        try
+        {
+            using var log = new DiagnosticLog(directory, verbose: false);
+            foreach (string line in new[] { "app.start", "app.shown" })
+            {
+                log.Write(LogLevel.Info, line, []);
+                var clock = System.Diagnostics.Stopwatch.StartNew();
+                while (!Read(log.FilePath!).Contains(line, StringComparison.Ordinal) && clock.ElapsedMilliseconds < 1000)
+                {
+                    Thread.Sleep(10);
+                }
+
+                Assert.Contains(line, Read(log.FilePath!), StringComparison.Ordinal);
+            }
+        }
+        finally
+        {
+            GroupLab.Tests.Support.Temp.Delete(directory);
+        }
+
+        static string Read(string path)
+        {
+            using var reader = new StreamReader(new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete));
+            return reader.ReadToEnd();
+        }
+    }
+
     [Fact]
     public void ALogThatCannotBeWrittenIsOffAndNeverThrows()
     {

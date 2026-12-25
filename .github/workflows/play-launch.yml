@@ -1,0 +1,97 @@
+name: play launch
+
+# Entry 532 section 5: the switch for the day GroupLab's public Google Play listing opens. Every six hours it asks Google's store page as a
+# visitor who is not signed in, with no key and changing nothing at Google. The day the page answers, the words prepared in
+# docs/play-launch.json go in, are checked, are pushed, the site is published, and for-alan.md tells Alan with the public link. If a check
+# stops them, Alan is still told the same day and the next run tries the words again. A run by hand rehearses it, pushing nothing.
+on:
+  schedule:
+    - cron: "41 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      rehearse:
+        description: 'Put the words in and run every check, whatever Google says, and push nothing'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  # To ask for a publish of the site: a push made here starts no workflow by itself.
+  actions: write
+
+concurrency:
+  group: play-launch
+  cancel-in-progress: false
+
+jobs:
+  launch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REHEARSE: ${{ inputs.rehearse }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Is the listing public
+        id: ask
+        run: |
+          python3 scripts/play-launch.py --self-test
+          applied=$(python3 -c "import json;print(json.load(open('docs/play-launch.json',encoding='utf-8'))['applied'] or '')")
+          if [ -n "$applied" ]; then
+            echo "The words went in on $applied; nothing is left to do." | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "go=no" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          said=$(python3 scripts/play-launch.py --public) || { echo "::warning::$said; the next run asks again"; said="unknown"; }
+          echo "The public Google Play page: $said" | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "$REHEARSE" = "true" ] || [ "$said" = "public" ]; then echo "go=yes" >> "$GITHUB_OUTPUT"; else echo "go=no" >> "$GITHUB_OUTPUT"; fi
+
+      - uses: actions/setup-dotnet@v5
+        if: steps.ask.outputs.go == 'yes'
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: The words, the guides' PDFs and every check
+        id: words
+        if: steps.ask.outputs.go == 'yes'
+        run: |
+          set -euo pipefail
+          python3 scripts/play-launch.py --apply
+          python3 scripts/platform-support.py --readme
+          python3 scripts/readme.py --write
+          dotnet run --project src/GroupLab.Cli -c Release -- user-guide
+          python3 website/build.py | tail -3
+          python3 scripts/claims.py --extract
+          python3 scripts/claims.py --check
+          python3 scripts/readme.py --check
+          python3 scripts/platform-support.py --check
+          git diff --stat | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Push them and publish the site
+        if: steps.words.outcome == 'success' && env.REHEARSE != 'true'
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -u
+          git commit -q -m "GroupLab is public on Google Play: the site, the README and the guides say so" \
+            -m "Release-note: The website and the guides now say GroupLab is on Google Play for everyone. (Entry 532, 5)" -m "Release-note-kind: internal"
+          for attempt in 1 2 3; do
+            git pull -q --rebase origin main && git push -q origin HEAD:main && { gh workflow run website.yml --ref main -f reason="GroupLab is public on Google Play"; exit 0; }
+            sleep 10
+          done
+          echo "::error::the words could not be pushed; the next run tries again"; exit 1
+
+      - name: Tell Alan all the same when the words were stopped
+        if: failure() && steps.ask.outputs.go == 'yes' && env.REHEARSE != 'true'
+        run: |
+          set -euo pipefail
+          git reset -q --hard origin/main
+          python3 scripts/play-launch.py --tell
+          git diff --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qam "[notes] GroupLab is public on Google Play" -m "Written by the play launch workflow, entry 532 section 5."
+          git pull -q --rebase origin main && git push -q origin HEAD:main

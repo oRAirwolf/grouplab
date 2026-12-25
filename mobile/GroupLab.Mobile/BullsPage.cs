@@ -19,6 +19,7 @@ namespace GroupLab.Mobile;
 /// </list>
 /// Issues 95 and 96 (Alan's yes, 2026-12-24): the result's "More than one load on this sheet?" opens the page at its second part, and "Add a
 /// load" there keeps a new load without leaving the page.
+/// Entry 532 section 3: "Set bulls aside as sighters" makes a tap set a bull aside, or count it again; a plain first look, its design to come.
 /// A line under both reads back what GroupLab will make of it. The rules are the desktop's (<see cref="SheetReading"/>), so each shot is
 /// measured from its own bull the same way on both. Every change is made at once and measured again when the page closes.
 /// </summary>
@@ -30,10 +31,13 @@ internal sealed class BullsPage : UserControl
         FiredAt,
         TookTwo,
         ForALoad,
+        Sighter,
     }
 
     private readonly MarkingSession session;
     private readonly IReadOnlyList<BullAim> bulls;
+    private readonly Button sighters = Screens.Choice("Set bulls aside as sighters", () => { }).Id("bulls-sighters");
+    private readonly TextBlock sightersSay = Screens.Line("").Id("bulls-sighters-say");
     private readonly IReadOnlyList<IReadOnlyList<int>> rows;
     private readonly HashSet<int> picked = [];
     private readonly StackPanel sheet = new() { Spacing = 8 };
@@ -50,8 +54,9 @@ internal sealed class BullsPage : UserControl
     public BullsPage(MarkingSession session, Action changed, Action back, bool atLoads = false)
     {
         this.session = session;
-        bulls = [.. session.State.Bulls.Where(b => b.Scoring)];
-        rows = AimedBulls.Rows(bulls);
+        bulls = [.. session.State.Bulls.Where(b => b.Scoring || b.SetAside)];
+        rows = AimedBulls.Printed(bulls);
+        sighters.Click += (_, _) => PickSighters();
         layout = SheetReading.LayoutOf(session.State);
         taps = SheetReading.PatternOf(session.State.Rule) == ShotPattern.SomeTookMore ? Taps.TookTwo : Taps.FiredAt;
         loadNames = ["No load", .. LoadNames()];
@@ -68,6 +73,8 @@ internal sealed class BullsPage : UserControl
                 Screens.Card(sheet),
                 mode,
                 unused,
+                sighters,
+                sightersSay,
                 loadsHeading,
                 loads,
                 Screens.Choice("Add a load", AddLoad).Id("bulls-add-load"),
@@ -192,15 +199,24 @@ internal sealed class BullsPage : UserControl
     {
         switch (taps)
         {
-            case Taps.TookTwo:
+            case Taps.TookTwo when !IsAside(bull):
                 session.SetAssignmentRule(SheetReading.TapDoubled(session.State, bull));
                 break;
-            case Taps.ForALoad:
+            case Taps.ForALoad when !IsAside(bull):
                 if (!picked.Remove(bull))
                 {
                     picked.Add(bull);
                 }
 
+                break;
+            case Taps.Sighter:
+                bool aside = !IsAside(bull);
+                session.SetAsSighters([bull], aside);
+                picked.Remove(bull);
+                GroupLab.App.Diagnostics.DiagnosticLog.Info("bulls.sighter", ("aside", aside), ("now", session.State.Bulls.Count(b => b.SetAside)));
+                break;
+            case var _ when IsAside(bull):
+                // A sighter is not one of the bulls fired at for the group, nor one for a load; the button above counts it again.
                 break;
             default:
                 session.SetAssignmentRule(SheetReading.TapFiredAt(session.State, bull));
@@ -209,6 +225,20 @@ internal sealed class BullsPage : UserControl
 
         Draw();
     }
+
+    private bool IsAside(int bull) => session.State.Bulls.Any(b => b.Index == bull && b.SetAside);
+
+    /// <summary>Turns tapping bulls aside as sighters on, and off again to what a tap did before.</summary>
+    internal void PickSighters()
+    {
+        taps = taps != Taps.Sighter ? Taps.Sighter
+            : layout == LoadLayout.PickBulls ? Taps.ForALoad
+            : SheetReading.PatternOf(session.State.Rule) == ShotPattern.SomeTookMore ? Taps.TookTwo : Taps.FiredAt;
+        Draw();
+    }
+
+    /// <summary>For the tests: the line naming the bulls set aside.</summary>
+    internal string SightersText => sightersSay.Text ?? "";
 
     /// <summary>For the tests: chooses how the loads are laid out.</summary>
     internal void Lay(LoadLayout chosen)
@@ -255,8 +285,11 @@ internal sealed class BullsPage : UserControl
             foreach (int index in row)
             {
                 var bull = bulls.First(b => b.Index == index);
+                bool aside = IsAside(index);
                 bool on = taps switch
                 {
+                    Taps.Sighter => aside,
+                    _ when aside => false,
                     Taps.TookTwo => doubled.Contains(index),
                     Taps.ForALoad => picked.Contains(index),
                     _ => fired?.Contains(index) ?? !unusedNow.Contains(index),
@@ -264,7 +297,7 @@ internal sealed class BullsPage : UserControl
                 string? load = state.Subgroups?.For(index);
                 var button = new Button
                 {
-                    Content = doubled.Contains(index) ? bull.Label + " ×2" : bull.Label,
+                    Content = aside ? "S " + bull.Label : doubled.Contains(index) ? bull.Label + " ×2" : bull.Label,
                     MinWidth = 44,
 
                     // Entry 461 section 2.1: 48 tall to touch, as every phone button is (Screens.Touch); the gap above and below is 1 where it
@@ -284,6 +317,8 @@ internal sealed class BullsPage : UserControl
 
                 string what = taps switch
                 {
+                    _ when aside => "sighter, not counted",
+                    Taps.Sighter => "counted",
                     Taps.TookTwo => doubled.Contains(index) ? "took two" : "took one",
                     Taps.ForALoad => on ? "picked" : "not picked",
                     _ => on ? "fired at" : "unused",
@@ -300,10 +335,14 @@ internal sealed class BullsPage : UserControl
         {
             Taps.TookTwo => "Tap each bull that took two shots; tap it again for one.",
             Taps.ForALoad => "Tap the bulls to pick them, then choose their load below.",
+            Taps.Sighter => "Tap each bull you used for sighters; tap it again to count it. S marks one set aside.",
             _ => pattern == ShotPattern.Nearest ? "" : "Tap a bull to say you fired at it, or to take it out.",
         };
         mode.IsVisible = mode.Text.Length > 0;
         unused.Text = SheetReading.UnusedLine(state);
+        sighters.Content = new TextBlock { Text = taps == Taps.Sighter ? "Done with the sighters" : "Set bulls aside as sighters", TextWrapping = Avalonia.Media.TextWrapping.Wrap };
+        sightersSay.Text = SheetReading.SightersLine(state);
+        sightersSay.IsVisible = sightersSay.Text.Length > 0;
         DrawLoads(state);
         readBack.Text = SheetReading.ReadBack(state);
     }
@@ -331,15 +370,19 @@ internal sealed class BullsPage : UserControl
         switch (layout)
         {
             case LoadLayout.OneLoad:
-                loads.Children.Add(List("Every bull", [.. bulls.Select(b => b.Index)], Shared([.. bulls.Select(b => b.Index)])));
+                int[] every = [.. state.Bulls.Where(b => b.Scoring).Select(b => b.Index)];
+                if (every.Length > 0)
+                {
+                    loads.Children.Add(List("Every bull", every, Shared(every)));
+                }
+
                 break;
             case LoadLayout.OneARow:
             case LoadLayout.OneAColumn:
-                var lines = layout == LoadLayout.OneARow ? SheetReading.Rows(state.Bulls) : SheetReading.Columns(state.Bulls);
-                for (int i = 0; i < lines.Count; i++)
+                foreach (var (number, line) in SheetReading.Lines(state.Bulls, layout == LoadLayout.OneARow))
                 {
-                    string name = string.Create(CultureInfo.CurrentCulture, $"{(layout == LoadLayout.OneARow ? "Row" : "Column")} {i + 1}");
-                    loads.Children.Add(List(name, lines[i], Shared(lines[i])));
+                    string name = string.Create(CultureInfo.CurrentCulture, $"{(layout == LoadLayout.OneARow ? "Row" : "Column")} {number}");
+                    loads.Children.Add(List(name, line, Shared(line)));
                 }
 
                 break;

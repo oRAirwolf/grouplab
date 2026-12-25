@@ -469,6 +469,77 @@ public class ResultScreenTests
     }
 
     /// <summary>
+    /// Entry 532 section 3(a) on the phone: with sighters being chosen a tap sets a bull aside and a second counts it again; one set aside is
+    /// still in its row, marked, and is not a bull a load or the group takes.
+    /// </summary>
+    [AvaloniaFact]
+    public void ABullIsSetAsideAsASighterAndCountedAgain()
+    {
+        var window = Started();
+        var view = new ResultView(Analyzed(Turned(0)), new ShotSetup(Calibre.Of(0.308), 3600), UnitSettings.Imperial, () => { });
+        window.Content = view;
+        Dispatcher.UIThread.RunJobs();
+        var row = view.GetVisualDescendants().OfType<Button>().First(b => Words(b).StartsWith("How you shot this sheet", StringComparison.Ordinal));
+        row.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        Dispatcher.UIThread.RunJobs();
+        var page = view.GetVisualDescendants().OfType<BullsPage>().Single();
+        MarkingState State() => page.Session.State;
+        int Counted() => State().Shots.Count(s => s.IsShot && !GroupAnalysis.OnSighter(State(), s));
+        var aim = State().Bulls.First(b => b.Scoring && State().Shots.Any(s => s.IsShot && s.Bull == b.Index));
+        int before = Counted(), on = State().Shots.Count(s => s.IsShot && s.Bull == aim.Index);
+
+        page.PickSighters();
+        page.Tap(aim.Index);
+        Dispatcher.UIThread.RunJobs();
+        Assert.True(State().Bulls.First(b => b.Index == aim.Index) is { SetAside: true, Scoring: false });
+        Assert.Equal(before - on, Counted());
+        Assert.StartsWith("Set aside as a sighter, not counted in any load", page.SightersText, StringComparison.Ordinal);
+        Assert.Contains(page.GetVisualDescendants().OfType<Button>(), b => Words(b).StartsWith("S " + aim.Label, StringComparison.Ordinal));
+
+        // Back to the bulls fired at: a tap on a sighter changes nothing.
+        page.PickSighters();
+        page.Tap(aim.Index);
+        Assert.True(State().Bulls.First(b => b.Index == aim.Index).SetAside);
+
+        page.PickSighters();
+        page.Tap(aim.Index);
+        Assert.True(State().Bulls.First(b => b.Index == aim.Index) is { SetAside: false, Scoring: true });
+        Assert.Equal(before, Counted());
+        window.Close();
+    }
+
+    /// <summary>
+    /// Entry 532 section 3(b) on the phone: a bull chosen on Fix holes and marked by hand loses the holes GroupLab found on it, takes the ones
+    /// added without asking which bull, and leaves every other bull as it was.
+    /// </summary>
+    [AvaloniaFact]
+    public void OneBullIsMarkedByHandOnFixHoles()
+    {
+        var window = Started();
+        var view = new ResultView(Analyzed(Turned(0)), new ShotSetup(Calibre.Of(0.308), 3600), UnitSettings.Imperial, () => { });
+        window.Content = view;
+        Dispatcher.UIThread.RunJobs();
+        Press(view, "Fix holes");
+        var page = view.GetVisualDescendants().OfType<FixHolesPage>().Single();
+        var viewer = page.Picture;
+        viewer.ZoomBy(3);
+        var aim = page.State.Bulls.First(b => b.Scoring && page.State.Shots.Any(s => s.IsShot && s.Bull == b.Index));
+        var others = page.State.Shots.Where(s => s.Bull != aim.Index).Select(s => (s.Id, s.Bull)).ToList();
+        viewer.CentreOn(aim.Image);
+        page.Tap(viewer.OnScreen(aim.Image));
+        Assert.Equal(aim.Index, page.Picking);
+
+        page.ByHand();
+        Assert.DoesNotContain(page.State.Shots, s => s.Bull == aim.Index);
+        page.Press();
+        Dispatcher.UIThread.RunJobs();
+        Assert.NotEmpty(view.GetVisualDescendants().OfType<FixHolesPage>());
+        Assert.Equal(aim.Index, Assert.Single(page.State.Shots, s => s.Provenance == ShotProvenance.Manual).Bull);
+        Assert.Equal(others, page.State.Shots.Where(s => s.Bull != aim.Index).Select(s => (s.Id, s.Bull)));
+        window.Close();
+    }
+
+    /// <summary>
     /// Issues 95 and 96: "More than one load on this sheet?" on the result opens the same page with Loads on this sheet on the screen, and a
     /// load added there is kept, refused where its name is taken, and offered at once, on a phone with no load in its records.
     /// </summary>

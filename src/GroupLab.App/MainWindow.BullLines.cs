@@ -42,10 +42,13 @@ public sealed partial class MainWindow
         panel.Children.Add(Line("Click a bull to choose it, then click a hole to give it to that bull, or one of its holes to take it away."));
         panel.Children.Add(bullBanner);
         panel.Children.Add(bullHolds);
+        panel.Children.Add(byHandSays);
         panel.Children.Add(unsureCount);
         bullDone = Button("Done", () => canvas.Pick(null));
         bullButtons = Row(Button("Add a hole", () => SetTool(MarkingTool.Impact)), Button("Next unsure hole", NextUnsureHole), bullDone);
         panel.Children.Add(bullButtons);
+        byHandButton = Button(BullChoosing.ByHandButton(false), MarkChosenByHand);
+        panel.Children.Add(byHandButton);
         canvas.PickingChanged += (_, _) => ShowBullLines(session.State);
     }
 
@@ -67,10 +70,42 @@ public sealed partial class MainWindow
 
         bullBanner.IsVisible = bullBanner.Text.Length > 0;
         bullHolds.IsVisible = bullHolds.Text.Length > 0;
+        byHandSays.Text = canvas.PickingBull is { } hand ? BullChoosing.ByHandSays(state, hand) : "";
+        byHandSays.IsVisible = byHandSays.Text.Length > 0;
+        if (byHandButton is not null)
+        {
+            byHandButton.IsVisible = canvas.PickingBull is not null;
+            byHandButton.Content = BullChoosing.ByHandButton(state.Bulls.Any(b => b.Index == canvas.PickingBull && b.ByHand));
+        }
+
         if (bullDone is not null)
         {
             bullDone.IsVisible = canvas.PickingBull is not null;
         }
+    }
+
+    private readonly TextBlock byHandSays = new() { TextWrapping = Avalonia.Media.TextWrapping.Wrap, Classes = { AppStyles.Secondary } };
+    private Button? byHandButton;
+
+    /// <summary>
+    /// Entry 532 section 3(b): the bull chosen on the picture is marked by hand from here, or left to GroupLab again. A plain first look; its
+    /// design is to come.
+    /// </summary>
+    internal void MarkChosenByHand()
+    {
+        if (canvas.PickingBull is not { } bull || session.State.Bulls.FirstOrDefault(b => b.Index == bull) is not { } aim)
+        {
+            return;
+        }
+
+        session.MarkByHand(bull, !aim.ByHand);
+        DiagnosticLog.Info("marking.by-hand", ("bull", bull), ("on", !aim.ByHand));
+        if (!aim.ByHand)
+        {
+            SetTool(MarkingTool.Impact);
+        }
+
+        Refresh();
     }
 
     /// <summary>Entry 407 section 1.4: selects the next unsure hole, lights its bull and brings it into view.</summary>

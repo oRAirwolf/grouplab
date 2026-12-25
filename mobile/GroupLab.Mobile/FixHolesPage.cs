@@ -40,6 +40,8 @@ internal sealed class FixHolesPage : UserControl
     private readonly UnitSettings units;
     private readonly TextBlock banner = Screens.Line("").Id("fix-bull-banner");
     private readonly TextBlock holds = Screens.Line("").Id("fix-bull-holds");
+    private readonly TextBlock byHandSays = Screens.Dim("").Id("fix-by-hand-says");
+    private readonly Button byHand = Screens.Choice("", () => { }).Id("fix-by-hand");
     private readonly TextBlock unsureSays = Screens.Dim("").Id("fix-unsure-count");
     private readonly Button nextUnsure = Screens.Choice("Next unsure hole", () => { }).Id("fix-next-unsure");
     private int? under;
@@ -68,6 +70,7 @@ internal sealed class FixHolesPage : UserControl
         viewer.TappedAt += (_, screen) => Tap(screen);
         viewer.LinesToBulls = Phone.Settings.LoadLinesToBulls();
         nextUnsure.Click += (_, _) => NextUnsure();
+        byHand.Click += (_, _) => ByHand();
         main.Click += (_, _) => Press();
         move.Click += (_, _) => Move();
         remove.Click += (_, _) => Remove();
@@ -92,6 +95,8 @@ internal sealed class FixHolesPage : UserControl
         column.Children.Add(trueSize);
         column.Children.Add(banner);
         column.Children.Add(holds);
+        column.Children.Add(byHandSays);
+        column.Children.Add(byHand);
         column.Children.Add(unsureSays);
         column.Children.Add(main);
         column.Children.Add(pair);
@@ -219,6 +224,10 @@ internal sealed class FixHolesPage : UserControl
         unsureSays.Text = BullChoosing.UnsureCount(unsure);
         banner.IsVisible = aim is not null;
         holds.IsVisible = aim is not null;
+        byHand.IsVisible = aim is not null && viewer.Held is null;
+        byHand.Content = Label(BullChoosing.ByHandButton(aim?.ByHand == true));
+        byHandSays.Text = aim is null ? "" : BullChoosing.ByHandSays(state, aim.Index);
+        byHandSays.IsVisible = byHandSays.Text.Length > 0;
         nextUnsure.IsEnabled = unsure > 0;
         done.Content = Label(aim is null ? "Done" : "Done with bull " + aim.Label);
         // Entry 309 section 3.1: the circles are the bullet's size where the caliber is known; where it is not, a line says what would make them so.
@@ -322,12 +331,39 @@ internal sealed class FixHolesPage : UserControl
         }
         else if (under is null)
         {
-            int id = session.AddShot(viewer.Centre);
+            // A bull chosen and marked by hand takes the hole itself, so there is nothing to ask (entry 532 section 3).
+            int? mine = picking is { } chosen && session.State.Bulls.Any(b => b.Index == chosen && b.ByHand) ? chosen : null;
+            int id = session.AddShot(viewer.Centre, mine);
             Show();
-            AskBull(id);
+            if (mine is null)
+            {
+                AskBull(id);
+            }
+
             return;
         }
 
+        Show();
+    }
+
+    /// <summary>
+    /// Entry 532 section 3(b): the chosen bull is marked by hand from here: the holes GroupLab found on it go, the crosshair comes to it, and
+    /// each hole added is its own. Pressed again, it stops. A plain first look; its design is to come.
+    /// </summary>
+    internal void ByHand()
+    {
+        if (picking is not { } bull || session.State.Bulls.FirstOrDefault(b => b.Index == bull) is not { } aim)
+        {
+            return;
+        }
+
+        session.MarkByHand(bull, !aim.ByHand);
+        if (!aim.ByHand)
+        {
+            viewer.CentreOn(aim.Image);
+        }
+
+        DiagnosticLog.Info("result.fixholes.by-hand", ("bull", bull), ("on", !aim.ByHand));
         Show();
     }
 

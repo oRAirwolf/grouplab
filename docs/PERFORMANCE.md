@@ -48,6 +48,29 @@ so a record of the emulator rather than a phone, and never a gate. Its figures a
 - **Responsiveness separately from speed.** A window that freezes for four seconds feels worse than one that works for six and says what it is doing. The interface table below records the freeze as its own figure for exactly that reason.
 - **Memory too**, since a 600 dpi colour scan is about 25 MB before anything is derived from it.
 
+## Entry 532 section 1, 2026-12-25: the picture check, about five times sooner, every result the same
+
+On Alan's iPad mini, nightly 278 read the sample photo in 11.3 s, of which the picture check (`S4.capture`) took 8.1 s and finding the holes 1.1 s.
+The check has four steps, and each was timed on TACIT-BLUE on a real photo made 12 MP:
+
+| On TACIT-BLUE, in ms | Before (b08d572f) | After |
+|---|---|---|
+| the sheet flattened | 24 | 3 |
+| focus | 9 | 6 |
+| shake | 8 | 6 |
+| exposure | 44 | 2 |
+| all four | about 85 | about 17 |
+
+- **Exposure, focus and shake sorted every value to find a middle or a share.** The values are whole numbers of a small range, so they are
+  counted instead, which gives the same number exactly.
+- **The sheet was flattened one row after another.** The rows are now shared between the processors, and a point inside the picture reads its four
+  neighbors straight (`PortableImaging.WarpPerspective`).
+
+Proof: `CaptureQualitySpeedTests` compares the counting with the old sorting, and the flattening with one row at a time, to the bit; and all 357
+different photographs kept here were read by b08d572f and by this code with the same words, and the same written reading to the byte for each of
+the 141 that wrote one. **No iPhone or iPad has timed it yet**: the log now has the four steps on a line `read.capture`, and the iPad's own figure
+goes here from the first build that carries it.
+
 ## Alan's queue of 2026-12-23, item c: the hole stage on a photo, every result the same
 
 The steps a real phone timed on Alan's photo of 20 December (`read.stage`, the submission's own log): holes 1,034 ms, of which judging the

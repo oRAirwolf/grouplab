@@ -67,7 +67,8 @@ public static class MarkingFile
             scaleAssumesSquareOn = report.ScaleAssumesSquareOn,
             registration = state.RegistrationSummary,
             pointOfAim = state.PointOfAim,
-            bulls = state.Bulls.Select(b => new { b.Index, b.Label, image = b.Image, b.Scoring }),
+            // Entry 532 section 3: a bull set aside or marked by hand says so; an older GroupLab reads the first as a sighter, and counts the same.
+            bulls = state.Bulls.Select(b => new { b.Index, b.Label, image = b.Image, b.Scoring, setAside = b.SetAside ? true : (bool?)null, byHand = b.ByHand ? true : (bool?)null }),
             // NOTES-FROM-PLANNING.md entry 94 section 2: which bulls hold which load. It lives in the session and never in the sheet, so it
             // has to survive here or a reopened marking loses the comparison the sheet was shot for.
             expectedShots = state.ExpectedShots,
@@ -293,7 +294,7 @@ public static class MarkingFile
                     : $"This marking file's format is \"{format}\", which this version of GroupLab does not read.");
         }
 
-        var bulls = (file["bulls"] as JsonArray ?? []).Select(b => new BullAim((int)b!["index"]!, (string?)b["label"] ?? "", Point(b["image"])!.Value, (bool?)b["scoring"] ?? true)).ToImmutableList();
+        var bulls = (file["bulls"] as JsonArray ?? []).Select(b => new BullAim((int)b!["index"]!, (string?)b["label"] ?? "", Point(b["image"])!.Value, (bool?)b["scoring"] ?? true) { SetAside = (bool?)b["setAside"] ?? false, ByHand = (bool?)b["byHand"] ?? false }).ToImmutableList();
         var shots = (file["shots"] as JsonArray ?? []).Select(s => new MarkedShot(
             (int)s!["id"]!,
             Point(s["image"])!.Value,

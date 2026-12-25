@@ -60,6 +60,41 @@ public class BullChoosingTests
         }
     }
 
+    /// <summary>Entry 532 section 3 on the computer: a chosen bull marked by hand, and bulls set aside as sighters and counted again.</summary>
+    [AvaloniaFact]
+    public void AChosenBullIsMarkedByHandAndBullsAreSetAsideAsSighters()
+    {
+        var (window, path, _) = Entry109Tests.Sheet();
+        try
+        {
+            var bulls = window.Session.State.Bulls.Where(b => b.Scoring && window.Session.State.Shots.Any(s => s.IsShot && s.Bull == b.Index)).ToList();
+            int shots = window.Session.State.Shots.Count(s => s.IsShot);
+            window.Canvas.Pick(bulls[0].Index);
+            window.MarkChosenByHand();
+            Dispatcher.UIThread.RunJobs();
+            Assert.DoesNotContain(window.Session.State.Shots, s => s.Bull == bulls[0].Index);
+            Assert.Equal(MarkingTool.Impact, window.Canvas.Tool);
+            window.Session.Undo();
+            Assert.Equal(shots, window.Session.State.Shots.Count(s => s.IsShot));
+
+            window.ChooseLoadLayout(LoadLayout.PickBulls);
+            window.ChooseBulls([bulls[1].Index]);
+            window.SetChosenAside(true);
+            Dispatcher.UIThread.RunJobs();
+            Assert.True(window.Session.State.Bulls.First(b => b.Index == bulls[1].Index).SetAside);
+            Assert.StartsWith("Set aside as a sighter", window.SightersText, StringComparison.Ordinal);
+            window.ChooseBulls([bulls[1].Index]);
+            window.SetChosenAside(false);
+            Dispatcher.UIThread.RunJobs();
+            Assert.Equal("", window.SightersText);
+        }
+        finally
+        {
+            window.Close();
+            GroupLab.Tests.Support.Temp.Delete(Path.GetDirectoryName(path)!);
+        }
+    }
+
     [AvaloniaFact]
     public void TheLinesSwitchIsOnAtFirstAndRemembered()
     {

@@ -28,14 +28,16 @@ public sealed record CaptureRecord(
     /// A photograph's record from its registration: the angle from the markers, whose page lengths are true, with the file's focal length
     /// where it has one, and the quality over the whole sheet.
     /// </summary>
-    public static CaptureRecord Of(GrayImage image, ImageMetadata metadata, IPageMapping mapping, double pageWidthDmm, double pageHeightDmm, int markersRead, int markersExpected, double? k1, double? k2)
+    public static CaptureRecord Of(GrayImage image, ImageMetadata metadata, IPageMapping mapping, double pageWidthDmm, double pageHeightDmm, int markersRead, int markersExpected, double? k1, double? k2, Action<string>? took = null)
     {
         ArgumentNullException.ThrowIfNull(image);
         ArgumentNullException.ThrowIfNull(metadata);
         ArgumentNullException.ThrowIfNull(mapping);
+        var clock = System.Diagnostics.Stopwatch.StartNew();
         var pageToImage = PageToImage(mapping, pageWidthDmm, pageHeightDmm);
         var angle = CameraGeometry.Measure(pageToImage, image.Width, image.Height, metadata, trueLengths: true);
-        var quality = CaptureQualities.Measure(image, pageToImage, pageWidthDmm / 254, pageHeightDmm / 254, angle.Degrees, markersRead, markersExpected);
+        took?.Invoke(string.Create(CultureInfo.InvariantCulture, $"angle={clock.ElapsedMilliseconds}"));
+        var quality = CaptureQualities.Measure(image, pageToImage, pageWidthDmm / 254, pageHeightDmm / 254, angle.Degrees, markersRead, markersExpected, took);
         return new CaptureRecord(metadata.LensModel, metadata.FocalLengthMm, metadata.FocalLength35mm, angle.Degrees, CameraGeometry.Describe(angle.Focal), mapping.Model, k1, k2, quality);
     }
 
