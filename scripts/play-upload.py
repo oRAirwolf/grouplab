@@ -14,15 +14,17 @@ Entry 487 section 1: each nightly goes to `internal` and to `alpha` (Play Consol
 - `alpha` is sent only when the track's newest release is `completed` and none is a draft or in progress; otherwise that run skips
   `alpha` and says so.
 
-    python scripts/play-upload.py --aab <file.aab> [--symbols <file.zip>] --version 0.2.0-nightly.176 [--tracks internal,alpha] [--dry-run]
+    python scripts/play-upload.py --aab <file.aab> [--symbols <file.zip>] --version 0.2.0-nightly.176 [--tracks internal,alpha,production] [--dry-run]
     python scripts/play-upload.py --read-only
     python scripts/play-upload.py --production [--dry-run]
 
 Entry 513: --production puts the closed track's newest completed release (one Google has already reviewed for testers) on the
 production track at full rollout, when it is newer than production's and nothing there is unfinished, with the same review guard.
-Until Google gives the account production access (12 testers for 14 days, then Alan's application in Play Console) it refuses; the
-run then prints one dated "Production: blocked" line with Google's words, for docs/notes/external-status.md, and fails nothing. The
-first night Google allows it, it goes through by itself.
+A refusal prints one dated "Production: blocked" line with Google's words, for docs/notes/external-status.md, and fails nothing.
+
+Google allowed production on 2026-12-24 (request 125). A nightly now goes to `production` in the same edit as the other tracks: sent on
+its own a moment after them it would find their review open and be put off every night. If Google refuses the edit with production in it,
+the same build is sent again without it. --production stays as the catch-up for a build the closed track has and production lacks.
 
 --dry-run checks the files and prints the notes and tracks without contacting Google. --read-only signs in, opens an edit, prints
 each track's releases and the en-US store listing, and deletes the edit without changing anything.
@@ -42,7 +44,7 @@ UPLOAD = "https://androidpublisher.googleapis.com/upload/androidpublisher/v3/app
 RELEASE_NOTES = Path(__file__).resolve().parents[1] / "docs" / "RELEASE-NOTES.md"
 LIMIT = 500
 MORE = "All notes: https://grouplab.org/releases/"
-TRACKS = ("internal", "alpha")
+TRACKS = ("internal", "alpha", "production")
 
 
 def release_name(version: str) -> str:
@@ -92,6 +94,14 @@ def closed_track_ready(track: dict) -> tuple[bool, str]:
     if newest.get("status") != "completed":
         return False, f"its newest release is {newest.get('status')}"
     return True, "its newest release is completed"
+
+
+def production_ready(track: dict) -> tuple[bool, str]:
+    """Whether a new nightly may go to production: nothing there unfinished. An empty track is ready, for the first public release."""
+    unfinished = [r for r in track.get("releases") or [] if r.get("status") in ("draft", "inProgress", "halted")]
+    if unfinished:
+        return False, "a release on it is " + ", ".join(sorted({r["status"] for r in unfinished}))
+    return True, "nothing on it is unfinished"
 
 
 def production_plan(production: dict, closed: dict) -> tuple[str | None, str, dict | None]:
@@ -189,8 +199,15 @@ def read_only() -> int:
             data = ok(requests.get(f"{API}/edits/{edit}/tracks/{track}", headers=headers, timeout=60), f"the {track} track")
             for r in data.get("releases") or []:
                 print(f"{track}: {r.get('name')} codes {','.join(r.get('versionCodes') or [])} {r.get('status')}")
-            ready, why = closed_track_ready(data)
+            ready, why = (production_ready if track == "production" else closed_track_ready)(data)
             print(f"{track}: {'would send' if ready else 'would skip'}, {why}")
+        # Where production is offered is set in Play Console; with no country a public release reaches nobody.
+        where = requests.get(f"{API}/edits/{edit}/countryAvailability/production", headers=headers, timeout=60)
+        if where.status_code < 300:
+            data = where.json()
+            print(f"production: offered in {len(data.get('countries') or [])} countries and regions, rest of world {bool(data.get('restOfWorld'))}")
+        else:
+            print(f"production: its countries could not be read, HTTP {where.status_code} {where.text[:300]}")
         listing = ok(requests.get(f"{API}/edits/{edit}/listings/en-US", headers=headers, timeout=60), "the en-US listing")
         print(json.dumps({k: listing.get(k) for k in ("title", "shortDescription", "fullDescription")}, ensure_ascii=False, indent=1))
     finally:
@@ -207,7 +224,12 @@ def send(aab: str, symbols: str | None, version: str, tracks: list[str]) -> int:
         if track == "internal":
             sending.append(track)
             continue
-        ready, why = closed_track_ready(ok(requests.get(f"{API}/edits/{edit}/tracks/{track}", headers=headers, timeout=60), f"the {track} track"))
+        rule = production_ready if track == "production" else closed_track_ready
+        response = requests.get(f"{API}/edits/{edit}/tracks/{track}", headers=headers, timeout=60)
+        if track == "production" and response.status_code >= 300:
+            print(f"The production track is skipped this run: it could not be read, HTTP {response.status_code}.")
+            continue
+        ready, why = rule(ok(response, f"the {track} track"))
         if ready:
             sending.append(track)
         else:
@@ -229,16 +251,29 @@ def send(aab: str, symbols: str | None, version: str, tracks: list[str]) -> int:
     for track in sending:
         body = {"track": track, "releases": [{"name": release_name(version), "versionCodes": [str(code)], "status": "completed",
                                               "releaseNotes": [{"language": "en-US", "text": text}]}]}
-        ok(requests.put(f"{API}/edits/{edit}/tracks/{track}", headers=headers, json=body, timeout=60), f"the {track} track")
+        response = requests.put(f"{API}/edits/{edit}/tracks/{track}", headers=headers, json=body, timeout=60)
+        if track == "production" and response.status_code >= 300:
+            return without_production(requests, headers, edit, response, aab, symbols, version, sending)
+        ok(response, f"the {track} track")
     response = requests.post(f"{API}/edits/{edit}:commit?changesInReviewBehavior=ERROR_IF_IN_REVIEW", headers=headers, timeout=120)
     if in_review(response):
         requests.delete(f"{API}/edits/{edit}", headers=headers, timeout=60)
         print(f"Google is still reviewing earlier changes, so {version} was not sent this run: sending now would cancel that review. "
               "The next nightly tries again.")
         return 0
+    if "production" in sending and response.status_code >= 300:
+        return without_production(requests, headers, edit, response, aab, symbols, version, sending)
     ok(response, "the commit")
     print(f"{version} (version code {code}) is on the {' and '.join(sending)} track{'s' if len(sending) > 1 else ''}")
     return 0
+
+
+def without_production(requests, headers, edit, response, aab: str, symbols: str | None, version: str, sending: list[str]) -> int:
+    """Google refused the edit with production in it: drop that edit and send the same build to the testing tracks alone."""
+    requests.delete(f"{API}/edits/{edit}", headers=headers, timeout=60)
+    print(f"Production refused {version} (HTTP {response.status_code}: {response.text[:300]}); sending it to the other tracks without it.")
+    rest = [t for t in sending if t != "production"]
+    return send(aab, symbols, version, rest) if rest else 0
 
 
 def main() -> int:

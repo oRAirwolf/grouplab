@@ -992,7 +992,7 @@ def page_download() -> str:
         "Download GroupLab Dev", honest=False) + steady(
         "Google Play, closed test",
         btn("Join the Android test", ANDROID_TEST_PATH),
-        f'GroupLab\'s closed test on Google Play is open, and anyone can join: join <a href="https://groups.google.com/g/grouplab-testers">the GroupLab testers group</a>, then <a href="{PLAY_TEST_LINK}">opt in to the test</a> with the same Google account, and Google Play brings you every nightly and updates your copy as it does any app. GroupLab is not yet on Google Play for everyone: Google asked for 14 more days of closed testing with testers who use the app. GroupLab applied again on 23 December 2026 and waits for Google\'s answer; the closed test stays open meanwhile, and no date is promised. Once Google approves, every nightly that passes its checks goes to the public listing too. The internal test stays open by invitation: ask on the <a href="{DISCORD}">Discord</a>.',
+        f'GroupLab\'s closed test on Google Play is open, and anyone can join: join <a href="https://groups.google.com/g/grouplab-testers">the GroupLab testers group</a>, then <a href="{PLAY_TEST_LINK}">opt in to the test</a> with the same Google account, and Google Play brings you every nightly and updates your copy as it does any app. Google approved GroupLab for the public Google Play listing on 24 December 2026. The first public release goes out with a coming nightly, and the listing opens to everyone once Google has reviewed it; until then the closed test is the way in, and no date is promised. After that, nightlies that pass their checks go to the public listing too. The internal test stays open by invitation: ask on the <a href="{DISCORD}">Discord</a>.',
         ["Each nightly reaches Play by itself", "Three steps, on the Join the Android test page",
          "Signed with a different key from the plain APK"]),
         "Take GroupLab Dev: it keeps itself on the newest build and installs beside the Play copy. The Play copy gets every nightly through Google Play, the plain APK keeps itself current as GroupLab Dev does, and GroupLab Dev installs beside either with no uninstall.",
@@ -3588,7 +3588,7 @@ def page_android_test() -> str:
 <section class="wrap page-head stack">
 <p class="eyebrow">Android</p>
 <h1>Join the Android test</h1>
-<p class="lead">GroupLab is not yet listed publicly on Google Play: Google asked for 14 more days of closed testing with testers who use the app. GroupLab applied again on 23 December 2026 and waits for Google's answer; the closed test stays open meanwhile, and no date is promised. More testers, and testers who open GroupLab a few times a week, still help. Joining takes a couple of minutes, and you get GroupLab from Google Play, kept up to date like any other app.</p>
+<p class="lead">Google approved GroupLab for the public Google Play listing on 24 December 2026. The first public release goes out with a coming nightly, and the listing opens to everyone once Google has reviewed it; until then the closed test is the way in, and no date is promised. Testers are still welcome afterwards. Joining takes a couple of minutes, and you get GroupLab from Google Play, kept up to date like any other app.</p>
 </section>
 
 <section class="wrap stack">
@@ -3602,8 +3602,7 @@ def page_android_test() -> str:
 <section class="wrap stack">
 <h2>What helps</h2>
 <ul>
-<li>Staying opted in: Google counts the testers who stay in without a break. Leaving and joining again starts the count over.</li>
-<li>Using it: open GroupLab a few times a week while the test runs, and photograph and analyze a target or two. Google looks at whether testers actually use the app.</li>
+<li>Using it: open GroupLab when you shoot, and photograph and analyze a target or two.</li>
 <li>Saying what went wrong or what you would change: the private feedback box on GroupLab's Google Play page, Settings, Help and problems, Report a problem, or the <a href="{DISCORD}">Discord</a>. Each nightly that fixes something reaches you through Google Play.</li>
 </ul>
 <p>It needs Android 10 or later on a 64-bit phone. If you want the newest build the same day it is made, take <a href="/download/#android">GroupLab Dev</a> instead, from the download page; it installs beside the Play copy.</p>

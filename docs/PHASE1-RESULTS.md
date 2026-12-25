@@ -638,6 +638,17 @@ Ballistics' own words. The computer is unchanged. Held by
 - **A nightly restarted for want of a Mac was missed by the Mac Store run**: `mac-store.yml` found a late nightly by `createdAt`, which on a
   release is its commit's date. It reads `publishedAt` now; nightly 279's Mac copy was started by hand on 2026-12-24.
 
+## Google Play production approved, and four answers from Alan (2026-12-24)
+
+- **Request 125: Google approved production on 2026-12-24.** The download page, the Android test page, README, PLATFORM-SUPPORT.md and
+  ANDROID.md say so, and that the closed test is the way in until Google has reviewed the first public release. The Features entry and
+  the guides still name the closed test, which stays true until the listing opens; they change that day.
+- **The upload would have been put off.** Production was sent as a second submission seconds after the closed track's, with a rule to
+  send nothing while Google reviews anything. `scripts/play-upload.py` now sends all three tracks in one submission, and sends the testing
+  tracks alone if Google refuses production. Tested against a stand-in; the first real proof is the next nightly.
+- **Nightly 280 had published** (16:37 UTC) and is on the internal and closed tracks; nothing needed rerunning.
+- **Request 61: yes**, waiting for the iPad on the cable. **70 and 16: closed.** **The iPad's driver: A**, a standing yes for that driver.
+
 ## Decision log
 
 One line per method choice where there was a real alternative: what was rejected, and why.

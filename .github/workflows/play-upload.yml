@@ -22,8 +22,8 @@ on:
         required: false
         default: false
 
-# Entry 513: production too, the closed track's newest reviewed release, from the first night Google allows it; until then one dated
-# "blocked" line a day in docs/notes/external-status.md. STORE_SUBMISSIONS_PAUSED (repository variable or file) stops every send.
+# Entry 513: production too. Google allowed it on 2026-12-24 (request 125), and each nightly goes there in the same submission as the
+# testing tracks; a refusal is one dated "blocked" line in docs/notes/external-status.md. STORE_SUBMISSIONS_PAUSED (repository variable or file) stops every send.
 permissions:
   contents: write
 
@@ -74,7 +74,7 @@ jobs:
           gh release download "v$version" -R "$GITHUB_REPOSITORY" -p "grouplab-$version-android-*.aab" -p "grouplab-$version-android-native-symbols-*.zip" -D play
           ls -l play
 
-      - name: Send to the internal and closed testing tracks
+      - name: Send to the internal, closed and production tracks in one submission
         if: steps.key.outputs.present == 'true' && !inputs.read_only
         env:
           VERSION: ${{ steps.files.outputs.version }}
@@ -83,9 +83,9 @@ jobs:
           pip install --quiet google-auth requests
           aab=$(ls play/*.aab | head -1)
           symbols=$(ls play/*native-symbols*.zip 2>/dev/null | head -1 || true)
-          python3 scripts/play-upload.py --aab "$aab" ${symbols:+--symbols "$symbols"} --version "$VERSION" --tracks internal,alpha | tee -a "$GITHUB_STEP_SUMMARY"
+          python3 scripts/play-upload.py --aab "$aab" ${symbols:+--symbols "$symbols"} --version "$VERSION" --tracks internal,alpha,production | tee -a "$GITHUB_STEP_SUMMARY"
 
-      # Entry 513: production, after the closed track; never fails the run.
+      # Entry 513, request 125: the catch-up, for a build the closed track has and production lacks; never fails the run.
       - name: Send the closed track's newest reviewed release to production
         if: steps.key.outputs.present == 'true' && !inputs.read_only
         continue-on-error: true

@@ -7,8 +7,8 @@ nightly. The phone does what `docs/PHONE-PARITY.md` lists, including Ballistics,
 dialog and straight to the Phomemo M834 and M220. Google approved Google Play's closed test on 2026-11-15 and it is open: anyone can join by joining the GroupLab
 testers group, https://groups.google.com/g/grouplab-testers, then opting in at https://play.google.com/apps/testing/org.grouplab.app, and installing from
 https://play.google.com/store/apps/details?id=org.grouplab.app; https://grouplab.org/android-test/ has the three steps. Production access was applied for on 2026-12-03
-(request 119); Google declined it on 2026-12-04 and asked for 14 more days of closed testing with testers who use the app. GroupLab
-applied again on 23 December 2026 and waits for Google's answer (request 125); the closed test stays open meanwhile, and no date is promised.
+(request 119), declined on 2026-12-04, applied for again on 2026-12-23 and approved by Google on 2026-12-24 (request 125). The first public release goes out
+with a coming nightly, and the listing opens to everyone once Google has reviewed it; until then the closed test is the way in, and no date is promised.
 The sections below are the plan and what each stage found, in order; the first stage proved the desktop's engine runs on the phone
 before any screen was designed.
 
@@ -31,7 +31,7 @@ for the phone.
 - **The package name is `org.grouplab.app`**, permanent once on Play. The spike uses `org.grouplab.app.spike`, so nothing built from
   it can be taken for the real application.
 - **The path to a public Play listing is Google's own rule** for a new personal developer account: a closed test with at least 12
-  testers for 14 days. Nothing else holds it (entry 267: the GPL section 7 app-store permission concerns Apple's App Store, not Google's).
+  testers for 14 days, then Google's approval, given on 2026-12-24. Nothing else holds it (entry 267: the GPL section 7 app-store permission concerns Apple's App Store, not Google's).
 - **iOS is being built** (entry 278 section 6, `docs/IOS-PLAN.md`), tested on the iPad Mini and built on GitHub's Mac machines.
 
 ## 2. The user interface: Avalonia on .NET Android
@@ -405,8 +405,9 @@ first.
 **Automatic upload (entry 384), working since 2026-10-07.** `.github/workflows/play-upload.yml` runs after every nightly that
 published, once the whole nightly run has ended, which is after its Android files were added (entry 450), and by hand for a given version: it downloads that nightly's AAB and native symbols from its numbered release and sends them
 to internal testing and, since entry 487 section 1, to the closed test, open to anyone, through the Play Developer API
-(`scripts/play-upload.py --tracks internal,alpha`: an edit, the bundle, the symbols as native code, the internal track at status
-completed, the closed track only when its newest release is completed and nothing is in review, the commit). It does nothing while the repository secret `PLAY_SERVICE_ACCOUNT_JSON` is absent, and
+(`scripts/play-upload.py --tracks internal,alpha,production`: an edit, the bundle, the symbols as native code, the internal track at status
+completed, the closed and the public track each only when it has nothing unfinished, one commit for all of them, sent only when nothing is in review;
+if Google refuses the public track, the same build goes to the other two without it). It does nothing while the repository secret `PLAY_SERVICE_ACCOUNT_JSON` is absent, and
 never holds up a nightly. The secret is a Google Cloud service account with release rights on this app only, invited in the Play
 Console, its JSON key added by Alan on 2026-10-07 (request 80). Internal testing showed nightly 110 until then; nightly 176 was sent
 once by hand and Play took it as version code 176, and every nightly after it goes by itself. **The plain APK updates itself since entry 386** (nightly 177 on): it carries GroupLab Dev's

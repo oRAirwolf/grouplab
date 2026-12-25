@@ -5,6 +5,22 @@
   "A rule is not a reading, and docs/CLAIMS.md counts the two apart."
  ],
  "backed": {
+  "Production access was applied for on 2026-12-03 (request 119), declined on 2026-12-04, applied for again on 2026-12-23 and approved by Google on 2026-12-24 (request 125).": {
+   "kind": "decided",
+   "where": "Alan, 2026-12-24: Google approved GroupLab for Google Play production that day (request 125); docs/notes/for-alan.md request 125 and docs/notes/external-status.md."
+  },
+  "- **The path to a public Play listing is Google's own rule** for a new personal developer account: a closed test with at least 12 testers for 14 days, then Google's approval, given on 2026-12-24.": {
+   "kind": "decided",
+   "where": "Alan, 2026-12-24: Google approved GroupLab for Google Play production that day (request 125); docs/notes/for-alan.md request 125 and docs/notes/external-status.md."
+  },
+  "Android Join the Android test Google approved GroupLab for the public Google Play listing on 24 December 2026.": {
+   "kind": "decided",
+   "where": "Alan, 2026-12-24: Google approved GroupLab for Google Play production that day (request 125); docs/notes/for-alan.md request 125 and docs/notes/external-status.md."
+  },
+  "Google approved GroupLab for the public Google Play listing on 24 December 2026.": {
+   "kind": "decided",
+   "where": "Alan, 2026-12-24: Google approved GroupLab for Google Play production that day (request 125); docs/notes/for-alan.md request 125 and docs/notes/external-status.md."
+  },
   "Android Join the Android test GroupLab is not yet listed publicly on Google Play: Google asked for 14 more days of closed testing with testers who use the app.": {
    "kind": "decided",
    "where": "Alan applied for Google Play production again on 23 December 2026 (request 125), after Google's answer of 2026-12-04 declining the first application (request 119) and asking for 14 more days of closed testing; docs/notes/for-alan.md request 125 and docs/notes/external-status.md."

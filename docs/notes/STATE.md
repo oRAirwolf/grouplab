@@ -9,7 +9,7 @@ him is mirrored in `docs/notes/panel.md` (local, not committed), and what needs 
 
 If something here disagrees with the logs, the logs are right and this file is out of date. Say so.
 
-**Last rewritten:** 2026-12-24, after entry 531 (device checks by machine; the open requests reviewed).
+**Last rewritten:** 2026-12-24, after Google approved Play production (request 125).
 
 ---
 
@@ -19,12 +19,12 @@ If something here disagrees with the logs, the logs are right and this file is o
   or withdraw a submission. 174 countries or regions, China mainland left out (`docs/store/LISTING.md`, RESTORE.md).
 - **Question 121 (b)**: iPhone and iPad builds from 275 compile GroupLab's own code ahead of time (`GroupLabCompileAll`), and
   build 278 passed on Alan's iPad mini on 2026-12-24 (request 129 closed), so `tried` is 278 in `docs/store/apple/compile-all.json` and
-  they go to App Review again. The cable tool needs Apple's old driver; Windows Update brings the wrong one back (request 129 has the fix).
+  they go to App Review again. The cable tool needs Apple's old driver; Windows Update brings the wrong one back; Alan's standing yes (driver: A) is to take it off again (RESTORE.md).
 - **LLVM on for the iPhone and iPad** (question 120 (b), `GroupLabAppleLlvm`; RESTORE.md has the undo).
-- **Google Play production applied for again on 2026-12-23** (request 125; declined once, on 4 December). Play Console checked at least 12
-  testers opted in and showed no count, so none is written anywhere. The `status:play` block in external-status.md stops saying
-  "Precondition check failed" the night Google approves. **That day** the public words change: `website/build.py` (download page, Android
-  test page), README, PLATFORM-SUPPORT.md, ANDROID.md; a "no" goes into 125 the same day with Google's words.
+- **Google approved Play production on 2026-12-24** (request 125). Each nightly goes to production with the testing tracks in one submission
+  (`scripts/play-upload.py`); the next nightly is the first proof, in external-status.md's `status:play` block. The public words say the
+  listing opens once Google has reviewed that release. **The day it opens** they change again, with the Features entry
+  `play-closed-test`, the user guide (and its PDF), TESTING-GUIDE.md and PHONE-PARITY.md.
 - **Alan's weekend targets (2026-12-20)**, in nightly 276: a torn hole is found by its solid dark middle, a long mark on a photo is refused
   (`RenderDifferenceHoleDetector.SolidCore.cs`), and a long chain of moved shots is refused (`ShotAssignment.RefuseChain`, question 122).
 - **Report 92, closed**: the learning baseline that counts is the server's, moved to 6 on 2026-12-23; the next loop is the proof, and will flag
@@ -47,7 +47,7 @@ If something here disagrees with the logs, the logs are right and this file is o
 - **Velocity regression** (Phase 5): on both screens, with a session's own conditions (entry 416); the phone's picture waits on 50.
 - **Synchronization** (Phase 7): built on every platform (entries 461 to 472), tested on a simulated cloud with three devices; a real
   cloud client over weeks needs Alan's two devices (PROOF-CHECKLIST.md, line 4 of entry 472's list).
-- **iOS** (Phase 8): on the App Store (entry 513), one review at a time; device checks need a sitting (50), GroupLab Dev request 61.
+- **iOS** (Phase 8): on the App Store (entry 513), one review at a time; device checks need a sitting (50), GroupLab Dev request 61 (yes).
 - **Performance** (Phase 9): the photo's marker search once, cut-outs side by side (2026-12-13); cut-outs within 8,000 px (2026-12-14);
   each place's reads are OpenCV's fixed work (question 106 (b)); the hole stage on a photo (2026-12-23), to be read off a phone's log next.
 - **Proof of the 31 "built, not proven" features**: docs/PROOF-CHECKLIST.md, one checklist of material; question 79 on five met.
@@ -55,18 +55,17 @@ If something here disagrees with the logs, the logs are right and this file is o
 - **Deferred on purpose**: the designer's canvas and automatic detection on a bought target; nine are recognized by fingerprint.
 - **A numbered release** (made by release.yml from a tag): only when Alan asks, after the eight checks in `docs/RELEASE-PLAN.md`.
 
-1. Alan's one-word answers from entry 531 (61, 70, 16, the iPad's driver) and two pastes (106, 62); then Google's answer (125).
+1. Request 61, GroupLab Dev on the iPad (yes, 2026-12-24), when the iPad is on the cable; Alan's two pastes (106, 62).
 2. The pale .338 holes over a white backer still missed (report 60): three on two photos, the only ones like them; it needs more such photos.
 3. Request 83, the M834 printing from the computer; request 50's sitting, when Alan has it.
 
 ## Blocked, and on what
 
-- **Google Play production**: Google's answer to the application of 2026-12-23 (125).
 - **The iPhone Duo's inner screen** waits on Xcode 27.2; **the M220 labels** (entry 380) on request 77's photos.
-- **GroupLab Dev on the iPad**: a yes to request 61; Code then makes its App ID and profiles by machine.
+- **GroupLab Dev on the iPad** (61, yes): the iPad on the cable; Code then makes its App ID and profiles by machine.
 - **The phones**: not reachable over adb since 2026-09-30; one pairing each (request 33).
 
-Open requests in `docs/notes/for-alan.md`: **24**, sorted by what each needs under "Entry 531: which requests no longer need you".
+Open requests in `docs/notes/for-alan.md`: **20**, sorted by what each needs under "Entry 531: which requests no longer need you".
 **Before any device or platform request, Code does it itself** (entry 531; CLAUDE.md has the tools); a request is only for a secret, a
 physical object, a decision or another person, and Windows settings, the cloud account and the server are asked first with the undo.
 

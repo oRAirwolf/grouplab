@@ -1,4 +1,4 @@
-**Open: 24.** Most urgent: nothing with a deadline. Quickest are the one-word answers under "Entry 531: which requests no longer need you" below: **61**, **70**, **16** and the iPad's driver; then the two pastes, **106** and **62**. **125** waits on Google's answer; paste its words into the planning session when they come.
+**Open: 20.** Most urgent: nothing with a deadline. Quickest are the two pastes, **106** and **62**, and one word on the learning loop's baseline, under "Entry 531: which requests no longer need you" below.
 **Reading a photo, faster** (not a request, 2026-12-23, your item c): finding the holes takes about half as long on a photo of a diamond sheet, and the two new torn-hole rules no longer slow your weekend photo down (they had, before any nightly carried them). The holes found are the same on all 472 readings of the pictures kept here.
 **Your targets of the weekend, the missed and invented holes** (not a request, 2026-12-23; the photo you sent on 20 December, 25 shots of .264): GroupLab missed the hole above bull 1, because hairline tears stretched its outline, and counted a staple beside the load block as a shot. That made 25 marks for 25 bulls, so it also moved four good shots to the wrong bulls to fit the staple in. Both faults are fixed: your sheet now reads all 25 shots at their own bulls, and its mean radius goes from 0.826 in to 0.274 in. Over every picture here, read at its own caliber and again as a .338, 68 missed holes are found and 53 false marks go (shadows, creases, handwriting, slivers of printed line, that staple), every one looked at, with no real hole lost. The matching now refuses such a chain as well: with both faults put back, every good shot stays at its own bull, and the result says "Bull 1 has no hole and bull 25 has two" and where to look, on the phone and the computer, instead of putting the moved shots down to the zero. (Your rifle's group on that sheet really is about half an inch low and a quarter inch right, so the zero correction itself stays.) Two corrections to what the log suggested: the marker beside bull 1's hole was not why it was dropped, its torn outline was; and the mark by the data block was on the paper, the staple itself. The photo is now a standing test with all 25 holes on their own bulls. I then tried one missed hole and one false mark on every sheet here and fixed two more cases: a false mark could switch on a zero that was not there, and one mark more than bulls could lose a zero that was. Your sheet with the lines drawn from bull to impact, and scan 6's table, are now tests. In the next nightly. The folder grouplab-local/weekend-2026-12-20 did not exist, so if other sheets read badly, send them from the app.
 **Zeroing sheets were badly misread, fixed** (not a request, 2026-12-24, error report 94): on GroupLab's four zeroing grids the title and the numbers along the axes were counted as shots, so somebody's scan with five holes gave 69 and 79. It is fixed in nightly 278. If you analyzed a scan of a zeroing grid before that, read it again. I do not have that person's scans, so it is proven on drawn sheets; **a scan of one of yours with a few holes in it would settle it**, whenever you next zero.
@@ -141,7 +141,7 @@ Working from the terminal, 18 October: entries 441, 442 and 443 taken; nothing i
 **Corner brackets** (entry 375, not a request): a 2 mm gap at the corners made the target read 2 to 3 percent large, 10 mm up to 12; now the printed codes alone give the scale, 0.03 to 0.13 percent at any gap or however roughly they are cut, and the corners come from the paper's own edges.
 
 <!-- automation-week: written by scripts/automation-report.py each week; not a request -->
-**This week, by itself** (not a request): backed up on 23 December (4129 MB, backup-2026-12-23); the restore test passed on 20 December; 0 archived submissions copied here; cleanup freed 0 MB; on the server, workers deleted or archived: archive 3; the server's own backup is from 2026-12-19; the Oracle boot volume backups are not seen by this report: Alan can check them in the Oracle console, under Boot Volume Backups, whenever he wants.
+**This week, by itself** (not a request): backed up on 24 December (4175 MB, backup-2026-12-24); the restore test passed on 20 December; 2 archived submissions copied here; cleanup freed 0 MB; on the server, workers deleted or archived: archive 3; the server's own backup is from 2026-12-19; the Oracle boot volume backups are not seen by this report: Alan can check them in the Oracle console, under Boot Volume Backups, whenever he wants.
 <!-- /automation-week -->
 **About that restore test** (Code, 11 October): the bundle's head ac0c1ff was entry 409's commit as first made on this computer; it was rebased onto the screenshot job's commit before it was pushed, and is on GitHub as e740a25a. Nothing is missing; the next weekly run tests a pushed head.
 
@@ -391,11 +391,12 @@ Your rule of 24 December: Code does device and platform checks itself, and asks 
 - **129**, the iPad: done, and now repeated by itself for each new build while the iPad is on the cable and unlocked.
 - **59**, GroupLab on your iPad mini: it is there and opens.
 - **46**, the Oracle backups: folded into 106.
+- **61**, GroupLab Dev on the iPad: yes, 24 December; Code does it when the iPad is next on the cable.
+- **70** and **16**, Fenix's two: closed on your word, 24 December.
+- **The iPad's cable driver**: A, 24 December, a standing yes; below.
+- **125**, Google Play: approved on 24 December.
 
 **One word from you:**
-- **61**, GroupLab Dev on the iPad: say yes. Code asks Apple by machine instead of your twenty minutes.
-- **70** and **16**, Fenix's two: Code recommends closing both.
-- **The iPad's cable driver**: A or B, below.
 - **The learning loop's baseline on the server**: yes or no, below.
 
 **One paste each, about three minutes:** **106** (Oracle) and **62** (Firebase).
@@ -408,16 +409,14 @@ Your rule of 24 December: Code does device and platform checks itself, and asks 
 - **105**, a screen reader: a real one now runs every week by machine and found two faults, both fixed; your listen is optional.
 - **72**: only the printer's model number. **67**: one minute, and it can be left.
 
-**Still wholly yours:** **74**, one photo; **75**, a tape measure and two photos; **9**, your own eye on one scan. **125** waits on Google.
+**Still wholly yours:** **74**, one photo; **75**, a tape measure and two photos; **9**, your own eye on one scan.
 
-**The iPad's cable driver: A or B.** Windows Update put Apple's newer driver on this computer, and with it the iPad does not answer Code.
+**The iPad's cable driver: you chose A on 24 December 2026.** It is a standing yes for that one driver and nothing else on the computer. As it was asked: Windows Update put Apple's newer driver on this computer, and with it the iPad does not answer Code.
 It was taken off on 24 December with your yes, for that one time, and Windows may bring it back.
 - **A, recommended:** a standing yes to take that one driver off again, the same way, whenever it returns (it is copied to
   `C:\Dev\grouplab-trash` first; you may have to unplug the iPad and plug it in again). To undo it: Code puts the copied driver back.
 - **B:** a Windows policy that forbids new drivers for the iPad's hardware identifier. Nothing else on the computer is affected, but another
   iPad of the same model would get no driver here either. To undo it: Code deletes that one policy entry.
-
-**A good answer:** "driver: A", "driver: B", or "driver: ask me each time".
 
 **The learning loop's baseline, yes or no.** It reported three photos as read worse (report 98). Code looked at every mark: what is no longer
 found is handwriting and shadows, so nothing is worse. A yes lets Code change two numbers in one file on the server, `baseline.jsonl` (10 to
@@ -571,7 +570,11 @@ nothing in it is published). Then install the newest build in TestFlight once it
 **A good answer:** "258 closed on the iPad, the log is saved" (or "258 opened fine"), and "259 opens". If 258 opens fine on your iPad,
 say so too: it would mean the crash needs something Apple's device has, and Code looks again.
 
-## 125. Play production applied for again on 23 December: waiting for Google's answer (declined once, 4 December)
+## 125. Play production: approved by Google on 24 December 2026 (declined once, 4 December)
+
+**Answered 2026-12-24: Google approved GroupLab for production.** The public pages say so, and that the listing opens to everyone once
+Google has reviewed the first public release. Each nightly now goes to production in the same submission as the testing tracks; nothing is
+needed from you. Nightly 280 was refused at 18:24 UTC that day, the last try before this was written.
 
 **23 December 2026: you applied again.** Play Console checked that at least 12 testers were opted in and showed no exact count, so none is
 written anywhere. The download page, the Android test page, the README, PLATFORM-SUPPORT.md and ANDROID.md say GroupLab applied again on
@@ -877,7 +880,7 @@ appear in the scan".
 
 ## 70. Fenix's report package from the desktop, five minutes for him, whenever suits (entry 354 section 4)
 
-**Recommended (entry 531): close it.** It was about 2 October, and GroupLab has sent error reports by itself since. Code found no error report from a Mac on the desktop since then, so nothing proves what happened that day, and nothing says it still does. Say "70: close", or pass the steps on.
+**Answered 2026-12-24: closed on your word.** It was about 2 October, and GroupLab has sent error reports by itself since. Code found no error report from a Mac on the desktop since then, so nothing proves what happened that day, and nothing says it still does.
 
 **Opened 2026-10-03.** **Why:** nothing he read on the desktop on 2 October reached the server, and no error report did either. The code
 says a target goes only after Accept and analyze, so the likeliest reason is that he never got that far; his log would prove it, and show
@@ -917,7 +920,7 @@ run tests there; its key goes straight into GitHub's secrets. **To undo it,** pa
 
 ## 61. GroupLab Dev on your iPad by cable: a yes, nothing to do by hand (entries 315 and 531)
 
-**Your part now (entry 531): one yes or no.** The twenty minutes at developer.apple.com are not needed for this.
+**Answered 2026-12-24: yes.** Not done yet: the iPad was not on the cable that day. Code does the steps below when it next is, and says here what was made. The twenty minutes at developer.apple.com are not needed for this.
 
 **What Code found on 2026-12-24:** the App Store Connect key you already gave can see GroupLab's identifiers, certificates, devices and
 profiles, so the steps can be asked of Apple by machine. No device is registered there yet. Reading was all that was done, so whether the
@@ -1148,7 +1151,7 @@ here will say when they can go.
 
 ## 16. The macOS tester: a name for the thanks, and ten minutes on a newer build
 
-**Recommended (entry 531): close it.** Command Z and pinch have been in every Mac build since September, and a person using GroupLab on a Mac has filed many posts on the Discord since; none Code found mentions either. That is not proof: only his trackpad could give the measurement. Say "16: close", or pass the steps on.
+**Answered 2026-12-24: closed on your word, with the trackpad never measured.** Command Z and pinch have been in every Mac build since September, and a person using GroupLab on a Mac has filed many posts on the Discord since; none Code found mentions either. That is not proof: only his trackpad could give the measurement.
 
 **Opened 2026-09-24. Entry 166. Waiting, half of it. Not urgent.** The first half came back on 2026-09-24, entry 189: the
 tester is Fenix, and he is thanked in the README with Unholy. The trackpad half below is still open.

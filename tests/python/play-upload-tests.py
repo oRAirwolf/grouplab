@@ -100,6 +100,64 @@ check("an unfinished production release holds it back", play.production_plan({"r
                                                                              closed)[0] is None)
 check("no completed closed release sends nothing", play.production_plan({}, {"releases": [{"versionCodes": ["9"], "status": "draft"}]})[0] is None)
 
+# Request 125: the nightly goes to production in the testing tracks' own edit, and to those tracks alone when Google refuses production.
+check("an empty production track is ready for the first public release", play.production_ready({"track": "production"})[0])
+check("an unfinished production release is not", not play.production_ready({"releases": [{"versionCodes": ["240"], "status": "draft"}]})[0])
+
+
+class Reply(Response):
+    def __init__(self, code: int, data: dict):
+        super().__init__(code, play.json.dumps(data))
+        self.content, self._data = b"x", data
+
+    def json(self) -> dict:
+        return self._data
+
+
+class Google:
+    """A stand-in for the Play API: records each commit's tracks; refuses a commit with production in it when told to."""
+
+    def __init__(self, refusal: str | None = None):
+        self.refusal, self.puts, self.commits = refusal, [], []
+
+    def post(self, url: str, **_) -> Reply:
+        if url.endswith("/edits"):
+            self.puts = []
+            return Reply(200, {"id": "e"})
+        if "/bundles" in url:
+            return Reply(200, {"versionCode": 281})
+        if ":commit" in url:
+            if self.refusal and "production" in self.puts:
+                return Reply(400, {"error": {"message": self.refusal}})
+            self.commits.append(list(self.puts))
+        return Reply(200, {})
+
+    def get(self, url: str, **_) -> Reply:
+        return Reply(200, {} if url.endswith("production") else {"releases": [{"versionCodes": ["280"], "status": "completed"}]})
+
+    def put(self, url: str, **_) -> Reply:
+        self.puts.append(url.rsplit("/", 1)[1])
+        return Reply(200, {})
+
+    def delete(self, url: str, **_) -> Reply:
+        return Reply(204, {})
+
+
+def sent(google: Google) -> list[list[str]]:
+    def ok(response, what):
+        if response.status_code >= 300:
+            raise SystemExit(what)
+        return response.json()
+
+    play.session = lambda: (google, {}, ok)
+    play.send(__file__, None, "1.0.0-nightly.281", ["internal", "alpha", "production"])
+    return google.commits
+
+
+check("the three tracks go in one commit", sent(Google()) == [["internal", "alpha", "production"]])
+check("production refused, the testing tracks still get the build", sent(Google("Precondition check failed.")) == [["internal", "alpha"]])
+check("a review in progress sends nothing", sent(Google("CHANGES_ALREADY_IN_REVIEW")) == [])
+
 for f in failed:
     print("FAILED", f)
 print(f"play upload: {passed} passed, {len(failed)} failed")
