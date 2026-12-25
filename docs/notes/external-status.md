@@ -13,12 +13,12 @@ Written by scripts/status-note.py from the testflight and store status workflows
 <!-- /status:testflight -->
 
 <!-- status:app-store -->
-## The App Store version, 2026-12-24 16:41 UTC
+## The App Store version, 2026-12-25 05:16 UTC
 
-- App Store version 1.0.279 (build 279): waiting for review.
+- App Store version 1.0.279 (build 279): in review.
 - The App Store page: https://apps.apple.com/app/id6817635137
 - On the App Store now: version 1.0.274; TestFlight stays the way in.
-- App Store, iPhone and iPad: version 1.0.279 (build 279) is waiting for review; build 280 waits until the review ends.
+- App Store, iPhone and iPad: version 1.0.279 (build 279) is in review; build 280 waits until the review ends.
 - App Store, Mac: version 1.0.276 (build 276) is waiting for review; build 279 waits until the review ends.
 <!-- /status:app-store -->
 
