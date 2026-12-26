@@ -48,9 +48,9 @@ Written by scripts/status-note.py from the testflight and store status workflows
 <!-- /status:store-search -->
 
 <!-- status:play -->
-## Google Play production, 2026-12-25 10:56 UTC
+## Google Play production, 2026-12-26 05:28 UTC
 
-- Production, 2026-12-25: blocked: the upload key may release to the testing tracks only (HTTP 403). In Play Console, Users and permissions, it needs the right to release to production (request 132); then it goes by itself.
+- Production: nothing sent, production already has version code 281.
 <!-- /status:play -->
 
 ## Google Play production application, written by hand (request 125, not a status block)
