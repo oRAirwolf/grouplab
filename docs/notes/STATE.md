@@ -78,7 +78,7 @@ Two, in `docs/QUESTIONS-FOR-PLANNING.md` (123 answered (b) and 122 answered by A
 ## Builds and the site
 
 - **Last nightly:** 1.0.0-nightly.281 (2026-12-25), entry 532. The stores follow by their workflows. GitHub had few
-  Mac runners: a Mac job cancelled with no steps is that, and is rerun (the gate record on 71338837 was).
+  Mac runners: a Mac job cancelled with no steps is that, and is rerun (the gate on 71338837 stays red for it; a7ed7146, the same code, passed).
 - **The site** follows main by itself (website.yml), and after the Store's version, a changed App Store or Mac App Store line (entry 530) and
   either screenshot job (entry 476).
 

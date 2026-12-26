@@ -630,7 +630,9 @@ Ballistics' own words. The computer is unchanged. Held by
   section's text is still missed. A commit that is no such thing is marked `"reported": "none"`, as before.
 - **Phase 0 gate record, red on 71338837 (run 51773807055, 2026-12-25 10:55 UTC).** Not the code: Windows, Ubuntu and the Windows corners passed, and
   the two macOS jobs were cancelled after 15 minutes with no step run, GitHub's note on each being "The job was not acquired by Runner of type
-  hosted even after multiple attempts", for lack of Mac machines. The two were asked for again on 2026-12-26 at 05:25 UTC. The Mac App Store run
+  hosted even after multiple attempts", for lack of Mac machines. The two were asked for again on 2026-12-26 at 05:25 UTC: the one from
+  Windows' corners passed, and `macos-latest` was cancelled again at 05:40 with no step run, so that run stays red. The same gate passed whole,
+  every macOS job included, on a7ed7146 (run 51903321009), whose `src`, `tests` and `ios` are identical to 71338837's. The Mac App Store run
   of 18:12 UTC (51827344691) was cancelled the same way.
 - **Test Lab, red on 2026-12-25 at 22:08 UTC (run 51855254180).** Google refused it with TEST_QUOTA_EXCEEDED, "Insufficient testing quota", after
   four runs started by hand the same day; no phone ran anything. Its log also says Google shuts Test Lab down on 30 September 2027.
