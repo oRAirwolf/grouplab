@@ -48,6 +48,12 @@ public static class SheetReading
         (ShotPattern.Nearest, "Every hole to its nearest bull, however many", "Nothing is asked."),
     ];
 
+    /// <summary>
+    /// Said while the bulls that took two are tapped: a tapped bull holds two places and no more, so a third shot can go to the bull next to it
+    /// (issue 101, question 124), and the third answer is the one for such a sheet.
+    /// </summary>
+    public const string ThreeOrMore = "If a bull took three or more, choose \"Every hole to its nearest bull\" instead.";
+
     /// <summary>The four load layouts' words, in order.</summary>
     public static IReadOnlyList<(LoadLayout Layout, string Words)> Layouts { get; } =
     [

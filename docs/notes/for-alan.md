@@ -1,7 +1,7 @@
-**Open: 18.** Most urgent: none is; the smallest is **74**, one photo of a target on a table, whenever suits.
+**Open: 19.** Most urgent: none is; the smallest is **74**, one photo of a target on a table, whenever suits.
 **GroupLab is public on Google Play** (not a request, 2026-12-26): https://play.google.com/store/apps/details?id=org.grouplab.app opens for anybody. With your tick, Google took nightly 281 at 05:28 UTC and the page was open by 06:35 UTC; the site, the README and the guides say so. Your own Discord announcement can go out.
-**Error report 100, fixed** (not a request, 2026-12-26): "Some bulls took two or more" went back to one shot each the moment it was pressed, on the phone and the computer. It now stays. In the first nightly after 281. The person also posted it in the Discord (issue 101); the bot answers with a way round it, and again when the fix is out.
-**Error report 99, your yes to both, built** (not a request, 2026-12-26): when GroupLab starts on Android 11 or later it now reads the phone's own reason for how the last run ended (a crash, short of memory, swiped away) and writes it in the log, and in the report where GroupLab had closed by itself. Test Lab's phones open Check your printer every day and stay on it for 30 seconds. In the first nightly after 281. What closed that one phone is still not known; the next such report will say.
+**Error report 100, fixed** (not a request, 2026-12-26): "Some bulls took two or more" went back to one shot each the moment it was pressed, on the phone and the computer. It now stays. In nightly 282. The person also posted it in the Discord (issue 101); the bot answered with a way round it, then corrected that after their reply (https://discord.com/channels/1552250707237933066/1586272901299183727), and answers again when the fix is out. Their photo showed a second fault, request 133.
+**Error report 99, your yes to both, built** (not a request, 2026-12-26): when GroupLab starts on Android 11 or later it now reads the phone's own reason for how the last run ended (a crash, short of memory, swiped away) and writes it in the log, and in the report where GroupLab had closed by itself. Test Lab's phones open Check your printer every day and stay on it for 30 seconds. In nightly 282, and seen working on the Android emulator. What closed that one phone is still not known; the next such report will say.
 **Entry 533, the 25 December consistency audit, done** (not a request): sighters and marking one bull by hand now count as changes a person suggested, in the total on the releases page and the README, and a check stops that credit being dropped again.
 **Entry 532, your five for the week** (not a request, 2026-12-25), one line each:
 - **1. The picture check, faster:** its four steps take about a fifth of the time they did on the computer (85 ms to 17), and all 357 different photographs kept here read exactly as before. Your iPad's own time comes from the next photo of a sheet you take on it with the new build; Code reads it from the log when the iPad is on the cable.
@@ -432,6 +432,17 @@ It was taken off on 24 December with your yes, for that one time, and Windows ma
 **The learning loop's baseline: yes, 24 December, and done** (the copy made first is `2026-12-25T051356Z-baseline-98` on the server). As it was asked: it reported three photos as read worse (report 98). Code looked at every mark: what is no longer
 found is handwriting and shadows, so nothing is worse. A yes lets Code change two numbers in one file on the server, `baseline.jsonl` (10 to
 7 and 11 to 9), so it stops raising them. To undo it: Code puts back the dated copy it makes first.
+
+## 133. Two yes or no answers from the Discord bug report about bulls with two or more shots, one minute, whenever suits (issue 101, question 124)
+
+**Opened 2026-12-26.** A person on the Discord hit both of these on a sheet with 7, 3 and 10 shots on three bulls.
+
+1. **Should a bull you tap under "Some bulls took two or more" take three or more shots, as the words say?** Today it takes exactly two, and a third shot can be
+   counted on the empty bull beside it. I recommend yes: a tapped bull keeps every hole nearest it, unless another tapped bull is short of its two.
+2. **Should How you shot this sheet also be offered beside Fix holes?** Today it is near the bottom of the result, so the person met it after fixing every hole. I
+   recommend yes, as one line under the Fix holes button. That is a look question too (DESIGN NEEDED).
+
+**A good answer:** "133: yes, yes", or what you would rather have. Until then, the page tells people to choose "Every hole to its nearest bull" for three or more.
 
 ## 130. The four posts on the public GitHub page: how should they be answered? One minute, whenever suits (entry 529 finding 8)
 

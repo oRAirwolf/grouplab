@@ -498,6 +498,7 @@ public class ResultScreenTests
 
         Press(1);
         Assert.Equal([false, true, false], Cards().Select(c => c.IsChecked == true));
+        Assert.Contains(page.GetVisualDescendants().OfType<TextBlock>(), t => t.IsVisible && t.Text?.EndsWith(SheetReading.ThreeOrMore, StringComparison.Ordinal) == true);
         page.Tap(bulls[0]);
         Assert.Contains(bulls[0], SheetReading.Doubled(page.Session.State.Rule));
         page.Tap(bulls[0]);

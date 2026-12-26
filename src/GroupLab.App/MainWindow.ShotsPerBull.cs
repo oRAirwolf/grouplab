@@ -196,7 +196,7 @@ public sealed partial class MainWindow
         unusedLine.IsVisible = unusedLine.Text.Length > 0;
         tappingSays.Text = tapping switch
         {
-            BullTaps.TookTwo => "Click each bull that took two shots on the sheet; click it again for one. Press the button again when done.",
+            BullTaps.TookTwo => "Click each bull that took two shots on the sheet; click it again for one. Press the button again when done. " + SheetReading.ThreeOrMore,
             BullTaps.FiredAt => "Click each bull to say you fired at it, or to take it out. Press the button again when done.",
             _ => "",
         };

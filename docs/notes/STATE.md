@@ -31,8 +31,8 @@ If something here disagrees with the logs, the logs are right and this file is o
   Question 123 (b), a rectangle's figures turn with the photo, and report 94, a zeroing grid's words counted as holes, are in nightly 278. **95 and 96**: two loads on one sheet, in 279. **85**: no photo, cause not found.
 - **Entry 532**, in nightly 281: the picture check, first log lines, sighters and one bull by hand (plain look, DESIGN NEEDED). **Owed:**
   the iPad's own `read.capture` time in PERFORMANCE.md.
-- **Report 100** (2026-12-26): "Some bulls took two or more" went back by itself, phone and computer; fixed, in the first nightly after 281,
-  whose notes also carry entry 533's correction.
+- **Report 100** (2026-12-26): "Some bulls took two or more" went back by itself, phone and computer; fixed, in nightly 282,
+  whose notes also carry entry 533's correction. Its Discord thread (101) showed a tapped bull takes only two: **question 124, request 133**.
 - **Report 99** (2026-12-25, open): Android 281 closed on the printer check, cause not known. Alan's yes to both, built: Android's own exit reason
   is read at the next start (`RunEnd`), and Test Lab opens the printer check; look for `app.ended` in the next Android log.
 - **Report 97** (2026-12-24): Export all my data failed on every trimmed Android build; fixed in nightly 280, with
@@ -72,12 +72,12 @@ physical object, a decision or another person, and Windows settings, the cloud a
 
 ## Open questions
 
-Two, in `docs/QUESTIONS-FOR-PLANNING.md` (123 answered (b) and 122 answered by Alan, 2026-12-23; 121 answered (b), 2026-12-14; 120 answered (b); 118 answered (a); 119 withdrawn):
+Three, in `docs/QUESTIONS-FOR-PLANNING.md` (**124** more than two shots on a tapped bull, with Alan, request 133; 123 answered (b) and 122 answered by Alan, 2026-12-23; 121 answered (b), 2026-12-14; 120 answered (b); 118 answered (a); 119 withdrawn):
 - **67** the printer check page as grid style 4 (with Alan); **51** which hole center to report, waits on request 9
 
 ## Builds and the site
 
-- **Last nightly:** 1.0.0-nightly.281 (2026-12-25), entry 532. The stores follow by their workflows. GitHub had few
+- **Last nightly:** 1.0.0-nightly.282 (2026-12-26), reports 99 and 100. The stores follow by their workflows. GitHub had few
   Mac runners: a Mac job cancelled with no steps is that, and is rerun (the gate on 71338837 stays red for it; a7ed7146, the same code, passed).
 - **The site** follows main by itself (website.yml), and after the Store's version, a changed App Store or Mac App Store line (entry 530) and
   either screenshot job (entry 476).

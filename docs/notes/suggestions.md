@@ -12,6 +12,17 @@ it ships in. A suggestion that is really a bug goes to `docs/notes/error-reports
 Claude Code lists the open `suggestion` issues at the same points as the error reports (the start of a run, before each inbox entry,
 before ending a turn, and at least hourly while waiting on CI) and writes each new one here at once.
 
+## Issue 101, 2026-12-26: ask how the sheet was shot before the holes are fixed, not after (Discord bug report, nightly 281 on Android)
+
+- **Asked:** the person's steps are caliber and distance, the picture, the result, Fix holes, Done, and then a scroll from top to bottom, where How you shot
+  this sheet is the last thing met. By then the holes are fixed. They would meet it before or inside Fix holes.
+- **Already done?** Partly. GroupLab asks by itself which bulls were fired at when the holes fit more than one way, and How you shot this sheet can be opened
+  before Fix holes, but it is low on the result and nothing points to it from Fix holes.
+- **Size:** small for a row in Fix holes that opens the page, or moving the row up beside Fix holes; medium for asking by itself when a bull holds more than one hole.
+- **Fits:** yes. On a sheet with several shots a bull, the answer decides which marks are questioned at all.
+- **Recommendation:** yes to the small one: a line "How you shot this sheet" directly under the Fix holes button, showing what GroupLab reads now. DESIGN NEEDED
+  for where it sits. Not built; it waits for Alan (request 133).
+
 ## Issues 95 and 96, 2026-12-24: two loads on one sheet on the phone (one diagnostics note sent twice, nightly 275 on Android)
 
 - **Asked:** a third sheet held half of load 1, half of load 2 and some sighters. They found no way on the phone to split a sheet between loads,

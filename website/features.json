@@ -279,6 +279,7 @@
       "since": "next",
       "note": ["The Groups section now asks how you shot the sheet in plain words", "More than one load on this sheet?",
         "On How you shot this sheet, Some bulls took two or more now stays chosen",
+        "While you tap the bulls that took two shots",
         "You can now set a bull aside as a sighter"],
       "tour": "marking",
       "guide": "4-mark-it-and-settle-the-review-queue",

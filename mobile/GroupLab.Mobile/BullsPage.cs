@@ -338,7 +338,7 @@ internal sealed class BullsPage : UserControl
 
         mode.Text = taps switch
         {
-            Taps.TookTwo => "Tap each bull that took two shots; tap it again for one.",
+            Taps.TookTwo => "Tap each bull that took two shots; tap it again for one. " + SheetReading.ThreeOrMore,
             Taps.ForALoad => "Tap the bulls to pick them, then choose their load below.",
             Taps.Sighter => "Tap each bull you used for sighters; tap it again to count it. S marks one set aside.",
             _ => pattern == ShotPattern.Nearest ? "" : "Tap a bull to say you fired at it, or to take it out.",

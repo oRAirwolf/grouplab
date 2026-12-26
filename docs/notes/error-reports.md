@@ -20,8 +20,18 @@ before anything else. The Mac's copy carries no LLVM, so a Mac report that looks
   computer did the same, and there, once the bulls fired at had been said, it also stopped taking taps. In the builds with that page since entry 407.
 - **Until the fix:** on the phone, after the flicker, tapping a bull still makes it one that took two, and the answer then stays.
 - **Fixed** on both: the answer stays as chosen until another is pressed. Tests press it before any bull is tapped, on the phone with a sighter set aside.
-- **Status: fixed**, in the first nightly after 281. Issue 101 is the same person's post in the
-  Discord, with screenshots that show exactly this; it has its reply, and gets a second one when the build with the fix is out.
+- **The person's reply, 2026-12-26 08:30 UTC, and all four pictures read:** they could not follow the way round it, because How you shot this sheet
+  is at the bottom of the result, after the holes are fixed. **It does not change this report's cause or its fix**; a screenshot shows the answer
+  back at one shot with the page already asking for the bulls that took two. The first reply did not say which page it meant.
+- **New, found from their photo: "two or more" means exactly two.** Their sheet has 7, 3 and 10 holes on three bulls. A tapped bull is given two places. Measured
+  on drawn sheets: theirs reads right under all three answers, because it has more holes than places and every hole then goes to its nearest
+  bull; but a 25-bull sheet with three shots on one tapped bull puts the third on the empty bull beside it. "Every hole to its nearest bull" reads
+  every one of them right. **Done now:** the line shown while tapping says to choose that answer for three or more, on the phone and the computer.
+  **Not done:** giving a tapped bull more places changes how shots are matched, so it is question 124, with a recommendation.
+- **Asked for:** the question before or during Fix holes instead of after it; in suggestions.md.
+- **Status: fixed**, in nightly 282; the added line is in the one after it. Issue 101 is the same person's post in the
+  Discord, with screenshots that show exactly this; it has a reply with a way round it, a second one correcting that for
+  their sheet, and gets a third when the build with the fix is out.
 
 ## 99, 2026-12-25, nightly 281 on Android (sent by a person, with their diagnostics, no note): GroupLab closed on the printer check
 
@@ -37,7 +47,9 @@ before anything else. The Mac's copy carries no LLVM, so a Mac report that looks
 - **Built on Alan's yes to both, 2026-12-26:** Android 11 and later keep their own reason for the end of each run (a crash in compiled code, not
   responding, short of memory, closed by the person). GroupLab now reads it at the next start: the log says how the run before ended, and a run
   that had not shut down is logged and recorded with that reason. Only the reason and its number are kept. Issue 6's kind on Android gains the same.
-  Test Lab's phones now open the printer check from Settings each day and stay on it for 30 seconds. Both start with the first nightly after 281.
+  Test Lab's phones now open the printer check from Settings each day and stay on it for 30 seconds. Both are in nightly 282.
+  **Seen working on the Android 14 emulator (run 51925626243):** starts after a forced stop say `app.ended reason=user-requested`, the printer check stayed open
+  its 30 seconds and all 27 steps passed. Two starts made by a script at once after a forced stop had no reason; Android seems not to have written it yet.
 - **Status: open**, for a second sighting, which will now carry its reason. No contact was left, so no reply.
 
 ## 98, 2026-12-24 (the learning loop's own, nightly 279): three photos of one sheet read "worse", and none is
