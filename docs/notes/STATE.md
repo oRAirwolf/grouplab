@@ -6,7 +6,6 @@ NOTES-FROM-PLANNING.md entries 160 and 180. Both sessions read this file first, 
 `NOTES-FROM-PLANNING.md` and `PHASE1-RESULTS.md`. Alan does not read the Claude Code panel: what is in it for
 him is mirrored in `docs/notes/panel.md` (local, not committed), and what needs him is in
 `docs/notes/for-alan.md`, which starts with the count of open requests.
-
 If something here disagrees with the logs, the logs are right and this file is out of date. Say so.
 
 **Last rewritten:** 2026-12-26, after entry 533.
@@ -21,10 +20,9 @@ If something here disagrees with the logs, the logs are right and this file is o
   build 278 passed on Alan's iPad mini on 2026-12-24 (request 129 closed), so `tried` is 278 in `docs/store/apple/compile-all.json` and
   they go to App Review again. The cable tool needs Apple's old driver; Windows Update brings the wrong one back; Alan's standing yes (driver: A) is to take it off again (RESTORE.md).
 - **LLVM on for the iPhone and iPad** (question 120 (b), `GroupLabAppleLlvm`; RESTORE.md has the undo).
-- **Google Play production: nightly 281 sent on 2026-12-26** and taken by Google (requests 125, 131 and 132); the public page is not open yet.
-  Each nightly goes to production with the testing tracks in one submission (`scripts/play-upload.py`). **The day the
-  listing opens** `play-launch.yml` sees it, puts in the words held in `docs/play-launch.json` and tells Alan (entry 532). Edit a sentence it
-  replaces and `play-launch-tests.py` fails until the new words are there too.
+- **GroupLab is public on Google Play since 2026-12-26**, nightly 281 (requests 125, 131 and 132), and the site, README and guides say so.
+  Each nightly goes to production with the testing tracks in one submission (`scripts/play-upload.py`). `play-launch.yml`
+  put the launch words in by itself on 2026-12-26 (entry 532).
 - **Alan's weekend targets (2026-12-20)**, in nightly 276: a torn hole is found by its solid dark middle, a long mark on a photo is refused
   (`RenderDifferenceHoleDetector.SolidCore.cs`), and a long chain of moved shots is refused (`ShotAssignment.RefuseChain`, question 122).
 - **Reports 92 and 98, closed** (the learning loop): the baseline that counts is the server's, last moved 2026-12-24; the next loop is the proof.
@@ -32,8 +30,11 @@ If something here disagrees with the logs, the logs are right and this file is o
   up exchanged on a turned, hand-marked photo). The four public replies are posted; look there for answers (issue 2 asks which build).
   Question 123 (b), a rectangle's figures turn with the photo, and report 94, a zeroing grid's words counted as holes, are in nightly 278. **95 and 96**: two loads on one sheet, in 279. **85**: no photo, cause not found.
 - **Entry 532**, in nightly 281: the picture check, first log lines, sighters and one bull by hand (plain look, DESIGN NEEDED). **Owed:**
-  the iPad's own `read.capture` time in PERFORMANCE.md; and (entry 533) on the next commit that ships, a note: "Correction: sighters and marking one bull by hand in nightly 281 were suggested in an error report; its notes did not say so."
-- **Report 99** (2026-12-25, open): Android 281 closed on the printer check, cause not known; reading Android's own exit reason is proposed.
+  the iPad's own `read.capture` time in PERFORMANCE.md.
+- **Report 100** (2026-12-26): "Some bulls took two or more" went back by itself, phone and computer; fixed, in the first nightly after 281,
+  whose notes also carry entry 533's correction.
+- **Report 99** (2026-12-25, open): Android 281 closed on the printer check, cause not known. Alan's yes to both, built: Android's own exit reason
+  is read at the next start (`RunEnd`), and Test Lab opens the printer check; look for `app.ended` in the next Android log.
 - **Report 97** (2026-12-24): Export all my data failed on every trimmed Android build; fixed in nightly 280, with
   entry 531's screen reader fixes and the sample check. The emulator's walk now exports.
 
@@ -61,7 +62,6 @@ If something here disagrees with the logs, the logs are right and this file is o
 
 ## Blocked, and on what
 
-- **The public Play page**: Google opening it (404 on 2026-12-26); `play-launch.yml` looks every six hours.
 - **The iPhone Duo's inner screen** waits on Xcode 27.2; **the M220 labels** (entry 380) on request 77's photos.
 - **GroupLab Dev on the iPad** (61, yes): the iPad on the cable; Code then makes its App ID and profiles by machine.
 - **The phones**: not reachable over adb since 2026-09-30; one pairing each (request 33).

@@ -117,6 +117,35 @@ internal sealed class AndroidPhone : IPhonePlatform
     public bool ReduceMotion() => MainActivity.Current is { } activity
         && global::Android.Provider.Settings.Global.GetFloat(activity.ContentResolver, global::Android.Provider.Settings.Global.AnimatorDurationScale, 1f) == 0f;
 
+    /// <summary>
+    /// Error report 99: Android 11 and later keep why each run of an application ended, and give an application its own runs only. Read at
+    /// the start, before this run has an ending. A phone that will not say is a phone that did not say; the start goes on.
+    /// </summary>
+    public IReadOnlyList<RunEnd> RunEnds()
+    {
+        if (!OperatingSystem.IsAndroidVersionAtLeast(30))
+        {
+            return [];
+        }
+
+        try
+        {
+            var manager = (global::Android.App.ActivityManager?)Context.GetSystemService(Context.ActivityService);
+            var ends = new List<RunEnd>();
+            foreach (var end in manager?.GetHistoricalProcessExitReasons(null, 0, 8) ?? [])
+            {
+                ends.Add(new RunEnd(end.Pid, DateTimeOffset.FromUnixTimeMilliseconds(end.Timestamp).UtcDateTime, RunEnd.Word((int)end.Reason), end.Status));
+            }
+
+            return ends;
+        }
+        catch (Exception e) when (e is Java.Lang.Throwable or InvalidOperationException)
+        {
+            DiagnosticLog.Exception(GroupLab.App.Diagnostics.LogLevel.Warn, "app.ended", e);
+            return [];
+        }
+    }
+
     public bool ShutterSoundRequired() => OperatingSystem.IsAndroidVersionAtLeast(33) && global::Android.Media.MediaActionSound.MustPlayShutterSound();
 
     public bool CameraGranted() => MainActivity.Current is { } activity

@@ -164,10 +164,20 @@ public static class CrashReporter
     /// A run that ends without reaching its own exit leaves no exception to record, so each run leaves a marker named with its process
     /// id and removes it on a clean exit (entry 192 section 3.2). A marker whose process is gone at the next start is a run that closed
     /// without shutting down, and is recorded as one, unless the run recorded its own crash first.
+    /// <para>
+    /// Error report 99 (Alan's yes, 2026-12-26): <paramref name="ends"/> is what the system itself says about how earlier runs ended, newest
+    /// first, where it keeps that, as Android does. The run before this one is logged with its reason, and a run found without its exit is
+    /// logged and recorded with its own, so a swipe away, a shortage of memory and a crash in compiled code can be told apart.
+    /// </para>
     /// </summary>
-    public static void BeginRun(DiagnosticLog log)
+    public static void BeginRun(DiagnosticLog log, IReadOnlyList<RunEnd>? ends = null)
     {
         ArgumentNullException.ThrowIfNull(log);
+        if (ends is [var before, ..])
+        {
+            log.Write(LogLevel.Info, "app.ended", [("reason", before.Reason), ("status", before.Status), ("pid", before.Pid), ("at", Utc(before.Utc))]);
+        }
+
         if (log.Directory is not { } directory)
         {
             return;
@@ -183,6 +193,9 @@ public static class CrashReporter
                 }
 
                 DateTime began = File.GetLastWriteTimeUtc(marker);
+
+                // The system gives a process id out again, so an ending from before the marker was written is another run's.
+                var end = ends?.FirstOrDefault(e => e.Pid == pid && e.Utc >= began.AddSeconds(-1));
                 bool recorded = Directory.EnumerateFiles(directory, $"crash-*-{pid}.json").Any(c => File.GetLastWriteTimeUtc(c) >= began && KindOfRecord(c) == Closed);
                 if (!recorded)
                 {
@@ -190,8 +203,13 @@ public static class CrashReporter
                     var record = Describe(new InvalidOperationException("GroupLab did not shut down cleanly, and nothing was recorded at the time."), began, Closed);
                     record["exceptions"] = new JsonArray();
                     record["stopped"] = "the run ended without reaching its own exit";
+                    if (end is not null)
+                    {
+                        record["ended"] = new JsonObject { ["reason"] = end.Reason, ["status"] = end.Status, ["utc"] = Utc(end.Utc) };
+                    }
+
                     File.WriteAllText(path, record.ToJsonString(Indented));
-                    log.Write(LogLevel.Warn, "app.unclean", [("pid", pid)]);
+                    log.Write(LogLevel.Warn, "app.unclean", end is null ? [("pid", pid)] : [("pid", pid), ("reason", end.Reason), ("status", end.Status)]);
                 }
 
                 File.Delete(marker);
@@ -242,6 +260,8 @@ public static class CrashReporter
             }
         }
     }
+
+    private static string Utc(DateTime at) => at.ToString("yyyy-MM-dd'T'HH:mm:ss.fff'Z'", CultureInfo.InvariantCulture);
 
     private static bool Alive(int pid)
     {

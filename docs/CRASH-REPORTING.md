@@ -6,6 +6,7 @@ What GroupLab records when something goes wrong, what a report contains, and exa
 
 - **A report never contains a photograph, a location, or a path.**
 - **What a report does contain:** error details, GroupLab's own log files, and information about the computer: the version of GroupLab, the operating system, the .NET runtime and the display scale.
+- **On Android 11 and later,** the log and the record of a run that closed without shutting down also hold the phone's own reason why that run ended, as one word and a number, such as low-memory or crash-native.
 - **What else a report never contains:**
   - no image of any kind, and no photograph's metadata or GPS coordinates;
   - no marking file, no settings file, and nothing from anybody's submissions;

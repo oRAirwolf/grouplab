@@ -11,6 +11,18 @@ iPhone, iPad or Mac is read for anything it could cause (a crash inside compiled
 the computer's on the same picture, a start-up failure), and if one could, `GroupLabAppleLlvm` goes to false at once (docs/RESTORE.md)
 before anything else. The Mac's copy carries no LLVM, so a Mac report that looks like it points at something else.
 
+## 100 and 101, 2026-12-26, nightly 281 on Android (sent by a person, with a note, and again in the Discord): "Some bulls took two or more" goes back to one shot by itself
+
+- **What they did:** marked a sheet by hand, set the middle bull aside as a sighter, then on How you shot this sheet pressed "Some bulls took two or more".
+  It flickered and went back to "One shot on each bull I used".
+- **Cause, found and reproduced:** GroupLab worked out which answer to show from what is saved about the bulls. With no bull tapped yet, "some took
+  two" saves nothing, which reads as one shot each, so the answer went back at once. Sighters and marking by hand have no part in it. The
+  computer did the same, and there, once the bulls fired at had been said, it also stopped taking taps. In the builds with that page since entry 407.
+- **Until the fix:** on the phone, after the flicker, tapping a bull still makes it one that took two, and the answer then stays.
+- **Fixed** on both: the answer stays as chosen until another is pressed. Tests press it before any bull is tapped, on the phone with a sighter set aside.
+- **Status: fixed**, in the first nightly after 281. Issue 101 is the same person's post in the
+  Discord, with screenshots that show exactly this; it has its reply, and gets a second one when the build with the fix is out.
+
 ## 99, 2026-12-25, nightly 281 on Android (sent by a person, with their diagnostics, no note): GroupLab closed on the printer check
 
 - **What they did:** a first start of build 281, then every place and most Settings pages. They opened the printer check from Settings, Printers. The next
@@ -22,10 +34,11 @@ before anything else. The Mac's copy carries no LLVM, so a Mac report that looks
 - **Cause: not known.** Nothing on that page explains it, and four earlier reports, one of them nightly 278 on the same Android version, open the page and
   carry on. The log is written every two seconds by then, so a last line or two may be lost. Swiping GroupLab away quickly from the recent apps may
   leave the same trace, so it may not be a crash at all.
-- **Proposed, not built:** Android keeps its own reason for the end of each run (a crash in compiled code, not responding, short of memory, closed by the
-  person), and GroupLab does not read it. Writing that one word beside "had not shut down" at the next start would settle this kind of report,
-  and issue 6's on Android. Small. The printer check could also join the pages Test Lab opens on real phones each day.
-- **Status: open**, for a second sighting or that reason. No contact was left, so no reply.
+- **Built on Alan's yes to both, 2026-12-26:** Android 11 and later keep their own reason for the end of each run (a crash in compiled code, not
+  responding, short of memory, closed by the person). GroupLab now reads it at the next start: the log says how the run before ended, and a run
+  that had not shut down is logged and recorded with that reason. Only the reason and its number are kept. Issue 6's kind on Android gains the same.
+  Test Lab's phones now open the printer check from Settings each day and stay on it for 30 seconds. Both start with the first nightly after 281.
+- **Status: open**, for a second sighting, which will now carry its reason. No contact was left, so no reply.
 
 ## 98, 2026-12-24 (the learning loop's own, nightly 279): three photos of one sheet read "worse", and none is
 

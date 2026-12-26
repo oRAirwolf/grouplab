@@ -488,7 +488,7 @@ Phases 5 and 9 are in progress in the nearest honest sense: parts of each are bu
 - **Done.** The camera capture path, with the capture screen's checks, and a sheet opened from the phone's files; the analysis runs on the device with the desktop's engine, lens distortion included, and its gate, capture and lens distortion fitted on the device, has been met on the Fold 7, as docs/PROOF-CHECKLIST.md records.
 - **Built, not proven.** The result on the phone, its edits and undo, sessions kept and shared as files the desktop opens, and the first run's sharing questions.
 - **Built, not proven.** The Targets screen: the library and a sheet made for your optic, through Android's print dialog or shared as a PDF.
-- **Built, not proven.** A signed APK with every nightly, a development build that installs beside it, and Google Play, public since 26 December 2026.
+- **Built, not proven.** A signed APK with every nightly, a development build that installs beside it, and Google Play, open to everyone.
 - **Built, not proven.** Marking a target by hand on the phone: the scale, the aim points and the holes placed under a fixed crosshair, on Android and iOS (entry 279, Marking A).
 
 **Phase 7. Synchronization.**

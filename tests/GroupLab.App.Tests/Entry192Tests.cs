@@ -99,6 +99,40 @@ public class Entry192Tests
     }
 
     /// <summary>
+    /// Error report 99: where the system says why a run ended, a run found without its exit is recorded and logged with that reason, the run
+    /// before this one is logged whether it closed cleanly or not, and an older run that had the same process id is not taken for it.
+    /// </summary>
+    [Theory]
+    [InlineData(5, "crash-native", true)]
+    [InlineData(10, "user-requested", true)]
+    [InlineData(99, "reason-99", true)]
+    [InlineData(5, "crash-native", false)]
+    public void ARunThatEndedWithoutItsExitSaysWhyWhereTheSystemDoes(int number, string word, bool sameRun)
+    {
+        var (log, folder) = NewLog();
+        try
+        {
+            string marker = Path.Combine(folder, "running-999997.marker");
+            File.WriteAllText(marker, "");
+            var at = File.GetLastWriteTimeUtc(marker).AddMinutes(sameRun ? 1 : -60);
+            CrashReporter.BeginRun(log, [new RunEnd(999997, at, RunEnd.Word(number), 11)]);
+
+            var record = System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(Assert.Single(CrashReporter.PendingCrashes(folder))))!;
+            Assert.Equal(sameRun ? word : null, record["ended"]?["reason"]?.GetValue<string>());
+            CrashReporter.EndRun(log);
+            log.Dispose();
+            var lines = Directory.EnumerateFiles(folder, "*.log").SelectMany(File.ReadAllLines).ToList();
+            Assert.Contains("reason=" + word, Assert.Single(lines, l => l.Contains(" app.ended ", StringComparison.Ordinal)), StringComparison.Ordinal);
+            Assert.Equal(sameRun, Assert.Single(lines, l => l.Contains(" app.unclean ", StringComparison.Ordinal)).Contains("reason=" + word, StringComparison.Ordinal));
+        }
+        finally
+        {
+            log.Dispose();
+            GroupLab.Tests.Support.Temp.Delete(folder);
+        }
+    }
+
+    /// <summary>
     /// Error report issue 6: on the phone the marker is held only while the application is on screen. Leaving the screen takes it away, so
     /// Android ending the process in the background is not a close to report; coming back puts it back, so a close on screen still is.
     /// </summary>

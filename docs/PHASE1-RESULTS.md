@@ -638,7 +638,15 @@ Ballistics' own words. The computer is unchanged. Held by
   four runs started by hand the same day; no phone ran anything. Its log also says Google shuts Test Lab down on 30 September 2027.
 - **Google Play production (request 132).** Run 51902927530, 2026-12-26 05:28 UTC: Google took nightly 281, version code 281, on the internal, closed
   and production tracks in one submission, and a fresh read in the same run found it on production. The public page still answered 404 a few
-  minutes later. The run before it (51901909907) hung in its first step on GitHub's machine for nine minutes and was cancelled before it sent anything.
+  minutes later, and by 06:35 UTC it was open: `play-launch.yml` put the launch words in itself (ae891c9c) and the site published them. One of its
+  README lines put a date in the Planned section, which `ReadmeTests` forbids; the line now says "open to everyone". The run before it (51901909907) hung in its first step on GitHub's machine for nine minutes and was cancelled before it sent anything.
+- **Error report 100, fixed.** "Some bulls took two or more" went back to one shot a bull when pressed, because `SheetReading.PatternOf` reads the answer
+  from the rule and no bull tapped is no rule. `SheetReading.Shown` keeps what the person said, on the phone's `BullsPage` and the computer's Groups section.
+  Three new test cases failed before the fix and pass after it. The next commit carries this entry's correction to nightly 281's notes.
+- **Error report 99, Alan's yes to both (2026-12-26).** Android's `getHistoricalProcessExitReasons` is read at each start (`AndroidPhone.RunEnds`): the log's
+  `app.ended` line says how the run before ended, and a run found without its exit carries the reason in `app.unclean` and in its record's `ended`. An
+  ending is matched on the process id and on being no older than the run's marker, since Android gives ids out again. Only the reason's word and its
+  number are kept, not Android's free text. Test Lab's scenario opens the printer check and stays 30 seconds; `BridgeTests` walks the same steps.
 
 ## The archive
 

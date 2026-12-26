@@ -154,6 +154,9 @@ public interface IPhonePlatform
     /// <summary>Whether the phone's storage is low; null where the head cannot tell (entry 347).</summary>
     bool? StorageLow => null;
 
+    /// <summary>How the phone says GroupLab's earlier runs ended, newest first (error report 99); empty where the phone does not say.</summary>
+    IReadOnlyList<GroupLab.App.Diagnostics.RunEnd> RunEnds() => [];
+
     /// <summary>Copies a picture on the clipboard into <paramref name="folder"/> and returns its path, or null where there is none.</summary>
     Task<string?> PastePicture(string folder);
 

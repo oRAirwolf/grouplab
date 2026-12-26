@@ -454,7 +454,7 @@ whether it worked, its time and the memory held), the screenshots, the trees and
 shared temporary folder (`/data/local/tmp/grouplab-testlab-*`; a folder of its own made before it is installed cannot be read) into the
 scenario folder, runs `scenario-N.json`, copies the results to `Android/data/org.grouplab.app.dev/files/testlab-results/` for Test Lab to
 pull, and closes. `scripts/android-testlab.sh` rehearses that order on the emulator. `.github/workflows/testlab.yml` runs scenario 1
-(`android/testlab/scenario-1.json`, the committed sample scan read and every tab photographed) once a day on three real phones and one
+(`android/testlab/scenario-1.json`, the committed sample scan read, every tab photographed and the printer check held open for 30 seconds) once a day on three real phones and one
 virtual phone chosen from Test Lab's own list by `scripts/testlab-devices.py`, inside the free plan, and
 `scripts/testlab-results.py` fails the run unless every step passed on every phone. The first run that
 tested anything was nightly 281's, on 2026-12-25: all 20 steps passed on all four, each reading the sample's 25 holes with one `result=`

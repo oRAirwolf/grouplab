@@ -5369,9 +5369,13 @@
    "kind": "code",
    "where": "android/GroupLab.Android/MainActivity.cs TestLoop and its TEST_LOOP intent filter (GroupLab Dev only); mobile/GroupLab.Mobile/Dev/Scenario.cs Finished; NOTES-FROM-PLANNING.md entry 318 section 3"
   },
-  "`.github/workflows/testlab.yml` runs scenario 1 (`android/testlab/scenario-1.json`, the committed sample scan read and every tab photographed) once a day on three real phones and one virtual phone chosen from Test Lab's own list by `scripts/testlab-devices.py`, inside the free plan, and `scripts/testlab-results.py` fails the run unless every step passed on every phone.": {
+  "`.github/workflows/testlab.yml` runs scenario 1 (`android/testlab/scenario-1.json`, the committed sample scan read, every tab photographed and the printer check held open for 30 seconds) once a day on three real phones and one virtual phone chosen from Test Lab's own list by `scripts/testlab-devices.py`, inside the free plan, and `scripts/testlab-results.py` fails the run unless every step passed on every phone.": {
    "kind": "code",
    "where": ".github/workflows/testlab.yml and scripts/testlab-devices.py (its --self-test holds the choice of three real phones and one virtual one); android/testlab/scenario-1.json; scripts/testlab-results.py judge and report (its --self-test: a failed step, no steps, an error and no results all fail)"
+  },
+  "- **On Android 11 and later,** the log and the record of a run that closed without shutting down also hold the phone's own reason why that run ended, as one word and a number, such as low-memory or crash-native.": {
+   "kind": "code",
+   "where": "android/GroupLab.Android/AndroidPhone.cs RunEnds; src/GroupLab.App/Diagnostics/RunEnd.cs Word; src/GroupLab.App/Diagnostics/CrashReporter.cs BeginRun; Entry192Tests.ARunThatEndedWithoutItsExitSaysWhyWhereTheSystemDoes (error report 99)"
   },
   "- **Built, not proven.** Marking a target by hand on the phone: the scale, the aim points and the holes placed under a fixed crosshair, on Android and iOS (entry 279, Marking A).": {
    "kind": "code",
@@ -8749,7 +8753,7 @@
    "kind": "decided",
    "where": "scripts/play-launch.py: Google's public store page answered a visitor who was not signed in on 26 December 2026 (entry 532 section 5); the rest of the sentence as docs/ANDROID.md section 12 and .github/workflows/play-upload.yml have it."
   },
-  "- **Built, not proven.** A signed APK with every nightly, a development build that installs beside it, and Google Play, public since 26 December 2026.": {
+  "- **Built, not proven.** A signed APK with every nightly, a development build that installs beside it, and Google Play, open to everyone.": {
    "kind": "decided",
    "where": "scripts/play-launch.py: Google's public store page answered a visitor who was not signed in on 26 December 2026 (entry 532 section 5); the rest of the sentence as docs/ANDROID.md section 12 and .github/workflows/play-upload.yml have it."
   },

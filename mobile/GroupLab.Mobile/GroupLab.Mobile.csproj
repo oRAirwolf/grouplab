@@ -104,6 +104,7 @@
     <Compile Include="..\..\src\GroupLab.App\Diagnostics\LogDirectory.cs" Link="Shared\Diagnostics\LogDirectory.cs" />
     <Compile Include="..\..\src\GroupLab.App\Diagnostics\ErrorQueue.cs" Link="Shared\Diagnostics\ErrorQueue.cs" />
     <Compile Include="..\..\src\GroupLab.App\Diagnostics\CrashReporter.cs" Link="Shared\Diagnostics\CrashReporter.cs" />
+    <Compile Include="..\..\src\GroupLab.App\Diagnostics\RunEnd.cs" Link="Shared\Diagnostics\RunEnd.cs" />
     <Compile Include="..\..\src\GroupLab.App\Diagnostics\ReportPackage.cs" Link="Shared\Diagnostics\ReportPackage.cs" />
     <Compile Include="..\..\src\GroupLab.App\Diagnostics\ImageFacts.cs" Link="Shared\Diagnostics\ImageFacts.cs" />
   </ItemGroup>

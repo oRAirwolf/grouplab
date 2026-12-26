@@ -4,6 +4,7 @@ using System.Text.Json.Nodes;
 using Avalonia.Controls;
 using Avalonia.Headless.XUnit;
 using Avalonia.Threading;
+using Avalonia.VisualTree;
 using GroupLab.Mobile.Dev;
 
 namespace GroupLab.Mobile.Tests;
@@ -105,6 +106,38 @@ public class BridgeTests
         Assert.Equal(0, Bridge.Listening);
         Assert.False(File.Exists(Path.Combine(Phone.Platform!.FilesFolder, "bridge", "key")));
         Assert.True((await Bridge.Answer("""{ "key": "", "do": "ping" }"""))["refused"]!.GetValue<bool>());
+    }
+
+    /// <summary>
+    /// Error report 99 (Alan's yes, 2026-12-26): each day Test Lab's phones open the printer check from Settings and stay on it past the 30
+    /// seconds in which it closed on somebody's phone. The scenario's own steps, run here without their pauses.
+    /// </summary>
+    [AvaloniaFact]
+    public async Task TestLabOpensThePrinterCheckAndStaysOnIt()
+    {
+        var steps = JsonNode.Parse(File.ReadAllText(Path.Combine(Repo.Root, "android", "testlab", "scenario-1.json")))!["steps"]!.AsArray().OfType<JsonObject>().ToList();
+        int from = steps.FindIndex(s => s["place"]?.GetValue<string>() == "settings"), to = steps.FindIndex(s => s["place"]?.GetValue<string>() == "sessions");
+        var walk = steps[from..to];
+        Assert.Contains(walk, s => s["do"]!.GetValue<string>() == "sleep" && s["seconds"]!.GetValue<int>() >= 30);
+
+        var window = Open();
+        string key = Bridge.Start(port: 0)!;
+        try
+        {
+            foreach (var step in walk.Where(s => s["do"]!.GetValue<string>() != "sleep"))
+            {
+                var ask = step.DeepClone().AsObject();
+                ask["key"] = key;
+                Assert.True(Ok(await Bridge.Answer(ask.ToJsonString())), step.ToJsonString());
+            }
+
+            Assert.Single(window.GetVisualDescendants().OfType<PrinterCheckPage>());
+        }
+        finally
+        {
+            Bridge.Stop();
+            window.Close();
+        }
     }
 
     [AvaloniaFact]
