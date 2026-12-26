@@ -11,6 +11,22 @@ iPhone, iPad or Mac is read for anything it could cause (a crash inside compiled
 the computer's on the same picture, a start-up failure), and if one could, `GroupLabAppleLlvm` goes to false at once (docs/RESTORE.md)
 before anything else. The Mac's copy carries no LLVM, so a Mac report that looks like it points at something else.
 
+## 99, 2026-12-25, nightly 281 on Android (sent by a person, with their diagnostics, no note): GroupLab closed on the printer check
+
+- **What they did:** a first start of build 281, then every place and most Settings pages. They opened the printer check from Settings, Printers. The next
+  line is GroupLab starting again 30 seconds later and saying the run before had not shut down. After that they made a copy, exported all their data
+  (it worked, which is report 97's fix on a real phone) and pressed Send to GroupLab.
+- **What is known:** GroupLab closed while it was on screen, since the phone keeps its marker only then, some time in the 30 seconds after the printer
+  check opened. No error was recorded, so it was not one GroupLab's own code raised and could catch. The issue's "no exception was recorded" hides
+  this; it is only in the log.
+- **Cause: not known.** Nothing on that page explains it, and four earlier reports, one of them nightly 278 on the same Android version, open the page and
+  carry on. The log is written every two seconds by then, so a last line or two may be lost. Swiping GroupLab away quickly from the recent apps may
+  leave the same trace, so it may not be a crash at all.
+- **Proposed, not built:** Android keeps its own reason for the end of each run (a crash in compiled code, not responding, short of memory, closed by the
+  person), and GroupLab does not read it. Writing that one word beside "had not shut down" at the next start would settle this kind of report,
+  and issue 6's on Android. Small. The printer check could also join the pages Test Lab opens on real phones each day.
+- **Status: open**, for a second sighting or that reason. No contact was left, so no reply.
+
 ## 98, 2026-12-24 (the learning loop's own, nightly 279): three photos of one sheet read "worse", and none is
 
 - **Looked at, every mark on all three.** 371b2373 reads 7 against 10: the three gone are shadows on bare paper. 56595860 reads 9 against

@@ -33,6 +33,7 @@ If something here disagrees with the logs, the logs are right and this file is o
   Question 123 (b), a rectangle's figures turn with the photo, and report 94, a zeroing grid's words counted as holes, are in nightly 278. **95 and 96**: two loads on one sheet, in 279. **85**: no photo, cause not found.
 - **Entry 532**, in nightly 281: the picture check, first log lines, sighters and one bull by hand (plain look, DESIGN NEEDED). **Owed:**
   the iPad's own `read.capture` time in PERFORMANCE.md; and (entry 533) on the next commit that ships, a note: "Correction: sighters and marking one bull by hand in nightly 281 were suggested in an error report; its notes did not say so."
+- **Report 99** (2026-12-25, open): Android 281 closed on the printer check, cause not known; reading Android's own exit reason is proposed.
 - **Report 97** (2026-12-24): Export all my data failed on every trimmed Android build; fixed in nightly 280, with
   entry 531's screen reader fixes and the sample check. The emulator's walk now exports.
 
