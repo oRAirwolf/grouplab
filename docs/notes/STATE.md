@@ -77,7 +77,7 @@ Three, in `docs/QUESTIONS-FOR-PLANNING.md` (**124** more than two shots on a tap
 
 ## Builds and the site
 
-- **Last nightly:** 1.0.0-nightly.282 (2026-12-26), reports 99 and 100. The stores follow by their workflows. GitHub had few
+- **Last nightly:** 1.0.0-nightly.283 (2026-12-26), issue 101's wording; 282 had reports 99 and 100. The stores follow by their workflows. GitHub had few
   Mac runners: a Mac job cancelled with no steps is that, and is rerun (the gate on 71338837 stays red for it; a7ed7146, the same code, passed).
 - **The site** follows main by itself (website.yml), and after the Store's version, a changed App Store or Mac App Store line (entry 530) and
   either screenshot job (entry 476).
