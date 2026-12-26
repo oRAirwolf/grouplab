@@ -12,6 +12,25 @@ GroupLab 1.0 is ready to use and still in active development, so a new build arr
 
 ---
 
+## 1.0.0-nightly.282
+
+**2026-12-26**, commit `7e677a5`. Nightly.
+
+**What you will notice**
+
+- On How you shot this sheet, Some bulls took two or more now stays chosen when you press it, on the phone and the computer; it went back to one shot on each bull before you could tap a bull (found from an error report sent from GroupLab).
+- Correction: sighters and marking one bull by hand in nightly 281 came from a person who uses GroupLab; its notes did not say so.
+
+**Under the hood**
+
+- On Android 11 and later, GroupLab now notes the phone's own reason when it last closed, such as a crash or too little memory, so a report of GroupLab closing by itself can be explained.
+
+From your reports and targets in this build: 1 fix from 1 error report.
+
+[Downloads for this build](https://github.com/oRAirwolf/grouplab/releases/tag/v1.0.0-nightly.282)
+
+---
+
 ## 1.0.0-nightly.281
 
 **2026-12-25**, commit `d07cf17`. Nightly.
