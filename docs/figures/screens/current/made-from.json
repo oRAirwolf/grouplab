@@ -1,9 +1,9 @@
 {
   "about": "Written by scripts/screens-stamp.py when these pictures were rendered: the newest nightly then, and each screen's source files' hash.",
-  "afterNightly": 281,
+  "afterNightly": 282,
   "screens": {
-    "analysis": "91b6c62d0a84076a953d11a0287a68707f391e878b6d677a8e8bcc562bf5a876",
-    "analysis-open": "08a617cbfe36a098bd41378614cf0739f877ac914d776498e3279cab94f7c5d4",
+    "analysis": "fe5f1aea54fd9e66aacd72f0086b15d9d3f4bc2184a96f86a7daa5b4c0554624",
+    "analysis-open": "597332ff0b42779843a010a0666b1999fab153f0915daf15e72679f795364329",
     "ballistics": "50151222ef9f1d754bec37ceee09cee4fb1feda4f84df613aecd8cf83b3441ba",
     "ballistics-hit": "10decbf6582a7cd6909458ad0790dc211669645b68491a9f1e2c68398e67dcbf",
     "ballistics-point": "4cb49936cdfb0727c44911756d580f3b9eb97d9c998843a167327ad1014accf8",
@@ -15,7 +15,7 @@
     "equipment-scope": "ffc5610867311fc5a4e5ebb22987b109d0c47ed279504db4f90d3dfd6c7b9847",
     "fingerprint": "a6262e2917cd913e68926195835e5318fa550e0afcedce3fd3db9f887e374ee7",
     "firstrun": "eff978f6b2e3d2f55ccc36286f9ccd1f75427cf17c311f3ffe4e48365e34621b",
-    "groups": "f68271fb23f29d6549178331d676137e4e3f73c51113582723301e781c278576",
+    "groups": "5a8a6bc24646d6164b05d4195e2bc4b5889ddeb6b35243c80b50736283f6aa8c",
     "keyboard": "ea0bdac83f335238c72273b8c1b44c7df7ee18f226a185b8640101a689733a8d",
     "marking": "3a5c124637af7ece5da6050099ada41c240b77d60864c1e1182d264e75c23eb2",
     "marking-other": "7e34f3b6b507fd21397ddc30b9cdf8cc6aa344a20d987c709c69d702937f89b9",

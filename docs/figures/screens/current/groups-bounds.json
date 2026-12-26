@@ -59,7 +59,7 @@
     ],
     "Every hole to its nearest bull, however many. Nothing is asked.": [
       1058,
-      338,
+      304,
       313,
       40
     ],
@@ -119,7 +119,7 @@
     ],
     "One shot on each bull I used. GroupLab asks about any bull that seems to hold two.": [
       1058,
-      182,
+      148,
       313,
       40
     ],
@@ -221,7 +221,7 @@
     ],
     "Some bulls took two or more. Then tap those bulls on the sheet.": [
       1058,
-      260,
+      226,
       313,
       40
     ],
@@ -233,13 +233,13 @@
     ],
     "Tap the bulls that took two": [
       1047,
-      451,
+      417,
       185,
       27
     ],
     "Tap the bulls you fired at": [
       1047,
-      486,
+      452,
       173,
       27
     ],
