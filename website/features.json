@@ -1593,14 +1593,15 @@
       "since": "1.0.0-nightly.226",
       "note": "GroupLab is now version 1.0",
       "mobile": {
-        "words": "GroupLab from Apple's App Store; on Android the same job is Google Play's closed test."
+        "words": "GroupLab from Apple's App Store; on Android the same job is Google Play's."
       }
     },
     {
       "key": "play-closed-test",
       "group": "Updates and platforms",
-      "name": "Google Play's closed test, open to anyone",
-      "sentence": "Anyone can join GroupLab's closed test on Google Play in three steps, which the download page and grouplab.org/android-test/ give, and a tester then gets each nightly build through Google Play with that build's own notes.",
+      "name": "On Android, from Google Play",
+      "sentence": "GroupLab is on Google Play for everyone since 26 December 2026, and Google Play keeps your copy up to date with each build's own notes.",
+      "reworded": "1.0.0-nightly.281",
       "shot": null,
       "platforms": [
         "Android"

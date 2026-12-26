@@ -392,6 +392,8 @@ and once the sheet's corner codes are seen, the sheet's own angle decides, so a 
 sitting: both positions, and the phone turned sideways. Also new: "Find holes (Experimental)" when marking a target GroupLab did not
 print, on the computer and in GroupLab Dev; and a mark much bigger than your bullet is ringed in amber on the result for you to check.
 
+**GroupLab is public on Google Play** since 2026-12-26: https://play.google.com/store/apps/details?id=org.grouplab.app opens for anybody, signed in or not. The site, the README and the guides say so from today. Your own Discord announcement can go out now.
+
 ## Entry 531: which requests no longer need you
 
 Your rule of 24 December: Code does device and platform checks itself, and asks you only for what no machine can do.

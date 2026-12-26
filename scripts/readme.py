@@ -116,7 +116,7 @@ def newest() -> str:
         if name == "macOS":
             links += f" · [Mac App Store]({APP_STORE}), which updates itself"
         if name == "Android":
-            links += f" · Google Play closed test, open to anyone: [how to join]({ANDROID_TEST}) ([the testers group]({PLAY_GROUP}), then [opt in]({PLAY_OPT_IN})) · [internal test]({PLAY_TEST}), by invitation"
+            links += f" · [Google Play](https://play.google.com/store/apps/details?id=org.grouplab.app), which updates itself · [closed test]({ANDROID_TEST}), open to anyone ([the testers group]({PLAY_GROUP}), then [opt in]({PLAY_OPT_IN})) · [internal test]({PLAY_TEST}), by invitation"
         rows.append(f"| **{name}** | {links} |")
         if name == "macOS":
             rows.append(f"| **iPhone and iPad** | [The App Store]({APP_STORE}) |")

@@ -1,6 +1,6 @@
 {
   "about": "Entry 532 section 5: what the public pages say the day GroupLab's Google Play listing opens to everyone. scripts/play-launch.py puts it in and .github/workflows/play-launch.yml is the switch. {DATE} is that day and {NIGHTLY} the newest nightly then. Editing a sentence listed under old means editing it here too; tests/python/play-launch-tests.py says so.",
-  "applied": null,
+  "applied": "2026-12-26",
   "backing": "scripts/play-launch.py: Google's public store page answered a visitor who was not signed in on {DATE} (entry 532 section 5); the rest of the sentence as docs/ANDROID.md section 12 and .github/workflows/play-upload.yml have it.",
   "claims": [
     "Android Join the Android test GroupLab has been on Google Play for everyone since {DATE}, so you no longer need the test to get it: install it from Google Play .",

@@ -13,7 +13,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
 endobj
 5 0 obj
-<< /Length 6756 >>
+<< /Length 6774 >>
 stream
 q
 0.141732 0 0 -0.141732 0 792 cm
@@ -71,21 +71,21 @@ BT /F1 99 Tf 1 0 0 -1 381 3747 Tm (On the phone) Tj ET
 381 3777 3556 3 re
 f
 0.27451 0.27451 0.27451 rg
-BT /F1 71 Tf 1 0 0 -1 381 3877 Tm (GroupLab for Android is the APK on the download page \(https://grouplab.org/download/\), or Google Play's) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 3965 Tm (closed test, open to anyone \(the three steps are at https://grouplab.org/android-test/: join the GroupLab testers) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 4053 Tm (group, opt in, install from Google Play\), or its internal test for those invited. Remove one before installing the) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 4141 Tm (other: they are signed with different keys. Removing GroupLab from a phone deletes its sessions and settings,) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 4229 Tm (so first use Settings, Sync and your data, Export all my data \(or turn on Sync between devices\), then Import data) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 4317 Tm (in the new copy. The Play copy gets every nightly through Google Play, and the plain APK keeps itself current as) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 4405 Tm (GroupLab Dev does; an APK from before nightly 177 has no updater, so install one newer plain APK by hand) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 4493 Tm (once; it keeps itself current after that. GroupLab Dev, also on the download page, installs beside either with no) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 4581 Tm (uninstall. In Brazil, Indonesia, Singapore and Thailand, certified Android phones have refused apps from outside) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 4669 Tm (Google Play since 30 September 2026 unless their developer has registered them with Google; GroupLab Dev) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 4757 Tm (and the plain APK were registered with Google on 7 October 2026; if a phone there still refuses one, take) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 4845 Tm (GroupLab from Google Play's closed test instead, which anyone can join \(the three steps are at) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 4933 Tm (https://grouplab.org/android-test/\). The rest of the world follows in 2027. On an iPhone or iPad, GroupLab 1.0 is) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 5021 Tm (on the App Store \(https://apps.apple.com/app/id6817635137\). On the Capture screen, Guided takes the picture) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 5109 Tm (by itself when everything is right and Manual leaves it to you; either way every picture is checked, with a score) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 3877 Tm (GroupLab for Android is on Google Play \(https://play.google.com/store/apps/details?id=org.grouplab.app\) and as) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 3965 Tm (an APK on the download page \(https://grouplab.org/download/\). Testers can also join Google Play's closed test,) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 4053 Tm (open to anyone \(the three steps are at https://grouplab.org/android-test/: join the GroupLab testers group, opt in,) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 4141 Tm (install from Google Play\), or its internal test for those invited. Remove one before installing the other: they are) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 4229 Tm (signed with different keys. Removing GroupLab from a phone deletes its sessions and settings, so first use) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 4317 Tm (Settings, Sync and your data, Export all my data \(or turn on Sync between devices\), then Import data in the new) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 4405 Tm (copy. The Play copy gets every nightly through Google Play, and the plain APK keeps itself current as GroupLab) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 4493 Tm (Dev does; an APK from before nightly 177 has no updater, so install one newer plain APK by hand once; it keeps) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 4581 Tm (itself current after that. GroupLab Dev, also on the download page, installs beside either with no uninstall. In) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 4669 Tm (Brazil, Indonesia, Singapore and Thailand, certified Android phones have refused apps from outside Google Play) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 4757 Tm (since 30 September 2026 unless their developer has registered them with Google; GroupLab Dev and the plain) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 4845 Tm (APK were registered with Google on 7 October 2026; if a phone there still refuses one, take GroupLab from) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 4933 Tm (Google Play instead. The rest of the world follows in 2027. On an iPhone or iPad, GroupLab 1.0 is on the App) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 5021 Tm (Store \(https://apps.apple.com/app/id6817635137\). On the Capture screen, Guided takes the picture by itself) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 5109 Tm (when everything is right and Manual leaves it to you; either way every picture is checked, with a score and notes) Tj ET
 BT /F1 56 Tf 1 0 0 -1 3656 5398 Tm (page 1 of 5) Tj ET
 Q
 endstream
@@ -94,14 +94,14 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >>
 endobj
 7 0 obj
-<< /Length 6462 >>
+<< /Length 6452 >>
 stream
 q
 0.141732 0 0 -0.141732 0 792 cm
 0.27451 0.27451 0.27451 rg
-BT /F1 71 Tf 1 0 0 -1 381 452 Tm (and notes on what GroupLab corrected. A result has every figure the desktop shows, with a tap on a name to) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 540 Tm (explain it and a tap on a number to switch its units; Sessions compares loads, Ballistics is a tab of its own, and) Tj ET
-BT /F1 71 Tf 1 0 0 -1 381 628 Tm (Targets prints a sheet or the printer check page.) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 452 Tm (on what GroupLab corrected. A result has every figure the desktop shows, with a tap on a name to explain it and) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 540 Tm (a tap on a number to switch its units; Sessions compares loads, Ballistics is a tab of its own, and Targets prints a) Tj ET
+BT /F1 71 Tf 1 0 0 -1 381 628 Tm (sheet or the printer check page.) Tj ET
 0.078431 0.078431 0.078431 rg
 BT /F1 99 Tf 1 0 0 -1 381 835 Tm (It keeps itself up to date) Tj ET
 0.745098 0.745098 0.745098 rg
@@ -1444,29 +1444,29 @@ xref
 0000000232 00000 n 
 0000000329 00000 n 
 0000000455 00000 n 
-0000007263 00000 n 
-0000007389 00000 n 
-0000013903 00000 n 
-0000014056 00000 n 
-0000017709 00000 n 
-0000017837 00000 n 
-0000025027 00000 n 
-0000025155 00000 n 
-0000027049 00000 n 
-0000291887 00000 n 
-0000291961 00000 n 
-0000292087 00000 n 
-0000292207 00000 n 
-0000292328 00000 n 
-0000292501 00000 n 
-0000292625 00000 n 
-0000292751 00000 n 
-0000292892 00000 n 
-0000293027 00000 n 
-0000293170 00000 n 
-0000293301 00000 n 
+0000007281 00000 n 
+0000007407 00000 n 
+0000013911 00000 n 
+0000014064 00000 n 
+0000017717 00000 n 
+0000017845 00000 n 
+0000025035 00000 n 
+0000025163 00000 n 
+0000027057 00000 n 
+0000291895 00000 n 
+0000291969 00000 n 
+0000292095 00000 n 
+0000292215 00000 n 
+0000292336 00000 n 
+0000292509 00000 n 
+0000292633 00000 n 
+0000292759 00000 n 
+0000292900 00000 n 
+0000293035 00000 n 
+0000293178 00000 n 
+0000293309 00000 n 
 trailer
 << /Size 27 /Root 1 0 R >>
 startxref
-293432
+293440
 %%EOF

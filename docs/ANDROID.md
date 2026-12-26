@@ -2,13 +2,13 @@
 
 NOTES-FROM-PLANNING.md entries 198 and 199, 2026-09-25. This is the plan and what each stage found.
 
-**Where it stands now.** GroupLab for Android is a signed APK, GroupLab Dev and Google Play's internal and closed tests, each updated with every
+**Where it stands now.** GroupLab for Android is on Google Play for everyone since 26 December 2026, a signed APK, GroupLab Dev and Google Play's internal and closed tests, each updated with every
 nightly. The phone does what `docs/PHONE-PARITY.md` lists, including Ballistics, the Targets screen and printing, through Android's
 dialog and straight to the Phomemo M834 and M220. Google approved Google Play's closed test on 2026-11-15 and it is open: anyone can join by joining the GroupLab
 testers group, https://groups.google.com/g/grouplab-testers, then opting in at https://play.google.com/apps/testing/org.grouplab.app, and installing from
 https://play.google.com/store/apps/details?id=org.grouplab.app; https://grouplab.org/android-test/ has the three steps. Production access was applied for on 2026-12-03
-(request 119), declined on 2026-12-04, applied for again on 2026-12-23 and approved by Google on 2026-12-24 (request 125). The first public release goes out
-with a coming nightly, and the listing opens to everyone once Google has reviewed it; until then the closed test is the way in, and no date is promised.
+(request 119), declined on 2026-12-04, applied for again on 2026-12-23 and approved by Google on 2026-12-24 (request 125), and the public
+listing opened on 26 December 2026.
 The sections below are the plan and what each stage found, in order; the first stage proved the desktop's engine runs on the phone
 before any screen was designed.
 
@@ -414,7 +414,7 @@ once by hand and Play took it as version code 176, and every nightly after it go
 updater, automatic by default, listed in the signed manifest as `android apk`; an older plain APK has no updater, so its first update
 is one newer APK installed by hand. The AAB never carries it.
 
-**Android developer verification (entry 378).** In Brazil, Indonesia, Singapore and Thailand, certified Android phones have refused apps from outside Google Play since 30 September 2026 unless their developer has registered them with Google; GroupLab Dev and the plain APK were registered with Google on 7 October 2026; if a phone there still refuses one, take GroupLab from Google Play's closed test instead, which anyone can join (the three steps are at https://grouplab.org/android-test/). The rest of the world follows in 2027. Both APKs are signed with the upload key (certificate SHA-256 `98b36d56ef6f3d62ce63c8066c0b0c64b472141e090af9f493a41bd5c51fe3fc`, read from nightly 174's two APKs), which is not Play's app signing key, so Play Console needed that key added for `org.grouplab.app` and `org.grouplab.app.dev` registered as a new package name with it; both were done on 2026-10-07, the first with no APK, the second with the proof APK (request 79). Google proves the key with a small APK carrying its snippet in the assets folder: the workflow `android-verify.yml` builds it, with no code, and signs it with the upload key (request 79).
+**Android developer verification (entry 378).** In Brazil, Indonesia, Singapore and Thailand, certified Android phones have refused apps from outside Google Play since 30 September 2026 unless their developer has registered them with Google; GroupLab Dev and the plain APK were registered with Google on 7 October 2026; if a phone there still refuses one, take GroupLab from Google Play instead. The rest of the world follows in 2027. Both APKs are signed with the upload key (certificate SHA-256 `98b36d56ef6f3d62ce63c8066c0b0c64b472141e090af9f493a41bd5c51fe3fc`, read from nightly 174's two APKs), which is not Play's app signing key, so Play Console needed that key added for `org.grouplab.app` and `org.grouplab.app.dev` registered as a new package name with it; both were done on 2026-10-07, the first with no APK, the second with the proof APK (request 79). Google proves the key with a small APK carrying its snippet in the assets folder: the workflow `android-verify.yml` builds it, with no code, and signs it with the upload key (request 79).
 
 ## 13. The development build, and when the Play copy is needed (entry 234)
 

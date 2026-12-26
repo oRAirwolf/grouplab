@@ -8712,6 +8712,66 @@
   "The first run that tested anything was nightly 281's, on 2026-12-25: all 20 steps passed on all four, each reading the sample's 25 holes with one `result=` fingerprint (request 62).": {
    "kind": "measured",
    "where": "Test Lab run 51764005997, 2026-12-25: each phone's own results.json and log, judged by scripts/testlab-results.py (docs/PHASE1-RESULTS.md, entry 532)."
+  },
+  "Android Join the Android test GroupLab has been on Google Play for everyone since 26 December 2026, so you no longer need the test to get it: install it from Google Play .": {
+   "kind": "decided",
+   "where": "scripts/play-launch.py: Google's public store page answered a visitor who was not signed in on 26 December 2026 (entry 532 section 5); the rest of the sentence as docs/ANDROID.md section 12 and .github/workflows/play-upload.yml have it."
+  },
+  "3 Install from Google Play Install GroupLab from its page on Google Play , or from the opt-in page's own link.": {
+   "kind": "decided",
+   "where": "scripts/play-launch.py: Google's public store page answered a visitor who was not signed in on 26 December 2026 (entry 532 section 5); the rest of the sentence as docs/ANDROID.md section 12 and .github/workflows/play-upload.yml have it."
+  },
+  "iPhone and iPad on iOS 26 or later are supported through the App Store, and Android 10 or later through Google Play and the APK.": {
+   "kind": "decided",
+   "where": "scripts/play-launch.py: Google's public store page answered a visitor who was not signed in on 26 December 2026 (entry 532 section 5); the rest of the sentence as docs/ANDROID.md section 12 and .github/workflows/play-upload.yml have it."
+  },
+  "What happens once the application settles Android is on Google Play for everyone since 26 December 2026 , and it is the mobile platform in daily use here.": {
+   "kind": "decided",
+   "where": "scripts/play-launch.py: Google's public store page answered a visitor who was not signed in on 26 December 2026 (entry 532 section 5); the rest of the sentence as docs/ANDROID.md section 12 and .github/workflows/play-upload.yml have it."
+  },
+  "Every nightly carries a signed APK, it runs on a Galaxy Z Fold 7 and a Galaxy Tab S8 Ultra, and it installs from https://play.google.com/store/apps/details?id=org.grouplab.app.": {
+   "kind": "decided",
+   "where": "scripts/play-launch.py: Google's public store page answered a visitor who was not signed in on 26 December 2026 (entry 532 section 5); the rest of the sentence as docs/ANDROID.md section 12 and .github/workflows/play-upload.yml have it."
+  },
+  "On Android, from Google Play GroupLab is on Google Play for everyone since 26 December 2026, and Google Play keeps your copy up to date with each build&#x27;s own notes.": {
+   "kind": "decided",
+   "where": "scripts/play-launch.py: Google's public store page answered a visitor who was not signed in on 26 December 2026 (entry 532 section 5); the rest of the sentence as docs/ANDROID.md section 12 and .github/workflows/play-upload.yml have it."
+  },
+  "In Brazil, Indonesia, Singapore and Thailand, certified Android phones have refused apps from outside Google Play since 30 September 2026 unless their developer has registered them with Google; GroupLab Dev and the plain APK were registered with Google on 7 October 2026; if a phone there still refuses one, take GroupLab from Google Play instead.": {
+   "kind": "decided",
+   "where": "scripts/play-launch.py: Google's public store page answered a visitor who was not signed in on 26 December 2026 (entry 532 section 5); the rest of the sentence as docs/ANDROID.md section 12 and .github/workflows/play-upload.yml have it."
+  },
+  "**In Brazil, Indonesia, Singapore and Thailand, certified Android phones have refused apps from outside Google Play since 30 September 2026 unless their developer has registered them with Google**; GroupLab Dev and the plain APK were registered with Google on 7 October 2026; if a phone there still refuses one, take GroupLab from Google Play instead.": {
+   "kind": "decided",
+   "where": "scripts/play-launch.py: Google's public store page answered a visitor who was not signed in on 26 December 2026 (entry 532 section 5); the rest of the sentence as docs/ANDROID.md section 12 and .github/workflows/play-upload.yml have it."
+  },
+  "GroupLab 1.0 went to the App Store and the Microsoft Store from nightly builds on Alan's word on 2026-11-17, not from a numbered release; since then the nightlies that pass their checks go to each store by themselves: the Microsoft Store and Google Play take every one, and Apple one review at a time.": {
+   "kind": "decided",
+   "where": "scripts/play-launch.py: Google's public store page answered a visitor who was not signed in on 26 December 2026 (entry 532 section 5); the rest of the sentence as docs/ANDROID.md section 12 and .github/workflows/play-upload.yml have it."
+  },
+  "- **Built, not proven.** A signed APK with every nightly, a development build that installs beside it, and Google Play, public since 26 December 2026.": {
+   "kind": "decided",
+   "where": "scripts/play-launch.py: Google's public store page answered a visitor who was not signed in on 26 December 2026 (entry 532 section 5); the rest of the sentence as docs/ANDROID.md section 12 and .github/workflows/play-upload.yml have it."
+  },
+  "**Where it stands now.** GroupLab for Android is on Google Play for everyone since 26 December 2026, a signed APK, GroupLab Dev and Google Play's internal and closed tests, each updated with every nightly.": {
+   "kind": "decided",
+   "where": "scripts/play-launch.py: Google's public store page answered a visitor who was not signed in on 26 December 2026 (entry 532 section 5); the rest of the sentence as docs/ANDROID.md section 12 and .github/workflows/play-upload.yml have it."
+  },
+  "Production access was applied for on 2026-12-03 (request 119), declined on 2026-12-04, applied for again on 2026-12-23 and approved by Google on 2026-12-24 (request 125), and the public listing opened on 26 December 2026.": {
+   "kind": "decided",
+   "where": "scripts/play-launch.py: Google's public store page answered a visitor who was not signed in on 26 December 2026 (entry 532 section 5); the rest of the sentence as docs/ANDROID.md section 12 and .github/workflows/play-upload.yml have it."
+  },
+  "**Android developer verification (entry 378).** In Brazil, Indonesia, Singapore and Thailand, certified Android phones have refused apps from outside Google Play since 30 September 2026 unless their developer has registered them with Google; GroupLab Dev and the plain APK were registered with Google on 7 October 2026; if a phone there still refuses one, take GroupLab from Google Play instead.": {
+   "kind": "decided",
+   "where": "scripts/play-launch.py: Google's public store page answered a visitor who was not signed in on 26 December 2026 (entry 532 section 5); the rest of the sentence as docs/ANDROID.md section 12 and .github/workflows/play-upload.yml have it."
+  },
+  "--- **Windows is where GroupLab is developed and tested by hand.** iPhone and iPad on iOS 26 or later are supported through the App Store, and Android 10 or later through Google Play and the APK.": {
+   "kind": "decided",
+   "where": "scripts/play-launch.py: Google's public store page answered a visitor who was not signed in on 26 December 2026 (entry 532 section 5); the rest of the sentence as docs/ANDROID.md section 12 and .github/workflows/play-upload.yml have it."
+  },
+  "## What happens once the application settles **Android is on Google Play for everyone since 26 December 2026**, and it is the mobile platform in daily use here.": {
+   "kind": "decided",
+   "where": "scripts/play-launch.py: Google's public store page answered a visitor who was not signed in on 26 December 2026 (entry 532 section 5); the rest of the sentence as docs/ANDROID.md section 12 and .github/workflows/play-upload.yml have it."
   }
  },
  "rules": [

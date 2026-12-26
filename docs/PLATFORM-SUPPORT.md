@@ -20,7 +20,7 @@ held in GroupLab's own tests only, and nobody on the project has one.
 
 ---
 
-**Windows is where GroupLab is developed and tested by hand.** iPhone and iPad on iOS 26 or later are supported through the App Store, and Android 10 or later through the APK and Google Play's test. The Mac and Linux builds are published and tested by the suite on every change, and reports from them are welcome.
+**Windows is where GroupLab is developed and tested by hand.** iPhone and iPad on iOS 26 or later are supported through the App Store, and Android 10 or later through Google Play and the APK. The Mac and Linux builds are published and tested by the suite on every change, and reports from them are welcome.
 
 **Linux builds are published and are worth trying.** The download is a self-contained 64-bit tarball, so it runs on most desktop distributions without anything else being installed alongside it. The test suite runs on Linux on every build. Hands-on testing has not started yet. Linux can be tested here on virtual machines under VMware Workstation, and there is no bare metal Linux machine, but the real reason is that the application is still under heavy development, with features, layouts, appearance and internal workings changing daily. Testing a moving target on a second platform would mostly produce findings that are obsolete a week later.
 
@@ -37,7 +37,7 @@ screen are GroupLab's measurements; nothing is listed for a platform that has no
 | **macOS** | macOS 14 or later | Apple silicon and Intel | 4 GB, 8 GB recommended | 240 MB on Apple silicon, 270 MB on Intel | as Windows |
 | **Linux** | Ubuntu 22.04, Debian 12, Fedora 42, RHEL 8 or later; glibc 2.27 or later | x64 only; Arm64 is not built | 4 GB, 8 GB recommended | 260 MB installed | as Windows |
 | **iPhone and iPad** | Requires iOS 26 or later (an iPhone 11 or newer). GroupLab also installs on iOS 18 to 25, without support, from the nightlies (from build 236) and from the App Store (from version 1.0.242, released by Apple on 2026-11-23); the App Store copy follows the nightlies one review at a time. | arm64, from the App Store (first released as version 1.0 on 2026-11-17) | not measured yet | not measured yet | as Android |
-| **Android** | Android 10 or later | arm64 only: an APK with every nightly, and Google Play's closed test, open to anyone | 4 GB | under 100 MB installed | 360 dp wide; a rear camera of 8 MP or more with autofocus |
+| **Android** | Android 10 or later | arm64 only: Google Play, and an APK with every nightly | 4 GB | under 100 MB installed | 360 dp wide; a rear camera of 8 MP or more with autofocus |
 
 Where the figures come from:
 
@@ -53,7 +53,7 @@ Where the figures come from:
 
 ## What happens once the application settles
 
-**Android is built and in testing**, because that is the mobile platform in daily use here. Every nightly carries a signed APK, it runs on a Galaxy Z Fold 7 and a Galaxy Tab S8 Ultra, and Google Play's closed test is open: anyone can join by joining the GroupLab testers group, https://groups.google.com/g/grouplab-testers, then opting in at https://play.google.com/apps/testing/org.grouplab.app, and installing from https://play.google.com/store/apps/details?id=org.grouplab.app; https://grouplab.org/android-test/ has the three steps. Google approved GroupLab for the public Google Play listing on 24 December 2026. The first public release goes out with a coming nightly, and the listing opens to everyone once Google has reviewed it; until then the closed test is the way in, and no date is promised. It photographs or opens a sheet in Guided or Manual mode and checks every picture, reads it with the same engine as the desktop, shows every figure the desktop does with a tap to say what each means, takes how you shot the sheet, works out Shots Needed to Zero, compares loads, gives the dope, the chance of a hit and Point blank, prints targets and keeps sessions; it also marks any target by hand, under a fixed crosshair. `docs/PHONE-PARITY.md` lists what the phone does, feature by feature. `docs/ANDROID.md` has the plan and what each stage found. Hands-on Linux testing follows, on virtual machines. More macOS testing depends on somebody with a Mac running the signed builds.
+**Android is on Google Play for everyone since 26 December 2026**, and it is the mobile platform in daily use here. Every nightly carries a signed APK, it runs on a Galaxy Z Fold 7 and a Galaxy Tab S8 Ultra, and it installs from https://play.google.com/store/apps/details?id=org.grouplab.app. The closed test stays open to anyone; https://grouplab.org/android-test/ has the three steps. It photographs or opens a sheet in Guided or Manual mode and checks every picture, reads it with the same engine as the desktop, shows every figure the desktop does with a tap to say what each means, takes how you shot the sheet, works out Shots Needed to Zero, compares loads, gives the dope, the chance of a hit and Point blank, prints targets and keeps sessions; it also marks any target by hand, under a fixed crosshair. `docs/PHONE-PARITY.md` lists what the phone does, feature by feature. `docs/ANDROID.md` has the plan and what each stage found. Hands-on Linux testing follows, on virtual machines. More macOS testing depends on somebody with a Mac running the signed builds.
 
 ## Running the macOS build
 
