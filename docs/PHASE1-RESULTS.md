@@ -40,58 +40,6 @@ Stated plainly, `docs/NOTES-FROM-PLANNING.md` entry 33 section 5, so that "not y
 | 6.2 | the redirect | SSH, and only after the new page is live and tested |
 | 8.2 | one real test submission through the live page, and one real crash report | the page is not live until the install has run |
 
-## Entry 520: the consistency audit of 1 December (2026-12-03)
-
-- **Finding 1, suggestions not counted:** nightlies 245, 249 and 251 each carried a change asked for in the Discord (suggestions 61, 62
-  and 63) whose commit had no Reported-via trailer; an `attributions` record for each in docs/release-note-corrections.json makes the
-  running total 9 changes people suggested (README regenerated). `release-notes.py` now fails a new commit whose note names a
-  suggestion with no Reported-via trailer, as it does for an error report; its self-test holds the pattern.
-- **Finding 2, "(Report 64)":** nightly 252 is published, so its note stays as it is; a new note saying "(Report N)" is refused from
-  here on (self-test: refused in a new note, not in an old one).
-- **Finding 3:** TESTING-GUIDE.md's macOS item says the Mac copy is not in the Mac App Store yet, and the download page says where its
-  review stands; testing-guide PDF regenerated.
-- **Finding 4 (optional), not done:** Compare loads on the phone cannot be reached by the screenshot scenario without new steps (a
-  load on a sheet, or sessions of two loads); the tour says "not yet pictured there", which is true.
-
-## Entry 521: Compare loads lettered in the order ticked (suggestion 67, 2026-12-03)
-
-- **Order:** Session records on the computer and Compare loads on the phone keep the rows ticked as a list in the order ticked
-  (`SessionPools.Tick`): a row unticked and ticked again goes to the end, one ticked twice stays put. `SessionPools.Chosen` returns the
-  sessions and pools in that order, so the letters A, B, C, the colors, Where each center sits and its table, the range charts and the
-  exported page all follow it. One line under the comparison on both screens says so; the phone's choosing page asks for them in that order.
-- **Pool the chosen:** both screens now take the sheets in the order ticked, so "in the order ticked" in its words is true; a mixed pool is
-  saved with its sheets in that order. A set still counts its sheets by their codes.
-- **Tests:** `Entry521TickOrderTests`, `Entry521PhoneTickOrderTests`, `ChosenPoolsTests.TickedRowsKeepTheOrderTheyWereTickedIn`;
-  `PoolRecordTests` now expects the order given.
-
-## Alan's request of 4 December: the evening's Discord posts, and Google's refusal of Play production (2026-12-04)
-
-- **Discord:** two threads had new posts. Error report 68 (bug-reports, nightly 254 on a Mac): two copies of one sheet of a set, pooled as
-  separate sheets since error report 66, opened as "Marked by hand" with no sheet picture and no rings. Cause: a pool of separate sheets
-  was opened with no design on the computer when pooled and on both platforms when reopened. Fixed: where every sheet prints the same bulls
-  ring for ring in any ink (`SetPool.SameBulls`, `anyInk`), the pool keeps the first sheet's design (`SessionPools.PicturesDesign`);
-  `ChosenPoolsTests.SheetsWithTheSameBullsPooledAsSeparateSheetsKeepTheirDesign`, `Report57PoolRefusalTests`. The post's request B (bulls
-  in the same places but another shape) is suggestion 68, waiting for Alan. Issue 67: the poster confirmed entry 521 works; thanked, closed.
-  Replies 68-1, 68-2 (`post-after: nightly 255`) and 67-4 written.
-- **Google Play production:** applied for 2026-12-03, declined 2026-12-04 ("more testing required"; 14 more days of closed testing with
-  real testers). Request 125 opened (reapply no earlier than 2026-12-18, 12 or more testers opted in throughout, the reapplication answers
-  drafted from the Android error reports 45, 51 to 53 and 64, the two problems told to Alan on 28 November, the suggestions built, and
-  nightlies 237, 240, 241, 242, 251, 252 and 254); request 118's Discord post rewritten to ask for more testers and two weeks of use.
-  Every page saying production follows now says Google asked for more testing (see entry 522 section 1). **The opted-in count:** not
-  readable by Code; the publishing interface's testers resource lists only the Google Group on the track, so it is in Play Console.
-
-## Entry 522: the consistency audit of 4 December (2026-12-04)
-
-- **1, Play wording:** overtaken by Google's refusal the same evening; the download card, /android-test/, PLATFORM-SUPPORT.md (README,
-  download page) and ANDROID.md say Google asked for 14 more days and GroupLab applies again no earlier than 18 December. Making the
-  card follow external-status.md is not done: the play block cannot tell a pending application from a refusal.
-- **2, nightly 253's count:** an attribution of one more fix (`docs/release-note-corrections.json`); running total 19 fixes from 26 error
-  reports. `release-notes.py` now counts each fixed note naming its own error report as a fix with its own post when Reported-via gives one
-  source with that many, and fails the commit when the counts differ (`split_reports`, three self-test checks).
-- **3, the Mac tester's range:** the same tester sent every Mac post since nightly 236 (checked on the issues, no name written); the
-  three places now say "every few builds since nightly 236", with the backing extended.
-- **4, PHONE-PARITY.md:** suggestion 67 on `compare`; error report 66, entry 521 and error report 68 on `pool-set`.
-
 ## Entry 523: three jobs that need nobody (2026-12-07)
 
 - **1, the iOS real-tap flake on Targets' keyboard Next.** Two causes, from the runs' own logs. **Run 44906341195, first attempt:** the
@@ -515,32 +463,6 @@ page with the status each week. (2) The waiting words of 529, not the fallback. 
 
 **Worth an article?** The detection work: no, it is this program's own tuning. The audits: no.
 
-## The archive
-
-Older results, whole and unedited, banded by the entry they belong to. Nothing here is ever deleted.
-
-- [`docs/notes/archive/results-026-050.md`](notes/archive/results-026-050.md), entries 026 to 050, 16 section(s).
-- [`docs/notes/archive/results-051-075.md`](notes/archive/results-051-075.md), entries 051 to 075, 10 section(s).
-- [`docs/notes/archive/results-076-100.md`](notes/archive/results-076-100.md), entries 076 to 100, 6 section(s).
-- [`docs/notes/archive/results-101-125.md`](notes/archive/results-101-125.md), entries 101 to 125, 26 section(s).
-- [`docs/notes/archive/results-126-150.md`](notes/archive/results-126-150.md), entries 126 to 150, 15 section(s).
-- [`docs/notes/archive/results-151-175.md`](notes/archive/results-151-175.md), entries 151 to 175, 25 section(s).
-- [`docs/notes/archive/results-176-200.md`](notes/archive/results-176-200.md), entries 176 to 200, 23 section(s).
-- [`docs/notes/archive/results-201-225.md`](notes/archive/results-201-225.md), entries 201 to 225, 21 section(s).
-- [`docs/notes/archive/results-226-250.md`](notes/archive/results-226-250.md), entries 226 to 250, 25 section(s).
-- [`docs/notes/archive/results-251-275.md`](notes/archive/results-251-275.md), entries 251 to 275, 27 section(s).
-- [`docs/notes/archive/results-276-300.md`](notes/archive/results-276-300.md), entries 276 to 300, 23 section(s).
-- [`docs/notes/archive/results-301-325.md`](notes/archive/results-301-325.md), entries 301 to 325, 15 section(s).
-- [`docs/notes/archive/results-326-350.md`](notes/archive/results-326-350.md), entries 326 to 350, 17 section(s).
-- [`docs/notes/archive/results-351-375.md`](notes/archive/results-351-375.md), entries 351 to 375, 21 section(s).
-- [`docs/notes/archive/results-376-400.md`](notes/archive/results-376-400.md), entries 376 to 400, 30 section(s).
-- [`docs/notes/archive/results-401-425.md`](notes/archive/results-401-425.md), entries 401 to 425, 26 section(s).
-- [`docs/notes/archive/results-426-450.md`](notes/archive/results-426-450.md), entries 426 to 450, 27 section(s).
-- [`docs/notes/archive/results-451-475.md`](notes/archive/results-451-475.md), entries 451 to 475, 35 section(s).
-- [`docs/notes/archive/results-476-500.md`](notes/archive/results-476-500.md), entries 476 to 500, 22 section(s).
-- [`docs/notes/archive/results-501-525.md`](notes/archive/results-501-525.md), entries 501 to 525, 20 section(s).
-- [`docs/notes/archive/results-milestones.md`](notes/archive/results-milestones.md), the milestone work, before results were written per entry, 145 section(s).
-
 ## Alan's item (c) of 2026-12-23: the hole stage on a photo, every result the same
 
 The hole stage went from 5,092 to 237 ms on Alan's weekend photo, nearly all of it time that items 2 and (b) had added the same day and no
@@ -697,6 +619,50 @@ Ballistics' own words. The computer is unchanged. Held by
   scenario twice at once, because Android made the screen again three seconds in; the loop is now taken once, and run 51747292025 passed.
 - **Request 62 closed on the real phones, nightly 281.** Test Lab run 51764005997: all 20 steps passed on three real phones and one virtual one,
   read from each phone's own results, 25 holes on each and the same `result=65620ff3f590e8a8`, in 1.0 to 1.9 seconds.
+
+## Entry 533: the consistency audit of 25 December, and Google Play's first production release (2026-12-26)
+
+- **1, nightly 281's two changes from a report.** An attribution in `docs/release-note-corrections.json`: `suggested` 2, `asked` 0, because nightly 279
+  already counted that diagnostics note. The running total goes from 26 to 28 changes people suggested.
+- **The check.** `built_from_report` in `scripts/release-notes.py` follows a noticed note's "(Entry 532, 3a)" to that section's heading in the
+  planning log, and refuses the note when the heading names an issue, error report or suggestion and the commit has no Reported-via. Over the last
+  215 commits with notes it names one, d07cf173, the one that was wrong. It reads headings only, so a report named only in a
+  section's text is still missed. A commit that is no such thing is marked `"reported": "none"`, as before.
+- **Phase 0 gate record, red on 71338837 (run 51773807055, 2026-12-25 10:55 UTC).** Not the code: Windows, Ubuntu and the Windows corners passed, and
+  the two macOS jobs were cancelled after 15 minutes with no step run, GitHub's note on each being "The job was not acquired by Runner of type
+  hosted even after multiple attempts", for lack of Mac machines. The two were asked for again on 2026-12-26 at 05:25 UTC. The Mac App Store run
+  of 18:12 UTC (51827344691) was cancelled the same way.
+- **Test Lab, red on 2026-12-25 at 22:08 UTC (run 51855254180).** Google refused it with TEST_QUOTA_EXCEEDED, "Insufficient testing quota", after
+  four runs started by hand the same day; no phone ran anything. Its log also says Google shuts Test Lab down on 30 September 2027.
+- **Google Play production (request 132).** Run 51902927530, 2026-12-26 05:28 UTC: Google took nightly 281, version code 281, on the internal, closed
+  and production tracks in one submission, and a fresh read in the same run found it on production. The public page still answered 404 a few
+  minutes later. The run before it (51901909907) hung in its first step on GitHub's machine for nine minutes and was cancelled before it sent anything.
+
+## The archive
+
+Older results, whole and unedited, banded by the entry they belong to. Nothing here is ever deleted.
+
+- [`docs/notes/archive/results-026-050.md`](notes/archive/results-026-050.md), entries 026 to 050, 16 section(s).
+- [`docs/notes/archive/results-051-075.md`](notes/archive/results-051-075.md), entries 051 to 075, 10 section(s).
+- [`docs/notes/archive/results-076-100.md`](notes/archive/results-076-100.md), entries 076 to 100, 6 section(s).
+- [`docs/notes/archive/results-101-125.md`](notes/archive/results-101-125.md), entries 101 to 125, 26 section(s).
+- [`docs/notes/archive/results-126-150.md`](notes/archive/results-126-150.md), entries 126 to 150, 15 section(s).
+- [`docs/notes/archive/results-151-175.md`](notes/archive/results-151-175.md), entries 151 to 175, 25 section(s).
+- [`docs/notes/archive/results-176-200.md`](notes/archive/results-176-200.md), entries 176 to 200, 23 section(s).
+- [`docs/notes/archive/results-201-225.md`](notes/archive/results-201-225.md), entries 201 to 225, 21 section(s).
+- [`docs/notes/archive/results-226-250.md`](notes/archive/results-226-250.md), entries 226 to 250, 25 section(s).
+- [`docs/notes/archive/results-251-275.md`](notes/archive/results-251-275.md), entries 251 to 275, 27 section(s).
+- [`docs/notes/archive/results-276-300.md`](notes/archive/results-276-300.md), entries 276 to 300, 23 section(s).
+- [`docs/notes/archive/results-301-325.md`](notes/archive/results-301-325.md), entries 301 to 325, 15 section(s).
+- [`docs/notes/archive/results-326-350.md`](notes/archive/results-326-350.md), entries 326 to 350, 17 section(s).
+- [`docs/notes/archive/results-351-375.md`](notes/archive/results-351-375.md), entries 351 to 375, 21 section(s).
+- [`docs/notes/archive/results-376-400.md`](notes/archive/results-376-400.md), entries 376 to 400, 30 section(s).
+- [`docs/notes/archive/results-401-425.md`](notes/archive/results-401-425.md), entries 401 to 425, 26 section(s).
+- [`docs/notes/archive/results-426-450.md`](notes/archive/results-426-450.md), entries 426 to 450, 27 section(s).
+- [`docs/notes/archive/results-451-475.md`](notes/archive/results-451-475.md), entries 451 to 475, 35 section(s).
+- [`docs/notes/archive/results-476-500.md`](notes/archive/results-476-500.md), entries 476 to 500, 22 section(s).
+- [`docs/notes/archive/results-501-525.md`](notes/archive/results-501-525.md), entries 501 to 525, 29 section(s).
+- [`docs/notes/archive/results-milestones.md`](notes/archive/results-milestones.md), the milestone work, before results were written per entry, 145 section(s).
 
 ## Decision log
 

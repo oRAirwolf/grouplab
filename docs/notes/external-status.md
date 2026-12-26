@@ -55,7 +55,9 @@ Written by scripts/status-note.py from the testflight and store status workflows
 
 ## Google Play production application, written by hand (request 125, not a status block)
 
-- **Approved by Google on 2026-12-24**, on Alan's word. The block above is from before it, and changes with the next upload.
+- **First production release sent on 2026-12-26 at 05:28 UTC**: nightly 281, version code 281, taken by Google after Alan's tick (request 132). The
+  public page answered 404 a few minutes later.
+- **Approved by Google on 2026-12-24**, on Alan's word.
 - Applied for in Play Console on 2026-12-03 at 10:04 UTC (request 119).
 - Declined by Google on 2026-12-04: "More testing required to access Google Play production. Testers were not engaged with your app
   during your closed test, or you did not follow testing best practices, which may include gathering and acting on user feedback

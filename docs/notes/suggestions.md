@@ -27,7 +27,7 @@ before ending a turn, and at least hourly while waiting on CI) and writes each n
 - **Answered: yes to the first (Alan, 2026-12-24), and built** for the next nightly after 278: the result's row **More than one load on this
   sheet?** opens How you shot this sheet at Loads on this sheet, and **Add a load** there asks a name over the page and offers the load in
   the lists at once (`BullsPage.AddLoad`). **Kept for later, his word:** a bull set aside as a sighter, and marking one bull by hand on a
-  GroupLab sheet.
+  GroupLab sheet. **Both built in nightly 281** (entry 532), and counted as suggested in this report (entry 533).
 
 ## Issues 90 and 91, 2026-12-19 and 2026-12-20: the phone's Capture and Result look like buttons, not tabs (diagnostics note, nightly 275 on Android; a screenshot sent through Apple's test service, build 275, unsupported iOS 18)
 

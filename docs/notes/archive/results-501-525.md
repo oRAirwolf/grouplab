@@ -641,3 +641,55 @@ Two problems a user told Alan about directly; both are in docs/notes/error-repor
 - **Finding 5:** PHONE-PARITY.md's `compare`, `other-targets` and `problem-dialog` rows carry suggestions 62 and 63 and entries 517 and 518.
 - **Also:** README's "What is not finished yet" names the Mac App Store's state.
 
+## Entry 520: the consistency audit of 1 December (2026-12-03)
+
+- **Finding 1, suggestions not counted:** nightlies 245, 249 and 251 each carried a change asked for in the Discord (suggestions 61, 62
+  and 63) whose commit had no Reported-via trailer; an `attributions` record for each in docs/release-note-corrections.json makes the
+  running total 9 changes people suggested (README regenerated). `release-notes.py` now fails a new commit whose note names a
+  suggestion with no Reported-via trailer, as it does for an error report; its self-test holds the pattern.
+- **Finding 2, "(Report 64)":** nightly 252 is published, so its note stays as it is; a new note saying "(Report N)" is refused from
+  here on (self-test: refused in a new note, not in an old one).
+- **Finding 3:** TESTING-GUIDE.md's macOS item says the Mac copy is not in the Mac App Store yet, and the download page says where its
+  review stands; testing-guide PDF regenerated.
+- **Finding 4 (optional), not done:** Compare loads on the phone cannot be reached by the screenshot scenario without new steps (a
+  load on a sheet, or sessions of two loads); the tour says "not yet pictured there", which is true.
+
+## Entry 521: Compare loads lettered in the order ticked (suggestion 67, 2026-12-03)
+
+- **Order:** Session records on the computer and Compare loads on the phone keep the rows ticked as a list in the order ticked
+  (`SessionPools.Tick`): a row unticked and ticked again goes to the end, one ticked twice stays put. `SessionPools.Chosen` returns the
+  sessions and pools in that order, so the letters A, B, C, the colors, Where each center sits and its table, the range charts and the
+  exported page all follow it. One line under the comparison on both screens says so; the phone's choosing page asks for them in that order.
+- **Pool the chosen:** both screens now take the sheets in the order ticked, so "in the order ticked" in its words is true; a mixed pool is
+  saved with its sheets in that order. A set still counts its sheets by their codes.
+- **Tests:** `Entry521TickOrderTests`, `Entry521PhoneTickOrderTests`, `ChosenPoolsTests.TickedRowsKeepTheOrderTheyWereTickedIn`;
+  `PoolRecordTests` now expects the order given.
+
+## Alan's request of 4 December: the evening's Discord posts, and Google's refusal of Play production (2026-12-04)
+
+- **Discord:** two threads had new posts. Error report 68 (bug-reports, nightly 254 on a Mac): two copies of one sheet of a set, pooled as
+  separate sheets since error report 66, opened as "Marked by hand" with no sheet picture and no rings. Cause: a pool of separate sheets
+  was opened with no design on the computer when pooled and on both platforms when reopened. Fixed: where every sheet prints the same bulls
+  ring for ring in any ink (`SetPool.SameBulls`, `anyInk`), the pool keeps the first sheet's design (`SessionPools.PicturesDesign`);
+  `ChosenPoolsTests.SheetsWithTheSameBullsPooledAsSeparateSheetsKeepTheirDesign`, `Report57PoolRefusalTests`. The post's request B (bulls
+  in the same places but another shape) is suggestion 68, waiting for Alan. Issue 67: the poster confirmed entry 521 works; thanked, closed.
+  Replies 68-1, 68-2 (`post-after: nightly 255`) and 67-4 written.
+- **Google Play production:** applied for 2026-12-03, declined 2026-12-04 ("more testing required"; 14 more days of closed testing with
+  real testers). Request 125 opened (reapply no earlier than 2026-12-18, 12 or more testers opted in throughout, the reapplication answers
+  drafted from the Android error reports 45, 51 to 53 and 64, the two problems told to Alan on 28 November, the suggestions built, and
+  nightlies 237, 240, 241, 242, 251, 252 and 254); request 118's Discord post rewritten to ask for more testers and two weeks of use.
+  Every page saying production follows now says Google asked for more testing (see entry 522 section 1). **The opted-in count:** not
+  readable by Code; the publishing interface's testers resource lists only the Google Group on the track, so it is in Play Console.
+
+## Entry 522: the consistency audit of 4 December (2026-12-04)
+
+- **1, Play wording:** overtaken by Google's refusal the same evening; the download card, /android-test/, PLATFORM-SUPPORT.md (README,
+  download page) and ANDROID.md say Google asked for 14 more days and GroupLab applies again no earlier than 18 December. Making the
+  card follow external-status.md is not done: the play block cannot tell a pending application from a refusal.
+- **2, nightly 253's count:** an attribution of one more fix (`docs/release-note-corrections.json`); running total 19 fixes from 26 error
+  reports. `release-notes.py` now counts each fixed note naming its own error report as a fix with its own post when Reported-via gives one
+  source with that many, and fails the commit when the counts differ (`split_reports`, three self-test checks).
+- **3, the Mac tester's range:** the same tester sent every Mac post since nightly 236 (checked on the issues, no name written); the
+  three places now say "every few builds since nightly 236", with the backing extended.
+- **4, PHONE-PARITY.md:** suggestion 67 on `compare`; error report 66, entry 521 and error report 68 on `pool-set`.
+

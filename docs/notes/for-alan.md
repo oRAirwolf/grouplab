@@ -1,4 +1,6 @@
-**Open: 19.** Most urgent: **132**, one tick in Play Console, a minute; no public Google Play release can go out before it.
+**Open: 18.** Most urgent: none is; the smallest is **74**, one photo of a target on a table, whenever suits.
+**GroupLab's first public Google Play release is sent** (not a request, 2026-12-26): with your tick, Google took nightly 281 for everyone at 05:28 UTC. The public page is not open yet; the day it opens, the site's words change by themselves and this file gives you the link.
+**Entry 533, the 25 December consistency audit, done** (not a request): sighters and marking one bull by hand now count as changes a person suggested, in the total on the releases page and the README, and a check stops that credit being dropped again.
 **Entry 532, your five for the week** (not a request, 2026-12-25), one line each:
 - **1. The picture check, faster:** its four steps take about a fifth of the time they did on the computer (85 ms to 17), and all 357 different photographs kept here read exactly as before. Your iPad's own time comes from the next photo of a sheet you take on it with the new build; Code reads it from the log when the iPad is on the cable.
 - **2. The first log lines at once:** a start cut off in its first seconds now leaves its lines, so an empty log no longer hides whether GroupLab crashed or was closed.
@@ -149,7 +151,7 @@ Working from the terminal, 18 October: entries 441, 442 and 443 taken; nothing i
 **Corner brackets** (entry 375, not a request): a 2 mm gap at the corners made the target read 2 to 3 percent large, 10 mm up to 12; now the printed codes alone give the scale, 0.03 to 0.13 percent at any gap or however roughly they are cut, and the corners come from the paper's own edges.
 
 <!-- automation-week: written by scripts/automation-report.py each week; not a request -->
-**This week, by itself** (not a request): backed up on 24 December (4175 MB, backup-2026-12-24); the restore test passed on 20 December; 2 archived submissions copied here; cleanup freed 0 MB; on the server, workers deleted or archived: archive 3; the server's own backup is from 2026-12-19; the Oracle boot volume backups are not seen by this report: Alan can check them in the Oracle console, under Boot Volume Backups, whenever he wants.
+**This week, by itself** (not a request): backed up on 25 December (4220 MB, backup-2026-12-25); the restore test passed on 20 December; 3 archived submissions copied here; cleanup freed 0 MB; on the server, workers deleted or archived: archive 3; the server's own backup is from 2026-12-19; the Oracle boot volume backups are not seen by this report: Alan can check them in the Oracle console, under Boot Volume Backups, whenever he wants.
 <!-- /automation-week -->
 **About that restore test** (Code, 11 October): the bundle's head ac0c1ff was entry 409's commit as first made on this computer; it was rebased onto the screenshot job's commit before it was pushed, and is on GitHub as e740a25a. Nothing is missing; the next weekly run tests a pushed head.
 
@@ -576,6 +578,8 @@ nothing in it is published). Then install the newest build in TestFlight once it
 say so too: it would mean the crash needs something Apple's device has, and Code looks again.
 
 ## 132. Let GroupLab's upload key release to the public Google Play listing, about one minute
+
+**Answered 2026-12-26: done, and it worked.** Google took nightly 281 on the production track at 05:28 UTC. As it was asked:
 
 **Your part: one tick in Play Console, then "132 done".**
 

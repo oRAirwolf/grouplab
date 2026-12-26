@@ -5,6 +5,46 @@ number is never reused and never lost: the live file lists every number that has
 
 ---
 
+## 2026-12-23, question 123: when a photo is turned after its rectangle scale is set, should the figures turn with it?
+
+**Status: answered 2026-12-23, by Alan directly: (b).** Built the same day (`RectangleReference.AsShown`, read by `GroupAnalysis.CompositeOffsets`;
+`TurnedPhotoTests`). Corners tapped the other way round, which no turn puts right, are left as they were.
+
+Error report 93 fixed the figures of a turned photo for a length, a scale at each bull and the paper's found edges. Entry 26 says
+"a rectangle's axes are its own tapped sides", so a rectangle tapped at the top left of what was on screen, on a photo that is turned
+only afterward, keeps the directions it was tapped in: the plot and the zero correction then do not match what is shown.
+
+- **(a)** Leave it: entry 26 as written. The person has to tap the rectangle again after turning.
+- **(b)** Turn a rectangle's figures too, to the quarter turn nearest what is shown, except a recognized store-bought target's, whose own top is known.
+
+**I would choose (b):** a person who turns a photo means that what they now see is right side up. Small, in `RectangleReference`'s offsets only.
+
+## 2026-12-23, question 122: when one mark is false and one hole is missed, should a shot be allowed to belong to no bull?
+
+**Status: answered 2026-12-23, by Alan directly:** "make the matching refuse a long chain of shifts like this rather than explain it as the
+zero." Built the same day (`ShotAssignment.RefuseChain`): two or more shots moved one after another, each near its own nearest bull and far from the one it was
+given when the rest of the sheet is not, go back to their own bulls, and both screens name the bull with no hole and the one with two.
+No mark is left out of the figures, so (b) was not built, and (c)'s words are the ones on screen.
+
+Found on Alan's weekend target (submission 2026-12-20_b4aa4c27, 25 shots at 25 bulls). Nightly 275 missed the hole above
+bull 1 and counted a staple by the load block. That is 25 marks for 25 bulls, so `ImpactOffsets.ReadWholeSheet` and the one-to-one
+matching in `ShotAssignment` had to give every mark a bull and every bull a mark, and moved four good shots to neighboring bulls to do it. One
+false mark became five wrong shots: mean radius 0.826 in where the target's is 0.274, extreme spread 3.604 in where it is 1.106. The detection
+fault behind it is fixed, but the next false mark on a full sheet will do the same.
+
+- **(a) Leave the matching.** The holes are right more often now, and removing the false mark by hand matches the sheet again.
+- **(b) Let a mark belong to no bull at a fixed cost**, about the distance at which it is likelier a false mark than a shot (several
+  times the sheet's own spread, never less than half the spacing between bulls). The mark stays on the sheet, flagged "not matched to a
+  bull", and is left out of the figures until the person says which bull it is. Risk: a real wild shot is set aside until it is confirmed,
+  which must be plain on screen.
+- **(c) Keep every mark matched, but say so** when leaving out one mark would cut the cost of the whole matching a great deal: "These
+  shots fit much better without this mark. Is it a hole?", with the mark outlined.
+
+**What I would choose:** (c) first. It changes no figure by itself, so it cannot hide a real flyer, and it is tested on the same local
+sheets. (b) only if (c) turns out to be right nearly always. The words and the outline are a look question.
+
+---
+
 ## 2026-12-11, question 121: compile GroupLab's own code ahead of time on the iPhone and iPad?
 
 **Status: answered 2026-12-14, (b), held to TestFlight first.** Alan: turn on compiling everything but OpenCvSharp ahead of time for

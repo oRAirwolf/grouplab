@@ -177,7 +177,7 @@ What the newest builds changed that you would notice, from their release notes.
 
 Every build's notes are in [docs/RELEASE-NOTES.md](docs/RELEASE-NOTES.md) and at <https://grouplab.org/releases/>.
 
-Since nightly 206: 35 fixes from 42 error reports and 26 changes people suggested. [What your reports and targets changed](https://grouplab.org/releases/#from-you).
+Since nightly 206: 35 fixes from 42 error reports and 28 changes people suggested. [What your reports and targets changed](https://grouplab.org/releases/#from-you).
 <!-- /readme:whats-new -->
 
 </details>

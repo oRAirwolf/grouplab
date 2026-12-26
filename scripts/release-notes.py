@@ -342,6 +342,44 @@ NAMES_SUGGESTION = re.compile(r"\(Suggestions?\s+\d+", re.IGNORECASE)
 # Entry 522 finding 2: a fixed note naming its own error report, "(Error report 65)".
 NAMES_ERROR_REPORT = re.compile(r"\(Error report (\d+)\)", re.IGNORECASE)
 
+# Entry 533: a note's own reference to a section of an entry, "(Entry 532, 3a)", and a person's report named in that section's heading.
+NAMES_SECTION = re.compile(r"\(Entry (\d+)(?:,? (?:section )?(\d+)[a-z]?(?:\.\d+)*)?\)", re.IGNORECASE)
+NAMES_A_REPORT = re.compile(r"\b(?:issues?|error reports?|suggestions?|grouplab-crash-reports#)\s*#?(\d+)", re.IGNORECASE)
+PLANNING_LOG = Path(__file__).resolve().parent.parent / "docs" / "NOTES-FROM-PLANNING.md"
+
+
+def planning_log():
+    """The planning session's log, or nothing where it is not there to read."""
+    try:
+        return PLANNING_LOG.read_text(encoding="utf-8")
+    except FileNotFoundError:
+        return ""
+
+
+def section_heading(log, entry, section):
+    """The heading of one numbered section of one entry in the planning log, or the entry's own heading where the note names no section;
+    "" where the log has neither."""
+    block = re.search(rf"(?ms)^## [^\n]*\bentry {entry}\b.*?(?=^## |\Z)", log)
+    if block is None:
+        return ""
+    if not section:
+        return block.group(0).split("\n", 1)[0]
+    found = re.search(rf"(?m)^### {section}[.] .*$", block.group(0))
+    return found.group(0) if found else ""
+
+
+def built_from_report(read_notes, log):
+    """Entry 533: nightly 281 shipped two changes a person had asked for in a report, and nothing said so, because the commit named only
+    the entry that queued them. The reference of the first noticed note whose entry section is headed with a person's report, or None.
+    Only headings are read: an entry's text mentions reports for many other reasons."""
+    for note, kind in read_notes:
+        if kind not in NOTICED:
+            continue
+        for m in NAMES_SECTION.finditer(note):
+            if named := NAMES_A_REPORT.search(section_heading(log, m.group(1), m.group(2))):
+                return f"{m.group(0).strip('()')}, headed with {named.group(0)}"
+    return None
+
 
 def split_reports(read_notes, reported):
     """Entry 522 finding 2: nightly 253 shipped two fixes, error reports 65 and 66, from one commit with "Reported-via: Discord x2", and
@@ -600,6 +638,8 @@ def build_notes(version, head, previous, heading=True, new=True):
             wrong.append(f"{sha}: it closes a crash or error report and has no Reported-via trailer saying where the report came from (entries 458 and 476)")
         if new and read_notes and NAMES_SUGGESTION.search(read_notes[0][0]) and not reported and not fixes_no_report(sha):
             wrong.append(f"{sha}: its note names a suggestion and it has no Reported-via trailer saying where it was asked (entry 520 finding 1)")
+        if new and not reported and not fixes_no_report(sha) and (named := built_from_report(read_notes, planning_log())):
+            wrong.append(f"{sha}: its note comes from {named}, a person's report, and it has no Reported-via trailer (entry 533)")
         fix = bool(read_notes) and read_notes[0][1] == "fixed"
         if new and read_notes and (twice := names_source(read_notes[0][0], reported)):
             wrong.append(f"{sha}: its note names {', '.join(twice)} in its own words and its Reported-via trailer gives it too, so the "
@@ -830,6 +870,13 @@ def self_test():
           any("Error report" in p for p in problems("0000000", "On the phone, Cancel now brings the choices back instead of an error. (Report 64)"))
           and not any("Error report" in p for p in problems("0000000", "On the phone, Cancel now brings the choices back instead of an error. (Error report 64)"))
           and not any("Error report" in p for p in problems("0000000", "On the phone, Cancel now brings the choices back instead of an error. (Report 64)", new=False)))
+    log = ("## 2026-12-25, entry 532: a queue\n\n### 2. The first log lines (issue 6)\n\ntext\n\n### 3. The two later parts of issues 95 and 96\n\n"
+           "text\n\n### 4. An audit\n\nIt mentions issue 6.\n\n## 2026-12-24, entry 531: checks\n\n### 3. Build it (issue 7)\n")
+    check("a note whose entry section is headed with a report is recognized (entry 533)",
+          built_from_report([("You can set a bull aside. (Entry 532, 3a)", "new")], log) == "Entry 532, 3a, headed with issues 95")
+    check("a section with no report in its heading, another entry and an internal note are left alone (entry 533)",
+          all(built_from_report([n], log) is None for n in [("A thing. (Entry 532, 4)", "new"), ("A thing. (Entry 532)", "new"),
+                                                           ("A thing. (Entry 530, 3)", "new"), ("A thing. (Entry 532, 3)", "internal")]))
     check("a fix that closes a crash report is recognized", CLOSES_REPORT.search("Crash report 37 (nightly 204)") is not None
           and CLOSES_REPORT.search("grouplab-crash-reports#36") is not None and CLOSES_REPORT.search("an error report") is None)
     print("release-notes self-test: " + ("passed" if not failed else f"{failed} failed"))

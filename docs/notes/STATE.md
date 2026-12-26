@@ -9,7 +9,7 @@ him is mirrored in `docs/notes/panel.md` (local, not committed), and what needs 
 
 If something here disagrees with the logs, the logs are right and this file is out of date. Say so.
 
-**Last rewritten:** 2026-12-25, after entry 532.
+**Last rewritten:** 2026-12-26, after entry 533.
 
 ---
 
@@ -21,8 +21,8 @@ If something here disagrees with the logs, the logs are right and this file is o
   build 278 passed on Alan's iPad mini on 2026-12-24 (request 129 closed), so `tried` is 278 in `docs/store/apple/compile-all.json` and
   they go to App Review again. The cable tool needs Apple's old driver; Windows Update brings the wrong one back; Alan's standing yes (driver: A) is to take it off again (RESTORE.md).
 - **LLVM on for the iPhone and iPad** (question 120 (b), `GroupLabAppleLlvm`; RESTORE.md has the undo).
-- **Google approved Play production on 2026-12-24** (request 125). Each nightly goes to production with the testing tracks in one submission
-  (`scripts/play-upload.py`); the next nightly is the first proof, in external-status.md's `status:play` block, with 177 countries chosen and in Google's review (131). **The day the
+- **Google Play production: nightly 281 sent on 2026-12-26** and taken by Google (requests 125, 131 and 132); the public page is not open yet.
+  Each nightly goes to production with the testing tracks in one submission (`scripts/play-upload.py`). **The day the
   listing opens** `play-launch.yml` sees it, puts in the words held in `docs/play-launch.json` and tells Alan (entry 532). Edit a sentence it
   replaces and `play-launch-tests.py` fails until the new words are there too.
 - **Alan's weekend targets (2026-12-20)**, in nightly 276: a torn hole is found by its solid dark middle, a long mark on a photo is refused
@@ -32,7 +32,7 @@ If something here disagrees with the logs, the logs are right and this file is o
   up exchanged on a turned, hand-marked photo). The four public replies are posted; look there for answers (issue 2 asks which build).
   Question 123 (b), a rectangle's figures turn with the photo, and report 94, a zeroing grid's words counted as holes, are in nightly 278. **95 and 96**: two loads on one sheet, in 279. **85**: no photo, cause not found.
 - **Entry 532**, in nightly 281: the picture check, first log lines, sighters and one bull by hand (plain look, DESIGN NEEDED). **Owed:**
-  the iPad's own `read.capture` time in PERFORMANCE.md.
+  the iPad's own `read.capture` time in PERFORMANCE.md; and (entry 533) on the next commit that ships, a note: "Correction: sighters and marking one bull by hand in nightly 281 were suggested in an error report; its notes did not say so."
 - **Report 97** (2026-12-24): Export all my data failed on every trimmed Android build; fixed in nightly 280, with
   entry 531's screen reader fixes and the sample check. The emulator's walk now exports.
 
@@ -60,12 +60,12 @@ If something here disagrees with the logs, the logs are right and this file is o
 
 ## Blocked, and on what
 
-- **The first public Play release**: Alan's tick in Play Console (132; Google answered 403), then run play-upload.yml.
+- **The public Play page**: Google opening it (404 on 2026-12-26); `play-launch.yml` looks every six hours.
 - **The iPhone Duo's inner screen** waits on Xcode 27.2; **the M220 labels** (entry 380) on request 77's photos.
 - **GroupLab Dev on the iPad** (61, yes): the iPad on the cable; Code then makes its App ID and profiles by machine.
 - **The phones**: not reachable over adb since 2026-09-30; one pairing each (request 33).
 
-Open requests in `docs/notes/for-alan.md`: **19**, sorted by what each needs under "Entry 531: which requests no longer need you".
+Open requests in `docs/notes/for-alan.md`: **18**, sorted by what each needs under "Entry 531: which requests no longer need you".
 **Before any device or platform request, Code does it itself** (entry 531; CLAUDE.md has the tools); a request is only for a secret, a
 physical object, a decision or another person, and Windows settings, the cloud account and the server are asked first with the undo.
 
@@ -77,7 +77,7 @@ Two, in `docs/QUESTIONS-FOR-PLANNING.md` (123 answered (b) and 122 answered by A
 ## Builds and the site
 
 - **Last nightly:** 1.0.0-nightly.281 (2026-12-25), entry 532. The stores follow by their workflows. GitHub had few
-  Mac runners: a Mac job cancelled with no steps is that, and is rerun.
+  Mac runners: a Mac job cancelled with no steps is that, and is rerun (the gate record on 71338837 was).
 - **The site** follows main by itself (website.yml), and after the Store's version, a changed App Store or Mac App Store line (entry 530) and
   either screenshot job (entry 476).
 

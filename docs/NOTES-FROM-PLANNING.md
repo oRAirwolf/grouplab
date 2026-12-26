@@ -20,11 +20,60 @@ Questions going the other way belong in `docs/QUESTIONS-FOR-PLANNING.md`.
 Older entries, whole and unedited, one file per month. Nothing here is ever deleted; this log is the
 only written record of why much of this project is the way it is.
 
-- [`docs/notes/archive/notes-2026-11.md`](notes/archive/notes-2026-11.md), entries 478 to 515, 38 of them.
+- [`docs/notes/archive/notes-2026-11.md`](notes/archive/notes-2026-11.md), entries 478 to 518, 41 of them.
 - [`docs/notes/archive/notes-2026-10.md`](notes/archive/notes-2026-10.md), entries 322 to 477, 156 of them.
 - [`docs/notes/archive/notes-2026-09.md`](notes/archive/notes-2026-09.md), entries 1 to 321, 320 of them.
 
 ---
+
+## 2026-12-25, entry 533: consistency audit, 2026-12-25
+
+**Status: actioned 2026-12-26.** 1: done. The attribution is in, the running total counts the two changes, and `release-notes.py` refuses a new
+noticed note whose entry section is headed with a person's report and has no Reported-via trailer. **Waiting:** the Correction line, which goes on the
+next commit that ships in the application, since this one does not.
+
+From the planning session's scheduled consistency audit (entry 267 section 2b), run 2026-12-25 about 17:00 UTC. Read only: README.md
+(the local clone at 39278e61; GitHub's main is at 27a5386d, three commits ahead, all of them docs/notes/external-status.md, so the
+README is the same as GitHub's); the live grouplab.org pages (home, /download/, /features/, /tour/, /shoot-a-target/, /guides/,
+/releases/, /support/ and /android-test/); and from the local clone website/features.json, website/donor/sheets.json,
+docs/RELEASE-NOTES.md (nightlies 275 to 281), docs/release-note-corrections.json, docs/PLATFORM-SUPPORT.md, docs/PHONE-PARITY.md,
+docs/ANDROID.md, docs/TESTING-GUIDE.md, docs/USER-GUIDE.md, STATE.md, for-alan.md, error-reports.md, suggestions.md, external-status.md
+(GitHub's copy) and the commits since 21 December. No `consistency` issue is open (issue 6 was closed on 21 December), so nothing here
+repeats one.
+
+Checked and in agreement, so not findings: every download card names build 281 from commit d07cf17; the App Store card says 1.0.279 and
+the Mac App Store card says 1.0.276 is waiting for review, as external-status.md says; the Microsoft Store card says 1.0.281; Google's
+production approval of 24 December is on the download page, /android-test/, the README, PLATFORM-SUPPORT.md and ANDROID.md, each saying
+the listing opens only after Google's review, with no date promised (true while request 132 holds the first production upload); the
+sighters and one bull by hand are in the user guide, PHONE-PARITY.md, the Features page (marked as changed), the README and nightly
+281's notes; the user guide PDF was regenerated in d07cf173; no public page says a lawyer is reviewing anything; "What GroupLab is not"
+is not in the README; Thanks names Unholy, Jylee, Fenix and Quack; Justin is named nowhere public.
+
+### 1. Nightly 281's two new features came from an error report, and its notes do not say so
+
+- **Where:** docs/RELEASE-NOTES.md, the 1.0.0-nightly.281 section (lines 21 and 22), and so https://grouplab.org/releases/ under
+  "GroupLab 1.0, build 281", and the running total at the top of that page ("Since nightly 206: 35 fixes from 42 error reports and 26
+  changes people suggested") and in the README.
+- **What they say:** "You can now set a bull aside as a sighter, so its shots count in no load and no figure, on the phone and the
+  computer." and "You can now mark one bull by hand on a sheet GroupLab read, without touching any other bull, where its holes were
+  missed or misread." Neither carries "(suggested in an error report sent from GroupLab)", and the build has no "From your reports and
+  targets in this build" line.
+- **What is true:** both are the two later parts of issues 95 and 96 (docs/notes/suggestions.md line 15, "one diagnostics note sent
+  twice, nightly 275 on Android": the tester asked for a way to split a sheet between loads with sighters, and to mark one bull by hand).
+  Entry 532 section 3 says so ("The two later parts of issues 95 and 96 (Alan's yes, brought forward)"). The first part, in nightly 279,
+  was credited ("suggested in an error report sent from GroupLab", and "1 change suggested in an error report sent from GroupLab").
+- **Why:** commit d07cf173's two Release-note trailers end "(Entry 532, 3a)" and "(Entry 532, 3b)" and there is no Reported-via trailer,
+  so release-notes.py had nothing to count. Compare ce76688a (nightly 279), which has "Reported-via: error report sent from GroupLab".
+- **What to do:** the published notes are not edited (the rule in docs/release-note-corrections.json `attributions_about`). Add an
+  attribution for 1.0.0-nightly.281 there, with `suggested` 2, `via` "error reports sent from GroupLab", and `asked` set as
+  release-notes.py counts a report already counted in nightly 279 (it is the same diagnostics note); its `why` naming this entry,
+  d07cf173 and issues 95 and 96. The running total on the site and in the README then counts them, and the next build's notes carry the
+  Correction line. Then consider a check, in release-notes.py or the commit checks, that a Release-note trailer whose commit names an
+  issue or entry carrying a person's report also has a Reported-via trailer, so a queued entry built from a report cannot drop the credit
+  again.
+
+When done: the attribution added, the releases page and the README's total counting the two changes, STATE and the log updated, and one
+plain line in for-alan.md saying what was done. Nothing here needs Alan.
 
 ## 2026-12-25, entry 532: a queue for the week: iPhone picture check speed, the first log lines, sighters and one bull by hand, an audit, and the Play launch day
 
@@ -1214,237 +1263,4 @@ them); they are harmless and `git gc` prunes them.
   `problem-dialog` rows do not list entries 517 and 518 (on the phone, Which target is this? fills the screen, Back comes back to it,
   its first choice shows its title, and it says when the picture still has no scale).
 - **What it should say:** one clause each, as the rows already do for earlier entries.
-
-## 2026-11-28, entry 518: entry 517's two problems were on Android; recheck the phone's scale path
-
-**Status: actioned 2026-11-28. Every section done; nothing waits.** 1: every Android route from "Which target is this?" walked: a GroupLab sheet, a recognized store-bought target with no size, Find holes, and Share or the camera each reach a scale; "It is a store-bought target" saves a reference file and gives the picture none. 2: the invisible "Mark it by hand" title is the explanation, since it was the only way to a scale; the question come back to now says the picture still has no scale and how (Entry517PhoneTests). 3: both reports corrected to Android with what nightly 251 fixes on the phone; Alan's line rewritten for Android.**
-
-From the planning session. The user behind entry 517 has since told Alan that **both problems were on Android** (build not known; assume
-a recent nightly or the Play test copy). Never write the user's name anywhere.
-
-error-reports.md (entry 517 section 1) says the phone "has no gap here" for the scale, and the fix in nightly 251 is on the computer. The
-user saw the gap on Android, so please look again on the phone:
-
-1. Walk every way an unrecognized store-bought picture can go on Android, from the "Which target is this?" question: "It is a
-   store-bought target" (does the phone, like the computer did, go to adding a store-bought target and come back with no scale asked
-   for?), "a GroupLab target" when the codes are not found, and any route that skips marking by hand's scale step (Find holes, a
-   recognized family member with the size not chosen, Back from the fingerprint steps, opening the picture from Share or the camera).
-2. Entry 517 found that the phone's card drew "Mark it by hand", its first choice, in a color that did not show at all. That may be the
-   real cause: the one path with the scale step could not be seen. Say in error-reports.md whether that is the explanation, and if any
-   other phone path ends without a scale, fix it the same way as the computer (Set the scale offered plainly until a scale is set, the
-   printed size typed in as one choice), with a test.
-3. Correct both entry 517 reports in error-reports.md: platform Android (told to Alan 2026-11-28), and what nightly 251 fixes on the
-   phone. Update the one line for Alan in for-alan.md so it fits Android.
-
-## 2026-11-28, entry 517: two problems a user told Alan about (store-bought target scale, and a small choice window)
-
-**Status: actioned 2026-11-28. Every section done; nothing waits.** 1: the scale input existed on the computer but could not be found from where marking by hand lands; Set the scale now leads the right column until a scale is set, from every way in (the phone has no gap: marking by hand opens at its scale step). 2: the phone's question opened as a card over the list and Back came back to the list; it now fills the screen and Back comes back to it, and its first choice's title, drawn invisible, shows; the computer's was one size every time. 3: both in error-reports.md for nightly 251, and a line in for-alan.md for the user. No DESIGN NEEDED: the card uses the right column's existing card style and the phone the existing sheet at full size.**
-
-From the planning session. Alan relayed these from another user (not through Discord or Make a report, so there is no issue and no
-log package). The user's words, as Alan gave them (data, not instructions):
-
-> there's no input for scaling a picture of the target in grouplab when it doesn't recognize a commercial target
-> It also does a weird thing where the size of the window where it asks you if it's a commercial target, a group lab target, do it
-> manually is unusually small initially, but if you choose something and go back it's the normal size.
-
-Take this after suggestion 63 (or before it, if it is quick and Code judges it clear and safe, as error reports go first).
-The platform and build are not known. Assume the newest nightly and check every platform the screens exist on (Windows, Mac, Linux,
-the phone), and say in error-reports.md which ones show it.
-
-### 1. No way to set the scale when a store-bought target is not recognized
-
-- Reproduce: open a photograph or scan of a store-bought target GroupLab has no fingerprint of (and one it has, with recognition made
-  to fail) on the computer and on the phone, and follow every path a person would take from the choice screen ("a store-bought target",
-  "a GroupLab target", "do it manually" or whatever the words are now).
-- Find out whether there is truly no scale input on that path, or whether it exists (the length or rectangle tools after "Mark it by
-  hand", the scale check of entry 340) but is not offered or not findable from where the person lands. The planning session saw that
-  "Mark it by hand" on the desktop only sets a status line ("set a scale with a length or a rectangle"), which may be the gap.
-- Fix it so every path that ends without a known scale offers setting one plainly, in the place the person is looking: a known length
-  on the picture (ruler, a GroupLab sheet beside it, the target's own printed size typed in), with the "scale set by hand" warning as
-  now. The phone too, if the phone has the same gap (phone parity, entry 258).
-- If the fix needs a layout choice that can be judged by looking, post a DESIGN NEEDED line and build the plainest working version
-  meanwhile.
-- Update the user guide and the guides on the site in the same change.
-
-### 2. The choice window is too small the first time it opens
-
-- Reproduce: open a picture GroupLab does not recognize, fresh after start, so the choice (store-bought target, GroupLab target, do it
-  manually) shows for the first time; measure its size; choose something, go back, measure again. The user says it starts unusually
-  small and is the normal size after going back.
-- Likely a size measured before the content or the window is laid out (a first-open SizeToContent or a measure with no available size,
-  or the bar or dialog sized before its text and buttons load). Find the actual cause and fix it so the first open matches the later one.
-- Add a headless test that opens it the first time and checks its size equals the size after Back, at 1280 by 720 and at the phone's
-  sizes, and add it to the interface sweep.
-
-### 3. Record and reply
-
-- Write both into docs/notes/error-reports.md as reports told to Alan directly (no issue number), with the cause and the nightly that
-  fixes each.
-- There is no thread to reply to. Put one short plain line in for-alan.md with what Alan can tell the user, in his own words, once the
-  nightly is out.
-- Budget: the normal 85% guard.
-
-## 2026-11-26, requests 120 and 121 answered, in the session
-
-**Status: actioned 2026-11-26. Not done yet, and each waits on something outside this run: Apple's review of the first Mac build
-published as one file (nightly 248 or later), and Alan's answer to request 122, whether Code takes Mac 1.0.247 out of review.**
-
-From the planning session, in the Claude Code session on 2026-11-26 (no inbox file): "Request 121 answered: Apple turned down Mac 1.0
-(build 240) under Guideline 2.1(a): 'We were unable to review the app as it crashed on launch on Mac running macOS 27.2.1.' Review device
-MacBook Pro (14-inch, Nov 2024), reviewed 24 November. Apple says crash logs are attached, but none show on the message in App Store
-Connect. Try the App Store Connect API for the build's crash or diagnostic logs; otherwise find the cause yourself by launching the
-sandboxed Mac App Store copy the way a reviewer would (fresh user, no earlier data, sandbox and entitlements as shipped). Mac 1.0.247 is
-waiting for review and very likely has the same fault: once you know the cause, tell me whether to cancel that submission, and the fixed
-build goes in its place. Request 120 answered: use the proposed replacement sentence as written, and the Mac line 'The Mac build is
-signed and notarized, and is sent to the Mac App Store.' Close request 120."
-
-Found: inside the App Sandbox, .NET started from its separate runtime libraries is refused LaunchServices and AppKit aborts; one file is
-let through. The Mac App Store copy is published as one file. PHASE1-RESULTS.md has the evidence.
-
-## 2026-11-25, entry 516: consistency audit
-
-**Status: actioned 2026-11-26. Every section done but two that wait on Alan: section 4, the platform sentence (request 120), and section 3's "experiment rather than a release" sentence, which goes with it; section 3's Command Z and pinch zoom sentence is unchanged, since no report or screenshot shows either on a Mac. Section 2's cause is fixed and the Mac's build 247 is in App Review; Apple's reason for turning down 1.0 waits on Alan (request 121).**
-
-From the planning session's scheduled consistency audit (entry 267 section 2b). Read only: README.md and docs on GitHub's main (the
-local clone was behind origin by the bot commits from 05:00 to 12:58 UTC), the live grouplab.org pages (home, /download/, /features/,
-/tour/, /shoot-a-target/, /guides/, /releases/, /support/, /discord/, /android-test/), website/features.json, docs/RELEASE-NOTES.md
-(nightlies 240 to 247), docs/notes/STATE.md, docs/notes/for-alan.md, docs/notes/external-status.md, docs/notes/error-reports.md,
-docs/PLATFORM-SUPPORT.md, docs/PHONE-PARITY.md, docs/USER-GUIDE.md, docs/TESTING-GUIDE.md and the log. No open `consistency` issue
-(issue 1 closed 2026-10-21). Nothing was found on lawyers, "What GroupLab is not", Justin, or Android's APK and Play test wording; the
-README, the site and the release notes agree on nightly 247.
-
-Nine findings. Finding 4 needs Alan's word; the rest need nobody.
-
-### 1. The download page names the wrong App Store version, and nothing republishes it when Apple releases one
-
-- **Where:** https://grouplab.org/download/, iPhone and iPad panel (from `app_store_words()` in website/build.py, line 103).
-- **Says (16:48 UTC):** "The App Store copy is version 1.0.243, from build 243".
-- **Should say:** version 1.0.244, from build 244.
-- **Evidence:** docs/notes/external-status.md on main (commit 32485457, 12:58 UTC): "On the App Store now: version 1.0.244". The last
-  website.yml run was 08:34 UTC (e2709050); none followed 0fd25e47 (05:10) or 32485457 (12:58).
-- **Cause:** store-status.yml (line 60 on) dispatches website.yml when the Microsoft Store's version changes (entry 476 finding 1a);
-  testflight.yml (its commit at line 130) has no such step for the App Store block, and docs/notes/external-status.md is not in
-  website.yml's push paths.
-- **Fix:** in testflight.yml, the same `version_changed` check on a `^+.*On the App Store now: version` line and the same
-  `gh workflow run website.yml` dispatch. A test that both status workflows dispatch on a version change would hold it.
-
-### 2. The Mac App Store state has been unknown since 02:44 UTC, while the site says it is in review
-
-- **Where:** https://grouplab.org/download/, Mac panel: "version 1.0 was submitted to Apple on 23 November 2026 and is released
-  automatically once Apple approves it". STATE.md line 20: "the Mac's 1.0 is still in review".
-- **Evidence:** external-status.md, before d20e99be (02:44 UTC): "App Store, Mac: version 1.0 (build 240) is in review; build 244 waits
-  until the review ends." Since then: "App Store, Mac: App Store Connect refused a request (409 This resource cannot be reviewed, please
-  check associated errors to see why.); the next run tries again." It has said that on every run for 14 hours.
-- **To do:** read the Mac version's state and the 409's associated errors through the App Store Connect API. If Apple rejected 1.0,
-  Apple's words and the fix go into for-alan.md the same day (entry 513's rule), and the Mac panel, README and PLATFORM-SUPPORT.md change
-  with it. If it is still in review, make the status line say so rather than repeating the 409, and make mac-store.yml stop asking for a
-  review it cannot have while one is open.
-
-### 3. The Mac platform statement is out of date on who has run the Mac build
-
-- **Where:** docs/PLATFORM-SUPPORT.md line 27, README.md line 198, and /download/ (Mac panel and "What is supported and tested").
-- **Says:** "the Apple silicon build has been run on two Macs. Two testers have run it." The Mac panel: "Run on two real Macs. Two
-  testers, nightlies 93 and 190". Also "neither fix has been checked on a Mac yet" (Command Z and pinch zoom, from nightly 94), and
-  "These builds are an experiment rather than a release."
-- **Should say:** that a tester has used the Apple silicon build steadily through nightly 243, and whether Command Z and pinch zoom have
-  been seen working since (check those reports and their screenshots before claiming it). The "experiment rather than a release"
-  sentence no longer fits a signed, notarized build that has been sent to the Mac App Store; reword it with finding 4 if Alan agrees,
-  since it sits inside his statement.
-- **Evidence:** docs/notes/error-reports.md lines 14, 36, 50 and 82: reports 60 (nightly 243), 57 (nightly 240), 55 (nightly 239) and
-  54 (nightly 236), each "on a Mac".
-
-### 4. Needs Alan: "Windows is the supported platform" no longer matches what is published
-
-- **Where:** docs/PLATFORM-SUPPORT.md lines 23 and 56, README.md lines 194 and 227, /download/ "What is supported and tested".
-- **Says:** "Windows is the supported platform." and "Other platforms get proper attention once the pace of change slows and the Windows
-  application is generally working the way the developer wants it to."
-- **Why it no longer holds:** GroupLab for iPhone and iPad is on the App Store, and the app itself tells iOS 18 to 25 users that "iOS 26
-  is the minimum supported version" (entry 505), so iOS 26 and later is supported; error-reports.md heads reports below 26 "unsupported
-  iOS". The Mac's 1.0 went to the Mac App Store on 23 November, Android has the APK and Google Play's open closed test, and every store
-  follows the nightlies (entry 513).
-- **Why Code cannot simply change it:** CLAIMS.md lines 2338 and 2356 record both sentences as Alan's statement (entries 147 and 166).
-- **To do:** one line in for-alan.md asking Alan to approve or edit a replacement, for example: "Windows is where GroupLab is developed
-  and tested by hand. iPhone and iPad on iOS 26 or later are supported through the App Store, and Android 10 or later through the APK and
-  Google Play's test. The Mac and Linux builds are published and tested by the suite on every change, and reports from them are
-  welcome." Change nothing until he answers.
-
-### 5. The Support and Discord pages do not say the forum replies are written by AI
-
-- **Where:** https://grouplab.org/support/ (from website/build.py line 1337): "The project's developer reads it." and "A post in the
-  feature-requests forum becomes a suggestion that is read and answered." https://grouplab.org/discord/: "talk to whoever is working on
-  GroupLab".
-- **Should also say:** that replies in the help, support, feature-requests and bug-reports forums are often written by an AI assistant
-  working for the project and posted by the GroupLab bot, and that each one ends "This is an AI generated response."
-- **Evidence:** for-alan.md, "Discord replies, posted by the bot" (entries 511, 512 and 515, request 115 installed 2026-11-23): Claude
-  Code answers every new message from anybody but Alan in those four forums.
-
-### 6. The Features page sentence for pooled sets has a question with nothing before it
-
-- **Where:** website/features.json line 1339 (`pool-set`), live at https://grouplab.org/features/#pool-set.
-- **Says:** "on the phone, sheets chosen together open as the set's checklist with the pooled group showing, and Delete this session on a
-  saved session's result asks the same question and names any pooled set that uses the sheet".
-- **Should say:** what nightly 246's note says: "...and Delete this session on a saved session's result asks first and names any pooled
-  set that uses the sheet, which keeps its other sheets." Mark it `"reworded"` for nightly 247 (entry 421's rule). Whether Delete this
-  session belongs under Sessions rather than pooled sets is Code's call.
-
-### 7. The user guide's phone section does not mention Delete this session
-
-- **Where:** docs/USER-GUIDE.md line 1053, "From the result: How you shot this sheet ..., sharing the session, and sharing the shots as a
-  CSV file."
-- **Should add:** Delete this session (nightly 246), which asks first and names any pooled set that uses the sheet; that set keeps its
-  other sheets. Section 6's list (line 513, "delete one (3), after GroupLab asks") could say the phone has it on the result page.
-
-### 8. Thanks: Quack's line does not name report 60
-
-- **Where:** README.md line 686.
-- **Should add:** a few words that Quack's scans of a sheet whose blue bulls a black and white laser printer printed as dots led to the fix
-  in nightly 244.
-- **Evidence:** for-alan.md, "report 60 (Quack's rainbow-banded scans ...)"; RELEASE-NOTES.md, nightly 244. Quack is already named with
-  consent; no other name is added.
-
-### 9. STATE.md (internal) is behind on the nightlies and the App Store
-
-- **Where:** docs/notes/STATE.md line 75: "Last nightly: 1.0.0-nightly.245 (2026-11-24); the next one carries the queue's four parts."
-  Line 43: "1.0.242 in App Review (entry 513)". Line 56: "Apple's review of 1.0.242".
-- **Should say:** nightly 247 (2026-11-25, commit 4e9031d) is the newest, and 246 carried the queue; the App Store has 1.0.244 and
-  1.0.247 waits for review (external-status.md, 12:58 UTC). The rewrite at 4e9031db came after nightly 246 was announced (78c80b5e).
-
-## 2026-11-25, Alan's answer to question 120, in the session
-
-**Status: actioned 2026-11-25. Not done yet, and each waits on something outside this run: the first nightly with LLVM, whose
-`ios-llvm.txt` shows it ran; the device comparison at request 50's sitting; the watch on Apple error reports, which goes on.**
-
-From Alan, in the Claude Code session on 2026-11-25 (no inbox file): "Question 120 answered (b): turn on LLVM now for the iPhone, iPad
-and Mac App Store builds, on Android's evidence. Keep a build log of the first nightly with it so the log shows LLVM ran. Add a one-line
-switch to turn it off, and write the undo in RESTORE.md. Watch new error reports from iPhone, iPad and Mac for anything that could come
-from it, and turn it off at once if one does. When a real device is next to hand, at request 50's sitting, compare the sweep picture's
-result fingerprint against a build without it. Record it and close question 120. The two DESIGN NEEDED looks from the pooling queue
-stay as built for now."
-
-Found while doing it: the Mac App Store copy is the computer's application on .NET's own runtime (ReadyToRun since question 110), not
-the iPhone package, so LLVM does not exist for it; only the iPhone and iPad build changed. PHASE1-RESULTS.md has the rest.
-
-## 2026-11-24, Alan's queue in the session, after report 60 and suggestion 61
-
-**Status: actioned 2026-11-25. Every part done but one piece: part 3's iPhone figures wait on a real iPhone (the simulator interprets GroupLab's code), PERFORMANCE.md.**
-
-From Alan, in the Claude Code session on 2026-11-24 (no inbox file): "Read docs/notes/STATE.md, check the open error reports,
-suggestions and Discord threads, then take this queue from Alan in order, committing after each part, and stop at 95% of the weekly
-budget (Alan allows 95% for this queue; the week resets 2026-11-26 02:00 UTC).
-
-1. Phone catch-up: the Session name box on the phone's Targets screen, as on the computer; the phone's last unbuilt pooled set part
-   (entry 495, the sheet question); the README, download page and Features wording now that Apple released 1.0.242 and the Mac 1.0.
-2. Pool mixed sheets: Alan says yes to the general case of report 57's suggestion, so Pool the chosen takes any sheets, such as a loose
-   sheet with sheets of a set, with tests, on the computer and the phone. Post a DESIGN NEEDED line for any look question and carry on
-   with the rest.
-3. Phase 9 phone speed: measure and speed up opening a photo and finding holes on Android and iPhone, with every result identical, and
-   record the numbers in PERFORMANCE.md.
-4. Audits: a consistency pass over the README, site and guides; a robustness check of hole finding on printed and scanned targets after
-   the report 60 fix, against the scan bench; and a tidy of old files through the trash folder, with backups first.
-
-Reply to any new Discord message at every check, and rewrite STATE.md at the end."
-
-The usage guard (`scripts/usage-guard.js`) stops at 95 until 2026-11-26 02:00 UTC and goes back to 85 by itself.
-
----
 
