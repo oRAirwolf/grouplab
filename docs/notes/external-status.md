@@ -3,13 +3,15 @@
 Written by scripts/status-note.py from the testflight and store status workflows (entries 335 and 336), only when a state changes. Both sessions read it at the start of a run; anything here that needs Alan goes into for-alan.md the same day.
 
 <!-- status:testflight -->
-## TestFlight, 2026-12-25 16:37 UTC
+## TestFlight, 2026-12-26 01:48 UTC
 
 - Build 281 for Public Beta: waiting for beta review, review waiting for review.
-- Both groups have build 278.
-- GroupLab Team also has build 281, 280, 279, newer than Public Beta's; it was added by hand and is left there.
-- Mac testers: Mac build 279 is with Apple's beta review; nothing newer is added until it is decided.
-- Apple approved Mac build 278 for Mac testers, who can install it; Alan copies the public link from App Store Connect (Apps, GroupLab, TestFlight, Mac testers, Public Link). The link is never written here.
+- Both groups have build 280.
+- GroupLab Team also has build 281, newer than Public Beta's; it was added by hand and is left there.
+- Mac build 281 added to Mac testers, with its release notes as What to Test.
+- Mac build 281 submitted for Beta App Review, for Mac testers only.
+- Mac build 281 for Mac testers: waiting for beta review, review waiting for review.
+- Apple approved Mac build 279 for Mac testers, who can install it; Alan copies the public link from App Store Connect (Apps, GroupLab, TestFlight, Mac testers, Public Link). The link is never written here.
 <!-- /status:testflight -->
 
 <!-- status:app-store -->
