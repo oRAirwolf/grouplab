@@ -214,6 +214,45 @@ public class Entry113Tests
     }
 
     /// <summary>
+    /// Error report 100: "Some bulls took two or more" stays chosen, and goes on taking taps, before any bull is tapped, whether or not the
+    /// bulls fired at were said first; it went straight back to "One shot on each bull I used", because no bull tapped is no rule.
+    /// </summary>
+    [AvaloniaTheory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void SomeBullsTookTwoStaysChosenBeforeABullIsTapped(bool saidFiredAt)
+    {
+        var (window, path, _) = Entry109Tests.Sheet();
+        try
+        {
+            var bulls = window.Session.State.Bulls.Where(b => b.Scoring).Select(b => b.Index).ToList();
+            if (saidFiredAt)
+            {
+                window.SayFiredAt(bulls.Take(5));
+            }
+
+            window.ChooseShotPattern(ShotPattern.SomeTookMore);
+            Assert.Equal(ShotPattern.SomeTookMore, window.PatternShown);
+            Assert.NotNull(window.Canvas.BullTapTaker);
+
+            window.TapBullForGroups(bulls[0]);
+            Assert.Contains(bulls[0], SheetReading.Doubled(window.Session.State.Rule));
+            window.TapBullForGroups(bulls[0]);
+            Assert.Empty(SheetReading.Doubled(window.Session.State.Rule));
+            Assert.Equal(ShotPattern.SomeTookMore, window.PatternShown);
+
+            window.ChooseShotPattern(ShotPattern.OnePerBull);
+            Assert.Equal(ShotPattern.OnePerBull, window.PatternShown);
+            Assert.Null(window.Canvas.BullTapTaker);
+            window.Close();
+        }
+        finally
+        {
+            GroupLab.Tests.Support.Temp.Delete(Path.GetDirectoryName(path)!);
+        }
+    }
+
+    /// <summary>
     /// Entry 113 section 4: the editor's way to say a sheet is not one shot a bull. Entry 407 section 2 says it as "How did you shoot this
     /// sheet?": "Some bulls took two or more" takes the bulls tapped on the sheet, a bull tapped again takes one, "Every hole to its nearest
     /// bull" is a rule of its own, and "One shot on each bull I used" takes the rule away.

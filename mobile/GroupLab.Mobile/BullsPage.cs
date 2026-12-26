@@ -48,6 +48,9 @@ internal sealed class BullsPage : UserControl
     private readonly TextBlock readBack = Screens.Line("").Id("bulls-read-back");
     private IReadOnlyList<string> loadNames;
     private Taps taps = Taps.FiredAt;
+
+    /// <summary>"Some bulls took two or more" is the answer, whether or not a bull has been tapped yet (error report 100).</summary>
+    private bool tookMore;
     private LoadLayout layout;
 
     /// <param name="atLoads">Open scrolled to Loads on this sheet, from the result's "More than one load on this sheet?".</param>
@@ -58,7 +61,8 @@ internal sealed class BullsPage : UserControl
         rows = AimedBulls.Printed(bulls);
         sighters.Click += (_, _) => PickSighters();
         layout = SheetReading.LayoutOf(session.State);
-        taps = SheetReading.PatternOf(session.State.Rule) == ShotPattern.SomeTookMore ? Taps.TookTwo : Taps.FiredAt;
+        tookMore = SheetReading.PatternOf(session.State.Rule) == ShotPattern.SomeTookMore;
+        taps = tookMore ? Taps.TookTwo : Taps.FiredAt;
         loadNames = ["No load", .. LoadNames()];
         var opened = session.State;
         var loadsHeading = Screens.Heading("Loads on this sheet").Id("bulls-loads");
@@ -180,7 +184,7 @@ internal sealed class BullsPage : UserControl
     internal MarkingSession Session => session;
 
     /// <summary>For the tests: the answer, the line under the sheet and the read-back.</summary>
-    internal ShotPattern Pattern => SheetReading.PatternOf(session.State.Rule);
+    internal ShotPattern Pattern => SheetReading.Shown(session.State.Rule, tookMore);
 
     internal string UnusedText => unused.Text ?? "";
 
@@ -190,7 +194,8 @@ internal sealed class BullsPage : UserControl
     internal void Choose(ShotPattern pattern)
     {
         session.SetAssignmentRule(SheetReading.Choose(session.State, pattern));
-        taps = pattern == ShotPattern.SomeTookMore ? Taps.TookTwo : Taps.FiredAt;
+        tookMore = pattern == ShotPattern.SomeTookMore;
+        taps = tookMore ? Taps.TookTwo : Taps.FiredAt;
         Draw();
     }
 
@@ -233,7 +238,7 @@ internal sealed class BullsPage : UserControl
     {
         taps = taps != Taps.Sighter ? Taps.Sighter
             : layout == LoadLayout.PickBulls ? Taps.ForALoad
-            : SheetReading.PatternOf(session.State.Rule) == ShotPattern.SomeTookMore ? Taps.TookTwo : Taps.FiredAt;
+            : Pattern == ShotPattern.SomeTookMore ? Taps.TookTwo : Taps.FiredAt;
         Draw();
     }
 
@@ -244,7 +249,7 @@ internal sealed class BullsPage : UserControl
     internal void Lay(LoadLayout chosen)
     {
         layout = chosen;
-        taps = chosen == LoadLayout.PickBulls ? Taps.ForALoad : SheetReading.PatternOf(session.State.Rule) == ShotPattern.SomeTookMore ? Taps.TookTwo : Taps.FiredAt;
+        taps = chosen == LoadLayout.PickBulls ? Taps.ForALoad : Pattern == ShotPattern.SomeTookMore ? Taps.TookTwo : Taps.FiredAt;
         Draw();
     }
 
@@ -258,7 +263,7 @@ internal sealed class BullsPage : UserControl
     private void Draw()
     {
         var state = session.State;
-        var pattern = SheetReading.PatternOf(state.Rule);
+        var pattern = Pattern;
         patterns.Children.Clear();
         foreach (var (p, words, line) in SheetReading.Patterns)
         {
@@ -267,7 +272,7 @@ internal sealed class BullsPage : UserControl
             var chosen = p;
             radio.IsCheckedChanged += (_, _) =>
             {
-                if (radio.IsChecked == true && chosen != SheetReading.PatternOf(session.State.Rule))
+                if (radio.IsChecked == true && chosen != Pattern)
                 {
                     Avalonia.Threading.Dispatcher.UIThread.Post(() => Choose(chosen));
                 }

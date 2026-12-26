@@ -63,6 +63,13 @@ public static class SheetReading
         : rule is not null && rule.PerBull.Values.Any(n => n > 1) ? ShotPattern.SomeTookMore
         : ShotPattern.OnePerBull;
 
+    /// <summary>
+    /// Which answer to show. "Some bulls took two or more" with no bull tapped yet makes no rule that says so, so the rule alone reads as one
+    /// shot a bull, and the answer went back by itself (error report 100): the screen says whether the person chose it.
+    /// </summary>
+    public static ShotPattern Shown(AssignmentRule? rule, bool saidTookMore) =>
+        saidTookMore && PatternOf(rule) == ShotPattern.OnePerBull ? ShotPattern.SomeTookMore : PatternOf(rule);
+
     /// <summary>The bulls a person said they fired at, or null where GroupLab finds them by itself.</summary>
     public static IReadOnlySet<int>? FiredAt(AssignmentRule? rule, IReadOnlyList<BullAim> bulls)
     {

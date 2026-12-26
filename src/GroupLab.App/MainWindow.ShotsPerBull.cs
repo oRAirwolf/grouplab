@@ -89,6 +89,8 @@ public sealed partial class MainWindow
     /// <summary>Answers "How did you shoot this sheet?", keeping the bulls already said, and has the marking read that way.</summary>
     internal void ChooseShotPattern(ShotPattern pattern)
     {
+        // Before the rule, which redraws the answers: what is being tapped is what keeps "Some bulls took two or more" chosen until one is.
+        tapping = pattern == ShotPattern.SomeTookMore ? BullTaps.TookTwo : BullTaps.None;
         session.SetAssignmentRule(SheetReading.Choose(session.State, pattern));
         status.Text = pattern switch
         {
@@ -96,7 +98,7 @@ public sealed partial class MainWindow
             ShotPattern.SomeTookMore => "Tap the bulls that took two on the sheet.",
             _ => "One shot a bull, matched.",
         };
-        TapBulls(pattern == ShotPattern.SomeTookMore ? BullTaps.TookTwo : BullTaps.None);
+        TapBulls(tapping);
         DiagnosticLog.Info("assignment.rule", ("choice", pattern.ToString()));
     }
 
@@ -168,7 +170,7 @@ public sealed partial class MainWindow
     {
         var state = session.State;
         bool any = state.Bulls.Count(b => b.Scoring) > 1;
-        var pattern = SheetReading.PatternOf(state.Rule);
+        var pattern = SheetReading.Shown(state.Rule, tapping == BullTaps.TookTwo);
         showingPattern = true;
         foreach (var (p, card) in patternCards)
         {
@@ -176,7 +178,7 @@ public sealed partial class MainWindow
         }
 
         showingPattern = false;
-        if (tapping == BullTaps.TookTwo && pattern != ShotPattern.SomeTookMore && SheetReading.Doubled(state.Rule).Count == 0 && state.Rule is not null)
+        if (tapping == BullTaps.TookTwo && pattern == ShotPattern.Nearest)
         {
             tapping = BullTaps.None;
             canvas.BullTapTaker = null;

@@ -469,6 +469,47 @@ public class ResultScreenTests
     }
 
     /// <summary>
+    /// Error report 100: with a bull set aside as a sighter, "Some bulls took two or more" pressed on its own card stays chosen before any bull
+    /// is tapped, a bull tapped then takes two, and "One shot on each bull I used" can be chosen again. It went back by itself.
+    /// </summary>
+    [AvaloniaFact]
+    public void SomeBullsTookTwoStaysChosenAfterSighters()
+    {
+        var window = Started();
+        var view = new ResultView(Analyzed(Turned(0)), new ShotSetup(Calibre.Of(0.308), 3600), UnitSettings.Imperial, () => { });
+        window.Content = view;
+        Dispatcher.UIThread.RunJobs();
+        var row = view.GetVisualDescendants().OfType<Button>().First(b => Words(b).StartsWith("How you shot this sheet", StringComparison.Ordinal));
+        row.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        Dispatcher.UIThread.RunJobs();
+        var page = view.GetVisualDescendants().OfType<BullsPage>().Single();
+        List<RadioButton> Cards() => [.. page.GetVisualDescendants().OfType<RadioButton>().Where(r => r.GroupName == "shot-pattern")];
+        void Press(int card)
+        {
+            Cards()[card].IsChecked = true;
+            Dispatcher.UIThread.RunJobs();
+        }
+
+        var bulls = page.Session.State.Bulls.Where(b => b.Scoring).Select(b => b.Index).ToList();
+        page.PickSighters();
+        page.Tap(bulls[1]);
+        page.PickSighters();
+        Dispatcher.UIThread.RunJobs();
+
+        Press(1);
+        Assert.Equal([false, true, false], Cards().Select(c => c.IsChecked == true));
+        page.Tap(bulls[0]);
+        Assert.Contains(bulls[0], SheetReading.Doubled(page.Session.State.Rule));
+        page.Tap(bulls[0]);
+        Dispatcher.UIThread.RunJobs();
+        Assert.Equal([false, true, false], Cards().Select(c => c.IsChecked == true));
+
+        Press(0);
+        Assert.Equal([true, false, false], Cards().Select(c => c.IsChecked == true));
+        window.Close();
+    }
+
+    /// <summary>
     /// Entry 532 section 3(a) on the phone: with sighters being chosen a tap sets a bull aside and a second counts it again; one set aside is
     /// still in its row, marked, and is not a bull a load or the group takes.
     /// </summary>
