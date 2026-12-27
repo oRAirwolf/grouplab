@@ -12,6 +12,21 @@ GroupLab 1.0 is ready to use and still in active development, so a new build arr
 
 ---
 
+## 1.0.0-nightly.284
+
+**2026-12-27**, commit `bf17101`. Nightly.
+
+**What you will notice**
+
+- On the phone, How you shot this sheet can now be opened from a line under Fix holes, so you can answer it before fixing any hole.
+- A bull you tap under Some bulls took two or more now keeps every hole nearest it, however many, unless another bull you tapped is short of its two; before, a third shot could be counted on the bull beside it (found from a Discord post).
+
+From your reports and targets in this build: 1 fix from 1 error report.
+
+[Downloads for this build](https://github.com/oRAirwolf/grouplab/releases/tag/v1.0.0-nightly.284)
+
+---
+
 ## 1.0.0-nightly.283
 
 **2026-12-26**, commit `91b6021`. Nightly.
