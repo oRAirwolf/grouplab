@@ -1,5 +1,6 @@
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Headless;
 using Avalonia.Headless.XUnit;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
@@ -484,6 +485,11 @@ public class ResultScreenTests
         Assert.True(Top(At("result-fix-holes")) < Top(At("result-how-shot-first")));
         Assert.True(Top(At("result-how-shot-first")) < Top(view.GetVisualDescendants().OfType<ResultView.SheetPicture>().First()));
 
+        // Entry 535 section 1, Row A: the answer as it is, and a Change button a finger can press.
+        Assert.Equal("One shot on each bull I used", view.GetVisualDescendants().OfType<TextBlock>()
+            .Single(t => Avalonia.Automation.AutomationProperties.GetAutomationId(t) == "result-how-shot-answer").Text);
+        Assert.True(At("result-how-shot-first").Bounds is { Height: >= 44, Width: >= 44 });
+
         At("result-how-shot-first").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         Dispatcher.UIThread.RunJobs();
         Assert.Single(view.GetVisualDescendants().OfType<BullsPage>());
@@ -569,6 +575,57 @@ public class ResultScreenTests
         page.Tap(aim.Index);
         Assert.True(State().Bulls.First(b => b.Index == aim.Index) is { SetAside: false, Scoring: true });
         Assert.Equal(before, Counted());
+        window.Close();
+    }
+
+    /// <summary>
+    /// Entry 535 section 2, Marks A: on the result, on Fix holes and on the shared picture a sighter bull and a bull marked by hand carry their
+    /// tags, clear of every hole, and the line under the result's picture says what gray and blue are.
+    /// </summary>
+    [AvaloniaTheory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void ASighterAndABullMarkedByHandAreTaggedOnEveryPicture(bool dark)
+    {
+        var window = Started();
+        Avalonia.Application.Current!.RequestedThemeVariant = dark ? Avalonia.Styling.ThemeVariant.Dark : Avalonia.Styling.ThemeVariant.Light;
+        var result = Analyzed(Turned(0));
+        var session = new MarkingSession();
+        session.Load(result.State);
+        var bulls = result.State.Bulls.Where(b => b.Scoring && result.State.Shots.Any(s => s.IsShot && s.Bull == b.Index)).Take(2).ToList();
+        session.SetAsSighters([bulls[0].Index], aside: true);
+        session.MarkByHand(bulls[1].Index, true);
+        session.AddShot(new GroupLab.Core.Imaging.PointD(bulls[1].Image.X + 5, bulls[1].Image.Y + 5), bulls[1].Index);
+        var view = new ResultView(result with { State = session.State }, new ShotSetup(Calibre.Of(0.308), 3600), UnitSettings.Imperial, () => { });
+        window.Content = view;
+        void Draw()
+        {
+            Dispatcher.UIThread.RunJobs();
+            Avalonia.Headless.AvaloniaHeadlessPlatform.ForceRenderTimerTick();
+            Assert.NotNull(window.CaptureRenderedFrame());
+        }
+
+        void Tagged(IReadOnlyList<PlacedLook> looks)
+        {
+            Assert.Equal((bulls[0].Index, "Sighter"), looks.Where(l => l.Index == bulls[0].Index).Select(l => (l.Index, l.Word)).Single());
+            Assert.Equal((bulls[1].Index, "By hand"), looks.Where(l => l.Index == bulls[1].Index).Select(l => (l.Index, l.Word)).Single());
+        }
+
+        Draw();
+        Tagged(view.GetVisualDescendants().OfType<ResultView.SheetPicture>().First().LastLooks);
+        Assert.Contains(view.GetVisualDescendants().OfType<TextBlock>(), t => t.Text == BullLooks.Key(session.State) && t.IsVisible);
+
+        Press(view, "Fix holes");
+        Draw();
+        var viewer = view.GetVisualDescendants().OfType<FixHolesPage>().Single().Picture;
+        Tagged(viewer.LastLooks);
+        Assert.All(viewer.LastLooks, l => Assert.DoesNotContain(viewer.LastTags!.Value.Holes, h => l.Tag.Overlaps(h.At, h.Radius)));
+
+        var share = new SharePage(session.State, "Sheet", "2026-12-27", UnitSettings.Imperial, () => { }, BullPrint.Of(result.Definition));
+        window.Content = share;
+        Draw();
+        Tagged(share.GetVisualDescendants().OfType<SharePicture>().Single().LastLooks);
+        Avalonia.Application.Current!.RequestedThemeVariant = Avalonia.Styling.ThemeVariant.Default;
         window.Close();
     }
 

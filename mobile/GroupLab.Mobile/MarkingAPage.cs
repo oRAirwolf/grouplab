@@ -598,7 +598,13 @@ internal sealed class MarkingAPage : UserControl
         /// Entry 465 section 1A: the radius of each bull's outer printed ring in inches, by its index, for the tags to sit outside; empty
         /// where the sheet's design is not known, and the tags go round the bull's own holes instead.
         /// </summary>
-        public IReadOnlyDictionary<int, double> BullRings { get; set; } = new Dictionary<int, double>();
+        public IReadOnlyDictionary<int, double> BullRings => Print.Rings;
+
+        /// <summary>What the sheet prints round each bull, for the tags to keep clear of.</summary>
+        public BullPrint Print { get; set; } = BullPrint.None;
+
+        /// <summary>For a test: the sighters and bulls marked by hand as last drawn.</summary>
+        internal IReadOnlyList<PlacedLook> LastLooks { get; private set; } = [];
 
         /// <summary>The bull numbers and hole tags as last drawn, and the holes they keep clear of, for the tests.</summary>
         internal (TagLayout Layout, IReadOnlyList<TagHole> Holes)? LastTags { get; private set; }
@@ -806,6 +812,8 @@ internal sealed class MarkingAPage : UserControl
             fingers.Release(e.Pointer.Id);
         }
 
+        private PointD Plain(PointD image) => new(ToScreen(image).X, ToScreen(image).Y);
+
         public override void Render(DrawingContext context)
         {
             context.FillRectangle(Brushes.Black, new Rect(Bounds.Size));
@@ -827,6 +835,10 @@ internal sealed class MarkingAPage : UserControl
             }
 
             var blue = new Pen(new SolidColorBrush(Color.FromRgb(90, 160, 240)), 2);
+            // Entry 535 section 2: a sighter bull is faded and its ring dashed, under everything drawn on it.
+            GroupLab.App.Theme.LookInk.Bulls(context, BullLooks.Place(session.State, Print, Plain, w => GroupLab.App.Theme.LookInk.TagSize(w), []),
+                session.State.Shots.Where(s => s.IsShot && s.Id != Held).Select(s => new TagHole(s.Id, Plain(s.Image), HoleRadius(s.Image), s.Bull, 0, 0)));
+
             // Entry 376 sections A3 and A4: a thin line from each bull to every hole given to it, and the lit bull's (the hole under the
             // crosshair, the one being moved, or the bull chosen) blue with its holes. Entry 407 section 1: the unsure ones dashed in orange
             // with a "?", and while a bull is chosen every other line dims.
@@ -871,11 +883,21 @@ internal sealed class MarkingAPage : UserControl
 
                 // Entry 318 section 2: a hole Find holes proposed and is unsure of is ringed in amber, as a mark to check is on the result.
                 bool doubted = ReviewQueue.StillDoubted(session.State, shot);
-                var ring = shot.Bull is { } own && own == Lit ? new Pen(lit, 3) : Picking ? new Pen(new SolidColorBrush(Colors.Gray, 0.5), 1.5) : byHand ? added : doubted ? new Pen(amber, 2.5) : found;
-                context.DrawEllipse(null, ring, at, radius, radius);
+                // Entry 535 section 2: a sighter's holes gray and those of a bull marked by hand blue, unless their bull is lit or one is being chosen.
+                var look = Picking || (shot.Bull is not null && shot.Bull == Lit) ? null : GroupLab.App.Theme.LookInk.For(BullLooks.Of(session.State, shot));
+                var ring = shot.Bull is { } own && own == Lit ? new Pen(lit, 3) : Picking ? new Pen(new SolidColorBrush(Colors.Gray, 0.5), 1.5) : look is not null ? new Pen(look, 2.5) : byHand ? added : doubted ? new Pen(amber, 2.5) : found;
+                if (look is not null)
+                {
+                    GroupLab.App.Theme.LookInk.Hole(context, look, at, radius);
+                }
+                else
+                {
+                    context.DrawEllipse(null, ring, at, radius, radius);
+                }
+
                 if (byHand)
                 {
-                    context.DrawEllipse(Brushes.LimeGreen, null, at, 2.5, 2.5);
+                    context.DrawEllipse(look ?? Brushes.LimeGreen, null, at, 2.5, 2.5);
                 }
 
                 // Entry 376 section A6: a hole carries its bull's number, never a count, so a hole on a marking with no bulls has no tag, as on
@@ -913,7 +935,10 @@ internal sealed class MarkingAPage : UserControl
                 Marks.Tag(context, text, ink, tag.Box, ActualThemeVariant, selected);
             }
 
-            BullLineInk.Questions(context, session.State, Lit, Picking, LinesToBulls, tags, tagHoles);
+            LastLooks = BullLooks.Place(session.State, Print, Plain, w => GroupLab.App.Theme.LookInk.TagSize(w), tagHoles, tags.Bulls.Select(b => b.Box).Concat(tags.Holes.Select(h => h.Box)));
+            var around = tags with { Bulls = [.. tags.Bulls, .. LastLooks.Select(l => new PlacedBullTag(l.Index, l.Tag))] };
+            BullLineInk.Questions(context, session.State, Lit, Picking, LinesToBulls, around, tagHoles);
+            GroupLab.App.Theme.LookInk.Tags(context, LastLooks);
 
             // The crosshair, fixed at the middle while no hole is being moved; its ring the bullet's real size where the scale and caliber are
             // known.

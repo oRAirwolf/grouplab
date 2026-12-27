@@ -663,6 +663,24 @@ Ballistics' own words. The computer is unchanged. Held by
   ending is matched on the process id and on being no older than the run's marker, since Android gives ids out again. Only the reason's word and its
   number are kept, not Android's free text. Test Lab's scenario opens the printer check and stays 30 seconds; `BridgeTests` walks the same steps.
 
+## Entry 535: the Fix holes card, and sighters and hand-marked bulls on the picture (2026-12-27)
+
+- **1, Row A (phone).** Under Fix holes and its hint: a card with "How you shot this sheet", the answer in the question's own words
+  (`SheetReading.Answer`) and a Change button 44 or more high; the dim line under it. Shown with more than one scoring bull, as before. The row further
+  down keeps the full read-back. **The computer has no Fix holes button**: its question stands in the side panel with the three answers as
+  cards, the chosen one marked, so there is no place for the same card.
+- **2, Marks A.** `BullLooks` (Core) says which bulls and holes look how and places each tag: straight under the ring, then further down, above
+  and to the sides, never on a hole, a hole's tag or a bull's number, drawn or printed. `LookInk` draws them for the computer's picture, the
+  phone's result, Fix holes and the shared picture; `ReportPicture` draws the same on the one-page report, whose caption gains the key. The
+  key is also under the result's picture and in the computer's Which bull each shot belongs to block.
+- **A sheet's own printed sighters look the same** as bulls set aside, since both count in nothing. With Analyze sighters on, the computer
+  keeps their dashed ring and tag and does not fade them. A bull both set aside and marked by hand is a sighter.
+- **Inks.** Gray #5f5f5f and blue #1a5fb8. The canvas's #1f6fd1 was 1.46 to 1 from the rings' orange-red in lightness; the darker one is 1.8,
+  4.5 or more on the paper and 3 or more on black (`ThemeTests`). Each ring has a paper edge, so it reads on a black bull.
+- **Kept:** a lit or chosen bull's blue comes first, and on Fix holes the other holes still dim while a bull is chosen. The shared picture and the
+  report draw rings only on these two kinds of bull, as they drew none before.
+- **Tests:** `BullLooksTests` (five), the phone's four pictures in both themes, the card's words and size, the computer's canvas, key and report caption.
+
 ## The archive
 
 Older results, whole and unedited, banded by the entry they belong to. Nothing here is ever deleted.

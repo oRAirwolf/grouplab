@@ -49,6 +49,17 @@ public static class SheetReading
     ];
 
     /// <summary>
+    /// The answer to "How did you shoot this sheet?" in a few words, for the card under Fix holes (entry 535 section 1): "Some bulls took two or
+    /// more". <see cref="ReadBack"/> says the rest.
+    /// </summary>
+    public static string Answer(MarkingState state)
+    {
+        ArgumentNullException.ThrowIfNull(state);
+        var pattern = PatternOf(state.Rule);
+        return Patterns.First(p => p.Pattern == pattern).Words.Split(',')[0];
+    }
+
+    /// <summary>
     /// Said while the bulls that took two or more are tapped (issue 101, question 124 (a), Alan's yes of 2026-12-26): what a tapped bull takes,
     /// and that nothing else needs saying where it took three or ten.
     /// </summary>

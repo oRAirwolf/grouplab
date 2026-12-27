@@ -60,6 +60,15 @@ public sealed class SharePicture : Control
     /// <summary>The mean radius circle, one at each aim point, in stored pixels.</summary>
     public IReadOnlyList<ShareCircle> Circles { get; set; } = [];
 
+    /// <summary>Entry 535 section 2: the marking, so a sighter bull and a bull marked by hand are drawn as on the result; none draws neither.</summary>
+    public MarkingState? Marking { get; set; }
+
+    /// <summary>What the sheet prints round each bull, for those tags to keep clear of.</summary>
+    public BullPrint Print { get; set; } = BullPrint.None;
+
+    /// <summary>For the tests: the sighters and bulls marked by hand as last drawn.</summary>
+    internal IReadOnlyList<PlacedLook> LastLooks { get; private set; } = [];
+
     public bool ShowCircle { get; set; } = true;
 
     /// <summary>A label across the top of the picture, or none.</summary>
@@ -158,6 +167,7 @@ public sealed class SharePicture : Control
             }
 
             double stroke = Math.Max(2, size.Width / 320);
+            DrawLooks(context, View, size, k);
             if (ShowCircle)
             {
                 var halo = new Pen(new SolidColorBrush(Tokens.ShareHalo), stroke * 2.2);
@@ -212,6 +222,38 @@ public sealed class SharePicture : Control
                 }
             }
         }
+    }
+
+    /// <summary>
+    /// The holes of the sighters and of the bulls marked by hand, and their bulls and tags; the other holes stay bare, as the shared picture has
+    /// always shown them.
+    /// </summary>
+    private void DrawLooks(DrawingContext context, Func<PointD, Point> view, Size size, double k)
+    {
+        LastLooks = [];
+        if (Marking is not { } state)
+        {
+            return;
+        }
+
+        double scale = Math.Max(1, size.Width / 500);
+        double Radius(MarkedShot shot) => HoleSize.HoleDiameterInches(state) is { } inches && state.Scale is { } known
+            ? Math.Max(4 * scale, inches / 2 * HoleSize.PixelsPerInch(known, shot.Image) * k) : 9 * scale;
+        var shots = state.Shots.Where(s => s.IsShot).ToList();
+        PointD Plain(PointD p) => new(view(p).X, view(p).Y);
+        var holes = shots.Select(s => new TagHole(s.Id, Plain(s.Image), Radius(s), s.Bull, 0, 0)).ToList();
+        LastLooks = BullLooks.Place(state, Print, Plain, w => LookInk.TagSize(w, scale), holes,
+            leastRing: MarkTags.LeastRing * scale);
+        LookInk.Bulls(context, LastLooks, holes, scale: scale);
+        foreach (var shot in shots)
+        {
+            if (LookInk.For(BullLooks.Of(state, shot)) is { } ink)
+            {
+                LookInk.Hole(context, ink, view(shot.Image), Radius(shot), shot.Exclusion is not null, scale);
+            }
+        }
+
+        LookInk.Tags(context, LastLooks, scale);
     }
 
     /// <summary>

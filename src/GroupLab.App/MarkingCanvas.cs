@@ -750,6 +750,8 @@ public sealed class MarkingCanvas : Control, ICustomHitTest
             Marks.Saltire(context, Marks.Alert, ToControl(marker), 9, 2);
         }
 
+        // Entry 535 section 2: a sighter bull is faded and its ring dashed, under everything drawn on it.
+        LookInk.Bulls(context, Looks(state, [], null), state.Shots.Where(s => s.IsShot).Select(s => new TagHole(s.Id, new PointD(ToControl(s.Image).X, ToControl(s.Image).Y), ImpactRadius(state, s.Image, s.MeasuredDiameterInches), s.Bull, 0, 0)), fade: !SightersAnalysed);
         bool byHand = PlacedByHand(state);
         var bullInk = new Dictionary<int, IBrush>();
         if (lasso.Count > 1)
@@ -841,12 +843,12 @@ public sealed class MarkingCanvas : Control, ICustomHitTest
                 continue;
             }
 
-            // NOTES-FROM-PLANNING.md entry 105 section 8: a sighter's mark while sighters are not analysed is found and set aside, drawn faint
-            // and unlabelled so it does not read as work. It is still a mark, and selecting it still works.
+            // NOTES-FROM-PLANNING.md entry 105 section 8: a sighter's mark while sighters are not analysed is found and set aside, drawn gray
+            // (entry 535) and unlabelled so it does not read as work. It is still a mark, and selecting it still works.
             if (SetAside.Contains(shot.Id) && shot.Id != Selected)
             {
                 double aside = ImpactRadius(state, at, shot.MeasuredDiameterInches);
-                Marks.Ring(context, Marks.Faint, c, aside, 1, Marks.Dashed);
+                LookInk.Hole(context, LookInk.For(BullLook.Sighter)!, c, aside, shot.Exclusion is not null);
                 tagHoles.Add(new TagHole(shot.Id, new PointD(c.X, c.Y), aside, null, 0, 0));
                 continue;
             }
@@ -857,8 +859,9 @@ public sealed class MarkingCanvas : Control, ICustomHitTest
             IBrush colour = mine ? Marks.Chosen
                 : PickingBull is not null ? Marks.Dimmed
                 : lights || Lassoed.Contains(shot.Id) ? Marks.Selected
+                : NeedsPerson.Contains(shot.Id) && shot.Exclusion is null ? Marks.NeedsPerson
+                : BullLooks.Of(state, shot) == BullLook.ByHand ? LookInk.For(BullLook.ByHand)!
                 : shot.Exclusion is not null ? Marks.Excluded
-                : NeedsPerson.Contains(shot.Id) ? Marks.NeedsPerson
                 : byHand && shot.Bull is { } own ? ColourOf(state, own)
                 : shot.Provenance == ShotProvenance.Automatic ? Marks.Found
                 : Marks.Placed;
@@ -904,7 +907,15 @@ public sealed class MarkingCanvas : Control, ICustomHitTest
                 Marks.Line(context, Marks.Faint, from, c, 1, Marks.Dashed);
             }
 
-            Marks.Ring(context, colour, c, radius, selected ? Tokens.MarkSelectedCoreWidth : Tokens.MarkCoreWidth, shot.Exclusion is null ? null : Marks.Dashed);
+            if (ReferenceEquals(colour, LookInk.For(BullLook.ByHand)))
+            {
+                LookInk.Hole(context, colour, c, radius, shot.Exclusion is not null);
+            }
+            else
+            {
+                Marks.Ring(context, colour, c, radius, selected ? Tokens.MarkSelectedCoreWidth : Tokens.MarkCoreWidth, shot.Exclusion is null ? null : Marks.Dashed);
+            }
+
             if (MeasuredRadius(state, at, shot.MeasuredDiameterInches) is { } measured)
             {
                 // Entry 76 section 4, turned round by entry 309 section 3.4: the size the detector measured beside the calibre's circle, faint
@@ -957,10 +968,13 @@ public sealed class MarkingCanvas : Control, ICustomHitTest
             Marks.Tag(context, text, ink, tag.Box, ActualThemeVariant, selected);
         }
 
+        LastLooks = Looks(state, tagHoles, tags.Bulls.Select(b => b.Box).Concat(tags.Holes.Select(h => h.Box)));
+        LookInk.Tags(context, LastLooks);
         if (unsure.Count > 0)
         {
+            var around = tags with { Bulls = [.. tags.Bulls, .. LastLooks.Select(l => new PlacedBullTag(l.Index, l.Tag))] };
             var (qw, qh) = Marks.LabelSize("?");
-            foreach (var box in MarkTags.Questions(unsure, qw, qh, tags, tagHoles).Values)
+            foreach (var box in MarkTags.Questions(unsure, qw, qh, around, tagHoles).Values)
             {
                 Marks.Label(context, "?", Marks.Unsure, box);
             }
@@ -996,6 +1010,18 @@ public sealed class MarkingCanvas : Control, ICustomHitTest
     /// target GroupLab did not print, where the tags go round the bull's own holes instead.
     /// </summary>
     public IReadOnlyDictionary<int, double> BullRings { get; set; } = new Dictionary<int, double>();
+
+    /// <summary>What the sheet prints round each bull, for the sighter and by hand tags to keep clear of (entry 535).</summary>
+    public BullPrint Print { get; set; } = BullPrint.None;
+
+    /// <summary>Whether sighters are analyzed as a group of their own: their bull then keeps its dashed ring and tag and is not faded.</summary>
+    public bool SightersAnalysed { get; set; }
+
+    /// <summary>For the tests: the sighters and bulls marked by hand as last drawn.</summary>
+    internal IReadOnlyList<PlacedLook> LastLooks { get; private set; } = [];
+
+    private IReadOnlyList<PlacedLook> Looks(MarkingState state, IReadOnlyList<TagHole> holes, IEnumerable<TagBox>? taken) =>
+        BullLooks.Place(state, Print, p => new PointD(ToControl(p).X, ToControl(p).Y), w => LookInk.TagSize(w), holes, taken);
 
     /// <summary>The bull numbers and hole tags as last drawn, and the holes they keep clear of, for the tests.</summary>
     internal (TagLayout Layout, IReadOnlyList<TagHole> Holes)? LastTags { get; private set; }

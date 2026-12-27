@@ -274,4 +274,23 @@ public partial class ThemeTests
         Assert.True(Contrast(Tokens.MarkUnsure, Tokens.Paper) >= 3, $"orange on paper {Contrast(Tokens.MarkUnsure, Tokens.Paper):0.00}");
         Assert.True(Contrast(Tokens.MarkChosen, Tokens.MarkUnsure) >= 1.5, $"blue against orange {Contrast(Tokens.MarkChosen, Tokens.MarkUnsure):0.00}");
     }
+
+    /// <summary>
+    /// Entry 535 section 2: a sighter's gray and a hand-marked bull's blue stand out on the paper and on a bull's black, their words on them, and
+    /// each differs from every orange a hole is ringed in by lightness, not hue alone. The picture is the same in either theme.
+    /// </summary>
+    [Fact]
+    public void TheSighterGrayAndTheByHandBlueDifferFromTheOrangesInLightnessAndStandOut()
+    {
+        foreach (var ink in new[] { Tokens.MarkSighter, Tokens.MarkByHand })
+        {
+            Assert.True(Contrast(ink, Tokens.Paper) >= 4.5, $"{ink} on paper {Contrast(ink, Tokens.Paper):0.00}");
+            Assert.True(Contrast(ink, Avalonia.Media.Colors.Black) >= 3, $"{ink} on black {Contrast(ink, Avalonia.Media.Colors.Black):0.00}");
+            Assert.True(Contrast(Tokens.MarkLookText, ink) >= 4.5, $"words on {ink} {Contrast(Tokens.MarkLookText, ink):0.00}");
+            foreach (var orange in new[] { Avalonia.Media.Colors.OrangeRed, Tokens.MarkSelected, Tokens.MarkUnsure })
+            {
+                Assert.True(Contrast(ink, orange) >= 1.5, $"{ink} against {orange} {Contrast(ink, orange):0.00}");
+            }
+        }
+    }
 }

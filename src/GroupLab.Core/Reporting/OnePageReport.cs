@@ -40,7 +40,11 @@ public sealed record OnePageReport(
     IReadOnlyList<OnePageRow> Figures,
     string Equipment,
     string Confidence,
-    string Footer);
+    string Footer)
+{
+    /// <summary>What the gray and the blue on the picture mean (entry 535 section 2), or empty.</summary>
+    public string PictureKey { get; init; } = "";
+}
 
 /// <summary>
 /// Builds the one-page report from a marking and lays it out through GroupLab's own <see cref="PdfWriter"/>, the same machinery as the full
@@ -117,7 +121,7 @@ public static class OnePageReports
             confidence = report.Problem ?? "No shots are marked, so there is nothing to be sure of.";
         }
 
-        return new OnePageReport(title, date, paper, picture, Plot(state, units), rows, Equipment(state, units), confidence, footer);
+        return new OnePageReport(title, date, paper, picture, Plot(state, units), rows, Equipment(state, units), confidence, footer) { PictureKey = picture is null ? "" : BullLooks.Key(state) };
     }
 
     /// <summary>
@@ -287,7 +291,7 @@ public static class OnePageReports
             + (report.Plot.Aim ? " Blue cross: the aim point." : " No aim point was marked."), Pt(7.5), Grey, right - box, box);
         long plotCaption = y;
         y = captionTop;
-        Text(report.Picture is null ? "No picture: the shots were entered without one." : "The picture as it was measured.", Pt(7.5), Grey, margin, box);
+        Text(report.Picture is null ? "No picture: the shots were entered without one." : ("The picture as it was measured. " + report.PictureKey).TrimEnd(), Pt(7.5), Grey, margin, box);
         y = Math.Max(y, plotCaption);
 
         // The figures table.

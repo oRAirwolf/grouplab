@@ -93,6 +93,7 @@ public class BenchCoverageTests
         ["CanonicalJsonWriter"] = "Writing a definition back out happens in the editor's save, which is measured as a control.",
         ["MarkingFile"] = "Measured as part of saving and reopening a session, which is what writes and reads it.",
         ["MarkTags"] = "Entry 465 section 1A: where each number and tag is drawn on the picture, a few hundred box comparisons a frame; nothing it decides reaches a figure.",
+        ["BullLooks"] = "Entry 535 section 2: which bulls are drawn as sighters or as marked by hand and where their tags go, a few dozen box comparisons a frame; nothing it decides reaches a figure.",
         ["TagBox"] = "The box MarkTags places, a record of four numbers.",
         ["ShotLabels"] = "A few dozen string comparisons inside the analysis, below the resolution of any figure here.",
         ["ChangeWords"] = "The undo tooltip's words, read from two markings once per edit, below the resolution of any figure here.",

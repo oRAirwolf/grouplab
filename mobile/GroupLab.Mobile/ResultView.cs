@@ -532,7 +532,7 @@ public sealed class ResultView : UserControl, IOpenTarget
             }
 
             picturePane.Marking = () => session.State;
-            picturePane.BullRings = MarkTags.OuterRingInches(definition);
+            picturePane.Print = BullPrint.Of(definition);
             picturePane.LinesToBulls = Phone.Settings.LoadLinesToBulls();
             picturePane.LitChanged += SayLit;
             full.BullChosen = bull =>
@@ -563,20 +563,37 @@ public sealed class ResultView : UserControl, IOpenTarget
                         session.Load(fixedState);
                         Changed();
                     }
-                }, units, MarkTags.OuterRingInches(definition));
+                }, units, BullPrint.Of(definition));
             }).Id("result-fix-holes"));
             picture.Children.Add(Screens.Dim("Move, add or remove a hole under a crosshair, with zoom and undo."));
 
-            // Request 133 (Alan's yes, 2026-12-26; issue 101): the question also stands here, because fixing holes comes first and the row further
-            // down was met only after it. One line, a plain first look; its design is still to come.
+            // Request 133 (issue 101): the question also stands here, because fixing holes comes first and the row further down was met only after
+            // it. Entry 535 section 1, Alan's pick Row A: a card with the answer as it is and a Change button.
             if (session.State.Bulls.Count(b => b.Scoring) > 1)
             {
-                picture.Children.Add(Screens.Row("Some bulls took two or more? Say how you shot this sheet", null, () => ShowBulls()).Id("result-how-shot-first"));
+                var change = Screens.Choice("Change", () => ShowBulls()).Id("result-how-shot-first");
+                Avalonia.Automation.AutomationProperties.SetName(change, "Change how you shot this sheet");
+                change.HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Right;
+                change.VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center;
+                var answer = new StackPanel
+                {
+                    Spacing = 2,
+                    VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center,
+                    Children = { Screens.Quiet("How you shot this sheet"), Screens.Line(SheetReading.Answer(session.State)).Id("result-how-shot-answer") },
+                };
+                Grid.SetColumn(change, 1);
+                picture.Children.Add(Screens.Card(new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), ColumnSpacing = 10, Children = { answer, change } }));
+                picture.Children.Add(Screens.Quiet("Answer this before fixing holes if a bull took more than one shot."));
             }
 
             picture.Children.Add(picturePane);
             picture.Children.Add(litSays);
             picture.Children.Add(LinesSwitch(on => picturePane.LinesToBulls = on));
+            if (BullLooks.Key(session.State) is { Length: > 0 } looks)
+            {
+                picture.Children.Add(Screens.Dim(looks).Id("result-looks"));
+            }
+
             int unsure = BullLines.Unsure(session.State).Count;
             if (unsure > 0)
             {
@@ -627,7 +644,7 @@ public sealed class ResultView : UserControl, IOpenTarget
             actions.Children.Add(Screens.Row("Share a picture", "The target with its results box and the mean radius circle", () =>
             {
                 var result = Content;
-                Content = new SharePage(session.State, Title(), Date(), units, () => Content = result);
+                Content = new SharePage(session.State, Title(), Date(), units, () => Content = result, BullPrint.Of(definition));
             }).Id("result-share-picture"));
         }
 
@@ -635,7 +652,7 @@ public sealed class ResultView : UserControl, IOpenTarget
         actions.Children.Add(Screens.Row("Report", "One dated page: the picture, the plot, the figures and how sure", () =>
         {
             var result = Content;
-            Content = new OnePageReportPage(session.State, Title(), Date(), units, () => Content = result);
+            Content = new OnePageReportPage(session.State, Title(), Date(), units, () => Content = result, BullPrint.Of(definition));
         }).Id("result-report"));
 
         // Entry 279 section 3 and entry 281 section 2: Unholy's "Fudd buster mode", from twenty shots.
@@ -1328,8 +1345,13 @@ public sealed class ResultView : UserControl, IOpenTarget
         private double pinch = 1;
         private readonly TwoFingers fingers = new();
 
-        /// <summary>The printed outer ring of each bull, inches, so a hole's tag goes outside it as on Fix holes; none where not known.</summary>
-        internal IReadOnlyDictionary<int, double> BullRings { get; set; } = new Dictionary<int, double>();
+        /// <summary>What the sheet prints round each bull, so a tag goes outside its ring as on Fix holes; none where not known.</summary>
+        internal BullPrint Print { get; set; } = BullPrint.None;
+
+        private IReadOnlyDictionary<int, double> BullRings => Print.Rings;
+
+        /// <summary>For a test: the sighters and bulls marked by hand as last drawn.</summary>
+        internal IReadOnlyList<PlacedLook> LastLooks { get; private set; } = [];
 
         /// <summary>For a test: the zoom past fitting, 1 when the picture fits.</summary>
         internal double Zoom => zoom;
@@ -1606,6 +1628,10 @@ public sealed class ResultView : UserControl, IOpenTarget
             LastTags = tags is { } shownTags ? (shownTags.Layout, shownTags.Holes) : null;
             if (Marking?.Invoke() is { } marking)
             {
+                // Entry 535 section 2: a sighter bull faded and dashed under everything, and the tags placed clear of holes, tags and numbers.
+                IReadOnlyList<TagHole> clear = tags?.Holes ?? [.. all.Select(s => new TagHole(s.Id, new PointD(ToScreen(s.Image).X, ToScreen(s.Image).Y), HoleRadius(s.Image) + (marked.Contains(s.Id) ? 6 : 0), s.Bull, 0, 0))];
+                LastLooks = BullLooks.Place(marking, Print, p => new PointD(ToScreen(p).X, ToScreen(p).Y), w => GroupLab.App.Theme.LookInk.TagSize(w), clear, tags?.Layout.Holes.Select(h => h.Box));
+                GroupLab.App.Theme.LookInk.Bulls(context, LastLooks, clear);
                 BullLineInk.Draw(context, marking, ToScreen, Lit, picking: false, LinesToBulls, questions: tags is null);
             }
 
@@ -1619,7 +1645,15 @@ public sealed class ResultView : UserControl, IOpenTarget
                 var ring = shot.Bull is { } own && own == Lit ? new Pen(lit, 3, shot.Exclusion is null ? null : new DashStyle([2, 2], 0))
                     : colour?.Invoke(shot) is { } brush ? new Pen(brush, 2, shot.Exclusion is null ? null : new DashStyle([2, 2], 0)) : shot.Exclusion is null ? pen : leftOut;
                 double radius = HoleRadius(shot.Image);
-                context.DrawEllipse(null, ring, ToScreen(shot.Image), radius, radius);
+                if ((shot.Bull is null || shot.Bull != Lit) && LookOf(shot) is { } look)
+                {
+                    GroupLab.App.Theme.LookInk.Hole(context, look, ToScreen(shot.Image), radius, shot.Exclusion is not null);
+                }
+                else
+                {
+                    context.DrawEllipse(null, ring, ToScreen(shot.Image), radius, radius);
+                }
+
                 if (marked.Contains(shot.Id))
                 {
                     context.DrawEllipse(null, check, ToScreen(shot.Image), radius + 6, radius + 6);
@@ -1632,7 +1666,7 @@ public sealed class ResultView : UserControl, IOpenTarget
                 foreach (var tag in placed.Layout.Holes)
                 {
                     var shot = all.First(x => x.Id == tag.ShotId);
-                    var ink = shot.Bull is { } own && own == Lit ? lit : colour?.Invoke(shot) ?? Brushes.OrangeRed;
+                    var ink = shot.Bull is { } own && own == Lit ? lit : LookOf(shot) ?? colour?.Invoke(shot) ?? Brushes.OrangeRed;
                     if (tag.LeaderFrom is { } from && tag.LeaderTo is { } to)
                     {
                         GroupLab.App.Theme.Marks.Leader(context, ink, from, to);
@@ -1641,8 +1675,14 @@ public sealed class ResultView : UserControl, IOpenTarget
                     GroupLab.App.Theme.Marks.Tag(context, placed.Words[tag.ShotId], ink, tag.Box, ActualThemeVariant, selected: false);
                 }
 
-                BullLineInk.Questions(context, state, Lit, false, LinesToBulls, placed.Layout, placed.Holes);
+                var around = placed.Layout with { Bulls = [.. placed.Layout.Bulls, .. LastLooks.Select(l => new PlacedBullTag(l.Index, l.Tag))] };
+                BullLineInk.Questions(context, state, Lit, false, LinesToBulls, around, placed.Holes);
             }
+
+            GroupLab.App.Theme.LookInk.Tags(context, LastLooks);
         }
+
+        /// <summary>The ink of a sighter's hole or of one on a bull marked by hand; null for any other.</summary>
+        private IBrush? LookOf(MarkedShot shot) => Marking?.Invoke() is { } state ? GroupLab.App.Theme.LookInk.For(BullLooks.Of(state, shot)) : null;
     }
 }

@@ -29,7 +29,7 @@ internal sealed class SharePage : UserControl
     private readonly MarkingState state;
     private readonly PixelSize frame;
 
-    public SharePage(MarkingState state, string title, string date, UnitSettings units, Action back)
+    public SharePage(MarkingState state, string title, string date, UnitSettings units, Action back, BullPrint? print = null)
     {
         this.state = state;
         name = string.Concat($"{title} {date}".Split(Path.GetInvalidFileNameChars())).Trim();
@@ -51,6 +51,8 @@ internal sealed class SharePage : UserControl
         picture = new SharePicture(bitmap, bitmap.PixelSize.Width, bitmap.PixelSize.Height, state.ViewQuarterTurns)
         {
             Circles = ShareCard.Circles(state),
+            Marking = state,
+            Print = print ?? BullPrint.None,
             Label = state.SheetLabel,
         };
         label.Text = state.SheetLabel ?? "";

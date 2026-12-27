@@ -39,6 +39,7 @@ public sealed partial class MainWindow
         };
         ToolTip.SetTip(linesToBulls, "A line from each bull to every hole given to it. Unsure ones are dashed in orange with a question mark.");
         panel.Children.Add(linesToBulls);
+        panel.Children.Add(looksKey);
         panel.Children.Add(Line("Click a bull to choose it, then click a hole to give it to that bull, or one of its holes to take it away."));
         panel.Children.Add(bullBanner);
         panel.Children.Add(bullHolds);
@@ -57,6 +58,8 @@ public sealed partial class MainWindow
     {
         int unsure = BullLines.Unsure(state).Count;
         unsureCount.Text = BullChoosing.UnsureCount(unsure);
+        looksKey.Text = BullLooks.Key(state);
+        looksKey.IsVisible = looksKey.Text.Length > 0;
         if (canvas.PickingBull is { } bull && state.Bulls.FirstOrDefault(b => b.Index == bull) is { } aim)
         {
             bullBanner.Text = BullChoosing.Banner(aim.Label);
@@ -86,6 +89,12 @@ public sealed partial class MainWindow
 
     private readonly TextBlock byHandSays = new() { TextWrapping = Avalonia.Media.TextWrapping.Wrap, Classes = { AppStyles.Secondary } };
     private Button? byHandButton;
+
+    /// <summary>Entry 535 section 2: what the gray and the blue on the picture mean, shown only where they are on it.</summary>
+    private readonly TextBlock looksKey = new() { TextWrapping = Avalonia.Media.TextWrapping.Wrap, Classes = { AppStyles.Secondary } };
+
+    /// <summary>For the headless tests.</summary>
+    internal string LooksKeyText => looksKey.Text ?? "";
 
     /// <summary>
     /// Entry 532 section 3(b): the bull chosen on the picture is marked by hand from here, or left to GroupLab again. A plain first look; its

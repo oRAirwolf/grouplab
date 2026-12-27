@@ -94,6 +94,7 @@
     <Compile Include="..\..\src\GroupLab.App\Theme\TextSize.cs" Link="Shared\Theme\TextSize.cs" />
     <Compile Include="..\..\src\GroupLab.App\DemoWords.cs" Link="Shared\DemoWords.cs" />
     <Compile Include="..\..\src\GroupLab.App\Theme\Marks.cs" Link="Shared\Theme\Marks.cs" />
+    <Compile Include="..\..\src\GroupLab.App\Theme\LookInk.cs" Link="Shared\Theme\LookInk.cs" />
     <!-- Entry 246, look B: the desktop's styles, icons and faces, so the phone's colors and type come from the same tokens. -->
     <Compile Include="..\..\src\GroupLab.App\Theme\AppStyles.cs" Link="Shared\Theme\AppStyles.cs" />
     <Compile Include="..\..\src\GroupLab.App\Theme\Icons.cs" Link="Shared\Theme\Icons.cs" />

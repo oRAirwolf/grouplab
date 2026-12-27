@@ -268,7 +268,7 @@ public sealed partial class MainWindow
         string date = (currentSession is { } id ? sessions?.Get(id)?.ShotDate : null) ?? DateTime.Now.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
         var lines = ShareCard.Lines(state, title, date, units);
         var chosen = lines.Where(l => l.Shown).Select(l => l.Key).ToHashSet();
-        var picture = new SharePicture(bitmap, frameWidth, frameHeight, state.ViewQuarterTurns) { Circles = ShareCard.Circles(state), MaxHeight = 600 };
+        var picture = new SharePicture(bitmap, frameWidth, frameHeight, state.ViewQuarterTurns) { Circles = ShareCard.Circles(state), Marking = state, Print = BullPrint.Of(plotDefinition), MaxHeight = 600 };
         SharePictureShown = picture;
         void ShowLines()
         {
@@ -372,7 +372,8 @@ public sealed partial class MainWindow
         string title = (plotDefinition?.Name ?? (state.ImagePath is { } image ? Path.GetFileName(image) : "Marked by hand"))
             + (state.SheetLabel is { Length: > 0 } label ? ", " + label : "");
         string date = saved?.ShotDate ?? DateTime.Now.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
-        var picture = state.ImagePath is { } path ? ReportPicture.From(path, state.ViewQuarterTurns) : null;
+        var (_, frameWidth, frameHeight) = canvas.Frame;
+        var picture = state.ImagePath is { } path ? ReportPicture.From(path, state.ViewQuarterTurns, marks: new ReportMarks(state, BullPrint.Of(plotDefinition), frameWidth, frameHeight)) : null;
         var paper = OnePageReports.PaperFor(AppSettingsStore.LetterPaper());
         return OnePageReports.For(state, title, date, units, paper, picture, "GroupLab " + AppInfo.Version);
     }

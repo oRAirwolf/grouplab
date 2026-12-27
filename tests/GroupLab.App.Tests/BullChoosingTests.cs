@@ -22,6 +22,13 @@ public class BullChoosingTests
         Dispatcher.UIThread.RunJobs();
     }
 
+    private static void Drawn(MainWindow window)
+    {
+        Dispatcher.UIThread.RunJobs();
+        AvaloniaHeadlessPlatform.ForceRenderTimerTick();
+        Assert.NotNull(window.CaptureRenderedFrame());
+    }
+
     [AvaloniaFact]
     public void ClickingABullChoosesItAndClickingAnotherBullsHoleGivesItThatHole()
     {
@@ -74,6 +81,12 @@ public class BullChoosingTests
             Dispatcher.UIThread.RunJobs();
             Assert.DoesNotContain(window.Session.State.Shots, s => s.Bull == bulls[0].Index);
             Assert.Equal(MarkingTool.Impact, window.Canvas.Tool);
+            // Entry 535 section 2: tagged under the bull, and the key says what the blue is.
+            Drawn(window);
+            Assert.Equal((bulls[0].Index, "By hand"), Assert.Single(window.Canvas.LastLooks, l => l.Look == BullLook.ByHand) is var hand ? (hand.Index, hand.Word) : default);
+            // The sheet's own printed sighters look as one set aside does.
+            Assert.Equal(window.Session.State.Bulls.Count(b => !b.Scoring), window.Canvas.LastLooks.Count(l => l.Look == BullLook.Sighter));
+            Assert.EndsWith("Blue: the holes of a bull marked by hand.", window.LooksKeyText, StringComparison.Ordinal);
             window.Session.Undo();
             Assert.Equal(shots, window.Session.State.Shots.Count(s => s.IsShot));
 
@@ -83,6 +96,13 @@ public class BullChoosingTests
             Dispatcher.UIThread.RunJobs();
             Assert.True(window.Session.State.Bulls.First(b => b.Index == bulls[1].Index).SetAside);
             Assert.StartsWith("Set aside as a sighter", window.SightersText, StringComparison.Ordinal);
+            Drawn(window);
+            var aside = Assert.Single(window.Canvas.LastLooks, l => l.Index == bulls[1].Index);
+            Assert.Equal(BullLook.Sighter, aside.Look);
+            Assert.All(window.Canvas.LastTags!.Value.Holes, h => Assert.False(aside.Tag.Overlaps(h.At, h.Radius)));
+            Assert.All(window.Canvas.LastTags!.Value.Layout.Bulls, b => Assert.False(aside.Tag.Overlaps(b.Box)));
+            Assert.Contains("Gray: sighters", window.LooksKeyText, StringComparison.Ordinal);
+            Assert.Contains("Gray: sighters", window.BuildOnePageReport().PictureKey, StringComparison.Ordinal);
             window.ChooseBulls([bulls[1].Index]);
             window.SetChosenAside(false);
             Dispatcher.UIThread.RunJobs();

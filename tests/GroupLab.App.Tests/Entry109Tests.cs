@@ -419,10 +419,22 @@ public class Entry109Tests
                             window.TapBullForGroups(two.Index);
                         }
 
+                        // Entry 535 section 2: a sighter bull and a bull marked by hand, as they look on the picture.
+                        var before = window.Session.State;
+                        var plain = before.Bulls.Where(b => b.Scoring).Skip(6).Take(2).ToList();
+                        window.Session.SetAsSighters([plain[0].Index], aside: true);
+                        var theirs = before.Shots.Where(s => s.IsShot && s.Bull == plain[1].Index).Select(s => s.Image).ToList();
+                        window.Session.MarkByHand(plain[1].Index, true);
+                        foreach (var hole in theirs)
+                        {
+                            window.Session.AddShot(hole, plain[1].Index);
+                        }
+
                         Dispatcher.UIThread.RunJobs();
                         window.BringGroupsIntoView();
                         Dispatcher.UIThread.RunJobs();
                         Save(window, $"groups-{name}-{size}");
+                        window.Session.Load(before);
                         window.ChooseShotPattern(ShotPattern.OnePerBull);
                         window.Canvas.Selected = window.Session.State.Shots.First(s => s.IsShot).Id;
                         window.RefreshForTests();

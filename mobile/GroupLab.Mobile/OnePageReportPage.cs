@@ -18,15 +18,17 @@ internal sealed class OnePageReportPage : UserControl
     private readonly string title;
     private readonly string date;
     private readonly UnitSettings units;
+    private readonly BullPrint print;
     private readonly TextBlock said = Screens.Line("");
     private (byte[] Pdf, OnePageReport Report)? made;
 
-    public OnePageReportPage(MarkingState state, string title, string date, UnitSettings units, Action back)
+    public OnePageReportPage(MarkingState state, string title, string date, UnitSettings units, Action back, BullPrint? print = null)
     {
         this.state = state;
         this.title = title;
         this.date = date;
         this.units = units;
+        this.print = print ?? BullPrint.None;
         var paper = Paper;
         var column = new StackPanel { Spacing = 12 };
         column.Children.Add(Screens.Title("Report"));
@@ -77,7 +79,7 @@ internal sealed class OnePageReportPage : UserControl
 
         try
         {
-            var picture = state.ImagePath is { } path ? ReportPicture.From(path, state.ViewQuarterTurns) : null;
+            var picture = state.ImagePath is { } path ? ReportPicture.From(path, state.ViewQuarterTurns, marks: new ReportMarks(state, print)) : null;
             var report = OnePageReports.For(state, title, date, units, Paper, picture, "GroupLab " + AppInfo.ShortVersion);
             made = (OnePageReports.Write(report), report);
             DiagnosticLog.Info("report.one-page", ("bytes", made.Value.Pdf.Length), ("picture", picture is not null));

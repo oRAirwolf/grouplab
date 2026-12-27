@@ -26,6 +26,37 @@ only written record of why much of this project is the way it is.
 
 ---
 
+## 2026-12-27, entry 535: Alan's picks for the Fix holes line (Row A) and for sighters and bulls marked by hand (Marks A)
+
+**Status: actioned 2026-12-27. Both sections done; nothing waits.** 1: the card stands under Fix holes on the phone; the computer has no Fix holes button, and its side
+panel already shows the question with its three answers as cards, so nothing was added there. 2: both marks are on the phone's two pictures, the
+computer's, the shared picture and the one-page report; the blue is a little darker than the canvas's, for the lightness this entry asks for.
+
+
+**From the planning session, on Alan's word (2026-12-27, in the planning chat):** "row a marks a", on the canvas
+https://claude.ai/artifact/SNhywnR3Li4h3jPeEsWUap (Sighters, hand-marked bulls and the Fix holes row). This settles the DESIGN NEEDED lines
+of request 133 and entry 532 section 3. Take it after entry 534's housekeeping, or between its items, whichever is sooner; same weekly
+guard. Ship in the nightlies, with a line in for-alan.md, and refresh the screenshots and the guides that show these screens.
+
+### 1. Row A: the How you shot this sheet line under Fix holes (phone)
+
+Directly under the Fix holes button (and its one-line hint), replace today's plain row "Some bulls took two or more? Say how you shot this
+sheet" with a card: a small grey label "How you shot this sheet" over the current answer in plain words (for example "One shot on each
+bull I used", "Some bulls took two or more", "Every hole to its nearest bull", from `SheetReading.ReadBack`), and a "Change" button on
+its right that opens How you shot this sheet. Under the card, one dim line: "Answer this before fixing holes if a bull took more than
+one shot." Shown only where it is shown today (more than one scoring bull). Keep the lower row on the result as it is. Look B, both
+themes; touch target at least 44 px. If the computer has a matching place beside its own Fix holes, give it the same card; if not, say so.
+
+### 2. Marks A: a sighter bull and a bull marked by hand, on the picture (phone and computer)
+
+- **Sighter:** the bull's outer ring drawn dashed in grey, the bull faded (about half strength), its holes drawn grey instead of the
+  orange rings, and a small grey tag "Sighter" centered under the bull.
+- **Marked by hand:** each hole of that bull ringed in blue instead of orange, and a small blue tag "By hand" centered under the bull.
+  The other bulls keep the orange rings GroupLab found.
+- Grey and blue must differ from the orange in lightness, not hue alone, and pass contrast in both themes; the tags must not cover a
+  hole or a bull number (move the tag, not the hole). Add both to the picture's key or legend where one exists, and to the exported
+  picture and the report. Tests for both looks on the phone and the computer.
+
 ## 2026-12-25, entry 533: consistency audit, 2026-12-25
 
 **Status: actioned 2026-12-26.** 1: done. The attribution is in, the running total counts the two changes, and `release-notes.py` refuses a new

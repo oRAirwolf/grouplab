@@ -18,7 +18,7 @@
     "analysis": ["src/GroupLab.App/MainWindow.Figures.cs", "src/GroupLab.App/MainWindow.ShotsPerBull.cs", "src/GroupLab.App/CompositePlot.cs", "src/GroupLab.App/IntervalChart.cs", "src/GroupLab.App/SpreadStrips.cs", "src/GroupLab.App/ShotOrderChart.cs"],
     "analysis-open": ["src/GroupLab.App/MainWindow.Figures.cs", "src/GroupLab.App/MainWindow.ShotsPerBull.cs", "src/GroupLab.App/CompositePlot.cs", "src/GroupLab.App/IntervalChart.cs", "src/GroupLab.App/SpreadStrips.cs", "src/GroupLab.App/ShotOrderChart.cs", "src/GroupLab.App/TermHelp.cs"],
     "shots-to-zero": ["src/GroupLab.App/MainWindow.Figures.cs", "src/GroupLab.App/MainWindow.ShotsToZero.cs"],
-    "bull-lines": ["src/GroupLab.App/MainWindow.BullLines.cs", "src/GroupLab.App/MarkingCanvas.cs", "src/GroupLab.Core/Marking/BullLines.cs"],
+    "bull-lines": ["src/GroupLab.App/MainWindow.BullLines.cs", "src/GroupLab.App/Theme/LookInk.cs", "src/GroupLab.App/MarkingCanvas.cs", "src/GroupLab.Core/Marking/BullLines.cs"],
     "groups": ["src/GroupLab.App/MainWindow.ShotsPerBull.cs", "src/GroupLab.App/MainWindow.Loads.cs", "src/GroupLab.Core/Marking/SheetReading.cs"],
     "shots-open": ["src/GroupLab.Core/Marking/ShotList.cs"],
     "readings-here": ["src/GroupLab.App/MainWindow.ReadingsHere.cs", "src/GroupLab.App/VelocityBlockView.cs"],

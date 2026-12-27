@@ -377,6 +377,17 @@ public static class Tokens
     public static Color MarkUnsure { get; } = Hex(0xc46a00);
 
     /// <summary>
+    /// NOTES-FROM-PLANNING.md entry 535 section 2 (Marks A): a sighter's gray, a bull marked by hand's blue, and the words on their tags. Both are
+    /// darker than every orange on the picture by 1.5 to 1 or more, so neither is told from it by hue alone, and stand at 3 to 1 or more on the
+    /// paper and on black. The canvas's #1f6fd1 was nearer the orange in lightness than that, so the blue is darker.
+    /// </summary>
+    public static Color MarkSighter { get; } = Hex(GroupLab.Core.Marking.BullLooks.SighterRgb);
+
+    public static Color MarkByHand { get; } = Hex(GroupLab.Core.Marking.BullLooks.ByHandRgb);
+
+    public static Color MarkLookText { get; } = Hex(0xffffff);
+
+    /// <summary>
     /// Entry 228 section 1.1: the colours of the bulls placed by hand on a target GroupLab did not print, in order, so a shot on the wrong
     /// bull shows up as the wrong colour. The chart palette's three first, then five more that stay apart from them on a photograph.
     /// </summary>
