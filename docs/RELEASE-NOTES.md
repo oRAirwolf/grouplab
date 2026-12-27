@@ -12,6 +12,20 @@ GroupLab 1.0 is ready to use and still in active development, so a new build arr
 
 ---
 
+## 1.0.0-nightly.285
+
+**2026-12-27**, commit `3f32b93`. Nightly.
+
+**What you will notice**
+
+- A sighter bull is now faded, with a dashed gray ring, gray holes and a small tag, and a bull you marked by hand has blue rings on its holes and a tag of its own, on the picture, the picture you share and the one-page report.
+- GroupLab finds the holes on a scan sooner when you have entered the caliber; the holes it finds are the same.
+- On the phone, a card under Fix holes now shows how you said you shot the sheet, with a Change button beside it.
+
+[Downloads for this build](https://github.com/oRAirwolf/grouplab/releases/tag/v1.0.0-nightly.285)
+
+---
+
 ## 1.0.0-nightly.284
 
 **2026-12-27**, commit `bf17101`. Nightly.
