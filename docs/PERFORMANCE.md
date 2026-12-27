@@ -73,7 +73,8 @@ every scan with a caliber named:
 
 Proof: every distinct local picture was tried on both versions, and the 265 that are GroupLab sheets, each read with no caliber, at .224 and at .338, gave the
 same holes, the same `result=` fingerprint and the same refused marks in all 795 readings. `WhiteBackerSpeedTests` compares the new masks with the plain
-way, pixel by pixel. **The phones' own times after it are owed:** Test Lab reads the same picture daily, and its first run on a build with this goes here.
+way, pixel by pixel. What is left of the other two slow steps, preparing the picture and
+reading the codes, is OpenCV's own decoding (question 106). **The phones' own times after it are owed:** Test Lab reads the same picture daily, and its first run on a build with this goes here.
 
 ## Entry 532 section 1, 2026-12-25: the picture check, about five times sooner, every result the same
 

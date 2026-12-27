@@ -51,6 +51,14 @@ before anything else. The Mac's copy carries no LLVM, so a Mac report that looks
   Test Lab's phones now open the printer check from Settings each day and stay on it for 30 seconds. Both are in nightly 282.
   **Seen working on the Android 14 emulator (run 51925626243):** starts after a forced stop say `app.ended reason=user-requested`, the printer check stayed open
   its 30 seconds and all 27 steps passed. Two starts made by a script at once after a forced stop had no reason; Android seems not to have written it yet.
+- **Tried to make it happen, 2026-12-27 (entry 534 item 4), and it did not.** On the Android 14 emulator (run 52096715255,
+  `scripts/android-printer-check.sh`), the page opened from Settings as they opened it, a fresh start each time, the same process still running after each:
+  left alone three minutes; Android's three warnings of low memory; the screen turned six ways; dark and light, double text size, another
+  density; German and back; typing and 400 random taps and drags; sent away for 3, 15 and 40 seconds and brought back; the screen off for 45
+  seconds; and the phone's memory filled from 2,240 MB free to 270 and held a minute. On two real phones, a Samsung and a Pixel at API level 37,
+  nightly 284 kept the page open two minutes (run 52097616108). The daily run now keeps it open that long.
+- **A swipe is now the less likely explanation:** closed from the recent apps by command, GroupLab logged `app.ended reason=user-requested` at the next start and no
+  `app.unclean`, which this person's log has. A finger's swipe on their make of phone may still differ.
 - **Status: open**, for a second sighting, which will now carry its reason. No contact was left, so no reply.
 
 ## 98, 2026-12-24 (the learning loop's own, nightly 279): three photos of one sheet read "worse", and none is

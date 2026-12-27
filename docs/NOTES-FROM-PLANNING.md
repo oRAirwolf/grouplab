@@ -26,6 +26,50 @@ only written record of why much of this project is the way it is.
 
 ---
 
+## 2026-12-27, entry 534: a queue for the week: phone speed, the research rows, an audit with automation, and report 99 on the emulator and Test Lab
+
+**Status: actioned 2026-12-27. Every item done; one figure is owed.** 1: judging a scan's marks, the phones' slowest step, is about three times sooner on the computer
+with 795 readings unchanged; the phones' own time after it waits on Test Lab's first run on a build that carries it. 2: the one row still "not yet" is
+published. 3: four audit findings fixed; no open request could be handed to a machine. 4: report 99 did not happen again in any round, so it stays open.
+
+
+**From the planning session, on Alan's word (2026-12-27 about 08:55 UTC, in the planning chat):** Alan chose all four of the candidates
+offered for the week, in this order. Code was idle at the time, the week was at 6%, and it resets 2026-12-31 02:00 UTC. Weekly guard as
+usual (85%; 88% for a finishing block). Error reports and suggestions first, as always. Each item ships in the nightlies as it is done,
+with its own line in for-alan.md. Anything that can be judged by looking becomes a DESIGN NEEDED line, not a decision.
+
+Housekeeping first: the planning session left an empty file `docs/notes/inbox/.w` by mistake (its shell cannot delete). Delete it.
+
+### 1. Phone speed (Phase 9)
+
+Read the hole stage and picture check timings from the newest phone logs you can reach (Test Lab's daily runs on three real phones, the
+Android emulator, the iPad over the cable when it is attached), find the slowest steps on the phone, and make them faster without changing
+any result (the same `result=` fingerprint on every local picture). Record the before and after in PERFORMANCE.md.
+
+### 2. The research rows still marked "not yet"
+
+Work through the research articles still marked "not yet", in the order the plan gives. Publish those that are ready under the standing
+rule (entry 393); anything that needs Alan's eye or a decision gets one line in for-alan.md instead.
+
+### 3. A consistency audit, and automation for what still waits on Alan
+
+(a) Check that the README, grouplab.org, the guides, the release notes, the store listings and the assets agree with what is true now:
+Google Play public since 26 December, nightlies 281 to 284, request 133's two changes, the iPhone and Mac App Store versions, the
+Microsoft Store. Fix what is wrong in the same change.
+(b) Go through the 18 open requests again (entry 531's rule) and, for any step a machine could do with automation not yet built, build it
+and ship it in the nightlies, so the request shrinks or closes. Say in for-alan.md which requests changed.
+
+### 4. Error report 99 on the emulator and Test Lab
+
+Try to make Android close on Check your printer the way the report shows: on the Android emulator and on Test Lab's phones, with the new
+run end reason (`app.ended`, nightly 282), including low memory and a page left open for longer than 30 seconds. If it happens, find the
+cause and fix it. If it does not, record what was tried in error-reports.md and leave the report open for the next real case.
+
+### Not in this queue
+
+The look of the How you shot this sheet line under Fix holes (request 133) and of a sighter bull and a bull marked by hand (entry 532)
+are on the canvas SNhywnR3Li4h3jPeEsWUap and wait for Alan's pick; they come as a later entry.
+
 ## 2026-12-27, entry 535: Alan's picks for the Fix holes line (Row A) and for sighters and bulls marked by hand (Marks A)
 
 **Status: actioned 2026-12-27. Both sections done; nothing waits.** 1: the card stands under Fix holes on the phone; the computer has no Fix holes button, and its side

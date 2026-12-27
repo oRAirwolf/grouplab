@@ -19,12 +19,12 @@ one that matters.
 | backing | claims |
 |---|---|
 | code | 2243 |
-| measured | 2615 |
+| measured | 2616 |
 | decided | 1595 |
 | unbacked | 0 |
-| **total** | **6453** |
+| **total** | **6454** |
 
-**1750** of them were read one sentence at a time and their backing written against the sentence. The other **4703** are classified by a rule that says what their document is: a dated record, a specification the code implements, a generated page, or a research article backed by the evidence in its own front matter. A rule is not a reading, and a sentence a rule covers is only as checked as its document.
+**1750** of them were read one sentence at a time and their backing written against the sentence. The other **4704** are classified by a rule that says what their document is: a dated record, a specification the code implements, a generated page, or a research article backed by the evidence in its own front matter. A rule is not a reading, and a sentence a rule covers is only as checked as its document.
 
 ## The claims
 
@@ -1728,6 +1728,7 @@ one that matters.
 - *measured* (measurements recorded with their dates in the document and in docs/PHASE0-RESULTS.md and docs/PHASE1-RESULTS.md): - **Per platform**, because the answer differs: this desktop today, and a mid-range Android phone when Phase 6 exists.
 - *measured* (measurements recorded with their dates in the document and in docs/PHASE0-RESULTS.md and docs/PHASE1-RESULTS.md): - **Memory too**, since a 600 dpi colour scan is about 25 MB before anything is derived from it.
 - *measured* (measurements recorded with their dates in the document and in docs/PHASE0-RESULTS.md and docs/PHASE1-RESULTS.md): Proof: every distinct local picture was tried on both versions, and the 265 that are GroupLab sheets, each read with no caliber, at .224 and at .338, gave the same holes, the same `result=` fingerprint and the same refused marks in all 795 readings.
+- *measured* (measurements recorded with their dates in the document and in docs/PHASE0-RESULTS.md and docs/PHASE1-RESULTS.md): What is left of the other two slow steps, preparing the picture and reading the codes, is OpenCV's own decoding (question 106).
 - *measured* (measurements recorded with their dates in the document and in docs/PHASE0-RESULTS.md and docs/PHASE1-RESULTS.md): ## Entry 532 section 1, 2026-12-25: the picture check, about five times sooner, every result the same On Alan's iPad mini, nightly 278 read a photo of a real sheet in 11.3 s, of which the picture check (`S4.capture`) took 8.1 s and finding the holes 1.1 s.
 - *measured* (measurements recorded with their dates in the document and in docs/PHASE0-RESULTS.md and docs/PHASE1-RESULTS.md): Proof: `CaptureQualitySpeedTests` compares the counting with the old sorting, and the flattening with one row at a time, to the bit; and all 357 different photographs kept here were read by b08d572f and by this code with the same words, and the same written reading to the byte for each of the 141 that wrote one.
 - *measured* (measurements recorded with their dates in the document and in docs/PHASE0-RESULTS.md and docs/PHASE1-RESULTS.md): On the iPhone simulator 30 readings gave the same four `result=` fingerprints before and after (ios-app runs 51568779933 and 51745550454), but what it reads is a scan, which skips this check, so it gives no time.

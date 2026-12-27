@@ -8,7 +8,7 @@ him is mirrored in `docs/notes/panel.md` (local, not committed), and what needs 
 `docs/notes/for-alan.md`, which starts with the count of open requests.
 If something here disagrees with the logs, the logs are right and this file is out of date. Say so.
 
-**Last rewritten:** 2026-12-27, after entry 535.
+**Last rewritten:** 2026-12-27, after entry 534.
 
 ---
 
@@ -29,13 +29,13 @@ If something here disagrees with the logs, the logs are right and this file is o
 - **Built 2026-12-23, in nightly 277:** public issues 3, 4, 5 and 2 (points 4 and 5), Capture and Result as tabs (90, 91), and report 93 (across and
   up exchanged on a turned, hand-marked photo). The four public replies are posted; look there for answers (issue 2 asks which build).
   Question 123 (b), a rectangle's figures turn with the photo, and report 94, a zeroing grid's words counted as holes, are in nightly 278. **95 and 96**: two loads on one sheet, in 279. **85**: no photo, cause not found.
-- **Entry 532**, in nightly 281: the picture check, first log lines, sighters and one bull by hand. **Entry 535** (Alan's picks): the card under Fix holes, and sighters gray and hand-marked bulls blue on every picture; next nightly. **Owed:**
-  the iPad's own `read.capture` time in PERFORMANCE.md.
+- **Entry 532**, in nightly 281: the picture check, first log lines, sighters and one bull by hand. **Entry 535** (Alan's picks): the card under Fix holes, and sighters gray and hand-marked bulls blue on every picture. **Entry 534**: a scan's marks judged sooner, an article, the audit. Both in nightly 285. **Owed:**
+  the iPad's own `read.capture` time, and Test Lab's `read.holes` marks time on a build with entry 534, in PERFORMANCE.md.
 - **Report 100** (2026-12-26): "Some bulls took two or more" went back by itself, phone and computer; fixed, in nightly 282,
   whose notes also carry entry 533's correction. Its Discord thread (101) led to **request 133, yes to both, built**: a tapped bull keeps every hole
   nearest it (question 124 (a)), and a line under Fix holes opens How you shot this sheet. In nightly 284; the reply is posted and 101 closed.
 - **Report 99** (2026-12-25, open): Android 281 closed on the printer check, cause not known. Alan's yes to both, built: Android's own exit reason
-  is read at the next start (`RunEnd`), and Test Lab opens the printer check; look for `app.ended` in the next Android log.
+  is read at the next start (`RunEnd`); entry 534 could not make it happen (`scripts/android-printer-check.sh`); look for `app.ended` in the next log.
 - **Report 97** (2026-12-24): Export all my data failed on every trimmed Android build; fixed in nightly 280, with
   entry 531's screen reader fixes and the sample check. The emulator's walk now exports.
 
@@ -77,7 +77,7 @@ Two, in `docs/QUESTIONS-FOR-PLANNING.md` (124 answered (a), 2026-12-26; 123 answ
 
 ## Builds and the site
 
-- **Last nightly:** 1.0.0-nightly.284 (2026-12-26), request 133; 283 had issue 101's wording; 282 had reports 99 and 100. The stores follow by their workflows. GitHub had few
+- **Last nightly:** 1.0.0-nightly.285 (2026-12-27), entries 534 and 535; 284 had request 133; 283 had issue 101's wording; 282 had reports 99 and 100. The stores follow by their workflows. GitHub had few
   Mac runners: a Mac job cancelled with no steps is that, and is rerun (the gate on 71338837 stays red for it; a7ed7146, the same code, passed).
 - **The site** follows main by itself (website.yml), and after the Store's version, a changed App Store or Mac App Store line (entry 530) and
   either screenshot job (entry 476).
