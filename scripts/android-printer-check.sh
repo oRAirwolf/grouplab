@@ -30,7 +30,9 @@ case "$COMPONENT" in "$PKG"/*) ;; *) echo "::error::No launcher activity for $PK
 
 pid() { adb shell pidof "$PKG" | tr -d '\r'; }
 status() { adb exec-out "run-as $PKG cat files/scenario/results/status 2>/dev/null" | tr -d '\r' || true; }
-applog() { adb exec-out "run-as $PKG find . -name 'grouplab-*.log' -exec cat {} +" 2> /dev/null | tr -d '\r'; }
+# An emulator that went down in the middle leaves zero bytes in the file, which make grep call it binary and find nothing.
+applog() { adb exec-out "run-as $PKG find . -name 'grouplab-*.log' -exec cat {} +" 2> /dev/null | tr -d '\r\000'; }
+booted() { adb shell cat /proc/sys/kernel/random/boot_id | tr -d '\r'; }
 
 # A fresh start with the page open, or a failure said.
 open_page() {
@@ -42,16 +44,26 @@ open_page() {
   adb logcat -c || true
   adb shell am start -W -n "$COMPONENT" --es "$EXTRA" "$OPEN" > "$OUT/start.txt" 2>&1
   for _ in $(seq 1 40); do [ "$(status)" = done ] && break; sleep 2; done
-  [ "$(status)" = done ] && [ -n "$(pid)" ] && applog | grep -q "printer.check"
+  [ "$(status)" = done ] && [ -n "$(pid)" ] || return 1
+  # GroupLab writes its log every two seconds.
+  for _ in 1 2 3 4 5; do sleep 2; applog | grep "$(date -u +%Y-%m-%d)" | tail -40 | grep -q "printer.check" && return 0; done
+  return 1
 }
 
 left_alone() { sleep 180; }
 trimmed() { for level in RUNNING_MODERATE RUNNING_LOW RUNNING_CRITICAL; do adb shell am send-trim-memory "$PKG" "$level"; sleep 15; done; }
-# The phone's memory filled by another program, a piece at a time, until Android calls it low, then held for a minute.
+# The phone's memory filled by other programs, 150 MB at a time, until Android has under 300 MB to give or has closed GroupLab, then held a
+# minute. All at once took the emulator itself down (the first run, 52094239139), which says nothing about GroupLab.
 short_of_memory() {
-  adb shell cat /proc/meminfo | grep MemAvailable
-  for n in 1 2 3 4; do adb shell "timeout 75 sh -c '(head -c 700000000 /dev/urandom; sleep 60) | tail -c 700000000 > /dev/null'" > /dev/null 2>&1 & done
-  sleep 20; adb shell cat /proc/meminfo | grep MemAvailable; sleep 60
+  local was; was=$(pid)
+  available() { adb shell cat /proc/meminfo | grep MemAvailable | tr -dc '0-9'; }
+  echo "available at first: $(( $(available) / 1024 )) MB"
+  for n in $(seq 1 30); do
+    adb shell "timeout 150 sh -c '(head -c 150000000 /dev/urandom; sleep 150) | tail -c 150000000 > /dev/null'" > /dev/null 2>&1 &
+    sleep 3
+    [ "$(pid)" = "$was" ] || { echo "GroupLab ended with $(( $(available) / 1024 )) MB available, after $n pieces"; break; }
+    [ "$(available)" -gt 307200 ] || { echo "held at $(( $(available) / 1024 )) MB available, after $n pieces"; sleep 60; break; }
+  done
 }
 turned() {
   adb shell settings put system accelerometer_rotation 0
@@ -82,9 +94,10 @@ round() {
     echo "$name: the page did not open (status: $(status))" | tee -a "$OUT/rounds.txt"
     adb logcat -d > "$OUT/logcat-$name.txt" 2>&1 || true; closed=1; return
   fi
-  local before after; before=$(pid)
+  local before after boot; before=$(pid); boot=$(booted)
   "$name" 2>&1 | sed "s/^/  /" | tee -a "$OUT/rounds.txt"
   after=$(pid)
+  if [ "$(booted)" != "$boot" ]; then echo "$name: the emulator itself restarted, so this round says nothing about GroupLab" | tee -a "$OUT/rounds.txt"; return; fi
   if [ "$before" = "$after" ] && adb logcat -d -b crash | grep -q "$PKG"; then after=crashed; fi
   if [ "$before" = "$after" ]; then echo "$name: still running, the same process" | tee -a "$OUT/rounds.txt"; return; fi
   adb logcat -d > "$OUT/logcat-$name.txt" 2>&1 || true
@@ -94,10 +107,12 @@ round() {
   applog > "$OUT/log-$name.txt"
   echo "$name: ended (process $before, now ${after:-none}); $(grep 'app.ended' "$OUT/log-$name.txt" | tail -1)" | tee -a "$OUT/rounds.txt"
   adb shell dumpsys activity exit-info "$PKG" | grep -m1 -A3 "ApplicationExitInfo #0" | tr -d '\r' | sed 's/^/  /' | tee -a "$OUT/rounds.txt"
-  [ "$expected" = ends ] || closed=1
+  [ "$expected" != stays ] || closed=1
 }
 
-for name in left_alone trimmed turned look_and_text language taps_and_typing away_and_back screen_off short_of_memory; do round "$name" stays; done
+for name in left_alone trimmed turned look_and_text language taps_and_typing away_and_back screen_off; do round "$name" stays; done
+# Android may close any app when memory runs out; what matters is what it then says.
+round short_of_memory either
 for name in swiped_away memory_taken; do round "$name" ends; done
 adb shell am force-stop "$PKG"
 [ "$closed" = 0 ] || echo "::error::GroupLab closed, or did not open, in a round that should have left it running; rounds.txt says which"
