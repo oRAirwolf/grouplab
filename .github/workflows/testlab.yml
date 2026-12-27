@@ -14,6 +14,10 @@ on:
       look_at:
         description: "Only read an earlier run's results, no phones: <bucket>/grouplab-<run id>, from its gcloud.log"
         default: ""
+      two_real:
+        description: "Only the first two real phones, so that the day's own run of three still fits in the free five"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -64,10 +68,13 @@ jobs:
 
       - name: The phones, chosen from Test Lab's own list
         if: steps.ready.outputs.ready == 'yes'
+        env:
+          TWO_REAL: ${{ inputs.two_real }}
         run: |
           python3 scripts/testlab-devices.py --self-test
           gcloud firebase test android models list --project "$PROJECT" --format=json > models.json
           python3 scripts/testlab-devices.py < models.json > devices.txt
+          if [ "$TWO_REAL" = true ]; then head -2 devices.txt > two.txt && mv two.txt devices.txt; fi
           { echo "### Test Lab's phones today"; echo; sed 's/^/- /' devices.txt; } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Run the scenario
