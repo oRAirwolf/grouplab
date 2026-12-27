@@ -582,6 +582,7 @@ Ballistics' own words. The computer is unchanged. Held by
 - **Measured.** Drawn sheets: 7, 3 and 10 on three bulls stay (issue 101's sheet), 4 and 4 on a 3 by 3 stay, and a stray still goes back to a tapped bull that is
   short (`TwoOrMoreTests`, seven cases). Real: six scans, every bull with two or more holes nearest it tapped, 9 of 9 bulls on two sheets kept them all; the
   other four have no such bull. The scratch run was deleted. No saved session changes: a reopened one is not matched again.
+- **Shipped** in nightly 284 (bf17101c); the Discord reply (101-4) is posted. Its first run lost the Mac jobs to GitHub having no Mac free; they were rerun.
 - **Phone:** one line under Fix holes opens How you shot this sheet, a plain first look (DESIGN NEEDED).
 - **`oracle-reader.sh`, asked on 25 December: done already**, in aebe2bf7 of 24 December. `oci iam user create` gets `--email` where Oracle wants one, and
   `update-user-capabilities` leaves only API keys on. Confirmed by reading it on main and by `bash -n`, not by another run on Alan's account. The

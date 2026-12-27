@@ -33,7 +33,7 @@ If something here disagrees with the logs, the logs are right and this file is o
   the iPad's own `read.capture` time in PERFORMANCE.md.
 - **Report 100** (2026-12-26): "Some bulls took two or more" went back by itself, phone and computer; fixed, in nightly 282,
   whose notes also carry entry 533's correction. Its Discord thread (101) led to **request 133, yes to both, built**: a tapped bull keeps every hole
-  nearest it (question 124 (a)), and a line under Fix holes opens How you shot this sheet. In the next nightly after 283; **owed:** the Discord reply on 101 once it is out.
+  nearest it (question 124 (a)), and a line under Fix holes opens How you shot this sheet. In nightly 284; the reply is posted and 101 closed.
 - **Report 99** (2026-12-25, open): Android 281 closed on the printer check, cause not known. Alan's yes to both, built: Android's own exit reason
   is read at the next start (`RunEnd`), and Test Lab opens the printer check; look for `app.ended` in the next Android log.
 - **Report 97** (2026-12-24): Export all my data failed on every trimmed Android build; fixed in nightly 280, with
@@ -77,7 +77,7 @@ Two, in `docs/QUESTIONS-FOR-PLANNING.md` (124 answered (a), 2026-12-26; 123 answ
 
 ## Builds and the site
 
-- **Last nightly:** 1.0.0-nightly.283 (2026-12-26), issue 101's wording; 282 had reports 99 and 100. The stores follow by their workflows. GitHub had few
+- **Last nightly:** 1.0.0-nightly.284 (2026-12-26), request 133; 283 had issue 101's wording; 282 had reports 99 and 100. The stores follow by their workflows. GitHub had few
   Mac runners: a Mac job cancelled with no steps is that, and is rerun (the gate on 71338837 stays red for it; a7ed7146, the same code, passed).
 - **The site** follows main by itself (website.yml), and after the Store's version, a changed App Store or Mac App Store line (entry 530) and
   either screenshot job (entry 476).

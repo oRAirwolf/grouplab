@@ -32,7 +32,7 @@ before anything else. The Mac's copy carries no LLVM, so a Mac report that looks
 - **Asked for:** the question before or during Fix holes instead of after it; in suggestions.md.
 - **Status: fixed**, in nightly 282; the added line is in the one after it. Issue 101 is the same person's post in the
   Discord, with screenshots that show exactly this; it has a reply with a way round it, a second one correcting that for
-  their sheet, and gets a third when the build with the fix is out.
+  their sheet, and a third for nightly 282. A fourth (2026-12-26) says that nightly 284 (bf17101c) has the two or more and the line under Fix holes. **Closed.**
 
 ## 99, 2026-12-25, nightly 281 on Android (sent by a person, with their diagnostics, no note): GroupLab closed on the printer check
 
