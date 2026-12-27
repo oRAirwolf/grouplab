@@ -1,0 +1,10 @@
+{ "name": "error report 99: open the printer check from Settings, as the person did, and leave it open", "stopOnFailure": true,
+  "steps": [
+    { "do": "sleep", "seconds": 2 },
+    { "do": "open", "place": "settings" },
+    { "do": "press", "name": "settings-printers" },
+    { "do": "sleep", "seconds": 1 },
+    { "do": "press", "name": "settings-add-printer" },
+    { "do": "wait", "screen": "PrinterCheckPage", "seconds": 20 },
+    { "do": "screenshot", "name": "printer-check" }
+  ] }
