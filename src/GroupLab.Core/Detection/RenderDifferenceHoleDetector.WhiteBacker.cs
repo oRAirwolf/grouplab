@@ -80,47 +80,33 @@ public static partial class RenderDifferenceHoleDetector
     /// where there is one, each pixel's brightest channel less its luminance; <paramref name="printedAt"/> says whether an image point lies on
     /// printing the residual does not subtract.
     /// </summary>
-    internal static List<SpeckCluster> SpeckClusters(byte[] over, byte[]? colour, int width, int height, double dpi, double radius, Func<double, double, bool> printedAt)
+    internal static List<SpeckCluster> SpeckClusters(byte[] over, Func<int, int>? colour, int width, int height, double dpi, double radius, Func<double, double, bool> printedAt)
     {
         // Pooled to the working resolution: a cell holds a speck where a quarter of its pixels do, as a pixel of a 150 dpi scan darkens
         // where a quarter of it is fiber, and its colour is its pixels' mean. A cell that took any one pixel made a speck of every grain of
         // paper on a 600 dpi scan.
         int f = Math.Max(1, (int)Math.Floor(dpi / FibresWorkingDpi));
         int w = (width + f - 1) / f, h = (height + f - 1) / f;
-        var count = new int[w * h];
-        var on = new byte[w * h];
-        var tint = colour is null ? null : new double[w * h];
-        var cells = new int[w * h];
-        for (int y = 0; y < height; y++)
+        var on = f == 1 ? over : Pooled(over, width, height, f, w, h);
+
+        // Entry 534 item 1: a cell's color is its pixels' mean, worked out where a speck is judged by it and nowhere else.
+        double Tint(int j)
         {
-            for (int x = 0; x < width; x++)
+            int left = j % w * f, top = j / w * f, total = 0, cells = 0;
+            for (int y = top; y < Math.Min(height, top + f); y++)
             {
-                int i = (y * width) + x, j = ((y / f) * w) + (x / f);
-                count[j] += over[i] != 0 ? 1 : 0;
-                if (tint is not null)
+                for (int x = left; x < Math.Min(width, left + f); x++)
                 {
-                    tint[j] += colour![i];
-                    cells[j]++;
+                    total += colour!((y * width) + x);
+                    cells++;
                 }
             }
-        }
 
-        int least = Math.Max(1, (f * f) / 4);
-        for (int j = 0; j < on.Length; j++)
-        {
-            on[j] = count[j] >= least ? (byte)1 : (byte)0;
-        }
-
-        if (tint is not null)
-        {
-            for (int j = 0; j < tint.Length; j++)
-            {
-                tint[j] /= Math.Max(1, cells[j]);
-            }
+            return (double)total / Math.Max(1, cells);
         }
 
         double r = radius / f;
-        var keep = Specks(on, tint, w, h, (int)Math.Ceiling(2 * r), (x, y) => printedAt((x * f) + ((f - 1) / 2.0), (y * f) + ((f - 1) / 2.0)));
+        var keep = Specks(on, colour is null ? null : Tint, w, h, (int)Math.Ceiling(2 * r), (x, y) => printedAt((x * f) + ((f - 1) / 2.0), (y * f) + ((f - 1) / 2.0)));
 
         // The share of a disc's area the specks fill, everywhere, from a summed table over a square of the disc's area.
         var sum = new int[(w + 1) * (h + 1)];
@@ -154,7 +140,7 @@ public static partial class RenderDifferenceHoleDetector
         var found = new List<SpeckCluster>();
         foreach (var (_, sx, sy) in seeds.OrderByDescending(s => s.Fill))
         {
-            if (found.Any(c => Math.Pow(c.X - sx, 2) + Math.Pow(c.Y - sy, 2) < 4 * r * r))
+            if (NearOne(found, sx, sy, 4 * r * r))
             {
                 continue;
             }
@@ -164,7 +150,7 @@ public static partial class RenderDifferenceHoleDetector
             for (int pass = 0; pass < 4; pass++)
             {
                 var (mx, my, n) = Centroid(keep, w, h, cx, cy, r);
-                if (n == 0)
+                if (n == 0 || (mx == cx && my == cy))
                 {
                     break;
                 }
@@ -172,8 +158,8 @@ public static partial class RenderDifferenceHoleDetector
                 (cx, cy) = (mx, my);
             }
 
-            var cluster = Judge(keep, w, h, cx, cy, r);
-            if (cluster.Fill >= FibresFillAtLeast && !found.Any(c => Math.Pow(c.X - cx, 2) + Math.Pow(c.Y - cy, 2) < 4 * r * r))
+            // Most seeds settle on a cluster already found, so that is asked before the disc is judged.
+            if (!NearOne(found, cx, cy, 4 * r * r) && Judge(keep, w, h, cx, cy, r) is var cluster && cluster.Fill >= FibresFillAtLeast)
             {
                 found.Add(cluster);
             }
@@ -182,11 +168,53 @@ public static partial class RenderDifferenceHoleDetector
         return [.. found.Select(c => c with { X = (c.X * f) + ((f - 1) / 2.0), Y = (c.Y * f) + ((f - 1) / 2.0) })];
     }
 
+    /// <summary>Whether a point lies nearer one of the clusters than the square root of <paramref name="within"/>.</summary>
+    private static bool NearOne(List<SpeckCluster> found, double x, double y, double within)
+    {
+        foreach (var c in found)
+        {
+            if (((c.X - x) * (c.X - x)) + ((c.Y - y) * (c.Y - y)) < within)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /// <summary>The mask at the working resolution, one cell for each <paramref name="f"/> pixels each way: 1 where a quarter of the cell's pixels are set.</summary>
+    internal static byte[] Pooled(byte[] over, int width, int height, int f, int w, int h)
+    {
+        int least = Math.Max(1, (f * f) / 4);
+        var on = new byte[w * h];
+        Parallel.For(0, h, j =>
+        {
+            var count = new int[w];
+            for (int y = j * f; y < Math.Min(height, (j + 1) * f); y++)
+            {
+                var row = over.AsSpan(y * width, width);
+                for (int cell = 0, x = 0; cell < w; cell++)
+                {
+                    for (int end = Math.Min(width, x + f); x < end; x++)
+                    {
+                        count[cell] += row[x] != 0 ? 1 : 0;
+                    }
+                }
+            }
+
+            for (int cell = 0; cell < w; cell++)
+            {
+                on[(j * w) + cell] = count[cell] >= least ? (byte)1 : (byte)0;
+            }
+        });
+        return on;
+    }
+
     /// <summary>
     /// The pixels of every piece of <paramref name="on"/>, eight-connected, narrower and shorter than <paramref name="most"/>, gray, and not on
     /// printing, as 1; everything else 0.
     /// </summary>
-    private static byte[] Specks(byte[] on, double[]? tint, int w, int h, int most, Func<double, double, bool> printedAt)
+    private static byte[] Specks(byte[] on, Func<int, double>? tint, int w, int h, int most, Func<double, double, bool> printedAt)
     {
         var seen = new bool[w * h];
         var keep = new byte[w * h];
@@ -194,7 +222,14 @@ public static partial class RenderDifferenceHoleDetector
         var members = new List<int>();
         for (int start = 0; start < on.Length; start++)
         {
-            if (on[start] == 0 || seen[start])
+            int next = on.AsSpan(start).IndexOfAnyExcept((byte)0);
+            if (next < 0)
+            {
+                break;
+            }
+
+            start += next;
+            if (seen[start])
             {
                 continue;
             }
@@ -227,7 +262,7 @@ public static partial class RenderDifferenceHoleDetector
             }
 
             if (right - left >= most || bottom - top >= most
-                || (tint is not null && members.Average(i => tint[i]) > SpeckColourAtMost)
+                || (tint is not null && members.Average(tint) > SpeckColourAtMost)
                 || printedAt(members.Average(i => i % w), members.Average(i => i / w)))
             {
                 continue;
@@ -281,15 +316,28 @@ public static partial class RenderDifferenceHoleDetector
         return n == 0 ? 0 : total / n;
     }
 
+    /// <summary>The next set cell of a row from <paramref name="x"/> to <paramref name="right"/>, or one past it: most of a disc is empty, and is passed over many cells at a time.</summary>
+    private static int NextSet(byte[] keep, int row, int x, int right)
+    {
+        if (x > right)
+        {
+            return right + 1;
+        }
+
+        int next = keep.AsSpan(row + x, right - x + 1).IndexOfAnyExcept((byte)0);
+        return next < 0 ? right + 1 : x + next;
+    }
+
     private static (double X, double Y, int N) Centroid(byte[] keep, int w, int h, double cx, double cy, double r)
     {
         double sx = 0, sy = 0;
         int n = 0;
+        int left = Math.Max(0, (int)(cx - r)), right = Math.Min(w - 1, (int)(cx + r));
         for (int y = Math.Max(0, (int)(cy - r)); y <= Math.Min(h - 1, (int)(cy + r)); y++)
         {
-            for (int x = Math.Max(0, (int)(cx - r)); x <= Math.Min(w - 1, (int)(cx + r)); x++)
+            for (int x = NextSet(keep, y * w, left, right); x <= right; x = NextSet(keep, y * w, x + 1, right))
             {
-                if (keep[(y * w) + x] != 0 && ((x - cx) * (x - cx)) + ((y - cy) * (y - cy)) <= r * r)
+                if (((x - cx) * (x - cx)) + ((y - cy) * (y - cy)) <= r * r)
                 {
                     sx += x;
                     sy += y;
@@ -309,20 +357,23 @@ public static partial class RenderDifferenceHoleDetector
         int n = 0, area = 0;
         for (int y = Math.Max(0, (int)(cy - r)); y <= Math.Min(h - 1, (int)(cy + r)); y++)
         {
-            for (int x = Math.Max(0, (int)(cx - r)); x <= Math.Min(w - 1, (int)(cx + r)); x++)
+            // The disc's run in this row, from its two ends; every cell between them is in the disc.
+            double dy = y - cy;
+            int left = Math.Max(0, (int)(cx - r)), right = Math.Min(w - 1, (int)(cx + r));
+            while (left <= right && ((left - cx) * (left - cx)) + (dy * dy) > r * r)
             {
-                double dx = x - cx, dy = y - cy;
-                if ((dx * dx) + (dy * dy) > r * r)
-                {
-                    continue;
-                }
+                left++;
+            }
 
-                area++;
-                if (keep[(y * w) + x] == 0)
-                {
-                    continue;
-                }
+            while (right >= left && ((right - cx) * (right - cx)) + (dy * dy) > r * r)
+            {
+                right--;
+            }
 
+            area += right - left + 1;
+            for (int x = NextSet(keep, y * w, left, right); x <= right; x = NextSet(keep, y * w, x + 1, right))
+            {
+                double dx = x - cx;
                 n++;
                 sx += dx;
                 sy += dy;

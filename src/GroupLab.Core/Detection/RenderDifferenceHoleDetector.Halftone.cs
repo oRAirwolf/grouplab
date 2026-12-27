@@ -205,21 +205,35 @@ public static partial class RenderDifferenceHoleDetector
                 across[row + x] |= last - x <= radius ? (byte)1 : (byte)0;
             }
         });
+        // Entry 534 item 1: the columns are taken a strip at a time, each strip row by row, so memory is read in the order it lies.
+        const int Strip = 256;
         var grown = new byte[mask.Length];
-        Parallel.For(0, width, x =>
+        Parallel.For(0, (width + Strip - 1) / Strip, s =>
         {
-            int last = int.MinValue / 2;
+            int from = s * Strip, wide = Math.Min(Strip, width - from);
+            Span<int> last = stackalloc int[Strip];
+            last.Fill(int.MinValue / 2);
             for (int y = 0; y < height; y++)
             {
-                last = across[(y * width) + x] != 0 ? y : last;
-                grown[(y * width) + x] = y - last <= radius ? (byte)1 : (byte)0;
+                var row = across.AsSpan((y * width) + from, wide);
+                var into = grown.AsSpan((y * width) + from, wide);
+                for (int x = 0; x < row.Length; x++)
+                {
+                    last[x] = row[x] != 0 ? y : last[x];
+                    into[x] = y - last[x] <= radius ? (byte)1 : (byte)0;
+                }
             }
 
-            last = int.MaxValue / 2;
+            last.Fill(int.MaxValue / 2);
             for (int y = height - 1; y >= 0; y--)
             {
-                last = across[(y * width) + x] != 0 ? y : last;
-                grown[(y * width) + x] |= last - y <= radius ? (byte)1 : (byte)0;
+                var row = across.AsSpan((y * width) + from, wide);
+                var into = grown.AsSpan((y * width) + from, wide);
+                for (int x = 0; x < row.Length; x++)
+                {
+                    last[x] = row[x] != 0 ? y : last[x];
+                    into[x] |= last[x] - y <= radius ? (byte)1 : (byte)0;
+                }
             }
         });
         return grown;

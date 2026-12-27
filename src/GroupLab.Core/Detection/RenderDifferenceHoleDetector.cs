@@ -748,8 +748,9 @@ public static partial class RenderDifferenceHoleDetector
                     return at.X >= z.Left + inset - slack && at.X <= z.Right - inset + slack && at.Y >= z.Top + inset - slack && at.Y <= z.Bottom - inset + slack;
                 })
                 || printed.Words.Any(w => at.X >= w.Left - slack && at.X <= w.Right + slack && at.Y >= w.Top - slack && at.Y <= w.Bottom + slack);
-            byte[]? colour = luminance is { } lit && lit.Width == width && lit.Height == height
-                ? [.. observed.Pixels.Select((v, i) => (byte)Math.Max(0, v - lit.Pixels[i]))]
+            // Entry 534 item 1: asked only for the pixels of a speck being judged. Worked out for the whole picture, it was most of this stage on a phone.
+            Func<int, int>? colour = luminance is { } lit && lit.Width == width && lit.Height == height
+                ? i => Math.Max(0, observed.Pixels[i] - lit.Pixels[i])
                 : null;
             double radius = fibreHole / 2 * dpi, holeArea = Math.PI * Math.Pow(fibreHole / 2, 2);
             var found = holes.ToList();
@@ -761,23 +762,32 @@ public static partial class RenderDifferenceHoleDetector
             if (besideMiddles is null)
             {
                 var print = new byte[over.Length];
-                for (int i = 0; i < over.Length; i++)
+                Parallel.For(0, height, y =>
                 {
-                    print[i] = expected.Pixels[i] < 230 ? (byte)1 : (byte)0;
-                }
+                    for (int i = y * width, end = i + width; i < end; i++)
+                    {
+                        print[i] = expected.Pixels[i] < 230 ? (byte)1 : (byte)0;
+                    }
+                });
 
                 var nearPrint = Grown(print, width, height, Math.Max(1, (int)Math.Round(FibresClearOfPrintInches * dpi)));
-                for (int i = 0; i < over.Length; i++)
+                Parallel.For(0, height, y =>
                 {
-                    specks[i] = nearPrint[i] == 0 ? over[i] : (byte)0;
-                }
+                    for (int i = y * width, end = i + width; i < end; i++)
+                    {
+                        specks[i] = nearPrint[i] == 0 ? over[i] : (byte)0;
+                    }
+                });
             }
             else
             {
-                for (int i = 0; i < over.Length; i++)
+                Parallel.For(0, height, y =>
                 {
-                    specks[i] = expected.Pixels[i] >= 230 || besideMiddles[i] != 0 ? over[i] : (byte)0;
-                }
+                    for (int i = y * width, end = i + width; i < end; i++)
+                    {
+                        specks[i] = expected.Pixels[i] >= 230 || besideMiddles[i] != 0 ? over[i] : (byte)0;
+                    }
+                });
             }
 
             foreach (var c in SpeckClusters(specks, colour, width, height, dpi, radius, (x, y) => OnPrinting(registration.ToPage(new PointD(x, y)))))

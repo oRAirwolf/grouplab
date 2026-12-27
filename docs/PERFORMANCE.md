@@ -48,6 +48,33 @@ so a record of the emulator rather than a phone, and never a gate. Its figures a
 - **Responsiveness separately from speed.** A window that freezes for four seconds feels worse than one that works for six and says what it is doing. The interface table below records the freeze as its own figure for exactly that reason.
 - **Memory too**, since a 600 dpi colour scan is about 25 MB before anything is derived from it.
 
+## Entry 534 item 1, 2026-12-27: judging the marks on a scan, about three times sooner, every result the same
+
+**Measured on real phones first.** Test Lab's run of 2026-12-26 (52008237776, nightly 283) read the sample scan, caliber named, on three phones:
+
+| ms | b8q | cubs | houji |
+|---|---|---|---|
+| the hole stage | 521 | 746 | 913 |
+| of that, judging the marks | 319 | 405 | 500 |
+| preparing the picture | 274 | 263 | 302 |
+| the codes | 202 | 260 | 313 |
+
+So judging the marks was the slowest single step. Most of it was the look for torn fibers over a white backer (error report 60), which runs on
+every scan with a caliber named:
+
+| On TACIT-BLUE, 8 processors, median ms | Before (cf27fde0) | After |
+|---|---|---|
+| the phones' picture (8 MP), judging the marks | 124 | 44 |
+| the 600 dpi scan, judging the marks | 367 | 125 |
+
+- **Each pixel's color was worked out for the whole picture**, a call a pixel, to judge a few specks. It is now asked only for a speck's own pixels.
+- **The specks' map, the print near them and the coarser copy** are made on every processor, and a mask is grown a strip of columns at a time.
+- **Most starting points settle on a cluster already found.** That is asked before the disc is judged, and empty cells are passed over many at a time.
+
+Proof: every distinct local picture was tried on both versions, and the 265 that are GroupLab sheets, each read with no caliber, at .224 and at .338, gave the
+same holes, the same `result=` fingerprint and the same refused marks in all 795 readings. `WhiteBackerSpeedTests` compares the new masks with the plain
+way, pixel by pixel. **The phones' own times after it are owed:** Test Lab reads the same picture daily, and its first run on a build with this goes here.
+
 ## Entry 532 section 1, 2026-12-25: the picture check, about five times sooner, every result the same
 
 On Alan's iPad mini, nightly 278 read a photo of a real sheet in 11.3 s, of which the picture check (`S4.capture`) took 8.1 s and finding the holes 1.1 s.

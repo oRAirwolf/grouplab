@@ -681,6 +681,19 @@ Ballistics' own words. The computer is unchanged. Held by
   report draw rings only on these two kinds of bull, as they drew none before.
 - **Tests:** `BullLooksTests` (five), the phone's four pictures in both themes, the card's words and size, the computer's canvas, key and report caption.
 
+## Entry 534: a queue for the week (2026-12-27, under way)
+
+- **1, phone speed.** Read off Test Lab's three real phones: judging the marks was the slowest step, and is about three times sooner on the
+  computer, 795 readings of 265 sheets the same. Figures and proof in `docs/PERFORMANCE.md`; the phones' own times follow the next Test Lab run.
+- **2, research.** One row still said "not yet", the .NET iPhone interpreter, waiting on question 121. That was settled when build 278 ran on the iPad, so
+  it is **published**: `/research/dotnet-ios-interpreter/`. The other rows are decided.
+- **3a, audit.** Four findings, all fixed: the README's download table still said "until GroupLab is on the Play Store"; UPDATES.md said GroupLab's own
+  sideloaded APK would update itself "later" (it has since nightly 177); STATE.md's App Store versions; the tour's result page now names the
+  card of entry 535.
+- **3b, the open requests.** Gone through again by entry 531's rule. None changes: each one left needs an object, a hand, a decision or a sign-in of Alan's.
+- **4, error report 99.** `scripts/android-printer-check.sh` opens Check your printer as the person did and tries one cause at a time, eleven rounds;
+  `android-emulator.yml` runs it alone with `only_printer_check`. What it showed is written below once it has run.
+
 ## The archive
 
 Older results, whole and unedited, banded by the entry they belong to. Nothing here is ever deleted.

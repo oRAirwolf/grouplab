@@ -5853,7 +5853,7 @@
    "kind": "code",
    "where": "src/GroupLab.App/AppSettings.cs AppSettingsStore.Default: Environment.SpecialFolder.ApplicationData, which is %APPDATA% on Windows and a folder under the home folder on macOS and Linux (entry 373 section 11)"
   },
-  "**Untested on a real Mac.** | | **[GroupLab Dev](https://github.com/oRAirwolf/grouplab/releases/download/nightly/grouplab-android-dev.apk)** | `grouplab-android-dev.apk`, the recommended Android download for testing until GroupLab is on the Play Store; see \"Before you install\" below.": {
+  "**Untested on a real Mac.** | | **[GroupLab Dev](https://github.com/oRAirwolf/grouplab/releases/download/nightly/grouplab-android-dev.apk)** | `grouplab-android-dev.apk`, the Android download for testing: each fix the same day, installed beside the Google Play copy; see \"Before you install\" below.": {
    "kind": "code",
    "where": ".github/workflows/nightly.yml attaches grouplab-android.apk and grouplab-android-dev.apk to every nightly (ReleaseAssetTests); entry 373 section 3"
   },
@@ -5901,7 +5901,7 @@
    "kind": "decided",
    "where": "Entry 368's range kit and the photographs of 4 October in docs/PHASE1-RESULTS.md, entry 374; the consistency audit of 2026-10-07, finding 6"
   },
-  "**Untested on a real Mac.** | | **[GroupLab Dev](https://github.com/oRAirwolf/grouplab/releases/download/nightly/grouplab-android-dev.apk)** | `grouplab-android-dev.apk`, the recommended Android download for testing until GroupLab is on the Play Store; see On Android, below.": {
+  "**Untested on a real Mac.** | | **[GroupLab Dev](https://github.com/oRAirwolf/grouplab/releases/download/nightly/grouplab-android-dev.apk)** | `grouplab-android-dev.apk`, the Android download for testing: each fix the same day, installed beside the Google Play copy; see On Android, below.": {
    "kind": "code",
    "where": ".github/workflows/nightly.yml attaches grouplab-android.apk and grouplab-android-dev.apk to every nightly (ReleaseAssetTests); entry 373 section 3"
   },
@@ -9215,6 +9215,12 @@
    "match": "NVDA, a free screen reader|On a first start it reads each question",
    "kind": "code",
    "where": ".github/workflows/screen-reader-speech.yml and scripts/nvda-speech.py (first transcript 2026-12-24, nightly 278, entry 531); src/GroupLab.App/MainWindow.Sending.cs ShowStep, held by Entry531SpokenTests"
+  },
+  {
+   "surface": "^site:research/dotnet-ios-interpreter/",
+   "match": ".",
+   "kind": "measured",
+   "where": "docs/notes/archive/questions-answered.md question 121 (ios-app runs 48806217781, 49270618992 and 49436418511, 2026-12-11 to 2026-12-15; 21 At<T> and 13 GetArray or SetArray calls in six files); ios/GroupLab.iOS/GroupLab.iOS.csproj MtouchInterpreter; ios/launch-like-device.sh; docs/store/apple/compile-all.json tried 278, on an iPad on 2026-12-24 (entry 534)"
   }
  ]
 }

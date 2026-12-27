@@ -174,12 +174,12 @@ Updating never touches `%APPDATA%\GroupLab`: your settings, your sessions databa
 ## On Android
 
 `NOTES-FROM-PLANNING.md` entry 288. The sideloaded Android builds update themselves the same way: the same trains, the same ordering and the
-same signed manifest. Today that is GroupLab Dev, on the nightly train; a sideloaded APK of GroupLab itself, with the same package as
-the copy from Google Play, comes later. The copy from Google Play never has any of this, because Google Play updates it.
+same signed manifest. Today those are GroupLab Dev and, since nightly 177 (entry 386), the sideloaded APK of GroupLab itself, which has the
+same package as the copy from Google Play, both on the nightly train. The copy from Google Play never has any of this, because Google Play updates it.
 
 **What it reads.** One plain HTTPS GET of the second manifest, `update-manifest-2.json`, at launch and about every six hours, with the
-same User-Agent and nothing else. The nightly lists GroupLab Dev's APK in it as platform `android`, kind `apk-dev`, with its size and
-SHA-256, at a fixed address beside the desktop files. The signature is verified over the bytes as they arrived before anything reads them.
+same User-Agent and nothing else. The nightly lists GroupLab Dev's APK in it as platform `android`, kind `apk-dev`, and GroupLab's own as
+kind `apk`, each with its size and SHA-256, at a fixed address beside the desktop files. The signature is verified over the bytes as they arrived before anything reads them.
 Since entry 450 the desktop files are published first and the Android ones join them when the Android build finishes, so for those
 minutes the newest nightly has no Android download. Entry 454: the second manifest therefore also lists, for each platform, the
 newest build that has a file for that platform, with the file on that build's own numbered release (`v0.2.0-nightly.N`), its size and

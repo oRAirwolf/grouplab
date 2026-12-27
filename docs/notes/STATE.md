@@ -14,7 +14,7 @@ If something here disagrees with the logs, the logs are right and this file is o
 
 ## In flight
 
-- **Both App Store copies are live**: iPhone and iPad 1.0.279 (1.0.280 in review), the Mac's 1.0.275 (1.0.276 in review). Never cancel
+- **Both App Store copies are live**: iPhone and iPad 1.0.280, and the Mac's; 1.0.283 waits for review on both (`external-status.md`). Never cancel
   or withdraw a submission. 174 countries or regions, China mainland left out (`docs/store/LISTING.md`, RESTORE.md).
 - **Question 121 (b)**: iPhone and iPad builds from 275 compile GroupLab's own code ahead of time (`GroupLabCompileAll`), and
   build 278 passed on Alan's iPad mini on 2026-12-24 (request 129 closed), so `tried` is 278 in `docs/store/apple/compile-all.json` and
