@@ -14,7 +14,7 @@ namespace GroupLab.Mobile;
 /// same two parts as the desktop's, cards full width:
 /// <list type="number">
 /// <item>"How did you shoot this sheet?", three answers. Under them the bulls left blank, found by GroupLab, and tapping a bull on the sheet
-/// corrects them; with "Some bulls took two or more" a tap marks a bull that took two instead.</item>
+/// corrects them; with "Some bulls took two or more" a tap marks a bull that took two or more instead.</item>
 /// <item>"Loads on this sheet", four buttons: one load, one a row, one a column, or bulls picked on the sheet with a load set on them.</item>
 /// </list>
 /// Issues 95 and 96 (Alan's yes, 2026-12-24): the result's "More than one load on this sheet?" opens the page at its second part, and "Add a
@@ -302,7 +302,7 @@ internal sealed class BullsPage : UserControl
                 string? load = state.Subgroups?.For(index);
                 var button = new Button
                 {
-                    Content = aside ? "S " + bull.Label : doubled.Contains(index) ? bull.Label + " ×2" : bull.Label,
+                    Content = aside ? "S " + bull.Label : doubled.Contains(index) ? bull.Label + " 2+" : bull.Label,
                     MinWidth = 44,
 
                     // Entry 461 section 2.1: 48 tall to touch, as every phone button is (Screens.Touch); the gap above and below is 1 where it
@@ -324,7 +324,7 @@ internal sealed class BullsPage : UserControl
                 {
                     _ when aside => "sighter, not counted",
                     Taps.Sighter => "counted",
-                    Taps.TookTwo => doubled.Contains(index) ? "took two" : "took one",
+                    Taps.TookTwo => doubled.Contains(index) ? "took two or more" : "took one",
                     Taps.ForALoad => on ? "picked" : "not picked",
                     _ => on ? "fired at" : "unused",
                 };
@@ -338,7 +338,7 @@ internal sealed class BullsPage : UserControl
 
         mode.Text = taps switch
         {
-            Taps.TookTwo => "Tap each bull that took two shots; tap it again for one. " + SheetReading.ThreeOrMore,
+            Taps.TookTwo => "Tap each bull that took two or more shots; tap it again for one. " + SheetReading.ThreeOrMore,
             Taps.ForALoad => "Tap the bulls to pick them, then choose their load below.",
             Taps.Sighter => "Tap each bull you used for sighters; tap it again to count it. S marks one set aside.",
             _ => pattern == ShotPattern.Nearest ? "" : "Tap a bull to say you fired at it, or to take it out.",

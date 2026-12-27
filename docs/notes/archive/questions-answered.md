@@ -5,6 +5,23 @@ number is never reused and never lost: the live file lists every number that has
 
 ---
 
+## 2026-12-26, question 124: should a bull tapped under "Some bulls took two or more" take more than two?
+
+**Status: answered 2026-12-26, by Alan directly: (a).** Built the same day (`MarkingSession.KeptAtTapped`, `TwoOrMoreTests`), with the review and the
+expected count following it. As it was asked: Entry 407 section 2.1 words the answer "Some bulls took two or more", and `SheetReading.Rule` gives each tapped
+bull exactly two places. Found from issue 101's photo. Measured on drawn sheets with `MarkingSession`: a 5 by 5 sheet with one shot on bulls 1, 2 and 13 and
+three on bull 7, bull 7 tapped, reads 2 on bull 7 and 1 on bull 8; a 3 by 3 sheet with four on each of two tapped bulls spreads them over six bulls.
+"Every hole to its nearest bull" reads both right. A sheet with more holes than places is not affected, because nothing is matched then.
+
+- **(a) A tapped bull takes every hole nearest it, never fewer than two places, but only while no other tapped bull is short of its two.** Otherwise it reads as today.
+  A sheet of two on each bull with one stray shot keeps today's better reading. **My choice.** Cost: a day's work with a run over every local scan.
+- **(b) Tapping again counts up: two, three, four, then one.** Exact, and tedious for a bull that took ten.
+- **(c) Leave it and change the words** to "Some bulls took two". No risk, and three on a bull then has only the nearest-bull answer.
+
+Until it is answered, the line shown while tapping says to choose the third answer for three or more.
+
+---
+
 ## 2026-12-23, question 123: when a photo is turned after its rectangle scale is set, should the figures turn with it?
 
 **Status: answered 2026-12-23, by Alan directly: (b).** Built the same day (`RectangleReference.AsShown`, read by `GroupAnalysis.CompositeOffsets`;

@@ -21,7 +21,8 @@ before ending a turn, and at least hourly while waiting on CI) and writes each n
 - **Size:** small for a row in Fix holes that opens the page, or moving the row up beside Fix holes; medium for asking by itself when a bull holds more than one hole.
 - **Fits:** yes. On a sheet with several shots a bull, the answer decides which marks are questioned at all.
 - **Recommendation:** yes to the small one: a line "How you shot this sheet" directly under the Fix holes button, showing what GroupLab reads now. DESIGN NEEDED
-  for where it sits. Not built; it waits for Alan (request 133).
+  for where it sits. **Alan: yes, 2026-12-26 (request 133), and built:** one line under Fix holes on the phone opens How you shot this sheet. It says
+  "Some bulls took two or more? Say how you shot this sheet"; its look is a plain first one, still DESIGN NEEDED.
 
 ## Issues 95 and 96, 2026-12-24: two loads on one sheet on the phone (one diagnostics note sent twice, nightly 275 on Android)
 

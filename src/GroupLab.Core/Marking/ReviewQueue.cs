@@ -249,9 +249,11 @@ public static class ReviewQueue
                 [new ReviewChoice("It is a hole", ReviewAction.Keep), new ReviewChoice("Not a shot", ReviewAction.NotAShot)], Dismissed(key)));
         }
 
+        // Question 124 (a): a bull said to have taken two or more may hold any number.
         // Entry 113 section 4: a bull the marking says holds more than one, or a sheet read by nearest bull, is not doubled by holding them.
         foreach (var group in shots.Where(s => s.Bull is { } b && bulls.TryGetValue(b, out var bull) && bull.Scoring).GroupBy(s => s.Bull!.Value)
-            .Where(g => g.Count() > (state.Rule is { NearestOnly: true } || (state.Rule is null && OneBull(state)) ? int.MaxValue : state.Rule?.For(g.Key) ?? 1)))
+            .Where(g => g.Count() > (state.Rule is { NearestOnly: true } || (state.Rule is null && OneBull(state)) ? int.MaxValue
+                : state.Rule?.For(g.Key) is { } places ? (places > 1 ? int.MaxValue : places) : 1)))
         {
             string key = $"doubled:{group.Key}:{string.Join(',', group.Select(s => s.Id).Order())}";
             items.Add(new ReviewItem(key, ReviewKind.Doubled, group.First().Id, group.Key, group.First().Image,
@@ -404,7 +406,10 @@ public static class ReviewQueue
             return null;
         }
 
-        return state.Rule is { } rule ? scoring.Sum(b => rule.For(b.Index)) : scoring.Count;
+        // Question 124 (a): "two or more" is at least two, so a bull holding five counts as five, and hides no shot missing from another bull.
+        return state.Rule is { } rule
+            ? scoring.Sum(b => rule.For(b.Index) is > 1 and var least ? Math.Max(least, state.Shots.Count(s => s.IsShot && s.Bull == b.Index)) : rule.For(b.Index))
+            : scoring.Count;
     }
 
     /// <summary>A sheet with one scoring bull, which is shot as a group at it (entry 196).</summary>

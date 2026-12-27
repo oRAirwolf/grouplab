@@ -136,7 +136,7 @@
     ],
     [
      "How did you shoot this sheet?",
-     "Three cards: one shot on each bull I used, some bulls took two or more (then tap those bulls), or every hole to its nearest bull. Bulls left blank are found by themselves, with buttons to tap the ones that took two or the ones you fired at. Loads on this sheet sets one load, one a row, one a column, or the bulls you pick, and a line reads back what GroupLab will make of it."
+     "Three cards: one shot on each bull I used, some bulls took two or more (then tap those bulls, and each keeps every hole nearest it), or every hole to its nearest bull. Bulls left blank are found by themselves, with buttons to tap the ones that took two or more or the ones you fired at. Loads on this sheet sets one load, one a row, one a column, or the bulls you pick, and a line reads back what GroupLab will make of it."
     ],
     [
      "The numbered list underneath",
@@ -266,7 +266,7 @@
     [
      "groups",
      "The Groups section: How did you shoot this sheet? with three answers, the bulls left blank, and Loads on this sheet",
-     "How did you shoot this sheet? has three answers: one shot on each bull used, some bulls took two or more, or every hole to its nearest bull. Here two bulls took two, tapped on the sheet. Under the answers, the bulls left blank, which GroupLab finds and you correct by tapping; then Loads on this sheet, one load, one a row, one a column or bulls you pick; and a line reading back what GroupLab will make of it."
+     "How did you shoot this sheet? has three answers: one shot on each bull used, some bulls took two or more, or every hole to its nearest bull. Here two bulls were tapped as having taken two or more. Under the answers, the bulls left blank, which GroupLab finds and you correct by tapping; then Loads on this sheet, one load, one a row, one a column or bulls you pick; and a line reading back what GroupLab will make of it."
     ],
     [
      "shots-open",

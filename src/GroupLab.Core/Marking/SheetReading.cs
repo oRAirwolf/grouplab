@@ -9,7 +9,7 @@ public enum ShotPattern
     /// <summary>"One shot on each bull I used": one-to-one matching, the default.</summary>
     OnePerBull,
 
-    /// <summary>"Some bulls took two or more": the bulls tapped take two, the others one.</summary>
+    /// <summary>"Some bulls took two or more": the bulls tapped take every hole nearest them, two at least, the others one.</summary>
     SomeTookMore,
 
     /// <summary>"Every hole to its nearest bull, however many": nothing is matched and nothing asked.</summary>
@@ -49,10 +49,10 @@ public static class SheetReading
     ];
 
     /// <summary>
-    /// Said while the bulls that took two are tapped: a tapped bull holds two places and no more, so a third shot can go to the bull next to it
-    /// (issue 101, question 124), and the third answer is the one for such a sheet.
+    /// Said while the bulls that took two or more are tapped (issue 101, question 124 (a), Alan's yes of 2026-12-26): what a tapped bull takes,
+    /// and that nothing else needs saying where it took three or ten.
     /// </summary>
-    public const string ThreeOrMore = "If a bull took three or more, choose \"Every hole to its nearest bull\" instead.";
+    public const string ThreeOrMore = "It keeps every hole nearest it, however many.";
 
     /// <summary>The four load layouts' words, in order.</summary>
     public static IReadOnlyList<(LoadLayout Layout, string Words)> Layouts { get; } =
@@ -285,7 +285,7 @@ public static class SheetReading
             var two = Doubled(rule);
             string bulls = fired == 1 ? "1 bull fired at" : string.Create(CultureInfo.InvariantCulture, $"{fired} bulls fired at");
             shots = two.Count == 0 ? bulls + ", one shot each"
-                : string.Create(CultureInfo.InvariantCulture, $"{bulls}, {two.Count} of them with two shots and the rest one");
+                : string.Create(CultureInfo.InvariantCulture, $"{bulls}, {two.Count} of them with two or more shots and the rest one");
         }
 
         int aside = state.Bulls.Count(b => b.SetAside);

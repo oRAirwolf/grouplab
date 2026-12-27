@@ -27,7 +27,8 @@ before anything else. The Mac's copy carries no LLVM, so a Mac report that looks
   on drawn sheets: theirs reads right under all three answers, because it has more holes than places and every hole then goes to its nearest
   bull; but a 25-bull sheet with three shots on one tapped bull puts the third on the empty bull beside it. "Every hole to its nearest bull" reads
   every one of them right. **Done now:** the line shown while tapping says to choose that answer for three or more, on the phone and the computer.
-  **Not done:** giving a tapped bull more places changes how shots are matched, so it is question 124, with a recommendation.
+  **Then done, on Alan's yes of 2026-12-26 (question 124 (a)):** a tapped bull keeps every hole nearest it, however many, unless another tapped bull is
+  short of its two. On drawn sheets 7, 3 and 10 shots stay on their three bulls, and on six real scans all nine bulls with two or more kept theirs.
 - **Asked for:** the question before or during Fix holes instead of after it; in suggestions.md.
 - **Status: fixed**, in nightly 282; the added line is in the one after it. Issue 101 is the same person's post in the
   Discord, with screenshots that show exactly this; it has a reply with a way round it, a second one correcting that for

@@ -8,7 +8,7 @@ him is mirrored in `docs/notes/panel.md` (local, not committed), and what needs 
 `docs/notes/for-alan.md`, which starts with the count of open requests.
 If something here disagrees with the logs, the logs are right and this file is out of date. Say so.
 
-**Last rewritten:** 2026-12-26, after entry 533.
+**Last rewritten:** 2026-12-26, after request 133.
 
 ---
 
@@ -32,7 +32,8 @@ If something here disagrees with the logs, the logs are right and this file is o
 - **Entry 532**, in nightly 281: the picture check, first log lines, sighters and one bull by hand (plain look, DESIGN NEEDED). **Owed:**
   the iPad's own `read.capture` time in PERFORMANCE.md.
 - **Report 100** (2026-12-26): "Some bulls took two or more" went back by itself, phone and computer; fixed, in nightly 282,
-  whose notes also carry entry 533's correction. Its Discord thread (101) showed a tapped bull takes only two: **question 124, request 133**.
+  whose notes also carry entry 533's correction. Its Discord thread (101) led to **request 133, yes to both, built**: a tapped bull keeps every hole
+  nearest it (question 124 (a)), and a line under Fix holes opens How you shot this sheet. In the next nightly after 283; **owed:** the Discord reply on 101 once it is out.
 - **Report 99** (2026-12-25, open): Android 281 closed on the printer check, cause not known. Alan's yes to both, built: Android's own exit reason
   is read at the next start (`RunEnd`), and Test Lab opens the printer check; look for `app.ended` in the next Android log.
 - **Report 97** (2026-12-24): Export all my data failed on every trimmed Android build; fixed in nightly 280, with
@@ -56,14 +57,13 @@ If something here disagrees with the logs, the logs are right and this file is o
 - **Deferred on purpose**: the designer's canvas and automatic detection on a bought target; nine are recognized by fingerprint.
 - **A numbered release** (made by release.yml from a tag): only when Alan asks, after the eight checks in `docs/RELEASE-PLAN.md`.
 
-1. Request 61, GroupLab Dev on the iPad (yes, 2026-12-24), when the iPad is on the cable.
+1. Request 61, GroupLab Dev on the iPad (yes, 2026-12-24), when the iPad is on the cable; its App ID and profiles by machine.
 2. The pale .338 holes over a white backer still missed (report 60): three on two photos, the only ones like them; it needs more such photos.
 3. Request 83, the M834 printing from the computer; request 50's sitting, when Alan has it.
 
 ## Blocked, and on what
 
 - **The iPhone Duo's inner screen** waits on Xcode 27.2; **the M220 labels** (entry 380) on request 77's photos.
-- **GroupLab Dev on the iPad** (61, yes): the iPad on the cable; Code then makes its App ID and profiles by machine.
 - **The phones**: not reachable over adb since 2026-09-30; one pairing each (request 33).
 
 Open requests in `docs/notes/for-alan.md`: **18**, sorted by what each needs under "Entry 531: which requests no longer need you".
@@ -72,7 +72,7 @@ physical object, a decision or another person, and Windows settings, the cloud a
 
 ## Open questions
 
-Three, in `docs/QUESTIONS-FOR-PLANNING.md` (**124** more than two shots on a tapped bull, with Alan, request 133; 123 answered (b) and 122 answered by Alan, 2026-12-23; 121 answered (b), 2026-12-14; 120 answered (b); 118 answered (a); 119 withdrawn):
+Two, in `docs/QUESTIONS-FOR-PLANNING.md` (124 answered (a), 2026-12-26; 123 answered (b) and 122 answered by Alan, 2026-12-23; 121 answered (b), 2026-12-14; 120 answered (b); 118 answered (a); 119 withdrawn):
 - **67** the printer check page as grid style 4 (with Alan); **51** which hole center to report, waits on request 9
 
 ## Builds and the site

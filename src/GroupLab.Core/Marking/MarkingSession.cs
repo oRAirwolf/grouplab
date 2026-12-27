@@ -1163,9 +1163,19 @@ public sealed class MarkingSession
             open = [.. open.Where(b => !b.SetAside)];
         }
 
+        var kept = KeptAtTapped(state, rule, placed, held);
+        if (kept is not null)
+        {
+            // A tapped bull already full of shots the person chose for it still takes the others nearest it.
+            var keeps = kept.Where(k => k is not null).Select(k => k!.Value).ToHashSet();
+            open = [.. state.Bulls.Where(b => open.Contains(b) || keeps.Contains(b.Index))];
+        }
+
+        int Places(int bull) => Math.Max(Math.Max(1, Room(bull)), kept?.Count(k => k == bull) ?? 0);
         var result = ShotAssignment.Assign([.. placed], [.. open.Select(b => b.Declared!.Value)], scoring: [.. open.Select(b => b.Scoring)],
-            capacity: rule is null ? ShotAssignment.OneBullTakesAll([.. open.Select(b => b.Scoring)], placed.Count) : [.. open.Select(b => Math.Max(1, Room(b.Index)))],
-            nearestOnly: rule?.NearestOnly == true);
+            capacity: rule is null ? ShotAssignment.OneBullTakesAll([.. open.Select(b => b.Scoring)], placed.Count) : [.. open.Select(b => Places(b.Index))],
+            nearestOnly: rule?.NearestOnly == true,
+            kept: kept is null ? null : [.. kept.Select(k => k is { } bull ? open.FindIndex(b => b.Index == bull) : (int?)null)]);
         int? Index(int? position) => position is { } p && p >= 0 ? open[p].Index : null;
 
         var details = new List<ShotAssignmentDetail>(free.Count);
@@ -1186,6 +1196,32 @@ public sealed class MarkingSession
             Shots = [.. state.Shots.Select(s => bulls.TryGetValue(s.Id, out int? bull) ? s with { Bull = bull } : s)],
             Assignment = previous with { Method = result.Method, Reason = reason, Shots = [.. details], Refused = result.Refused is { } r ? new RefusedChain(open[r.EmptyBull].Index, open[r.CrowdedBull].Index, r.Shots) : null },
         };
+    }
+
+    /// <summary>
+    /// Question 124 (a), Alan's yes of 2026-12-26: a bull tapped under "Some bulls took two or more" keeps every hole nearest it, however many,
+    /// while no tapped bull is short of the two its tap promised. Where one is short, a hole nearest another tapped bull may be the one it is
+    /// missing, so null is returned and the sheet is matched with two places a tapped bull, as it always was. The bull each of
+    /// <paramref name="placed"/> stays at, or null for a hole to be matched.
+    /// </summary>
+    private static IReadOnlyList<int?>? KeptAtTapped(MarkingState state, AssignmentRule? rule, IReadOnlyList<PointD> placed, IReadOnlyDictionary<int, int> held)
+    {
+        if (rule is null || rule.NearestOnly)
+        {
+            return null;
+        }
+
+        // A bull said not to be fired at takes no hole, so a hole nearest it is judged by the nearest bull that was.
+        var bulls = state.Bulls.Where(b => !b.ByHand && rule.For(b.Index) > 0).ToList();
+        var tapped = bulls.Where(b => b.Scoring && rule.For(b.Index) > 1).Select(b => b.Index).ToHashSet();
+        if (tapped.Count == 0)
+        {
+            return null;
+        }
+
+        int?[] kept = [.. placed.Select(p => bulls.MinBy(b => Math.Pow(b.Declared!.Value.X - p.X, 2) + Math.Pow(b.Declared!.Value.Y - p.Y, 2))!.Index)
+            .Select(b => tapped.Contains(b) ? b : (int?)null)];
+        return tapped.All(b => held.GetValueOrDefault(b) + kept.Count(k => k == b) >= rule.For(b)) ? kept : null;
     }
 
     /// <summary>

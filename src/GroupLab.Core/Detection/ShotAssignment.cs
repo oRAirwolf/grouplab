@@ -84,6 +84,10 @@ public static class ShotAssignment
     /// two a bull on named bulls, NOTES-FROM-PLANNING.md entry 113 section 4, is matched with each such bull taking two.
     /// </param>
     /// <param name="nearestOnly">Every shot to its nearest bull, never matched, because the person said the sheet is to be read that way.</param>
+    /// <param name="kept">
+    /// Question 124 (a): the bull a shot stays at whatever the rest do, in the order of <paramref name="shots"/>, or null for one that is matched.
+    /// Its bull's <paramref name="capacity"/> must have a place for every shot kept there.
+    /// </param>
     /// <returns>
     /// Every shot's assignment, with bull indices into <paramref name="bulls"/>. The method is nearest-bull when either pool had more shots
     /// than bulls, and the reason says what happened in each pool.
@@ -100,13 +104,13 @@ public static class ShotAssignment
     }
 
     public static ShotAssignmentResult Assign(IReadOnlyList<PointD> shots, IReadOnlyList<PointD> bulls, double gateInches = double.PositiveInfinity, IReadOnlyList<bool>? scoring = null,
-        IReadOnlyList<int>? capacity = null, bool nearestOnly = false)
+        IReadOnlyList<int>? capacity = null, bool nearestOnly = false, IReadOnlyList<int?>? kept = null)
     {
         ArgumentNullException.ThrowIfNull(shots);
         ArgumentNullException.ThrowIfNull(bulls);
         if (scoring is null || scoring.Distinct().Count() < 2)
         {
-            return AssignPool(shots, bulls, gateInches, capacity, nearestOnly);
+            return AssignPool(shots, bulls, gateInches, capacity, nearestOnly, kept);
         }
 
         if (scoring.Count != bulls.Count)
@@ -129,7 +133,8 @@ public static class ShotAssignment
                 continue;
             }
 
-            var part = AssignPool([.. poolShots.Select(s => shots[s])], [.. poolBulls.Select(b => bulls[b])], gateInches, capacity is null ? null : [.. poolBulls.Select(b => capacity[b])], nearestOnly);
+            var part = AssignPool([.. poolShots.Select(s => shots[s])], [.. poolBulls.Select(b => bulls[b])], gateInches, capacity is null ? null : [.. poolBulls.Select(b => capacity[b])], nearestOnly,
+                kept is null ? null : [.. poolShots.Select(s => kept[s] is { } k && Array.IndexOf(poolBulls, k) is >= 0 and var at ? at : (int?)null)]);
             if (part.Method == AssignmentMethod.NearestBull)
             {
                 method = AssignmentMethod.NearestBull;
@@ -235,8 +240,12 @@ public static class ShotAssignment
         return longest;
     }
 
+    /// <summary>The cost of a place at another bull for a shot kept at its own: further than any page is wide, so it is never taken.</summary>
+    private const double NotItsBull = 1e7;
+
     /// <summary>One pool of bulls, every shot competing for it: the matching of the class summary.</summary>
-    private static ShotAssignmentResult AssignPool(IReadOnlyList<PointD> shots, IReadOnlyList<PointD> bulls, double gateInches, IReadOnlyList<int>? capacity = null, bool nearestOnly = false)
+    private static ShotAssignmentResult AssignPool(IReadOnlyList<PointD> shots, IReadOnlyList<PointD> bulls, double gateInches, IReadOnlyList<int>? capacity = null, bool nearestOnly = false,
+        IReadOnlyList<int?>? kept = null)
     {
         if (bulls.Count == 0)
         {
@@ -280,7 +289,7 @@ public static class ShotAssignment
             {
                 for (int j = 0; j < slots.Length; j++)
                 {
-                    slotCost[s, j] = cost[s, slots[j]];
+                    slotCost[s, j] = kept?[s] is { } own && own != slots[j] ? NotItsBull : cost[s, slots[j]];
                 }
             }
 

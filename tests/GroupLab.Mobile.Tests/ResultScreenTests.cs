@@ -1,3 +1,4 @@
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Headless.XUnit;
 using Avalonia.Interactivity;
@@ -459,12 +460,33 @@ public class ResultScreenTests
         page.Choose(ShotPattern.SomeTookMore);
         page.Tap(first);
         Assert.Contains(first, SheetReading.Doubled(view.GetVisualDescendants().OfType<BullsPage>().Single().Session.State.Rule));
-        Assert.Contains("1 of them with two shots", page.ReadBackText, StringComparison.Ordinal);
+        Assert.Contains("1 of them with two or more shots", page.ReadBackText, StringComparison.Ordinal);
 
         var rows = SheetReading.Rows(result.State.Bulls);
         page.Lay(LoadLayout.OneARow);
         page.SetLoad(rows[0], "Load A");
         Assert.Contains("row 1 as Load A", page.ReadBackText, StringComparison.Ordinal);
+        window.Close();
+    }
+
+    /// <summary>
+    /// Request 133 (issue 101): the question how the sheet was shot is also one line under Fix holes, before the figures, and opens the same page.
+    /// </summary>
+    [AvaloniaFact]
+    public void HowYouShotTheSheetIsAlsoOfferedUnderFixHoles()
+    {
+        var window = Started();
+        var view = new ResultView(Analyzed(Turned(0)), new ShotSetup(Calibre.Of(0.308), 3600), UnitSettings.Imperial, () => { });
+        window.Content = view;
+        Dispatcher.UIThread.RunJobs();
+        Button At(string id) => view.GetVisualDescendants().OfType<Button>().Single(b => Avalonia.Automation.AutomationProperties.GetAutomationId(b) == id);
+        double Top(Visual v) => v.TranslatePoint(new Avalonia.Point(0, 0), view)!.Value.Y;
+        Assert.True(Top(At("result-fix-holes")) < Top(At("result-how-shot-first")));
+        Assert.True(Top(At("result-how-shot-first")) < Top(view.GetVisualDescendants().OfType<ResultView.SheetPicture>().First()));
+
+        At("result-how-shot-first").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        Dispatcher.UIThread.RunJobs();
+        Assert.Single(view.GetVisualDescendants().OfType<BullsPage>());
         window.Close();
     }
 

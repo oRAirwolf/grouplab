@@ -566,6 +566,14 @@ public sealed class ResultView : UserControl, IOpenTarget
                 }, units, MarkTags.OuterRingInches(definition));
             }).Id("result-fix-holes"));
             picture.Children.Add(Screens.Dim("Move, add or remove a hole under a crosshair, with zoom and undo."));
+
+            // Request 133 (Alan's yes, 2026-12-26; issue 101): the question also stands here, because fixing holes comes first and the row further
+            // down was met only after it. One line, a plain first look; its design is still to come.
+            if (session.State.Bulls.Count(b => b.Scoring) > 1)
+            {
+                picture.Children.Add(Screens.Row("Some bulls took two or more? Say how you shot this sheet", null, () => ShowBulls()).Id("result-how-shot-first"));
+            }
+
             picture.Children.Add(picturePane);
             picture.Children.Add(litSays);
             picture.Children.Add(LinesSwitch(on => picturePane.LinesToBulls = on));

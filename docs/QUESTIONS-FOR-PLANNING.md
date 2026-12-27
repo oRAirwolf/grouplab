@@ -14,26 +14,10 @@ Questions going out from the Claude Code session to the planning session, which 
 
 ## Answered, and moved
 
-These 69 are in [`docs/notes/archive/questions-answered.md`](notes/archive/questions-answered.md), whole. They are listed here so a
+These 70 are in [`docs/notes/archive/questions-answered.md`](notes/archive/questions-answered.md), whole. They are listed here so a
 number is never reused and a question is never lost:
 
-> 123, 122, 121, 120, 119, 118, 117, 116, 115, 114, 113, 112, 111, 110, 109, 108, 107, 106, 105, 104, 103, 102, 101, 100, 99, 98, 97, 96, 95, 94, 93, 92, 91, 90, 89, 88, 87, 86, 85, 84, 83, 82, 81, 80, 79, 78, 77, 76, 75, 74, 73, 72, 71, 70, 69, 68, 66, 65, 64, 63, 62, 61, 60, 59, 58, 57, 43, 36, 34.
-
----
-
-## 2026-12-26, question 124: should a bull tapped under "Some bulls took two or more" take more than two?
-
-**Status: open (request 133 asks Alan).** Entry 407 section 2.1 words the answer "Some bulls took two or more", and `SheetReading.Rule` gives each tapped
-bull exactly two places. Found from issue 101's photo. Measured on drawn sheets with `MarkingSession`: a 5 by 5 sheet with one shot on bulls 1, 2 and 13 and
-three on bull 7, bull 7 tapped, reads 2 on bull 7 and 1 on bull 8; a 3 by 3 sheet with four on each of two tapped bulls spreads them over six bulls.
-"Every hole to its nearest bull" reads both right. A sheet with more holes than places is not affected, because nothing is matched then.
-
-- **(a) A tapped bull takes every hole nearest it, never fewer than two places, but only while no other tapped bull is short of its two.** Otherwise it reads as today.
-  A sheet of two on each bull with one stray shot keeps today's better reading. **My choice.** Cost: a day's work with a run over every local scan.
-- **(b) Tapping again counts up: two, three, four, then one.** Exact, and tedious for a bull that took ten.
-- **(c) Leave it and change the words** to "Some bulls took two". No risk, and three on a bull then has only the nearest-bull answer.
-
-Until it is answered, the line shown while tapping says to choose the third answer for three or more.
+> 124, 123, 122, 121, 120, 119, 118, 117, 116, 115, 114, 113, 112, 111, 110, 109, 108, 107, 106, 105, 104, 103, 102, 101, 100, 99, 98, 97, 96, 95, 94, 93, 92, 91, 90, 89, 88, 87, 86, 85, 84, 83, 82, 81, 80, 79, 78, 77, 76, 75, 74, 73, 72, 71, 70, 69, 68, 66, 65, 64, 63, 62, 61, 60, 59, 58, 57, 43, 36, 34.
 
 ---
 

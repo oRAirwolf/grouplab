@@ -76,7 +76,7 @@ public sealed partial class MainWindow
             panel.Children.Add(new Border { Child = card, Classes = { AppStyles.ResultCard } });
         }
 
-        tookTwoButton = new ToggleButton { Content = "Tap the bulls that took two" };
+        tookTwoButton = new ToggleButton { Content = "Tap the bulls that took two or more" };
         tookTwoButton.Click += (_, _) => TapBulls(tookTwoButton.IsChecked == true ? BullTaps.TookTwo : BullTaps.None);
         firedAtButton = new ToggleButton { Content = "Tap the bulls you fired at" };
         firedAtButton.Click += (_, _) => TapBulls(firedAtButton.IsChecked == true ? BullTaps.FiredAt : BullTaps.None);
@@ -95,7 +95,7 @@ public sealed partial class MainWindow
         status.Text = pattern switch
         {
             ShotPattern.Nearest => "Every shot goes to its nearest bull, and a bull holding more than one is not raised.",
-            ShotPattern.SomeTookMore => "Tap the bulls that took two on the sheet.",
+            ShotPattern.SomeTookMore => "Tap the bulls that took two or more on the sheet.",
             _ => "One shot a bull, matched.",
         };
         TapBulls(tapping);
@@ -196,7 +196,7 @@ public sealed partial class MainWindow
         unusedLine.IsVisible = unusedLine.Text.Length > 0;
         tappingSays.Text = tapping switch
         {
-            BullTaps.TookTwo => "Click each bull that took two shots on the sheet; click it again for one. Press the button again when done. " + SheetReading.ThreeOrMore,
+            BullTaps.TookTwo => "Click each bull that took two or more shots on the sheet; click it again for one. " + SheetReading.ThreeOrMore + " Press the button again when done.",
             BullTaps.FiredAt => "Click each bull to say you fired at it, or to take it out. Press the button again when done.",
             _ => "",
         };

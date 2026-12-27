@@ -267,7 +267,7 @@
       "key": "groups-plain",
       "group": "Reading a target",
       "name": "How you shot the sheet, in plain words",
-      "sentence": "Groups asks How did you shoot this sheet? with three cards: one shot on each bull, some bulls took two or more, or every hole to its nearest bull. Bulls you left blank are found by themselves, you tap the ones that took two or the ones you fired at, and Loads on this sheet sets one load, one a row, one a column or your own pick. Bulls you used for sighters can be set aside, so their shots count in no load. A line reads it back before you accept.",
+      "sentence": "Groups asks How did you shoot this sheet? with three cards: one shot on each bull, some bulls took two or more, or every hole to its nearest bull. Bulls you left blank are found by themselves, you tap the ones that took two or more, which keep every hole nearest them, or the ones you fired at, and Loads on this sheet sets one load, one a row, one a column or your own pick. Bulls you used for sighters can be set aside, so their shots count in no load. A line reads it back before you accept.",
       "shot": "groups",
       "platforms": [
         "Windows",
@@ -280,6 +280,8 @@
       "note": ["The Groups section now asks how you shot the sheet in plain words", "More than one load on this sheet?",
         "On How you shot this sheet, Some bulls took two or more now stays chosen",
         "While you tap the bulls that took two shots",
+        "A bull you tap under Some bulls took two or more now keeps every hole nearest it",
+        "How you shot this sheet can now be opened from a line under Fix holes",
         "You can now set a bull aside as a sighter"],
       "tour": "marking",
       "guide": "4-mark-it-and-settle-the-review-queue",

@@ -1,5 +1,7 @@
-**Open: 19.** Most urgent: none is; the smallest is **74**, one photo of a target on a table, whenever suits.
+**Open: 18.** Most urgent: none is; the smallest is **74**, one photo of a target on a table, whenever suits.
 **GroupLab is public on Google Play** (not a request, 2026-12-26): https://play.google.com/store/apps/details?id=org.grouplab.app opens for anybody. With your tick, Google took nightly 281 at 05:28 UTC and the page was open by 06:35 UTC; the site, the README and the guides say so. Your own Discord announcement can go out.
+**Request 133, your two yeses, built** (not a request, 2026-12-26): a bull you tap under "Some bulls took two or more" now keeps every hole nearest it, however many, unless another bull you tapped is short of its two; and on the phone a line under Fix holes opens How you shot this sheet. In the next nightly after 283. The Discord reply goes out once that build is up. **DESIGN NEEDED:** how that line should look; it is a plain row for now.
+**The Oracle setup script, your 25 December question, confirmed done** (not a request): `oracle-reader.sh` asks for an email and hands it to Oracle with `--email`, and turns off every way to sign in but the API key. It went in on 24 December (aebe2bf7). Checked by reading it and by its syntax, not run again on your account. The line shown under request 106 fetches the older script; that one could not find its own policy, so to undo it ask Code for a new line.
 **Error report 100, fixed** (not a request, 2026-12-26): "Some bulls took two or more" went back to one shot each the moment it was pressed, on the phone and the computer. It now stays. In nightly 282. The person also posted it in the Discord (issue 101); the bot answered with a way round it, then corrected that after their reply (https://discord.com/channels/1552250707237933066/1586272901299183727), and answers again when the fix is out. Their photo showed a second fault, request 133.
 **Error report 99, your yes to both, built** (not a request, 2026-12-26): when GroupLab starts on Android 11 or later it now reads the phone's own reason for how the last run ended (a crash, short of memory, swiped away) and writes it in the log, and in the report where GroupLab had closed by itself. Test Lab's phones open Check your printer every day and stay on it for 30 seconds. In nightly 282, and seen working on the Android emulator. What closed that one phone is still not known; the next such report will say.
 **Entry 533, the 25 December consistency audit, done** (not a request): sighters and marking one bull by hand now count as changes a person suggested, in the total on the releases page and the README, and a check stops that credit being dropped again.
@@ -153,7 +155,7 @@ Working from the terminal, 18 October: entries 441, 442 and 443 taken; nothing i
 **Corner brackets** (entry 375, not a request): a 2 mm gap at the corners made the target read 2 to 3 percent large, 10 mm up to 12; now the printed codes alone give the scale, 0.03 to 0.13 percent at any gap or however roughly they are cut, and the corners come from the paper's own edges.
 
 <!-- automation-week: written by scripts/automation-report.py each week; not a request -->
-**This week, by itself** (not a request): backed up on 25 December (4220 MB, backup-2026-12-25); the restore test passed on 20 December; 3 archived submissions copied here; cleanup freed 0 MB; on the server, workers deleted or archived: archive 3; the server's own backup is from 2026-12-19; the Oracle boot volume backups are not seen by this report: Alan can check them in the Oracle console, under Boot Volume Backups, whenever he wants.
+**This week, by itself** (not a request): backed up on 26 December (4237 MB, backup-2026-12-26); the restore test passed on 20 December; 0 archived submissions copied here; cleanup freed 0 MB; on the server, workers deleted or archived: archive 3; the server's own backup is from 2026-12-19; the Oracle boot volume backups are not seen by this report: Alan can check them in the Oracle console, under Boot Volume Backups, whenever he wants.
 <!-- /automation-week -->
 **About that restore test** (Code, 11 October): the bundle's head ac0c1ff was entry 409's commit as first made on this computer; it was rebased onto the screenshot job's commit before it was pushed, and is on GitHub as e740a25a. Nothing is missing; the next weekly run tests a pushed head.
 
@@ -435,6 +437,8 @@ found is handwriting and shadows, so nothing is worse. A yes lets Code change tw
 
 ## 133. Two yes or no answers from the Discord bug report about bulls with two or more shots, one minute, whenever suits (issue 101, question 124)
 
+**Answered 2026-12-26: yes, yes. Both built**, in the next nightly after 283. As it was asked:
+
 **Opened 2026-12-26.** A person on the Discord hit both of these on a sheet with 7, 3 and 10 shots on three bulls.
 
 1. **Should a bull you tap under "Some bulls took two or more" take three or more shots, as the words say?** Today it takes exactly two, and a third shot can be
@@ -442,7 +446,7 @@ found is handwriting and shadows, so nothing is worse. A yes lets Code change tw
 2. **Should How you shot this sheet also be offered beside Fix holes?** Today it is near the bottom of the result, so the person met it after fixing every hole. I
    recommend yes, as one line under the Fix holes button. That is a look question too (DESIGN NEEDED).
 
-**A good answer:** "133: yes, yes", or what you would rather have. Until then, the page tells people to choose "Every hole to its nearest bull" for three or more.
+**A good answer:** "133: yes, yes", or what you would rather have. The page used to tell people to choose "Every hole to its nearest bull" for three or more; it no longer has to.
 
 ## 130. The four posts on the public GitHub page: how should they be answered? One minute, whenever suits (entry 529 finding 8)
 

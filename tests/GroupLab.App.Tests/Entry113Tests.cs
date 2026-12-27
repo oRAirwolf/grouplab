@@ -278,7 +278,7 @@ public class Entry113Tests
 
             window.TapBullForGroups(first[^1].Index);
             Assert.Equal(10, window.Session.State.Rule!.PerBull.Count);
-            Assert.Contains("10 of them with two shots", window.ReadBackText, StringComparison.Ordinal);
+            Assert.Contains("10 of them with two or more shots", window.ReadBackText, StringComparison.Ordinal);
 
             window.ChooseShotPattern(ShotPattern.Nearest);
             Assert.True(window.Session.State.Rule!.NearestOnly);

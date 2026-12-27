@@ -573,6 +573,20 @@ Ballistics' own words. The computer is unchanged. Held by
 - **Nightly 280 had published** (16:37 UTC) and is on the internal and closed tracks; nothing needed rerunning.
 - **Request 61: yes**, waiting for the iPad on the cable. **70 and 16: closed.** **The iPad's driver: A**, a standing yes for that driver.
 
+## Request 133: two or more on a tapped bull, and the question beside Fix holes (2026-12-26)
+
+- **Alan: "133: yes, yes."** Question 124 (a) is built. `MarkingSession.KeptAtTapped` keeps every hole nearest a tapped bull there, however many, while
+  every tapped bull has its two; where one is short, the sheet is matched with two places a tapped bull, as before. The other bulls are still matched one to one.
+- **What follows from it:** `ReviewQueue` no longer calls such a bull doubled, and the count it expects rises with the bull's own holes, so five on one
+  bull do not hide a bull with none. A bull said not to be fired at takes none. The read-back says "with two or more shots".
+- **Measured.** Drawn sheets: 7, 3 and 10 on three bulls stay (issue 101's sheet), 4 and 4 on a 3 by 3 stay, and a stray still goes back to a tapped bull that is
+  short (`TwoOrMoreTests`, seven cases). Real: six scans, every bull with two or more holes nearest it tapped, 9 of 9 bulls on two sheets kept them all; the
+  other four have no such bull. The scratch run was deleted. No saved session changes: a reopened one is not matched again.
+- **Phone:** one line under Fix holes opens How you shot this sheet, a plain first look (DESIGN NEEDED).
+- **`oracle-reader.sh`, asked on 25 December: done already**, in aebe2bf7 of 24 December. `oci iam user create` gets `--email` where Oracle wants one, and
+  `update-user-capabilities` leaves only API keys on. Confirmed by reading it on main and by `bash -n`, not by another run on Alan's account. The
+  line in request 106 is pinned to the first script (ca0da5ae), whose undo misses its own policy; a new undo line has to name aebe2bf7 or later.
+
 ## Requests 106 and 62: the first real runs of the two setup scripts (2026-12-24)
 
 - **Oracle**: secrets set. The look got 404 NotAuthorizedOrNotFound: ListBootVolumeBackups also needs VOLUME_INSPECT (Oracle's policy
@@ -671,7 +685,7 @@ Older results, whole and unedited, banded by the entry they belong to. Nothing h
 - [`docs/notes/archive/results-426-450.md`](notes/archive/results-426-450.md), entries 426 to 450, 27 section(s).
 - [`docs/notes/archive/results-451-475.md`](notes/archive/results-451-475.md), entries 451 to 475, 35 section(s).
 - [`docs/notes/archive/results-476-500.md`](notes/archive/results-476-500.md), entries 476 to 500, 22 section(s).
-- [`docs/notes/archive/results-501-525.md`](notes/archive/results-501-525.md), entries 501 to 525, 29 section(s).
+- [`docs/notes/archive/results-501-525.md`](notes/archive/results-501-525.md), entries 501 to 525, 30 section(s).
 - [`docs/notes/archive/results-milestones.md`](notes/archive/results-milestones.md), the milestone work, before results were written per entry, 145 section(s).
 
 ## Decision log
