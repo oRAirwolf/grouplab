@@ -15,6 +15,12 @@
       38,
       38
     ],
+    "Analyze sighters": [
+      1045,
+      134,
+      124,
+      13
+    ],
     "Ballistics": [
       4,
       122,
@@ -39,10 +45,10 @@
       34,
       34
     ],
-    "Detect on a GroupLab sheet": [
-      805,
+    "Detect again, keeping 1": [
+      831,
       46,
-      192,
+      166,
       27
     ],
     "Discard edits": [
@@ -59,7 +65,7 @@
     ],
     "Every hole to its nearest bull, however many. Nothing is asked.": [
       1058,
-      321,
+      357,
       313,
       40
     ],
@@ -71,7 +77,7 @@
     ],
     "I will pick bulls": [
       1045,
-      725,
+      681,
       116,
       27
     ],
@@ -89,7 +95,7 @@
     ],
     "Load for every bull": [
       1133,
-      768,
+      724,
       160,
       32
     ],
@@ -101,25 +107,25 @@
     ],
     "One a column": [
       1218,
-      694,
+      650,
       108,
       27
     ],
     "One a row": [
       1128,
-      694,
+      650,
       86,
       27
     ],
     "One load": [
       1045,
-      694,
+      650,
       79,
       27
     ],
     "One shot on each bull I used. GroupLab asks about any bull that seems to hold two.": [
       1058,
-      165,
+      201,
       313,
       40
     ],
@@ -152,12 +158,6 @@
       93,
       34,
       34
-    ],
-    "Put this away": [
-      1047,
-      624,
-      106,
-      27
     ],
     "Redo (Ctrl+Y)": [
       547,
@@ -221,7 +221,7 @@
     ],
     "Some bulls took two or more. Then tap those bulls on the sheet.": [
       1058,
-      243,
+      279,
       313,
       40
     ],
@@ -233,13 +233,13 @@
     ],
     "Tap the bulls that took two or more": [
       1047,
-      434,
+      470,
       234,
       27
     ],
     "Tap the bulls you fired at": [
       1047,
-      469,
+      505,
       173,
       27
     ],

@@ -89,13 +89,13 @@
     ],
     "Leave the count": [
       1060,
-      386,
+      359,
       120,
       27
     ],
     "Lines to bulls": [
       1045,
-      659,
+      632,
       105,
       32
     ],
@@ -107,19 +107,19 @@
     ],
     "NEXT, 2. Contested assignment, the shot on bull 2": [
       1045,
-      541,
+      514,
       339,
       27
     ],
     "NEXT, 3. Possibly two holes, the shot on bull 14": [
       1045,
-      576,
+      549,
       339,
       27
     ],
     "NOW, 1. Count differs from rounds fired, the shot on bull 14": [
       1045,
-      489,
+      462,
       339,
       44
     ],
@@ -167,7 +167,7 @@
     ],
     "ReviewQueue": [
       1045,
-      163,
+      136,
       339,
       440
     ],
@@ -239,7 +239,7 @@
     ],
     "The shot on bull 14 is two shots": [
       1060,
-      355,
+      328,
       216,
       27
     ],
