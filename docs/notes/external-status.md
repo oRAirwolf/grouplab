@@ -3,22 +3,24 @@
 Written by scripts/status-note.py from the testflight and store status workflows (entries 335 and 336), only when a state changes. Both sessions read it at the start of a run; anything here that needs Alan goes into for-alan.md the same day.
 
 <!-- status:testflight -->
-## TestFlight, 2026-12-27 09:28 UTC
+## TestFlight, 2026-12-27 16:39 UTC
 
-- Build 284 for Public Beta: waiting for beta review, review waiting for review.
+- Build 285 added to Public Beta, with its release notes as What to Test.
+- Build 285 submitted for Beta App Review.
+- Build 285 for Public Beta: waiting for beta review, review waiting for review.
 - Both groups have build 283.
-- GroupLab Team also has build 284, newer than Public Beta's; it was added by hand and is left there.
+- GroupLab Team also has build 285, 284, newer than Public Beta's; it was added by hand and is left there.
 - Mac testers: Mac build 283 is with Apple's beta review; nothing newer is added until it is decided.
 - Apple approved Mac build 281 for Mac testers, who can install it; Alan copies the public link from App Store Connect (Apps, GroupLab, TestFlight, Mac testers, Public Link). The link is never written here.
 <!-- /status:testflight -->
 
 <!-- status:app-store -->
-## The App Store version, 2026-12-27 09:28 UTC
+## The App Store version, 2026-12-27 16:39 UTC
 
-- App Store version 1.0.283 (build 283): waiting for review.
+- App Store version 1.0.285 (build 285): waiting for review.
 - The App Store page: https://apps.apple.com/app/id6817635137
-- On the App Store now: version 1.0.280; TestFlight stays the way in.
-- App Store, iPhone and iPad: version 1.0.283 (build 283) is waiting for review; build 284 waits until the review ends.
+- On the App Store now: version 1.0.283; TestFlight stays the way in.
+- App Store, iPhone and iPad: build 285 submitted for App Review as version 1.0.285, released by itself once approved.
 - App Store, Mac: version 1.0.283 (build 283) is waiting for review; build 284 waits until the review ends.
 <!-- /status:app-store -->
 
