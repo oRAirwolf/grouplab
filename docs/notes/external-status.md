@@ -43,9 +43,9 @@ Written by scripts/status-note.py from the testflight and store status workflows
 <!-- /status:store-search -->
 
 <!-- status:play -->
-## Google Play production, 2026-12-27 13:35 UTC
+## Google Play production, 2026-12-29 06:02 UTC
 
-- Production: nothing sent, production already has version code 285.
+- Production: nothing sent, production already has version code 286.
 <!-- /status:play -->
 
 ## Google Play production application, written by hand (request 125, not a status block)
