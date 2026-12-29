@@ -3,10 +3,8 @@
 Written by scripts/status-note.py from the testflight and store status workflows (entries 335 and 336), only when a state changes. Both sessions read it at the start of a run; anything here that needs Alan goes into for-alan.md the same day.
 
 <!-- status:testflight -->
-## TestFlight, 2026-12-29 06:03 UTC
+## TestFlight, 2026-12-29 06:04 UTC
 
-- Build 286 added to Public Beta, with its release notes as What to Test.
-- Build 286 submitted for Beta App Review.
 - Build 286 for Public Beta: waiting for beta review, review waiting for review.
 - Both groups have build 285.
 - GroupLab Team also has build 286, newer than Public Beta's; it was added by hand and is left there.
@@ -15,12 +13,12 @@ Written by scripts/status-note.py from the testflight and store status workflows
 <!-- /status:testflight -->
 
 <!-- status:app-store -->
-## The App Store version, 2026-12-29 06:03 UTC
+## The App Store version, 2026-12-29 06:04 UTC
 
 - App Store version 1.0.286 (build 286): waiting for review.
 - The App Store page: https://apps.apple.com/app/id6817635137
 - On the App Store now: version 1.0.285; TestFlight stays the way in.
-- App Store, iPhone and iPad: build 286 submitted for App Review as version 1.0.286, released by itself once approved.
+- App Store, iPhone and iPad: version 1.0.286 (build 286) is waiting for review.
 - App Store, Mac: version 1.0.283 (build 283) is waiting for review; build 285 waits until the review ends.
 <!-- /status:app-store -->
 
