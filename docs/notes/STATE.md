@@ -30,7 +30,7 @@ If something here disagrees with the logs, the logs are right and this file is o
 - **Entry 532**, in nightly 281: the picture check, first log lines, sighters and one bull by hand. **Entry 535** (Alan's picks): the card under Fix holes, and sighters gray and hand-marked bulls blue on every picture. **Entry 534**: a scan's marks judged sooner, an article, the audit. Both in nightly 285. **Owed:**
   the iPad's own `read.capture` time, and Test Lab's `read.holes` marks time on a build with entry 537, in PERFORMANCE.md.
 - **Entry 537** (Alan's queue): the empty Sighter tag (issue 11) was a clip that lost the words of a picture made into a file on Android; the ring is now
-  arcs (`LookInk.FreeArcs`). Torn fibers are searched from their set cells only. The emulator shares a session and the computer opens it. In the next nightly, with entry 536's Correction line.
+  arcs (`LookInk.FreeArcs`). Torn fibers are searched from their set cells only. The emulator shares a session and the computer opens it. In nightly 286, with entry 536's Correction line.
 - **Report 100** (2026-12-26): "Some bulls took two or more" went back by itself, phone and computer; fixed, in nightly 282,
   whose notes also carry entry 533's correction. Its Discord thread (101) led to **request 133, yes to both, built**: a tapped bull keeps every hole
   nearest it (question 124 (a)), and a line under Fix holes opens How you shot this sheet. In nightly 284; the reply is posted and 101 closed.
@@ -76,8 +76,8 @@ Two, in `docs/QUESTIONS-FOR-PLANNING.md` (124 answered (a), 2026-12-26; 123 answ
 
 ## Builds and the site
 
-- **Last nightly:** 1.0.0-nightly.285 (2026-12-27), entries 534 and 535; none since: only notes and pictures. The stores follow by their workflows. GitHub had few
-  Mac runners: a Mac job cancelled with no steps is that, and is rerun (the gate on 71338837 stays red for it; a7ed7146, the same code, passed).
+- **Last nightly:** 1.0.0-nightly.286 (2026-12-29), entry 537 with entry 536's Correction line. The stores follow by their workflows. GitHub had few
+  Mac runners: a Mac job cancelled with no steps after about 15 minutes is that, and is rerun (286 needed it).
 - **The site** follows main by itself (website.yml), and after the Store's version, a changed App Store or Mac App Store line (entry 530) and
   either screenshot job (entry 476).
 
