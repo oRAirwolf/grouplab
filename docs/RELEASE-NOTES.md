@@ -12,6 +12,23 @@ GroupLab 1.0 is ready to use and still in active development, so a new build arr
 
 ---
 
+## 1.0.0-nightly.286
+
+**2026-12-29**, commit `c586dc7`. Nightly.
+
+**What you will notice**
+
+- On Android, a shared picture of a sheet with a sighter bull could lose its words, such as the Sighter tag; the words now stay.
+- With your caliber entered, finding the holes on a scan is a little faster again, and the holes it finds are the same.
+
+**Under the hood**
+
+- Correction: the line under Fix holes that opens How you shot this sheet, new in nightly 284, was suggested by a person on the Discord, and its notes did not say so.
+
+[Downloads for this build](https://github.com/oRAirwolf/grouplab/releases/tag/v1.0.0-nightly.286)
+
+---
+
 ## 1.0.0-nightly.285
 
 **2026-12-27**, commit `3f32b93`. Nightly.
