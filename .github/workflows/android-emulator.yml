@@ -217,6 +217,33 @@ jobs:
           disable-animations: true
           script: bash scripts/android-force-stop.sh apk/grouplab-dev-x86_64.apk android-force-stop
 
+      # Entry 537 section 3, PROOF-CHECKLIST.md row 27: Share this session pressed on the emulator, Android's share sheet open, and the file it
+      # was given opened in the computer's own window.
+      - name: A session shared from the phone
+        id: share
+        if: ${{ !cancelled() && !inputs.only_testlab && !inputs.only_printer_check && steps.build.outcome == 'success' }}
+        uses: reactivecircus/android-emulator-runner@v2
+        timeout-minutes: 15
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          ram-size: 4096M
+          disk-size: 6000M
+          force-avd-creation: false
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back emulated
+          disable-animations: true
+          script: bash scripts/android-share.sh apk/grouplab-dev-x86_64.apk android-share
+
+      - name: The shared session opens on the computer
+        if: ${{ !cancelled() && steps.share.outcome == 'success' }}
+        run: |
+          file=$(ls "$PWD"/android-share/shared.* | head -1)
+          GROUPLAB_PHONE_SESSION="$file" dotnet test tests/GroupLab.App.Tests --filter "FullyQualifiedName~ASessionSharedFromARunningPhoneOpensInTheWindow" > share-test.log 2>&1 \
+            || { grep -E "error|Failed|Assert" share-test.log | head -20; echo "::error::the session the phone shared did not open on the computer"; exit 1; }
+          echo "### A session shared from the emulated phone opened on the computer with its $(cat android-share/shots.txt) marks." >> "$GITHUB_STEP_SUMMARY"
+
       # Question 90 (b): the phone's published screenshots, taken here at each pictured device's size, light and dark, and committed
       # when they changed, with the nightly they were taken on. A push made with this job's token starts no workflow.
       - name: The phone's screenshots
@@ -326,6 +353,7 @@ jobs:
             android-touch
             android-audit
             android-force-stop
+            android-share
             android-screens
             android-quality
             android-perf

@@ -82,4 +82,73 @@ public class WhiteBackerSpeedTests
         Assert.Contains(Read((int)RenderDifferenceHoleDetector.SpeckColourAtMost), RenderDifferenceHoleDetector.IsFibresHole);
         Assert.Empty(Read((int)RenderDifferenceHoleDetector.SpeckColourAtMost + 1));
     }
+
+    /// <summary>Entry 537 section 2: the starting points come from counts kept up row by row, and must be those of adding up every square whole, in the same order.</summary>
+    [Theory]
+    [InlineData(90, 170, 7, 0.06)]
+    [InlineData(131, 77, 11, 0.05)]
+    [InlineData(64, 300, 3, 0.04)]
+    [InlineData(23, 23, 11, 0.2)]
+    [InlineData(20, 60, 11, 0.2)]
+    public void TheStartingPointsAreThoseOfEverySquareAddedUp(int w, int h, int half, double share)
+    {
+        var mask = Mask(w, h, share, w * h);
+        // An empty stretch, longer than a square, so the counts are begun afresh below it.
+        mask.AsSpan(h / 3 * w, Math.Min(h / 4, 40) * w).Clear();
+        double square = ((2 * half) + 1) * ((2 * half) + 1);
+        var plain = new List<(double Fill, int X, int Y)>();
+        for (int y = half; y < h - half - 1; y += 2)
+        {
+            for (int x = half; x < w - half - 1; x += 2)
+            {
+                int count = 0;
+                for (int v = y - half; v <= y + half; v++)
+                {
+                    for (int u = x - half; u <= x + half; u++)
+                    {
+                        count += mask[(v * w) + u];
+                    }
+                }
+
+                if (count / square >= RenderDifferenceHoleDetector.FibresFillAtLeast)
+                {
+                    plain.Add((count / square, x, y));
+                }
+            }
+        }
+
+        Assert.Equal(plain.OrderByDescending(s => s.Fill).Select(s => (s.X, s.Y)), RenderDifferenceHoleDetector.Seeds(new(mask, w, h), w, h, half));
+    }
+
+    [Fact]
+    public void ADiscsCentroidIsThatOfEveryCellAskedOneByOne()
+    {
+        const int W = 83, H = 61;
+        var random = new Random(537);
+        foreach (double share in new[] { 0, 0.01, 0.1, 0.9 })
+        {
+            var mask = Mask(W, H, share, (int)(share * 100));
+            var cells = new RenderDifferenceHoleDetector.SetCells(mask, W, H);
+            for (int k = 0; k < 400; k++)
+            {
+                // Whole places and whole radii too, where cells lie exactly on the disc's edge.
+                double r = k % 2 == 0 ? random.Next(1, 20) : 1 + (random.NextDouble() * 19);
+                double cx = k % 4 < 2 ? random.Next(0, W) : random.NextDouble() * (W - 1), cy = k % 4 < 2 ? random.Next(0, H) : random.NextDouble() * (H - 1);
+                double sx = 0, sy = 0;
+                int n = 0;
+                for (int y = Math.Max(0, (int)(cy - r)); y <= Math.Min(H - 1, (int)(cy + r)); y++)
+                {
+                    for (int x = Math.Max(0, (int)(cx - r)); x <= Math.Min(W - 1, (int)(cx + r)); x++)
+                    {
+                        if (mask[(y * W) + x] != 0 && ((x - cx) * (x - cx)) + ((y - cy) * (y - cy)) <= r * r)
+                        {
+                            (sx, sy, n) = (sx + x, sy + y, n + 1);
+                        }
+                    }
+                }
+
+                Assert.Equal(n == 0 ? (cx, cy, 0) : (sx / n, sy / n, n), cells.Centroid(cx, cy, r));
+            }
+        }
+    }
 }

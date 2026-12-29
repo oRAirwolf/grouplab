@@ -54,9 +54,9 @@ run again on 2026-10-21 and passed, with the test-data release's files (checked 
 | 20 | Chronograph strings by hand | A sheet shot bull 1 to bull 25 in order with the Garmin Xero recording, its string number on the load block (a range and a chronograph) |
 | 24 | Velocity regression | The same sheet and string as 20, paired shot for shot (a range and a chronograph) |
 | 25 | Hit probability at another distance | One load, a five shot group at 100 yards and another at 300, each on its own load sheet (a range with 300 yards) |
-| 27 | The result on the phone, shared sessions | One session shared from a phone through Android's share sheet and opened on the desktop (a phone sitting); the desktop's half is held by `SessionFileTests`, but no test carries a file from the phone's own Share this session to the desktop's window, and that would need the emulator run to share and hand the file back |
+| 27 | The result on the phone, shared sessions | **Proven on the Android emulator** (entry 537, below): GroupLab's own Share this session, Android's share sheet, and the file opened in the computer's window |
 | 28 | The Targets screen on the phone | A sheet printed from the phone's Targets screen, scanned and measured (a printer) |
-| 29 | Signed APK, development build, Play internal test | The Play internal test copy installed from Google Play beside the other two on one real phone (request 50) |
+| 29 | Signed APK, development build, Play internal test | One start of the copy installed from Google Play on a real phone; it replaces the signed APK, so the two cannot sit side by side (entry 537) |
 | 30 | Marking by hand on the phone | A shot store-bought target marked by hand on both phones, against request 9's click noise (a person and the phones) |
 
 Outside the 31, the two lines the README adds: **the rest of the desktop from the keyboard** (entry 442) has no gate, and a person using
@@ -80,6 +80,29 @@ whole Core suite (3,181 passed, the only failure the inbox line while this entry
 commit 9a38be6c, including every one of them; `grouplab bench --gate docs/performance-baseline.json` passed (row 31). So the rows proven
 by tests, 6, 8, 11, 12, 13, 15, 16, 21 and 23, and the rows met, 7, 17, 18, 22, 26 and 31, still hold today.
 
+## Entry 537 item 3, 2026-12-29: every row read again, one more proven
+
+**Row 27 is proven and is Done in the README.** On the Android emulator GroupLab Dev read the sample sheet and its own Share this session was
+pressed; Android's share sheet opened on the file, "Sharing 1 file"; and that file, opened in the computer's own window, held all 25 marks the
+phone said it shared, with its scale and its picture (`scripts/android-share.sh`,
+`SessionFileTests.ASessionSharedFromARunningPhoneOpensInTheWindow`, run 52431890318). It now runs for every nightly that changes the
+application. An iPhone's share sheet has not been tried this way.
+
+**Row 29 asked for something no phone can do.** The signed APK and the copy from Google Play carry one package name, `org.grouplab.app`, so
+one replaces the other; only GroupLab Dev sits beside either, which was shown on 2026-10-12. What is left is one start of the copy installed from
+Google Play on a real phone. GroupLab is open to everyone there, so Alan's own phone is enough, and it needs no other build beside it.
+
+**The other 14 were read again and none can be proven by a machine alone.**
+
+| rows | why not |
+|---|---|
+| 1, 2, 4 (its first half), 20, 24, 25 and 30 | a sheet shot at the range; none has come in since entry 472 |
+| 14, 19 and 28 | a sheet on real paper: one word that paper is in, and Code prints, and scans it once it is on the glass (entry 531) |
+| 9 and 10 | the gate is a person's two minutes |
+| 3, 4 (its second half) and 5 (point 2) | a change to detection or a gate restated by planning, as said under entry 484 |
+
+So **15 of the 31** are still built, not proven, where 16 were. The rows proven by tests were run again with the whole suites for this entry.
+
 ## Entry 472 section 5, 2026-10-24: each line still needing Alan, smallest first
 
 Read again on 2026-10-24. Nothing new has come into `grouplab-local` since entry 464 (the range kit in `range-next` is still waiting for
@@ -89,8 +112,8 @@ line is one thing to do, what it proves, and about how long it takes, the shorte
 
 | # | What Alan does | Proves | About |
 |---|---|---|---|
-| 1 | At the phone sitting, share one session from the Fold 7 with Share this session and open the file on the computer (both ends are held by `SessionFileTests` and `Entry472ShareTests`; this is Android's share sheet between them) | 27 | 5 minutes |
-| 2 | At the phone sitting, install the Play internal test copy beside the signed APK and GroupLab Dev on one phone, and start each (request 50) | 29 | 10 minutes |
+| 1 | **Nothing now: proven on the emulator, entry 537** (was: share one session from the Fold 7 and open the file on the computer) | 27 | |
+| 2 | Install GroupLab from Google Play on one phone and start it (entry 537: it replaces a copy from the download page, so the three were never possible side by side) | 29 | 3 minutes |
 | 3 | At the computer, correct the wrong-bull scan's misassignments with the keyboard alone, detailed logging on | 9 and 10 | 10 minutes |
 | 4 | Turn on sync on the computer and one phone, on one cloud folder, and change one session on each | sync, first half | 10 minutes, then weeks of ordinary use with one device away for some days |
 | 5 | Print one sheet with GroupLab's own Print on Windows and scan it at 600 dpi | 14 | 15 minutes |
@@ -141,9 +164,9 @@ Results are from 2026-10-01 unless a date says otherwise. "Proposed" marks a gat
 | 24 | Velocity regression | Proposed: one real string paired with its shots | Not measurable: no paired string. |
 | 25 | Hit probability at another distance | Proposed: the prediction against a group measured at the second distance | Not measurable: no load shot at two distances. |
 | 26 | The camera capture path | Phase 6 gate: camera capture and lens distortion fitted on the device | **Measured.** The four Fold 7 captures of 2026-09-29, as the phone itself marked them: lens distortion fitted on the phone in every one; 97 of 100 holes found, 4 false marks, median hole error 0.012 to 0.014 in, worst 0.086 in, against the scan of the same sheet. No iPhone or iPad capture yet. |
-| 27 | The result on the phone, shared sessions | Request 33 steps 6 and 7 | Partly: the phone's markings above opened and were read here; no session has been shared from a phone and opened in the desktop application. |
+| 27 | The result on the phone, shared sessions | Request 33 steps 6 and 7 | **Proven on the Android emulator** (entry 537): a session shared through Android's share sheet opened in the desktop's window with all 25 marks, its scale and its picture. An iPhone's share sheet has not been tried this way. |
 | 28 | The Targets screen on the phone | Proposed: a sheet printed from the phone measures true size | Not measurable: nothing printed from a phone. |
-| 29 | Signed APK, development build, Play internal test | No gate | **Two of the three side by side on an emulator** (entry 414 section 4): nightly 188's signed APK and GroupLab Dev installed together on an Android 16 emulator (x86_64, running the arm64 builds under Android's translation), and each started to its first log line, `0.2.0-nightly.188` and `0.2.0-nightly.188-dev`. The Play internal test copy, and all three on one real phone, still need request 50 |
+| 29 | Signed APK, development build, Play internal test | No gate | **Two of the three side by side on an emulator** (entry 414 section 4): nightly 188's signed APK and GroupLab Dev installed together on an Android 16 emulator (x86_64, running the arm64 builds under Android's translation), and each started to its first log line, `0.2.0-nightly.188` and `0.2.0-nightly.188-dev`. The signed APK and the Play copy share one package name, so all three can never be installed together (entry 537); one start of the Play copy on a real phone is left |
 | 30 | Marking by hand on the phone | Proposed: within the click noise of request 9 | Not measurable: no hand marking on a phone of a shot store-bought target, and request 9's noise is not measured. |
 | 31 | `grouplab bench` | Phase 9's baseline gate (entry 388 section 4): no figure more than a quarter and 20 ms slower than `docs/performance-baseline.json` | **Met** on 2026-10-08: the gate passes on the code that set the baseline (docs/PERFORMANCE.md). **Met again 2026-11-08** (entry 484 section 3), on this computer, every figure at or below its baseline, a batch of ten sheets 2,114 ms against 4,150. |
 
@@ -187,9 +210,9 @@ kit (`C:\Dev\grouplab-local\range-next\`).
 | 14 | No | Home: one sheet printed with GroupLab's own Print on Windows, scanned at 600 dpi. |
 | 18 | No | The support page's address, when there is one. |
 | 19 | No | Home: a volunteer pack printed, bull 1 to bull 5 measured with a ruler. |
-| 27 | No: the phone half needs a phone | Phone sitting: one session shared from a phone and opened on the desktop. |
+| 27 | Yes, on the emulator (entry 537) | Nothing. |
 | 28 | No | Home or phone sitting: a sheet printed from the phone's Targets screen, scanned. |
-| 29 | Two of three, on the emulator (above) | Phone sitting (request 50): the Play internal test copy beside the other two. |
+| 29 | Two of three, on the emulator (above) | One start of the copy from Google Play on a real phone (entry 537). |
 | 17 | No gate | Nothing. |
 
 ## The checklist: material still needed, one list for one sitting
@@ -212,9 +235,9 @@ done is in brackets. Nothing in it can be settled without Alan: every line needs
 9. **One sheet printed with GroupLab's own Print** on Windows, then scanned at 600 dpi: proves 14. (Home.)
 10. **A volunteer pack printed**, its bull 1 to bull 5 distance measured with a ruler: proves 19. (Home.)
 11. **A capture on the iPhone and on the iPad** of a shot sheet that has a scan: proves 26 on Apple's phones. (Phone sitting.)
-12. **One session shared from a phone and opened on the desktop**: proves 27. (Phone sitting.)
+12. **Nothing now**: a session shared from a phone and opened on the desktop is proven on the emulator (27, entry 537).
 13. **A sheet printed from the phone's Targets screen**, then scanned: proves 28. (Phone sitting.)
-14. **The signed APK and the development build installed together** on one phone: proves 29 (request 50). (Phone sitting.)
+14. **GroupLab installed from Google Play and started** on one phone: proves 29. (On the phone.)
 15. **One stapled, curled sheet photographed three times**, once the surface model has been changed: proves 2. (Home, later.)
 16. **The support page's address**, when there is one: proves 18.
 17. **Two real devices on one cloud folder** for a few weeks, one of them away for some days: proves Phase 7's sync, its side by side and

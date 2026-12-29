@@ -77,6 +77,8 @@ chart), all in nightly 277, and the four replies posted after it. The rest later
    the fields yes, the chart later.
 6. **The pointer moves unevenly when marking on Windows.** A bug report, not a wish; not reproduced, no version or picture given.
    The magnetic snap pulls a mark to a hole and may be what they feel; it was reworked in November. Recommend: ask which build.
+   **Answered by the poster** (read: grouplab#2 2026-12-27T16:15:35Z): it has not happened to them recently, they will say if it does, and
+   they closed the issue. Nothing to fix.
 7. **Take the bulls' order as the shot order.** Not by default. Small. Recommend: ask Alan, as a wrong order gives a wrong
    first-to-last reading and nothing on screen would show it.
 8. **Computer targets and equipment on iPhone.** Done since: synchronization covers sheets, sessions and equipment.

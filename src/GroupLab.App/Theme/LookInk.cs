@@ -50,19 +50,87 @@ public static class LookInk
                 context.DrawEllipse(Fade, null, at, bull.Ring, bull.Ring);
             }
 
-            double reach = bull.Ring + (4 * scale);
-            Geometry open = new RectangleGeometry(new Rect(at.X - reach, at.Y - reach, 2 * reach, 2 * reach));
-            foreach (var hole in all.Where(h => Point.Distance(at, new Point(h.At.X, h.At.Y)) < reach + h.Radius))
+            // Entry 537 section 1: the ring is drawn as the arcs no hole covers, never through a clip cut to the holes. On Android, once a picture
+            // being made into a file has had such a clip, no word is drawn on it and nothing after the first word: a shared picture lost its tags.
+            var beside = all.Select(h => (new Point(h.At.X, h.At.Y), h.Radius));
+            foreach (var (start, sweep) in FreeArcs(at, bull.Ring, beside))
             {
-                open = new CombinedGeometry(GeometryCombineMode.Exclude, open, new EllipseGeometry(new Rect(hole.At.X - hole.Radius, hole.At.Y - hole.Radius, 2 * hole.Radius, 2 * hole.Radius)));
-            }
-
-            using (context.PushGeometryClip(open))
-            {
-                context.DrawEllipse(null, new Pen(Edge, 4 * scale), at, bull.Ring, bull.Ring);
-                context.DrawEllipse(null, new Pen(Sighter, 2.5 * scale, new DashStyle([3, 2], 0)), at, bull.Ring, bull.Ring);
+                Arc(context, new Pen(Edge, 4 * scale), at, bull.Ring, start, sweep);
+                // The dashes keep the places they have on a whole ring, wherever an arc begins.
+                Arc(context, new Pen(Sighter, 2.5 * scale, new DashStyle([3, 2], start * bull.Ring / (2.5 * scale))), at, bull.Ring, start, sweep);
             }
         }
+    }
+
+    /// <summary>
+    /// The parts of a ring that lie in none of the holes: where each begins and how far it runs, in radians, clockwise on the screen from the
+    /// ring's right hand side. The whole ring where no hole reaches it, and nothing where the holes cover it all.
+    /// </summary>
+    internal static List<(double Start, double Sweep)> FreeArcs(Point at, double ring, IEnumerable<(Point At, double Radius)> holes)
+    {
+        const double Whole = 2 * Math.PI;
+        var covered = new List<(double From, double To)>();
+        foreach (var (hole, radius) in holes)
+        {
+            double away = Point.Distance(at, hole);
+            if (away >= ring + radius || away + radius <= ring)
+            {
+                continue;
+            }
+
+            if (away + ring <= radius)
+            {
+                return [];
+            }
+
+            double half = Math.Acos(Math.Clamp(((away * away) + (ring * ring) - (radius * radius)) / (2 * away * ring), -1, 1));
+            double from = Math.Atan2(hole.Y - at.Y, hole.X - at.X) - half;
+            from -= Whole * Math.Floor(from / Whole);
+            covered.Add((from, Math.Min(Whole, from + (2 * half))));
+            if (from + (2 * half) > Whole)
+            {
+                covered.Add((0, from + (2 * half) - Whole));
+            }
+        }
+
+        var free = new List<(double, double)>();
+        double reached = 0;
+        foreach (var (from, to) in covered.OrderBy(c => c.From))
+        {
+            if (from > reached)
+            {
+                free.Add((reached, from - reached));
+            }
+
+            reached = Math.Max(reached, to);
+        }
+
+        if (reached < Whole)
+        {
+            free.Add((reached, Whole - reached));
+        }
+
+        return free;
+    }
+
+    private static void Arc(DrawingContext context, Pen pen, Point at, double ring, double start, double sweep)
+    {
+        if (sweep >= 2 * Math.PI)
+        {
+            context.DrawEllipse(null, pen, at, ring, ring);
+            return;
+        }
+
+        Point On(double angle) => new(at.X + (ring * Math.Cos(angle)), at.Y + (ring * Math.Sin(angle)));
+        var arc = new StreamGeometry();
+        using (var draw = arc.Open())
+        {
+            draw.BeginFigure(On(start), isFilled: false);
+            draw.ArcTo(On(start + sweep), new Size(ring, ring), 0, sweep > Math.PI, SweepDirection.Clockwise);
+            draw.EndFigure(isClosed: false);
+        }
+
+        context.DrawGeometry(null, pen, arc);
     }
 
     /// <summary>A hole's ring in its look's ink; dashed where the shot is left out.</summary>

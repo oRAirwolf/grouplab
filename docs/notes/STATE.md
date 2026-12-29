@@ -8,7 +8,7 @@ him is mirrored in `docs/notes/panel.md` (local, not committed), and what needs 
 `docs/notes/for-alan.md`, which starts with the count of open requests.
 If something here disagrees with the logs, the logs are right and this file is out of date. Say so.
 
-**Last rewritten:** 2026-12-28, after entry 536.
+**Last rewritten:** 2026-12-29, after entry 537.
 
 ---
 
@@ -19,25 +19,23 @@ If something here disagrees with the logs, the logs are right and this file is o
 - **Question 121 (b)**: iPhone and iPad builds from 275 compile GroupLab's own code ahead of time (`GroupLabCompileAll`), and
   build 278 passed on Alan's iPad mini on 2026-12-24 (request 129 closed), so `tried` is 278 in `docs/store/apple/compile-all.json` and
   they go to App Review again. The cable tool needs Apple's old driver; Windows Update brings the wrong one back; Alan's standing yes (driver: A) is to take it off again (RESTORE.md).
-- **LLVM on for the iPhone and iPad** (question 120 (b), `GroupLabAppleLlvm`; RESTORE.md has the undo).
 - **GroupLab is public on Google Play since 2026-12-26**, nightly 281 (requests 125, 131 and 132), and the site, README and guides say so.
   Each nightly goes to production with the testing tracks in one submission (`scripts/play-upload.py`). `play-launch.yml`
   put the launch words in by itself on 2026-12-26 (entry 532).
 - **Alan's weekend targets (2026-12-20)**, in nightly 276: a torn hole is found by its solid dark middle, a long mark on a photo is refused
   (`RenderDifferenceHoleDetector.SolidCore.cs`), and a long chain of moved shots is refused (`ShotAssignment.RefuseChain`, question 122).
-- **Reports 92 and 98, closed** (the learning loop): the baseline that counts is the server's, last moved 2026-12-24; the next loop is the proof.
 - **Built 2026-12-23, in nightly 277:** public issues 3, 4, 5 and 2 (points 4 and 5), Capture and Result as tabs (90, 91), and report 93 (across and
   up exchanged on a turned, hand-marked photo). The four public replies are posted; look there for answers (issue 2 asks which build).
   Question 123 (b), a rectangle's figures turn with the photo, and report 94, a zeroing grid's words counted as holes, are in nightly 278. **95 and 96**: two loads on one sheet, in 279. **85**: no photo, cause not found.
 - **Entry 532**, in nightly 281: the picture check, first log lines, sighters and one bull by hand. **Entry 535** (Alan's picks): the card under Fix holes, and sighters gray and hand-marked bulls blue on every picture. **Entry 534**: a scan's marks judged sooner, an article, the audit. Both in nightly 285. **Owed:**
-  the iPad's own `read.capture` time, and Test Lab's `read.holes` marks time on a build with entry 534, in PERFORMANCE.md.
+  the iPad's own `read.capture` time, and Test Lab's `read.holes` marks time on a build with entry 537, in PERFORMANCE.md.
+- **Entry 537** (Alan's queue): the empty Sighter tag (issue 11) was a clip that lost the words of a picture made into a file on Android; the ring is now
+  arcs (`LookInk.FreeArcs`). Torn fibers are searched from their set cells only. The emulator shares a session and the computer opens it. In the next nightly, with entry 536's Correction line.
 - **Report 100** (2026-12-26): "Some bulls took two or more" went back by itself, phone and computer; fixed, in nightly 282,
   whose notes also carry entry 533's correction. Its Discord thread (101) led to **request 133, yes to both, built**: a tapped bull keeps every hole
   nearest it (question 124 (a)), and a line under Fix holes opens How you shot this sheet. In nightly 284; the reply is posted and 101 closed.
 - **Report 99** (2026-12-25, open): Android 281 closed on the printer check, cause not known. Alan's yes to both, built: Android's own exit reason
   is read at the next start (`RunEnd`); entry 534 could not make it happen (`scripts/android-printer-check.sh`); look for `app.ended` in the next log.
-- **Report 97** (2026-12-24): Export all my data failed on every trimmed Android build; fixed in nightly 280, with
-  entry 531's screen reader fixes and the sample check. The emulator's walk now exports.
 
 ## The next three
 
@@ -51,13 +49,14 @@ If something here disagrees with the logs, the logs are right and this file is o
   cloud client over weeks needs Alan's two devices (PROOF-CHECKLIST.md, line 4 of entry 472's list).
 - **iOS** (Phase 8): on the App Store (entry 513), one review at a time; device checks need a sitting (50), GroupLab Dev request 61 (yes).
 - **Performance** (Phase 9): the photo's marker search once, cut-outs side by side (2026-12-13); cut-outs within 8,000 px (2026-12-14);
-  each place's reads are OpenCV's fixed work (question 106 (b)); the hole stage on a photo (2026-12-23), to be read off a phone's log next.
-- **Proof of the 31 "built, not proven" features**: docs/PROOF-CHECKLIST.md, one checklist of material; question 79 on five met.
+  each place's reads are OpenCV's fixed work (question 106 (b)); the hole stage on a photo (2026-12-23); judging the marks twice
+  over (entries 534, 537), three real phones timed after the first; finding the codes is next largest.
+- **Proof of the 31 "built, not proven" features**: docs/PROOF-CHECKLIST.md; 15 left (entry 537), each needing paper, a printer, a person, the range or a decision.
 - **Stores**: Microsoft follows the nightlies (entry 369); Play's closed test is open (entry 490); Test Lab checks each day's build on three real phones and one virtual (62, closed).
 - **Deferred on purpose**: the designer's canvas and automatic detection on a bought target; nine are recognized by fingerprint.
 - **A numbered release** (made by release.yml from a tag): only when Alan asks, after the eight checks in `docs/RELEASE-PLAN.md`.
 
-1. **Issue 11: on the Android emulator the "Sighter" tag has no word and two of three are missing** (`LookInk.Tags`; right headless). Prove it there, then fix; that commit also carries entry 536's Correction line for nightly 284.
+1. Test Lab's first run on a build with entry 537: put the marks times in PERFORMANCE.md, then look at finding the codes, the next largest step.
 2. Request 61, GroupLab Dev on the iPad (yes, 2026-12-24), when the iPad is on the cable. Report 60's pale .338 holes need more such photos.
 3. Request 83, the M834 printing from the computer; request 50's sitting, when Alan has it.
 

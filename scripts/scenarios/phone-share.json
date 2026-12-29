@@ -1,0 +1,13 @@
+{ "name": "entry 537 section 3: a picture read and its session shared, for scripts/android-share.sh", "stopOnFailure": true, "caliber": "6.5 Creedmoor", "distanceInches": 3600,
+  "steps": [
+    { "do": "reset" },
+    { "do": "sleep", "seconds": 2 },
+    { "do": "open", "place": "capture" },
+    { "do": "picture", "file": "sample.png" },
+    { "do": "wait", "screen": "FeedbackView|ResultView", "seconds": 300 },
+    { "do": "press", "name": "Use this picture|Use it anyway" },
+    { "do": "wait", "screen": "ResultView", "seconds": 120 },
+    { "do": "sleep", "seconds": 2 },
+    { "do": "log", "name": "before", "lines": 400 },
+    { "do": "press", "name": "result-share-session" }
+  ] }

@@ -108,37 +108,12 @@ public static partial class RenderDifferenceHoleDetector
         double r = radius / f;
         var keep = Specks(on, colour is null ? null : Tint, w, h, (int)Math.Ceiling(2 * r), (x, y) => printedAt((x * f) + ((f - 1) / 2.0), (y * f) + ((f - 1) / 2.0)));
 
-        // The share of a disc's area the specks fill, everywhere, from a summed table over a square of the disc's area.
-        var sum = new int[(w + 1) * (h + 1)];
-        for (int y = 0; y < h; y++)
-        {
-            int row = 0;
-            for (int x = 0; x < w; x++)
-            {
-                row += keep[(y * w) + x];
-                sum[((y + 1) * (w + 1)) + x + 1] = sum[(y * (w + 1)) + x + 1] + row;
-            }
-        }
-
-        int half = Math.Max(1, (int)Math.Round(0.886 * r));
-        double square = ((2 * half) + 1) * ((2 * half) + 1);
-        var seeds = new List<(double Fill, int X, int Y)>();
-        for (int y = half; y < h - half - 1; y += 2)
-        {
-            for (int x = half; x < w - half - 1; x += 2)
-            {
-                int a = ((y - half) * (w + 1)) + x - half, b = ((y - half) * (w + 1)) + x + half + 1;
-                int c = ((y + half + 1) * (w + 1)) + x - half, d = ((y + half + 1) * (w + 1)) + x + half + 1;
-                double fill = (sum[d] - sum[b] - sum[c] + sum[a]) / square;
-                if (fill >= FibresFillAtLeast)
-                {
-                    seeds.Add((fill, x, y));
-                }
-            }
-        }
+        // Entry 537 section 2: from here on only the set cells are asked, from a list of them row by row, and not the whole picture.
+        var cells = new SetCells(keep, w, h);
+        var seeds = Seeds(cells, w, h, Math.Max(1, (int)Math.Round(0.886 * r)));
 
         var found = new List<SpeckCluster>();
-        foreach (var (_, sx, sy) in seeds.OrderByDescending(s => s.Fill))
+        foreach (var (sx, sy) in seeds)
         {
             if (NearOne(found, sx, sy, 4 * r * r))
             {
@@ -149,7 +124,7 @@ public static partial class RenderDifferenceHoleDetector
             double cx = sx, cy = sy;
             for (int pass = 0; pass < 4; pass++)
             {
-                var (mx, my, n) = Centroid(keep, w, h, cx, cy, r);
+                var (mx, my, n) = cells.Centroid(cx, cy, r);
                 if (n == 0 || (mx == cx && my == cy))
                 {
                     break;
@@ -328,25 +303,156 @@ public static partial class RenderDifferenceHoleDetector
         return next < 0 ? right + 1 : x + next;
     }
 
-    private static (double X, double Y, int N) Centroid(byte[] keep, int w, int h, double cx, double cy, double r)
+    /// <summary>
+    /// The places, every second cell each way, whose square of <paramref name="half"/> cells each way round them is filled by
+    /// <see cref="FibresFillAtLeast"/> or more, the fullest first and equal ones in reading order. Each band of rows keeps how many set cells
+    /// stand in each column of its square and moves it down by the rows that leave and enter, so a row of the picture with nothing near it costs nothing.
+    /// </summary>
+    internal static List<(int X, int Y)> Seeds(SetCells cells, int w, int h, int half)
     {
-        double sx = 0, sy = 0;
-        int n = 0;
-        int left = Math.Max(0, (int)(cx - r)), right = Math.Min(w - 1, (int)(cx + r));
-        for (int y = Math.Max(0, (int)(cy - r)); y <= Math.Min(h - 1, (int)(cy + r)); y++)
+        const int Band = 32;
+        double square = ((2 * half) + 1) * ((2 * half) + 1);
+        int rows = Math.Max(0, (h - (2 * half)) / 2);
+        var bands = new List<(int Count, int X, int Y)>[(rows + Band - 1) / Band];
+        Parallel.For(0, bands.Length, b =>
         {
-            for (int x = NextSet(keep, y * w, left, right); x <= right; x = NextSet(keep, y * w, x + 1, right))
+            var some = bands[b] = [];
+            var column = new int[w];
+            int from = 0, to = 0;
+            for (int k = b * Band; k < Math.Min(rows, (b + 1) * Band); k++)
             {
-                if (((x - cx) * (x - cx)) + ((y - cy) * (y - cy)) <= r * r)
+                int y = half + (2 * k), top = y - half, bottom = y + half + 1;
+                if (top >= to)
                 {
-                    sx += x;
-                    sy += y;
-                    n++;
+                    Array.Clear(column);
+                    from = to = top;
                 }
+
+                for (; from < top; from++)
+                {
+                    foreach (int x in cells.Row(from))
+                    {
+                        column[x]--;
+                    }
+                }
+
+                for (; to < bottom; to++)
+                {
+                    foreach (int x in cells.Row(to))
+                    {
+                        column[x]++;
+                    }
+                }
+
+                if (cells.Between(top, bottom) / square < FibresFillAtLeast)
+                {
+                    continue;
+                }
+
+                int count = 0;
+                for (int x = 0; x < Math.Min(w, 2 * half); x++)
+                {
+                    count += column[x];
+                }
+
+                for (int x = half; x < w - half - 1; x += 2)
+                {
+                    count += column[x + half];
+                    if (count / square >= FibresFillAtLeast)
+                    {
+                        some.Add((count, x, y));
+                    }
+
+                    count += column[x + half + 1] - column[x - half] - column[x - half + 1];
+                }
+            }
+        });
+        return [.. bands.SelectMany(b => b).OrderByDescending(s => s.Count).Select(s => (s.X, s.Y))];
+    }
+
+    /// <summary>The set cells of a mask, row by row, with the running total of their places along the row, so a run of a row is summed from its two ends.</summary>
+    internal sealed class SetCells
+    {
+        private readonly int w, h;
+        private readonly int[] starts;
+        private readonly int[] places;
+        private readonly long[] totals;
+
+        public SetCells(byte[] mask, int width, int height)
+        {
+            (w, h) = (width, height);
+            starts = new int[height + 1];
+            var found = new List<int>();
+            for (int y = 0; y < height; y++)
+            {
+                for (int x = NextSet(mask, y * width, 0, width - 1); x < width; x = NextSet(mask, y * width, x + 1, width - 1))
+                {
+                    found.Add(x);
+                }
+
+                starts[y + 1] = found.Count;
+            }
+
+            places = [.. found];
+            totals = new long[places.Length + 1];
+            for (int i = 0; i < places.Length; i++)
+            {
+                totals[i + 1] = totals[i] + places[i];
             }
         }
 
-        return n == 0 ? (cx, cy, 0) : (sx / n, sy / n, n);
+        public ReadOnlySpan<int> Row(int y) => places.AsSpan(starts[y], starts[y + 1] - starts[y]);
+
+        /// <summary>How many cells are set in the rows from <paramref name="top"/> to before <paramref name="bottom"/>.</summary>
+        public int Between(int top, int bottom) => starts[bottom] - starts[top];
+
+        /// <summary>The mean place of the set cells within <paramref name="r"/> of a point, and how many they are; the point itself where there are none.</summary>
+        public (double X, double Y, int N) Centroid(double cx, double cy, double r)
+        {
+            // Every sum is of whole numbers, so it is the same however it is added up.
+            long sx = 0, sy = 0;
+            int n = 0;
+            int left = Math.Max(0, (int)(cx - r)), right = Math.Min(w - 1, (int)(cx + r));
+            for (int y = Math.Max(0, (int)(cy - r)); y <= Math.Min(h - 1, (int)(cy + r)); y++)
+            {
+                double down = (y - cy) * (y - cy), reach = (r * r) - down;
+                var row = Row(y);
+                if (row.IsEmpty || reach < 0)
+                {
+                    continue;
+                }
+
+                // The disc's run in this row: near its two ends by the square root, then to the cell by the disc's own test.
+                double across = Math.Sqrt(reach);
+                int first = Math.Max(left, (int)Math.Ceiling(cx - across) - 1), last = Math.Min(right, (int)Math.Floor(cx + across) + 1);
+                while (first <= last && ((first - cx) * (first - cx)) + down > r * r)
+                {
+                    first++;
+                }
+
+                while (last >= first && ((last - cx) * (last - cx)) + down > r * r)
+                {
+                    last--;
+                }
+
+                int a = starts[y] + Before(row, first), b = starts[y] + Before(row, last + 1);
+                if (b > a)
+                {
+                    sx += totals[b] - totals[a];
+                    sy += (long)y * (b - a);
+                    n += b - a;
+                }
+            }
+
+            return n == 0 ? (cx, cy, 0) : ((double)sx / n, (double)sy / n, n);
+        }
+
+        /// <summary>How many of a row's set cells lie before <paramref name="x"/>.</summary>
+        private static int Before(ReadOnlySpan<int> row, int x)
+        {
+            int at = row.BinarySearch(x);
+            return at < 0 ? ~at : at;
+        }
     }
 
     /// <summary>The disc's fill, the sectors of eight its specks reach (each holding a fortieth of them, and at least two cells), and their elongation.</summary>

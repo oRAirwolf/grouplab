@@ -40,10 +40,6 @@ Stated plainly, `docs/NOTES-FROM-PLANNING.md` entry 33 section 5, so that "not y
 | 6.2 | the redirect | SSH, and only after the new page is live and tested |
 | 8.2 | one real test submission through the live page, and one real crash report | the page is not live until the install has run |
 
-## Entry 526: the guided demo audited at every size, scale, text size and look (2026-12-10)
-
-Walk me through a demo, walked step by step at 21 computer and 20 phone combinations (`tests/tour-matrix.json`) and checked by machine at each step (`tests/Shared/TourAudit.cs`): the control on screen and uncovered, the outline round it, the card on screen and clear of it, the step's number, the pointer, the card's own layout, the count and every name the words use. The first full run failed all 21 computer combinations and 5 of 20 phone ones. The computer's printing step outlined nothing at 15 of 21 (Open to print was scrolled out of view under the chosen sheet); its badge cut its number at the largest text; its card sat over the part it described in cramped windows, and pointed at nothing from the bottom. The phone's card scrolled on the small screens and missed long controls. All fixed; what remains is known and listed in the matrix with why (a phone held sideways, three steps on the smallest phones, three steps at 960 by 540 with the largest text), each a DESIGN NEEDED question. The audit also found its own fault first: the phone's dark combinations drew half dark, because the phone's colors follow the application's look, not a window's (other phone tests that set dark on a window, such as `Entry462PhoneLayoutTests`, have the same weakness; noted, not changed here). Both tours now pass at every combination. Weekly: `tour-audit.yml`, with the computer on three operating systems and the phone on the Android emulator and the iPhone simulator. Record: `docs/TOUR-AUDIT.md`.
-
 ## Entry 527: the consistency audit of 2026-12-10 (2026-12-10)
 
 Four small findings from the planning session's audit, all fixed. The App Store was said to follow the nightlies "a day or so behind" in six places; since entry 513's change of 6 December a nightly goes to App Review only when no review is open, so the App Store copy (1.0.257 today, with nightly 261 out) is often several builds behind. The words now say one review at a time, and the old phrase is retired wording. A pooled set's Rename (nightly 260) is now on its Features card, and the guide no longer implies its name shows in its tab or Compare. The guide's phone tour now says what entry 525 changed. Requests 111 and 126 and STATE now say what external-status.md says.
@@ -670,6 +666,27 @@ Ballistics' own words. The computer is unchanged. Held by
   `android-emulator.yml` runs it alone with `only_printer_check`. **It did not happen**: nine rounds that should leave GroupLab
   running did (memory filled down to 270 MB free among them), and two real phones kept the page open two minutes. Report 99 stays open; error-reports.md has every round.
 
+## Entry 537: Alan's queue of 28 December (2026-12-29)
+
+- **1, the empty Sighter tag (issue 11), fixed.** On the emulator the screen itself was right; the picture GroupLab made into a file was wrong, and
+  the shared picture is made the same way. Three trials there: no exception and no toolkit error; the three tags placed right; a plain pill, another
+  typeface and another weight all lost their words; the same words drawn as outlines did not. The cause is the clip `LookInk.Bulls` cut to the holes: with it
+  the words are lost, and with the ring drawn as the arcs no hole covers (`LookInk.FreeArcs`), and nothing else changed, all three tags have
+  their word. `SighterRingTests` holds the arcs against every hole, the look against the old ring, and that nothing drawn into a file uses a shaped clip.
+  Why a clip does that on Android's drawing is not known, and whether a real phone did it was not tried. Errors of the drawing toolkit now reach the phone's log (`ToolkitLog`).
+- **2, the torn fibers' search.** PERFORMANCE.md has the phones' times after entry 534 (the hole stage 521 to 312 ms on the quickest, 913 to 688 on the
+  slowest) and the new work: judging the marks 80 to 84 ms before and 50 to 52 after on this computer, with 270 sheets read three ways each the same.
+- **3, the proof checklist.** Row 27 proven on the emulator and Done in the README; row 29's requirement corrected, because the signed APK and the Play copy
+  share a package name; the other 14 read again, and none can be proven by a machine alone. 15 of the 31 are left.
+- **4, approved and unbuilt:** only GroupLab Dev on the iPad (request 61); `ipad-check.py` found no iPad on the cable. No DESIGN NEEDED line.
+- **5, automation.** The emulator run shares a session and the computer opens it (`scripts/android-share.sh`), which takes two steps off request 50.
+  `run-start.py` now lists a reply on a public issue even when the issue is closed, tested in CI; it found one on public issue 2 that nobody had seen.
+  No other step of the 18 open requests can be done by a machine: they need an object, a person, a sign-in or a decision.
+- **5, the audit.** `consistency.py` found nothing. The reading found eight rows of older tables in PROOF-CHECKLIST.md that still said what this entry had
+  changed; all corrected. The README, the site, the guides, the store words and the release notes agree with each other.
+
+**Worth an article?** The clip losing the words could save another developer a day, but the cause inside the toolkit is not known, so not yet.
+
 ## The archive
 
 Older results, whole and unedited, banded by the entry they belong to. Nothing here is ever deleted.
@@ -694,7 +711,7 @@ Older results, whole and unedited, banded by the entry they belong to. Nothing h
 - [`docs/notes/archive/results-451-475.md`](notes/archive/results-451-475.md), entries 451 to 475, 35 section(s).
 - [`docs/notes/archive/results-476-500.md`](notes/archive/results-476-500.md), entries 476 to 500, 22 section(s).
 - [`docs/notes/archive/results-501-525.md`](notes/archive/results-501-525.md), entries 501 to 525, 32 section(s).
-- [`docs/notes/archive/results-526-550.md`](notes/archive/results-526-550.md), entries 526 to 550, 1 section(s).
+- [`docs/notes/archive/results-526-550.md`](notes/archive/results-526-550.md), entries 526 to 550, 2 section(s).
 - [`docs/notes/archive/results-milestones.md`](notes/archive/results-milestones.md), the milestone work, before results were written per entry, 145 section(s).
 
 ## Decision log

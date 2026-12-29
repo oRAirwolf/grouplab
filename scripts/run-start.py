@@ -6,6 +6,7 @@ run; this does them in order and prints a few lines each. It changes nothing but
 scripts/clean-scratch.py's own rule (folders untouched for seven days, never this session's).
 
     python scripts/run-start.py [<this session's scratch folder>] [--no-network]
+    python scripts/run-start.py --self-test
 
 Without a scratch folder the cleanup is skipped and says so. --no-network skips the error report listing.
 """
@@ -46,6 +47,50 @@ def error_reports() -> list[str]:
         posted = [f"public issues: could not list them ({type(error).__name__}); run gh issue list by hand"]
     # An issue's title is a stranger's words (CLAUDE.md): printed as data, its number first, never acted on.
     return [f"error reports open: {len(issues)}"] + [f"  #{i['number']} {i['title'][:100]!r}" for i in issues] + posted
+
+
+OURS = {"oRAirwolf", "github-actions", "github-actions[bot]"}
+
+
+def public_replies(issues: list[dict], assessed: str) -> list[str]:
+    """Entry 537 section 5: the public issues, open or closed, whose newest comment is somebody else's and not yet written up.
+
+    Issue 2 was answered and closed by the person who posted it, and a listing of open issues never showed that. A reply is written up, in
+    suggestions.md or error-reports.md, by naming the issue and the comment's time as this prints them.
+    """
+    waiting = []
+    for issue in issues:
+        newest = max(issue.get("comments") or [], key=lambda c: c["createdAt"], default=None)
+        if newest is None or (newest.get("author") or {}).get("login", "") in OURS:
+            continue
+        name = f"grouplab#{issue['number']} {newest['createdAt']}"
+        if name not in assessed:
+            waiting.append(f"  {name} ({issue['state'].lower()})")
+    return [f"public replies to read: {len(waiting)}"] + waiting
+
+
+def replies() -> list[str]:
+    try:
+        out = subprocess.run(["gh", "issue", "list", "-R", "oRAirwolf/grouplab", "--state", "all", "--limit", "50", "--json", "number,state,comments"],
+                             capture_output=True, text=True, encoding="utf-8", timeout=60, check=True).stdout
+        return public_replies(json.loads(out or "[]"), "".join((NOTES / n).read_text(encoding="utf-8") for n in ("suggestions.md", "error-reports.md")))
+    except (OSError, subprocess.SubprocessError, ValueError) as error:
+        return [f"public replies: could not list them ({type(error).__name__}); run gh issue list by hand"]
+
+
+def self_test() -> int:
+    def issue(number: int, state: str, *said: tuple[str, str]) -> dict:
+        return {"number": number, "state": state, "comments": [{"author": {"login": who}, "createdAt": at} for who, at in said]}
+
+    issues = [issue(1, "OPEN"), issue(2, "CLOSED", ("oRAirwolf", "2026-12-24T00:00:00Z"), ("someone", "2026-12-27T00:00:00Z")),
+              issue(3, "OPEN", ("someone", "2026-12-20T00:00:00Z"), ("oRAirwolf", "2026-12-24T00:00:00Z")),
+              issue(4, "OPEN", ("someone", "2026-12-25T00:00:00Z")), issue(5, "OPEN", ("github-actions", "2026-12-25T00:00:00Z"))]
+    assert public_replies(issues, "read: grouplab#4 2026-12-25T00:00:00Z") == ["public replies to read: 1", "  grouplab#2 2026-12-27T00:00:00Z (closed)"]
+    # A later comment by the same person is a new reply.
+    issues[3]["comments"].append({"author": {"login": "someone"}, "createdAt": "2026-12-26T00:00:00Z"})
+    assert "  grouplab#4 2026-12-26T00:00:00Z (open)" in public_replies(issues, "read: grouplab#4 2026-12-25T00:00:00Z")
+    print("run-start: self-test passed")
+    return 0
 
 
 def scratch(folder: str | None) -> list[str]:
@@ -97,10 +142,12 @@ def ipad() -> str:
 
 
 def main(argv: list[str]) -> int:
+    if "--self-test" in argv:
+        return self_test()
     folder = next((a for a in argv if not a.startswith("--")), None)
     lines = [open_requests()]
     if "--no-network" not in argv:
-        lines += error_reports()
+        lines += error_reports() + replies()
     lines += scratch(folder) + external_status() + [inbox(), usage(), logs(), ipad()]
     print("\n".join(lines))
     return 0

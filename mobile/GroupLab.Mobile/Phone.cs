@@ -76,6 +76,15 @@ public static class Phone
         // not debuggable and its own files cannot be read; errors, timings and what was being done are enough to diagnose from there.
         DiagnosticLog.Mirror = mirror;
         CrashReporter.Install(log);
+        ToolkitLog.Install();
+        int probes = 0;
+        AppDomain.CurrentDomain.FirstChanceException += (_, e) =>
+        {
+            if (Interlocked.Increment(ref probes) < 60)
+            {
+                Console.WriteLine("PROBE " + e.Exception.GetType().FullName + ": " + e.Exception.Message + " | " + Environment.StackTrace.Replace("\n", " ~ "));
+            }
+        };
         CrashReporter.BeginRun(log, platform.RunEnds());
         DiagnosticLog.Info("app.start", [.. AppInfo.EnvironmentFields()]);
         // Entry 347: the store-bought fingerprint library kept from an earlier fetch, then a look for a newer one where it is due.

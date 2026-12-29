@@ -57,4 +57,43 @@ public class SessionFileTests
             GroupLab.Tests.Support.Temp.Delete(root);
         }
     }
+
+    /// <summary>
+    /// Entry 537 section 3, docs/PROOF-CHECKLIST.md row 27: a session a running phone gave Android's share sheet (scripts/android-share.sh),
+    /// opened in the computer's window with every mark the phone said it shared. It runs where GROUPLAB_PHONE_SESSION names that file, in
+    /// android-emulator.yml, and has nothing to look at anywhere else.
+    /// </summary>
+    [AvaloniaFact]
+    public void ASessionSharedFromARunningPhoneOpensInTheWindow()
+    {
+        if (Environment.GetEnvironmentVariable("GROUPLAB_PHONE_SESSION") is not { Length: > 0 } file)
+        {
+            return;
+        }
+
+        int marks = int.Parse(File.ReadAllText(Path.Combine(Path.GetDirectoryName(file)!, "shots.txt")).Trim(), System.Globalization.CultureInfo.InvariantCulture);
+        string root = Path.Combine(Path.GetTempPath(), $"grouplab-phonesession-{Guid.NewGuid():N}");
+        Directory.CreateDirectory(root);
+        try
+        {
+            var store = new AppSettingsStore(Path.Combine(root, "settings.json"));
+            store.SaveUnits(UnitSettings.Imperial);
+            var window = new MainWindow(store) { Width = 1400, Height = 900 };
+            window.Show();
+            Dispatcher.UIThread.RunJobs();
+            window.OpenSessionFile(file);
+            Dispatcher.UIThread.RunJobs();
+            Assert.True(marks > 20, $"the phone shared {marks} marks of a 25-shot sheet");
+            Assert.Equal(marks, window.Session.State.Shots.Count);
+            Assert.NotNull(window.Session.State.Scale);
+            Assert.NotNull(window.CurrentSession);
+            Assert.True(File.Exists(window.Session.State.ImagePath));
+            Assert.Contains("revision", window.StatusText, StringComparison.Ordinal);
+            window.Close();
+        }
+        finally
+        {
+            GroupLab.Tests.Support.Temp.Delete(root);
+        }
+    }
 }
