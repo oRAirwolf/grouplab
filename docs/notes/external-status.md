@@ -3,22 +3,19 @@
 Written by scripts/status-note.py from the testflight and store status workflows (entries 335 and 336), only when a state changes. Both sessions read it at the start of a run; anything here that needs Alan goes into for-alan.md the same day.
 
 <!-- status:testflight -->
-## TestFlight, 2026-12-29 18:04 UTC
+## TestFlight, 2026-12-29 19:31 UTC
 
 - Both groups have build 286.
-- Mac build 286 added to Mac testers, with its release notes as What to Test.
-- Mac build 286 submitted for Beta App Review, for Mac testers only.
 - Mac build 286 for Mac testers: waiting for beta review, review waiting for review.
 - Apple approved Mac build 285 for Mac testers, who can install it; Alan copies the public link from App Store Connect (Apps, GroupLab, TestFlight, Mac testers, Public Link). The link is never written here.
 <!-- /status:testflight -->
 
 <!-- status:app-store -->
-## The App Store version, 2026-12-29 18:04 UTC
+## The App Store version, 2026-12-29 19:31 UTC
 
-- App Store version 1.0.286 (build 286): in review.
+- App Store version 1.0.286 (build 286): released on the App Store.
 - The App Store page: https://apps.apple.com/app/id6817635137
-- On the App Store now: version 1.0.285; TestFlight stays the way in.
-- App Store, iPhone and iPad: version 1.0.286 (build 286) is in review.
+- App Store, iPhone and iPad: nothing newer to submit; on the App Store: version 1.0.286.
 - App Store, Mac: version 1.0.283 (build 283) is waiting for review; build 286 waits until the review ends.
 <!-- /status:app-store -->
 
