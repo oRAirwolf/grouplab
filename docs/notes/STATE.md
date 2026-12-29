@@ -8,13 +8,13 @@ him is mirrored in `docs/notes/panel.md` (local, not committed), and what needs 
 `docs/notes/for-alan.md`, which starts with the count of open requests.
 If something here disagrees with the logs, the logs are right and this file is out of date. Say so.
 
-**Last rewritten:** 2026-12-27, after entry 534.
+**Last rewritten:** 2026-12-28, after entry 536.
 
 ---
 
 ## In flight
 
-- **Both App Store copies are live**: iPhone and iPad 1.0.280, and the Mac's; 1.0.283 waits for review on both (`external-status.md`). Never cancel
+- **Both App Store copies are live**: iPhone and iPad 1.0.285; the Mac's 1.0.283 waits for review (`external-status.md`). Never cancel
   or withdraw a submission. 174 countries or regions, China mainland left out (`docs/store/LISTING.md`, RESTORE.md).
 - **Question 121 (b)**: iPhone and iPad builds from 275 compile GroupLab's own code ahead of time (`GroupLabCompileAll`), and
   build 278 passed on Alan's iPad mini on 2026-12-24 (request 129 closed), so `tried` is 278 in `docs/store/apple/compile-all.json` and
@@ -57,8 +57,8 @@ If something here disagrees with the logs, the logs are right and this file is o
 - **Deferred on purpose**: the designer's canvas and automatic detection on a bought target; nine are recognized by fingerprint.
 - **A numbered release** (made by release.yml from a tag): only when Alan asks, after the eight checks in `docs/RELEASE-PLAN.md`.
 
-1. Request 61, GroupLab Dev on the iPad (yes, 2026-12-24), when the iPad is on the cable; its App ID and profiles by machine.
-2. The pale .338 holes over a white backer still missed (report 60): three on two photos, the only ones like them; it needs more such photos.
+1. **Issue 11: on the Android emulator the "Sighter" tag has no word and two of three are missing** (`LookInk.Tags`; right headless). Prove it there, then fix; that commit also carries entry 536's Correction line for nightly 284.
+2. Request 61, GroupLab Dev on the iPad (yes, 2026-12-24), when the iPad is on the cable. Report 60's pale .338 holes need more such photos.
 3. Request 83, the M834 printing from the computer; request 50's sitting, when Alan has it.
 
 ## Blocked, and on what
@@ -77,7 +77,7 @@ Two, in `docs/QUESTIONS-FOR-PLANNING.md` (124 answered (a), 2026-12-26; 123 answ
 
 ## Builds and the site
 
-- **Last nightly:** 1.0.0-nightly.285 (2026-12-27), entries 534 and 535; 284 had request 133; 283 had issue 101's wording; 282 had reports 99 and 100. The stores follow by their workflows. GitHub had few
+- **Last nightly:** 1.0.0-nightly.285 (2026-12-27), entries 534 and 535; none since: only notes and pictures. The stores follow by their workflows. GitHub had few
   Mac runners: a Mac job cancelled with no steps is that, and is rerun (the gate on 71338837 stays red for it; a7ed7146, the same code, passed).
 - **The site** follows main by itself (website.yml), and after the Store's version, a changed App Store or Mac App Store line (entry 530) and
   either screenshot job (entry 476).

@@ -40,45 +40,6 @@ Stated plainly, `docs/NOTES-FROM-PLANNING.md` entry 33 section 5, so that "not y
 | 6.2 | the redirect | SSH, and only after the new page is live and tested |
 | 8.2 | one real test submission through the live page, and one real crash report | the page is not live until the install has run |
 
-## Entry 523: three jobs that need nobody (2026-12-07)
-
-- **1, the iOS real-tap flake on Targets' keyboard Next.** Two causes, from the runs' own logs. **Run 44906341195, first attempt:** the
-  window found `LightDismissOverlayLayer` over Next for the whole Targets part: the tap that focused the distance box lasted long enough
-  to count as holding it and opened the box's Cut, Copy and Paste menu, whose layer takes the next press only to close itself. Entry 447
-  had turned holding off for that press on the box, but Avalonia's hold gesture asks the element that has the pointer captured or under
-  it (its `Gestures.cs`), here the box's text presenter, and `IsHoldingEnabled` is not inherited (checked headless: `inherits=False`, the
-  inner parts still `True`), so the hold-off never took effect. Now holding is off on the box and every part inside it until the release
-  (`KeyboardRoom.HoldOffForAFocusingPress`), and the box's menu lets its closing press go on to what lies under it, as the system's own
-  edit menus do (`KeyboardRoom.MenuLetsThePressThrough`, logged as `keyboard.menu`), so with the menu open Next works in one press;
-  the tap check counts such a menu as no cover (`PressGoesThroughTheMenus`). **Run 45549873792:** the simulator's screen thread stood
-  still for 6.3 s after the first keyboard, the system then closed the keyboard by itself with the box still focused, before the press,
-  and the press landed on the page. GroupLab cannot keep a keyboard the system takes away, so a hold on the bar that finds this taps the
-  field again with a real press, waits for the keyboard and presses the bar again (`Scenario.KeyboardWentByItself`,
-  `scenario.keyboard-gone` in the log). `Entry523KeyboardTests` (four; three fail without the fixes); the phone suite passes (317, 6
-  skipped). Proved by three green iOS app runs in a row, 47783512101, 47791096367 and 47797307215, every real-tap step passing.
-- **2, phone tour pictures.** The emulator's walk (`phone-screens.json`) now scrolls a result to its figures, makes a second load with the
-  new `second-load` step (the newest session of the sample sheet as First load and a copy a week before as Second load, as the desktop's
-  Compare loads picture is made), ticks both and compares them. Emulator run 47784301615 took `fold-figures` and `fold-compare`, light
-  and dark; the tour's Showing the work and Compare loads pages show them, with their parts and steps, and no longer say "not yet
-  pictured". **Ballistics not done:** opened from the result it shows "Rifle: none, Load: none" and "The solver needs a rifle and a
-  load", not the dope or the hit chance its page describes, so it is out of the walk, its two pictures removed, and it stays "not yet
-  pictured" until the walk can enter a rifle and a load. Nothing else in the README or on the site referred to these pictures.
-- **3, Entry507SplashTests on this computer.** The splash kept two `SolidColorBrush` objects in static fields; a changeable brush
-  belongs to the thread that made it, which is whichever thread first touches the class. Two of its tests (the version line and the
-  shot counts) run on ordinary test threads; where one ran first, the brushes were made there, and the six that draw the splash on the
-  screen's thread failed with "The calling thread cannot access this object because a different thread owns it". Reproduced on the old
-  code by touching the class from a plain thread first; the order is the runner's choice, which is why CI never met it (a whole App run
-  here on 2026-12-07 passed even before the fix: 701 passed, 43 skipped). The brushes are immutable now, which belong to no thread;
-  `Entry523SplashThreadTests` fails on any static field of the splash that belongs to a thread.
-
-## Entry 524: the consistency audit of 7 December (2026-12-08)
-
-Nine small findings, all fixed in one commit. The release line every nightly appends now names every platform and never says unsigned, and `scripts/platform-support.py --check` fails if it does either; the Features page counts an iPhone and iPad feature as a phone feature; the phone's Compare loads and figures pictures are on the Features page; the README's Mac App Store line names no version; the releases page, the tour and the README say how often builds and pictures really follow the application; nightly 258's internal note about Ballistics is corrected for later builds; the platform statement's "them" is repaired. Site build, its four test files, claims, README and platform checks pass.
-
-## Entry 525: the guided demo steps aside for the caliber question on the phone (2026-12-10)
-
-On a phone with no caliber set, pressing Choose a photo or Take a picture on the demo's first step opened the caliber question over the button; the demo, which only asked whether its control was visible, went on outlining where the button was, across the question's words, with its card over the question's fields and buttons. Now `PhoneDemo.Place` asks whether anything drawn after the control paints at the outline's center (`PhoneDemo.Over`, from the laid-out tree), and where something does, the outline, badge, pointer and card step aside until it goes. Cancel brings the demo back on the same step; Continue ends it before the person's own picture is chosen; Next, Start and End close an open question with what it was going to do dropped. The renderer's own hit test was tried first and rejected: inside a layout pass it answers for the frame before, so it found the result's steps covered by the screen just left and missed the question. The headless walk now fails a covered step and names what covers it; on its first run it caught the shell's note along the top over two result steps, from error records an earlier local run had left in the shared test folder, a real cover the demo now steps aside for. The computer has no such fault: a dialog inside the window is lifted into the overlay above the demo's layer. `Entry525PhoneDemoTests` (3), `Entry446Tests`, `Entry465PhoneDemoTests`.
-
 ## Entry 526: the guided demo audited at every size, scale, text size and look (2026-12-10)
 
 Walk me through a demo, walked step by step at 21 computer and 20 phone combinations (`tests/tour-matrix.json`) and checked by machine at each step (`tests/Shared/TourAudit.cs`): the control on screen and uncovered, the outline round it, the card on screen and clear of it, the step's number, the pointer, the card's own layout, the count and every name the words use. The first full run failed all 21 computer combinations and 5 of 20 phone ones. The computer's printing step outlined nothing at 15 of 21 (Open to print was scrolled out of view under the chosen sheet); its badge cut its number at the largest text; its card sat over the part it described in cramped windows, and pointed at nothing from the bottom. The phone's card scrolled on the small screens and missed long controls. All fixed; what remains is known and listed in the matrix with why (a phone held sideways, three steps on the smallest phones, three steps at 960 by 540 with the largest text), each a DESIGN NEEDED question. The audit also found its own fault first: the phone's dark combinations drew half dark, because the phone's colors follow the application's look, not a window's (other phone tests that set dark on a window, such as `Entry462PhoneLayoutTests`, have the same weakness; noted, not changed here). Both tours now pass at every combination. Weekly: `tour-audit.yml`, with the computer on three operating systems and the phone on the Android emulator and the iPhone simulator. Record: `docs/TOUR-AUDIT.md`.
@@ -663,6 +624,20 @@ Ballistics' own words. The computer is unchanged. Held by
   ending is matched on the process id and on being no older than the run's marker, since Android gives ids out again. Only the reason's word and its
   number are kept, not Android's free text. Test Lab's scenario opens the printer check and stays 30 seconds; `BridgeTests` walks the same steps.
 
+## Entry 536: the consistency audit of 28 December (2026-12-28)
+
+- **1, nightly 284's suggestion.** An attribution in `release-note-corrections.json` counts it (asked 0: the post is already counted with the fix), so the
+  running total goes to 29; nightly 285's card is the same suggestion and is not counted. `release-notes.py` now refuses a commit with a fixed note
+  and a new or changed one under one Reported-via until `Reported-for: fix`, `change` or `both` says which. Over the last 400 commits it names only bf17101c.
+- **2, 6 and 7.** The README and the home page say Google Play wherever they said "in testing" or left it out, and the Android row says "takes how you shot the sheet".
+- **3.** The Features page says HEIC was checked on Windows with two real iPhone photos (entry 531). **4.** The E and C bulls: "only a few range days".
+- **5.** `nightly.yml` passes its own number to `android-emulator.yml`, so the phone pictures are dated by the build they show; today's say 285.
+- **The guided demo's weekly audit (issue 11, open).** 27 pictures were looked at, 15 of the 21 changed phone combinations. On the Android emulator the result picture's
+  "Sighter" tags are wrong: an empty gray pill under the first sighter, no word, and nothing under the other two (step 4 in three of its passes).
+  The same step drawn headless is right, and the emulator's log says nothing. Cause not known; whether a real phone does it is not known either. Also seen:
+  the step number can cover the first letter of the row it marks (step 5), and at the largest text the card can open already scrolled down.
+  The Mac's part of the audit did not run: GitHub had no Mac machine.
+
 ## Entry 535: the Fix holes card, and sighters and hand-marked bulls on the picture (2026-12-27)
 
 - **1, Row A (phone).** Under Fix holes and its hint: a card with "How you shot this sheet", the answer in the question's own words
@@ -718,7 +693,8 @@ Older results, whole and unedited, banded by the entry they belong to. Nothing h
 - [`docs/notes/archive/results-426-450.md`](notes/archive/results-426-450.md), entries 426 to 450, 27 section(s).
 - [`docs/notes/archive/results-451-475.md`](notes/archive/results-451-475.md), entries 451 to 475, 35 section(s).
 - [`docs/notes/archive/results-476-500.md`](notes/archive/results-476-500.md), entries 476 to 500, 22 section(s).
-- [`docs/notes/archive/results-501-525.md`](notes/archive/results-501-525.md), entries 501 to 525, 30 section(s).
+- [`docs/notes/archive/results-501-525.md`](notes/archive/results-501-525.md), entries 501 to 525, 32 section(s).
+- [`docs/notes/archive/results-526-550.md`](notes/archive/results-526-550.md), entries 526 to 550, 1 section(s).
 - [`docs/notes/archive/results-milestones.md`](notes/archive/results-milestones.md), the milestone work, before results were written per entry, 145 section(s).
 
 ## Decision log

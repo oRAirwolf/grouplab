@@ -2,7 +2,7 @@
 
 **Photograph any target, and GroupLab measures the group and tells you honestly what its size is worth. Print a GroupLab sheet, and it does all of it by itself.**
 
-Free and open source under GPL-3.0: no account, no ads, no paid tier. On Windows, macOS, Linux and Android, on iPhone and iPad from the App Store, and on a Mac from the Mac App Store too.
+Free and open source under GPL-3.0: no account, no ads, no paid tier. On Windows, macOS and Linux, on Android from Google Play, on iPhone and iPad from the App Store, and on a Mac from the Mac App Store too.
 
 **GroupLab 1.0 is ready to use and still in active development.** New versions arrive often, and suggestions and error reports are always welcome: Settings, Help and problems, Report a problem sends one straight from GroupLab, or say it on the [Discord](https://grouplab.org/discord).
 
@@ -117,7 +117,7 @@ color, large solid areas print as a lighter tint, and GroupLab finds the color f
 | **[macOS, Apple silicon](https://github.com/oRAirwolf/grouplab/releases/download/nightly/grouplab-macos-arm64.tar.gz)** | `grouplab-macos-arm64.tar.gz`, a `.app` bundle for any Mac with Apple silicon (M-series). **Run on two real Macs**, by two testers, the second steadily since nightly 236; the Intel build has not been. |
 | **[macOS, Intel](https://github.com/oRAirwolf/grouplab/releases/download/nightly/grouplab-macos-x64.tar.gz)** | `grouplab-macos-x64.tar.gz`, a `.app` bundle for an Intel Mac. **Untested on a real Mac.** |
 | **[GroupLab Dev](https://github.com/oRAirwolf/grouplab/releases/download/nightly/grouplab-android-dev.apk)** | `grouplab-android-dev.apk`, the Android download for testing: each fix the same day, installed beside the Google Play copy; see On Android, below. |
-| **[Android](https://github.com/oRAirwolf/grouplab/releases/download/nightly/grouplab-android.apk)** | `grouplab-android.apk`, the app for an arm64 phone or tablet with Android 10 or later and 4 GB of memory. Open it on the phone to install it. It photographs or opens a sheet, checks the picture and reads it with the same engine as the desktop, shows every figure the desktop does with a tap to say what each means, takes the bulls you fired at, works out Shots Needed to Zero, compares loads, gives the dope, the chance of a hit and Point blank, prints targets and keeps sessions; it also marks any target by hand, under a fixed crosshair. |
+| **[Android](https://github.com/oRAirwolf/grouplab/releases/download/nightly/grouplab-android.apk)** | `grouplab-android.apk`, the app for an arm64 phone or tablet with Android 10 or later and 4 GB of memory. Open it on the phone to install it. It photographs or opens a sheet, checks the picture and reads it with the same engine as the desktop, shows every figure the desktop does with a tap to say what each means, takes how you shot the sheet, works out Shots Needed to Zero, compares loads, gives the dope, the chance of a hit and Point blank, prints targets and keeps sessions; it also marks any target by hand, under a fixed crosshair. |
 
 **The Windows and Linux builds here are unsigned**, so Windows will say "Windows protected your PC": click **More info**, then **Run anyway**. That warning is what Windows says about any program nobody has paid to sign; the source of the build is here, at the commit the download names. **The macOS build is signed with a Developer ID and notarized by Apple.**
 
@@ -178,7 +178,7 @@ What the newest builds changed that you would notice, from their release notes.
 
 Every build's notes are in [docs/RELEASE-NOTES.md](docs/RELEASE-NOTES.md) and at <https://grouplab.org/releases/>.
 
-Since nightly 206: 38 fixes from 45 error reports and 28 changes people suggested. [What your reports and targets changed](https://grouplab.org/releases/#from-you).
+Since nightly 206: 38 fixes from 45 error reports and 29 changes people suggested. [What your reports and targets changed](https://grouplab.org/releases/#from-you).
 <!-- /readme:whats-new -->
 
 </details>
@@ -324,7 +324,7 @@ What exists and is tested:
 - the statistics engine, validated key for key against the R package `shotGroups`
 - load comparison, pooling a set of sheets, the zero correction, and a ballistic solver
 - a desktop application for Windows, Linux and macOS, with hand marking for targets GroupLab did not print
-- an Android app, in testing, that photographs or opens a sheet and reads it with the same engine, and the same app for iPhone and
+- an Android app, on Google Play, that photographs or opens a sheet and reads it with the same engine, and the same app for iPhone and
   iPad, on the App Store
 - <!--count:store-targets-->nine<!--/count--> store-bought targets recognized from a fingerprint, named, their bulls placed and their printed scale offered with a warning
   to check it, and a newer signed list of them reaching every copy with the updates, without a new build (built, not proven)
@@ -534,7 +534,7 @@ it.
 **The developer works on Windows.** Targets are printed, shot, photographed and marked there, so that is where the application meets real
 data. Linux and macOS are held correct continuously so that neither turns into a port later, which is the expensive way to do it.
 
-**Mobile comes after the desktop, Android first.** Android is Phase 6, and in testing: the platform statement above says what it runs on. iOS is Phase 8, on the App Store: `docs/IOS-PLAN.md` has the plan, tested on an iPad Mini and built and signed on GitHub's Mac machines. The App Store needs the GPL section 7 additional permission described under License; building and testing on a device do not.
+**Mobile comes after the desktop, Android first.** Android is Phase 6, on Google Play: the platform statement above says what it runs on. iOS is Phase 8, on the App Store: `docs/IOS-PLAN.md` has the plan, tested on an iPad Mini and built and signed on GitHub's Mac machines. The App Store needs the GPL section 7 additional permission described under License; building and testing on a device do not.
 
 </details>
 
@@ -592,7 +592,7 @@ flowchart TB
         direction LR
         APP["Desktop<br/>Avalonia"]
         CLI["Command line<br/>grouplab"]
-        AND["Android<br/>in testing"]
+        AND["Android<br/>Google Play"]
         IOS["iOS<br/>App Store"]
     end
 

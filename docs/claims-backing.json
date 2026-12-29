@@ -53,9 +53,9 @@
    "kind": "measured",
    "where": "docs/notes/external-status.md, 2026-12-18 23:56 UTC: 'App Store, Mac: nothing newer to submit; on the App Store: version 1.0.275'; one review at a time is scripts/app-store.py (entry 513); the store copy's updater is off (docs/MAC-APP-STORE.md)."
   },
-  "C On what you already own Windows, macOS, Linux and Android, iPhone and iPad from the App Store, and the Mac from the Mac App Store too.": {
+  "C On what you already own Windows, macOS and Linux, Android from Google Play, iPhone and iPad from the App Store, and the Mac from the Mac App Store too.": {
    "kind": "measured",
-   "where": "docs/notes/external-status.md, 2026-12-18 23:56 UTC: 'App Store, Mac: nothing newer to submit; on the App Store: version 1.0.275'; one review at a time is scripts/app-store.py (entry 513); the store copy's updater is off (docs/MAC-APP-STORE.md)."
+   "where": "docs/notes/external-status.md, 2026-12-18 23:56 UTC: 'App Store, Mac: nothing newer to submit; on the App Store: version 1.0.275'; one review at a time is scripts/app-store.py (entry 513); the store copy's updater is off (docs/MAC-APP-STORE.md); Google Play public since 2026-12-26 (requests 125, 131 and 132)."
   },
   "Toggles under the plot turn CEP 50, 90, 95 and 99, the extreme spread, the velocity band and the caliber outlines on and off, and Group or Whole target frames the group alone or the entire bull; GroupLab remembers both.": {
    "kind": "code",
@@ -65,9 +65,9 @@
    "kind": "measured",
    "where": "request 85, 2026-10-10: the Phomemo M834 printed the printer check page true both ways to 0.05 percent, the M220 printed scale labels, and no 4x6 label printer has been tried; website/features.json label-targets."
   },
-  "On Windows, macOS, Linux and Android, on iPhone and iPad from the App Store, and on a Mac from the Mac App Store too.": {
+  "On Windows, macOS and Linux, on Android from Google Play, on iPhone and iPad from the App Store, and on a Mac from the Mac App Store too.": {
    "kind": "measured",
-   "where": "docs/notes/external-status.md, 2026-12-18 23:56 UTC: 'App Store, Mac: nothing newer to submit; on the App Store: version 1.0.275'; one review at a time is scripts/app-store.py (entry 513); the store copy's updater is off (docs/MAC-APP-STORE.md)."
+   "where": "docs/notes/external-status.md, 2026-12-18 23:56 UTC: 'App Store, Mac: nothing newer to submit; on the App Store: version 1.0.275'; one review at a time is scripts/app-store.py (entry 513); the store copy's updater is off (docs/MAC-APP-STORE.md); Google Play public since 2026-12-26 (requests 125, 131 and 132)."
   },
   "Production access was applied for on 2026-12-03 (request 119); Google declined it on 2026-12-04 and asked for 14 more days of closed testing with testers who use the app.": {
    "kind": "decided",
@@ -353,9 +353,9 @@
    "kind": "decided",
    "where": "README.md Before you install: the macOS builds are signed and notarized, the Store and Android builds are signed, and only the Windows and Linux direct downloads are unsigned (entry 459 section 5)"
   },
-  "An iPhone&#x27;s HEIC photos open too: on the phone, on a Mac, on Linux with the system&#x27;s libheif, and on Windows once Microsoft&#x27;s HEIF and HEVC extensions are installed, which GroupLab offers to fetch; on Windows this is not yet checked with a real iPhone photo.": {
+  "An iPhone&#x27;s HEIC photos open too: on the phone, on a Mac, on Linux with the system&#x27;s libheif, and on Windows once Microsoft&#x27;s HEIF and HEVC extensions are installed, which GroupLab offers to fetch; checked on Windows with two real iPhone photos.": {
    "kind": "code",
-   "where": "src/GroupLab.Core/Imaging/HeicPictures.cs (IsHeic, Transforms, ForWindows: Get the extensions and Try again) and src/GroupLab.App/MainWindow.DropAndPaste.cs (suggestion 74, nightlies 264 and 265); Suggestion74HeicTests.WindowsReadsAHeicUprightWithItsExtensions; not yet tried with a real iPhone photo on Windows (request 127)"
+   "where": "src/GroupLab.Core/Imaging/HeicPictures.cs (IsHeic, Transforms, ForWindows: Get the extensions and Try again) and src/GroupLab.App/MainWindow.DropAndPaste.cs (suggestion 74, nightlies 264 and 265); Suggestion74HeicTests.WindowsReadsAHeicUprightWithItsExtensions; two photos taken on real iPhones, an 11 Pro Max and a 13 Pro Max, opened in GroupLab's own reader on Windows, 2026-12-24 (entry 531, request 127)"
   },
   "The four views, the chosen one in amber: the dope for your rifle and load, the path of the bullet, the chance of a hit with a result's group, and how far you can hold dead on.": {
    "kind": "code",
@@ -3045,7 +3045,7 @@
    "kind": "code",
    "where": "android/GroupLab.Android, the Phase 6 features listed under it with their states (entries 219 to 243)"
   },
-  "**Mobile comes after the desktop, Android first.** Android is Phase 6, and in testing: the platform statement above says what it runs on.": {
+  "**Mobile comes after the desktop, Android first.** Android is Phase 6, on Google Play: the platform statement above says what it runs on.": {
    "kind": "code",
    "where": "docs/PLATFORM-SUPPORT.md, generated into the README by scripts/platform-support.py"
   },
@@ -5897,9 +5897,9 @@
    "kind": "code",
    "where": "website/api/limits.json sendTargetsPhones, sendEverythingOpenPhones and fullLogErrorReportsPhones true since nightly 173 (entry 379); src/GroupLab.Core/Updates/OutsideWorld.cs and OneWayOutTests"
   },
-  "grouplab-donor-pack.zip &#183; 9 PDFs Download all Most useful right now: The C3 zeroing grids, which GroupLab has no real photographs of yet, and the E and C bulls, which it has seen from one range day only.": {
+  "grouplab-donor-pack.zip &#183; 9 PDFs Download all Most useful right now: The C3 zeroing grids, which GroupLab has no real photographs of yet, and the E and C bulls, which it has seen from only a few range days.": {
    "kind": "decided",
-   "where": "Entry 368's range kit and the photographs of 4 October in docs/PHASE1-RESULTS.md, entry 374; the consistency audit of 2026-10-07, finding 6"
+   "where": "Entry 368's range kit and the photographs of 4 October in docs/PHASE1-RESULTS.md, entry 374; the consistency audit of 2026-10-07, finding 6; the later days are Alan's load block sheet of 2026-12-20 (LoadBlockOnOsbTests) and a tester's C and E bull sets (error reports 86 to 88), entry 536"
   },
   "**Untested on a real Mac.** | | **[GroupLab Dev](https://github.com/oRAirwolf/grouplab/releases/download/nightly/grouplab-android-dev.apk)** | `grouplab-android-dev.apk`, the Android download for testing: each fix the same day, installed beside the Google Play copy; see On Android, below.": {
    "kind": "code",

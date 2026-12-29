@@ -320,6 +320,9 @@ REFERENCE = re.compile(r"\s*\((?:[Ee]ntr(?:y|ies)|[Rr]equests?|[Qq]uestions?|Pha
 # NOTES-FROM-PLANNING.md entry 458: where a fix's report came from, and how many targets people sent went into a change, so the notes show
 # people that what they send makes a difference. Each source is one of these, with a count when more than one; a name never appears here.
 REPORTED = re.compile(r"^Reported-via:\s*(?P<value>.+)$", re.IGNORECASE)
+# Entry 536 finding 1: where one commit has a fix and a new or changed thing, which of them Reported-via speaks for.
+REPORTED_FOR = re.compile(r"^Reported-for:\s*(?P<value>.+?)\s*$", re.IGNORECASE)
+REPORTED_FOR_VALUES = ("fix", "change", "both")
 SUBMISSIONS = re.compile(r"^From-submissions:\s*(?P<value>.+)$", re.IGNORECASE)
 REPORT_SOURCES = {
     "automatic error report": ("automatic error report", "automatic error reports"),
@@ -397,6 +400,29 @@ def split_reports(read_notes, reported):
                       f"source{'s' if len(reported) > 1 else ''}; give each fix its own commit, or one source with x{len(numbers)} "
                       "(entry 522 finding 2)")
     return [[(reported[0][0], 1)] if m else None for m in named], None
+
+
+def speaks_for(message, read_notes, reported):
+    """Entry 536 finding 1: nightly 284's line under Fix holes was suggested in the Discord post that also gave its commit's fix, and the
+    notes credited the fix only. A commit with a fixed note and a new or changed one, and a Reported-via trailer, now says which of them
+    people's reports gave: "Reported-for: fix", "change" or "both". Returns (each note's own sources, or None to credit the commit's
+    first note as before, and a problem or None)."""
+    said = next((m.group("value").lower() for line in message.splitlines() if (m := REPORTED_FOR.match(line.strip()))), None)
+    fix = next((i for i, (_, kind) in enumerate(read_notes) if kind == "fixed"), None)
+    change = next((i for i, (_, kind) in enumerate(read_notes) if kind in NOTICED and kind != "fixed"), None)
+    if said is None:
+        if reported and fix is not None and change is not None:
+            return None, ("it has a fixed note and a new or changed one, and Reported-via does not say which of them came from people; add "
+                          '"Reported-for: fix", "Reported-for: change" or "Reported-for: both" (entry 536)')
+        return None, None
+    if said not in REPORTED_FOR_VALUES:
+        return None, f"Reported-for says {said!r}, which is not one of: {', '.join(REPORTED_FOR_VALUES)} (entry 536)"
+    wanted = {"fix": [fix], "change": [change], "both": [fix, change]}[said]
+    if not reported or None in wanted:
+        return None, f"Reported-for says {said}, and the commit has no Reported-via trailer or no such note (entry 536)"
+    return [reported if i in wanted else None for i in range(len(read_notes))], None
+
+
 # Entry 520 finding 2: one label for a report in a note, "(Error report N)", never "(Report N)".
 BARE_REPORT = re.compile(r"\((?:Reports?)\s+\d+", re.IGNORECASE)
 
@@ -647,7 +673,19 @@ def build_notes(version, head, previous, heading=True, new=True):
         each, split_wrong = split_reports(read_notes, reported) if fix else (None, None)
         if new and split_wrong:
             wrong.append(f"{sha}: {split_wrong}")
-        if reported:
+        # Where two fixes each name their own report, that already says which note each report gave.
+        credited, credit_wrong = speaks_for(message, read_notes, reported) if not each else (None, None)
+        if new and credit_wrong:
+            wrong.append(f"{sha}: {credit_wrong}")
+        if credited:
+            for (_, kind), own in zip(read_notes, credited):
+                if own:
+                    counted["fixes" if kind == "fixed" else "suggested"] += 1
+                    counted["reports" if kind == "fixed" else "asked"] += sum(c for _, c in own)
+                    if kind != "fixed":
+                        for words, c in own:
+                            asked_by[words] = asked_by.get(words, 0) + c
+        elif reported:
             counted["fixes" if fix else "suggested"] += sum(1 for e in each if e) if each else 1
             counted["reports" if fix else "asked"] += sum(c for _, c in reported)
             if not fix:
@@ -659,7 +697,10 @@ def build_notes(version, head, previous, heading=True, new=True):
         for i, (note, kind) in enumerate(read_notes):
             wrong += problems(sha, note, new=new)
             # The source goes on the commit's first note, which is the one that says what it fixed or changed.
-            if each:
+            if credited:
+                # Entry 536 finding 1: the note, or both of them, that Reported-for names.
+                notes[kind].append(with_source(reader_text(note), credited[i] or [], submitted if i == 0 else [], kind == "fixed"))
+            elif each:
                 # Entry 522 finding 2: each fix names its own report, so each says where its own came from.
                 notes[kind].append(with_source(reader_text(note), each[i] or [], submitted if i == 0 else [], fix))
             else:
@@ -879,6 +920,17 @@ def self_test():
                                                            ("A thing. (Entry 530, 3)", "new"), ("A thing. (Entry 532, 3)", "internal")]))
     check("a fix that closes a crash report is recognized", CLOSES_REPORT.search("Crash report 37 (nightly 204)") is not None
           and CLOSES_REPORT.search("grouplab-crash-reports#36") is not None and CLOSES_REPORT.search("an error report") is None)
+    pair = [("A bull keeps every hole nearest it.", "fixed"), ("The question opens from Fix holes.", "new")]
+    post = [("discord", 1)]
+    check("a fix and a new thing with one Reported-via is refused until it says which (entry 536)",
+          "Reported-for" in (speaks_for("Reported-via: Discord", pair, post)[1] or ""))
+    check("Reported-for: both credits each, and change credits the new one alone (entry 536)",
+          speaks_for("Reported-for: both", pair, post) == ([post, post], None)
+          and speaks_for("Reported-for: change", pair, post) == ([None, post], None))
+    check("a wrong word, or no Reported-via beside it, is refused (entry 536)",
+          speaks_for("Reported-for: them", pair, post)[1] is not None and speaks_for("Reported-for: fix", pair, [])[1] is not None)
+    check("one kind of note, or an internal one beside a fix, needs no Reported-for (entry 536)",
+          speaks_for("", pair[:1], post) == (None, None) and speaks_for("", [pair[0], ("Checks.", "internal")], post) == (None, None))
     print("release-notes self-test: " + ("passed" if not failed else f"{failed} failed"))
     return 1 if failed else 0
 

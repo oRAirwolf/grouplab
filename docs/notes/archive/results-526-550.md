@@ -1,0 +1,8 @@
+# Phase 1 results, entries 526 to 550
+
+Archived from `docs/PHASE1-RESULTS.md` under entry 160, exactly as written.
+
+## Entry 525: the guided demo steps aside for the caliber question on the phone (2026-12-10)
+
+On a phone with no caliber set, pressing Choose a photo or Take a picture on the demo's first step opened the caliber question over the button; the demo, which only asked whether its control was visible, went on outlining where the button was, across the question's words, with its card over the question's fields and buttons. Now `PhoneDemo.Place` asks whether anything drawn after the control paints at the outline's center (`PhoneDemo.Over`, from the laid-out tree), and where something does, the outline, badge, pointer and card step aside until it goes. Cancel brings the demo back on the same step; Continue ends it before the person's own picture is chosen; Next, Start and End close an open question with what it was going to do dropped. The renderer's own hit test was tried first and rejected: inside a layout pass it answers for the frame before, so it found the result's steps covered by the screen just left and missed the question. The headless walk now fails a covered step and names what covers it; on its first run it caught the shell's note along the top over two result steps, from error records an earlier local run had left in the shared test folder, a real cover the demo now steps aside for. The computer has no such fault: a dialog inside the window is lifted into the overlay above the demo's layer. `Entry525PhoneDemoTests` (3), `Entry446Tests`, `Entry465PhoneDemoTests`.
+

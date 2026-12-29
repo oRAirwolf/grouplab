@@ -977,7 +977,10 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - name: Start android-emulator.yml on main
-        run: gh workflow run android-emulator.yml -R "$GITHUB_REPOSITORY" --ref main
+        # Entry 536 finding 5: this nightly's own number, for the pictures' caption; it is not published yet when they are taken.
+        env:
+          VERSION: ${{ needs.name-it.outputs.version }}
+        run: gh workflow run android-emulator.yml -R "$GITHUB_REPOSITORY" --ref main -f nightly="${VERSION##*.}"
 
   publish:
     name: publish the nightly

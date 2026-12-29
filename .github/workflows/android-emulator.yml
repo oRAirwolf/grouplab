@@ -9,6 +9,10 @@ name: android emulator
 on:
   workflow_dispatch:
     inputs:
+      nightly:
+        description: "Entry 536 finding 5: the number of the nightly this run was started for, such as 286, named with the phone's pictures; empty takes the newest published"
+        type: string
+        default: ""
       quality:
         description: "Entry 388 section 2: also run the quality sweep at three phone widths, light and dark (about 40 minutes more)"
         type: boolean
@@ -223,6 +227,7 @@ jobs:
         timeout-minutes: 60
         env:
           GH_TOKEN: ${{ github.token }}
+          NIGHTLY: ${{ inputs.nightly }}
         with:
           api-level: 34
           arch: x86_64
@@ -233,7 +238,7 @@ jobs:
           force-avd-creation: false
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back emulated
           disable-animations: true
-          script: bash scripts/android-screens.sh apk/grouplab-dev-x86_64.apk android-screens "$(gh release list -R "$GITHUB_REPOSITORY" --limit 30 --json tagName -q '[.[] | select(.tagName | test("^v[0-9]+[.][0-9]+[.][0-9]+-nightly[.]"))][0].tagName' | sed 's/.*nightly\.//')"
+          script: bash scripts/android-screens.sh apk/grouplab-dev-x86_64.apk android-screens "${NIGHTLY:-$(gh release list -R "$GITHUB_REPOSITORY" --limit 30 --json tagName -q '[.[] | select(.tagName | test("^v[0-9]+[.][0-9]+[.][0-9]+-nightly[.]"))][0].tagName' | sed 's/.*nightly\.//')}"
 
       # Entry 388 section 2: the quality sweep, only when asked for; its report is the step summary and the artifact, never a failure.
       - name: The quality sweep

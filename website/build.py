@@ -1990,7 +1990,7 @@ HOME_CARDS = [
 HOME_POINTS = [
     ("A", "Free and open source", "GPL-3.0. Every line of how a figure is worked out can be read, checked and built yourself."),
     ("B", "The range, not just the number", "A figure without its range invites a story. GroupLab shows how big each one could really be."),
-    ("C", "On what you already own", "Windows, macOS, Linux and Android, iPhone and iPad from the App Store, and the Mac from the Mac App Store too."),
+    ("C", "On what you already own", "Windows, macOS and Linux, Android from Google Play, iPhone and iPad from the App Store, and the Mac from the Mac App Store too."),
 ]
 HOME_DESCRIPTION = "Photograph any target. GroupLab measures the group and gives every figure with the range it could really be."
 HOME_SECTIONS = [("measure", "Measure"), ("honest", "Honest"), ("phone", "Phone"), ("start", "Get started")]

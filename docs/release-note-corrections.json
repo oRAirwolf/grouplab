@@ -51,6 +51,13 @@
       "asked": 0,
       "via": "error reports sent from GroupLab",
       "why": "Entry 533: d07cf173 (a bull set aside as a sighter, and one bull marked by hand) built the two later parts of issues 95 and 96, one diagnostics note sent twice from GroupLab, but its commit named only entry 532 and has no Reported-via trailer, so nightly 281's notes did not count them. Asked is 0 because nightly 279 already counted that note. Its published notes are not edited; the running total counts the two changes from here."
+    },
+    {
+      "build": "1.0.0-nightly.284",
+      "suggested": 1,
+      "asked": 0,
+      "via": "Discord",
+      "why": "Entry 536 finding 1: bf17101c's line under Fix holes that opens How you shot this sheet was suggested in the Discord post of issue 101, but its one Reported-via trailer was credited to the fix in the same commit, so nightly 284's notes did not count the suggestion. Asked is 0 because the post is already counted with the fix. Nightly 285's card is the look chosen for the same suggestion and is not counted again. Its published notes are not edited; the running total counts the change from here."
     }
   ],
   "corrections": {

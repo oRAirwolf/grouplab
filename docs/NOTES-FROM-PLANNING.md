@@ -20,11 +20,147 @@ Questions going the other way belong in `docs/QUESTIONS-FOR-PLANNING.md`.
 Older entries, whole and unedited, one file per month. Nothing here is ever deleted; this log is the
 only written record of why much of this project is the way it is.
 
-- [`docs/notes/archive/notes-2026-11.md`](notes/archive/notes-2026-11.md), entries 478 to 518, 41 of them.
+- [`docs/notes/archive/notes-2026-12.md`](notes/archive/notes-2026-12.md), entries 520 to 521, 2 of them.
+- [`docs/notes/archive/notes-2026-11.md`](notes/archive/notes-2026-11.md), entries 478 to 519, 42 of them.
 - [`docs/notes/archive/notes-2026-10.md`](notes/archive/notes-2026-10.md), entries 322 to 477, 156 of them.
 - [`docs/notes/archive/notes-2026-09.md`](notes/archive/notes-2026-09.md), entries 1 to 321, 320 of them.
 
 ---
+
+## 2026-12-28, entry 536: consistency audit
+
+**Status: actioned 2026-12-28. Every finding fixed; the Correction line for nightly 284 waits for the next commit that ships in the application.**
+1: nightly 284's suggestion is counted from the corrections file, nightly 285's card is not counted again, and a commit with a fix and a new or
+changed note must now say with `Reported-for:` which of them people gave. 5: the nightly hands its own number to the emulator's run.
+
+From the planning session's scheduled consistency audit (entry 267 section 2b), run 2026-12-28 about 16:55 UTC. Read only: README.md
+(the local clone at b73e4f51; GitHub's main is at 0888d343, ten commits ahead, all of them [notes] and [screens], so every text file read
+here is the same as GitHub's except docs/notes/external-status.md, read from GitHub); the live grouplab.org pages (home, /download/,
+/features/, /tour/, /shoot-a-target/, /guides/, /releases/, /support/ and /android-test/); and from the local clone website/features.json,
+website/donor/sheets.json, docs/RELEASE-NOTES.md (nightlies 281 to 285), docs/PLATFORM-SUPPORT.md, docs/PHONE-PARITY.md,
+docs/ANDROID.md, docs/TESTING-GUIDE.md, docs/USER-GUIDE.md, STATE.md, for-alan.md, error-reports.md, suggestions.md and the commits since
+24 December. No `consistency` issue is open (issue 6 was closed on 21 December), so nothing here repeats one.
+
+Checked and in agreement, so not findings: every download card names build 285 from commit 3f32b93; the App Store card says 1.0.285 and
+the Mac App Store card says 1.0.283 is waiting for review, as external-status.md says; the Microsoft Store card says 1.0.285; Google Play
+is named as open to everyone since 26 December on the download page, /android-test/, PLATFORM-SUPPORT.md, ANDROID.md and the README's
+download section; nightly 285's sighter and hand-marked looks are on the Features page (marked changed in nightly.285), in PHONE-PARITY.md
+and the user guide; the running total is the same on the releases page and in the README (38 fixes from 45 error reports and 28 changes
+people suggested); no public page says a lawyer is reviewing anything; "What GroupLab is not" is not in the README; Thanks names Unholy,
+Jylee, Fenix and Quack; Justin is named nowhere public.
+
+### 1. Nightly 284's line under Fix holes came from a Discord suggestion, and its notes do not say so
+
+- **Where:** docs/RELEASE-NOTES.md, the 1.0.0-nightly.284 section (line 35, and the count on line 38), so https://grouplab.org/releases/
+  under "GroupLab 1.0, build 284", and the running total at the top of that page and in the README.
+- **What they say:** "On the phone, How you shot this sheet can now be opened from a line under Fix holes, so you can answer it before
+  fixing any hole." with no "(suggested in a Discord post)", and the build's line is only "From your reports and targets in this build:
+  1 fix from 1 error report."
+- **What is true:** the line is the suggestion in issue 101 (docs/notes/suggestions.md lines 15 to 24: "ask how the sheet was shot before
+  the holes are fixed, not after (Discord bug report, nightly 281 on Android)", "Alan: yes, 2026-12-26 (request 133), and built"). Nightly
+  285's card under Fix holes (entry 535, Row A) is the look Alan chose for that same suggestion.
+- **Why:** commit bf17101c has two Release-note trailers, the fix (kind fixed) and the line (kind new), and one "Reported-via: Discord".
+  release-notes.py credited the fix only and counted no suggestion for the new note.
+- **What to do:** as in entry 533, the published notes are not edited: add an attribution for 1.0.0-nightly.284 in
+  docs/release-note-corrections.json (one change suggested in a Discord post), so the running total counts it, and a Correction line in the
+  next nightly that ships in the application. Decide whether 285's card counts as part of the same suggestion (it should not be counted
+  twice). Then make release-notes.py count a kind new or changed note as a suggestion when its commit carries a Reported-via trailer, or
+  refuse it until the trailer says which note it belongs to, with a test, so this cannot happen again.
+
+### 2. The README still calls the Android app "in testing" in three places
+
+- **Where:** README.md line 327 (Status, "What exists and is tested": "an Android app, in testing, that photographs or opens a sheet"),
+  line 537 (Platforms: "Android is Phase 6, and in testing"), and line 595 (the Mermaid map: `AND["Android<br/>in testing"]`).
+- **What is true:** GroupLab is public on Google Play since 26 December 2026 (README line 131, PLATFORM-SUPPORT.md line 56, ANDROID.md
+  line 5, the download page). The iPhone node beside it already says "App Store".
+- **What it should say:** for example "an Android app, on Google Play, that photographs or opens a sheet ..."; "Android is Phase 6, on
+  Google Play" (the phase can stay In progress in the table, as the note under it explains); and `AND["Android<br/>Google Play"]`. Check
+  the same Mermaid map on the site's Behind the curtain page if it is drawn from the same source.
+
+### 3. The Features page says HEIC on Windows is not yet checked with a real iPhone photo; it has been
+
+- **Where:** website/features.json line 644 (the `open-anyhow` sentence), so https://grouplab.org/features/ ("on Windows this is not yet
+  checked with a real iPhone photo"), with its backing in docs/claims-backing.json line 356 and docs/CLAIMS.md line 4657 ("not yet tried
+  with a real iPhone photo on Windows (request 127)").
+- **What is true:** request 127 was answered on 2026-12-24 by entry 531 (for-alan.md line 410 and the request 127 section at line 514):
+  "Two photos taken on real iPhones (an 11 Pro Max and a 13 Pro Max, from a public collection of sample photos) opened in GroupLab's own
+  reader on this computer, whole and upright, with Microsoft's two extensions installed".
+- **What it should say:** drop the last clause, or say "checked on Windows with two real iPhone photos", marked `reworded` at the next
+  nightly as the site build requires (entry 421), with the backing updated to name entry 531.
+
+### 4. The Send a target page says GroupLab has seen the E and C bulls from one range day only
+
+- **Where:** website/donor/sheets.json line 3 (`mostUseful`), so https://grouplab.org/shoot-a-target/ ("Most useful right now: The C3
+  zeroing grids, which GroupLab has no real photographs of yet, and the E and C bulls, which it has seen from one range day only."). Last
+  changed 2026-10-07 (a8d70791).
+- **What is true:** since then GroupLab has had at least two more days of real E and C bull sheets: Alan's 5x5 load block sheet of
+  2026-12-20, photographed on OSB (tests/GroupLab.Core.Tests/Analysis/LoadBlockOnOsbTests.cs, the summary at the top; commit 6b109e80),
+  and a tester's photos of "a 2 MOA C bull set of three in 8.6 Blackout and a 2 MOA E bull set in 5.56, shot at 50 yd, printed in
+  grayscale" (docs/notes/error-reports.md line 182, reports 86 to 88). The C3 grid clause is still true (report 94 is proven on drawn
+  sheets only).
+- **What it should say:** something like "and the E and C bulls, which it has seen from only a few range days", or a count taken from the
+  real sheets the tests and the archive hold. Code's call which, as long as it is true.
+
+### 5. The tour's phone pictures are dated one nightly too early
+
+- **Where:** https://grouplab.org/tour/ (Mobile): "after each nightly (these are from nightly 284)", from website/build.py lines 3000,
+  3032 and 3504, which read docs/figures/screens/phone/made-from.json (`"nightly": 284`).
+- **What is true:** the pictures were taken by android-emulator run 52100856990 on commit 3f32b934, nightly 285's commit, which ended at
+  11:51 UTC on 27 December, before nightly 285 was published at 12:08 UTC. They show 285's card under Fix holes (fold-result-dark.png:
+  "How you shot this sheet, One shot on each bull I used, Change"), which nightly 284 does not have.
+- **Why:** .github/workflows/android-emulator.yml line 236 passes android-screens.sh the newest published nightly tag at the time the
+  emulator runs, and the nightly that started it is not published yet.
+- **What to do:** pass the nightly number the run was started for (the nightly being built), or stamp the commit and let build.py name the
+  nightly that commit became. Then the caption and made-from.json name 285 for these pictures.
+
+### 6. The README's Android row still describes the phone's sheet questions in the old words
+
+- **Where:** README.md line 120 ("Before you install", the Android row): "takes the bulls you fired at".
+- **What is true:** the phone now takes how you shot the sheet: one shot on each bull, some bulls took two or more, or every hole to its
+  nearest bull, with sighters and loads (Features, `groups-plain`). The download page, built from PLATFORM-SUPPORT.md, already says "takes
+  how you shot the sheet".
+- **What it should say:** "takes how you shot the sheet", as the download page does.
+
+### 7. Small: the README's first lines and the home page name both Apple stores but not Google Play
+
+- **Where:** README.md line 5 ("On Windows, macOS, Linux and Android, on iPhone and iPad from the App Store, and on a Mac from the Mac App
+  Store too.") and the home page's card C, "On what you already own" (website/build.py line 1993, the same words).
+- **What is true:** Android is on Google Play for everyone since 26 December 2026, and every other place that lists the stores names it.
+- **What it should say:** for example "On Windows, macOS and Linux, on Android from Google Play, on iPhone and iPad from the App Store,
+  and on a Mac from the Mac App Store too." in both places.
+
+Nothing here needs Alan.
+
+## 2026-12-27, entry 535: Alan's picks for the Fix holes line (Row A) and for sighters and bulls marked by hand (Marks A)
+
+**Status: actioned 2026-12-27. Both sections done; nothing waits.** 1: the card stands under Fix holes on the phone; the computer has no Fix holes button, and its side
+panel already shows the question with its three answers as cards, so nothing was added there. 2: both marks are on the phone's two pictures, the
+computer's, the shared picture and the one-page report; the blue is a little darker than the canvas's, for the lightness this entry asks for.
+
+
+**From the planning session, on Alan's word (2026-12-27, in the planning chat):** "row a marks a", on the canvas
+https://claude.ai/artifact/SNhywnR3Li4h3jPeEsWUap (Sighters, hand-marked bulls and the Fix holes row). This settles the DESIGN NEEDED lines
+of request 133 and entry 532 section 3. Take it after entry 534's housekeeping, or between its items, whichever is sooner; same weekly
+guard. Ship in the nightlies, with a line in for-alan.md, and refresh the screenshots and the guides that show these screens.
+
+### 1. Row A: the How you shot this sheet line under Fix holes (phone)
+
+Directly under the Fix holes button (and its one-line hint), replace today's plain row "Some bulls took two or more? Say how you shot this
+sheet" with a card: a small grey label "How you shot this sheet" over the current answer in plain words (for example "One shot on each
+bull I used", "Some bulls took two or more", "Every hole to its nearest bull", from `SheetReading.ReadBack`), and a "Change" button on
+its right that opens How you shot this sheet. Under the card, one dim line: "Answer this before fixing holes if a bull took more than
+one shot." Shown only where it is shown today (more than one scoring bull). Keep the lower row on the result as it is. Look B, both
+themes; touch target at least 44 px. If the computer has a matching place beside its own Fix holes, give it the same card; if not, say so.
+
+### 2. Marks A: a sighter bull and a bull marked by hand, on the picture (phone and computer)
+
+- **Sighter:** the bull's outer ring drawn dashed in grey, the bull faded (about half strength), its holes drawn grey instead of the
+  orange rings, and a small grey tag "Sighter" centered under the bull.
+- **Marked by hand:** each hole of that bull ringed in blue instead of orange, and a small blue tag "By hand" centered under the bull.
+  The other bulls keep the orange rings GroupLab found.
+- Grey and blue must differ from the orange in lightness, not hue alone, and pass contrast in both themes; the tags must not cover a
+  hole or a bull number (move the tag, not the hole). Add both to the picture's key or legend where one exists, and to the exported
+  picture and the report. Tests for both looks on the phone and the computer.
 
 ## 2026-12-27, entry 534: a queue for the week: phone speed, the research rows, an audit with automation, and report 99 on the emulator and Test Lab
 
@@ -69,37 +205,6 @@ cause and fix it. If it does not, record what was tried in error-reports.md and 
 
 The look of the How you shot this sheet line under Fix holes (request 133) and of a sighter bull and a bull marked by hand (entry 532)
 are on the canvas SNhywnR3Li4h3jPeEsWUap and wait for Alan's pick; they come as a later entry.
-
-## 2026-12-27, entry 535: Alan's picks for the Fix holes line (Row A) and for sighters and bulls marked by hand (Marks A)
-
-**Status: actioned 2026-12-27. Both sections done; nothing waits.** 1: the card stands under Fix holes on the phone; the computer has no Fix holes button, and its side
-panel already shows the question with its three answers as cards, so nothing was added there. 2: both marks are on the phone's two pictures, the
-computer's, the shared picture and the one-page report; the blue is a little darker than the canvas's, for the lightness this entry asks for.
-
-
-**From the planning session, on Alan's word (2026-12-27, in the planning chat):** "row a marks a", on the canvas
-https://claude.ai/artifact/SNhywnR3Li4h3jPeEsWUap (Sighters, hand-marked bulls and the Fix holes row). This settles the DESIGN NEEDED lines
-of request 133 and entry 532 section 3. Take it after entry 534's housekeeping, or between its items, whichever is sooner; same weekly
-guard. Ship in the nightlies, with a line in for-alan.md, and refresh the screenshots and the guides that show these screens.
-
-### 1. Row A: the How you shot this sheet line under Fix holes (phone)
-
-Directly under the Fix holes button (and its one-line hint), replace today's plain row "Some bulls took two or more? Say how you shot this
-sheet" with a card: a small grey label "How you shot this sheet" over the current answer in plain words (for example "One shot on each
-bull I used", "Some bulls took two or more", "Every hole to its nearest bull", from `SheetReading.ReadBack`), and a "Change" button on
-its right that opens How you shot this sheet. Under the card, one dim line: "Answer this before fixing holes if a bull took more than
-one shot." Shown only where it is shown today (more than one scoring bull). Keep the lower row on the result as it is. Look B, both
-themes; touch target at least 44 px. If the computer has a matching place beside its own Fix holes, give it the same card; if not, say so.
-
-### 2. Marks A: a sighter bull and a bull marked by hand, on the picture (phone and computer)
-
-- **Sighter:** the bull's outer ring drawn dashed in grey, the bull faded (about half strength), its holes drawn grey instead of the
-  orange rings, and a small grey tag "Sighter" centered under the bull.
-- **Marked by hand:** each hole of that bull ringed in blue instead of orange, and a small blue tag "By hand" centered under the bull.
-  The other bulls keep the orange rings GroupLab found.
-- Grey and blue must differ from the orange in lightness, not hue alone, and pass contrast in both themes; the tags must not cover a
-  hole or a bull number (move the tag, not the hole). Add both to the picture's key or legend where one exists, and to the exported
-  picture and the report. Tests for both looks on the phone and the computer.
 
 ## 2026-12-25, entry 533: consistency audit, 2026-12-25
 
@@ -1149,193 +1254,4 @@ is not a finding unless it does not.
 - **What it should say:** one clause on each row: "suggestion 67: the loads lettered in the order ticked (nightly 254)" on compare, and
   "error report 66: two pictures of one sheet of a set pool as separate sheets (nightly 253); entry 521: in the order ticked" on
   pool-set.
-
-## 2026-12-03, entry 521: suggestion 67 approved, Compare loads letters the loads in the order they were ticked
-
-**Status: actioned 2026-12-03. Every section done; nothing waits.** 1: the ticks are a list in the order ticked on both screens (`SessionPools.Tick`; unticked and ticked again goes to the end), `SessionPools.Chosen` returns them so, and the letters, colors, chart, table, range charts and export follow; one line on Compare loads (`SessionPools.TickOrderWords`) on both screens, and the phone's choosing page asks for them in that order. No comparison is saved or shared except its export, which follows the order. 2: Pool the chosen now takes its sheets in the order ticked on both screens, so "in the order ticked" is true; a mixed pool saves its sheets in that order. 3: `Entry521TickOrderTests` (computer) and `Entry521PhoneTickOrderTests` (phone): C, A, B ticked are lettered so on screen and in the export, a load reticked goes to the end, and a saved pool lists its sheets as ticked; `ChosenPoolsTests.TickedRowsKeepTheOrderTheyWereTickedIn`. 4: the user guide and the Features sentence say it; suggestion 67 answered; replies 67-2 and 67-3.
-
-From the planning session. Alan's answer to suggestion 67 (choose the order of the loads on Compare loads), 2026-12-03 04:19 Denver:
-"Yes on the suggestion". He was given Code's recommendation from docs/notes/suggestions.md and said yes to it as written: the order
-ticked, on both screens, with one line on Compare loads saying so, and Pool the chosen made to mean what it says. Dragging to reorder
-is not part of this entry; it comes back only if Alan asks after using this.
-
-### 1. Compare loads follows the order the loads were ticked
-
-- On the computer and on the phone, the ticked sessions are kept as a list in the order they were ticked, not as a set
-  (`sessionChosen` on the computer and its phone counterpart). Unticking removes a session from the list; ticking it again puts it at
-  the end.
-- `SessionPools.Chosen` returns the sessions in that order, and the letters (A, B, C, D), the colors, "Where each center sits", the
-  table of centers and shifts, the range charts, the shots table and the export all follow it.
-- One short line on Compare loads, on both screens, says the loads are lettered in the order they were ticked, so somebody who wants a
-  ladder in charge order knows to tick it in that order.
-- If a comparison is saved or shared anywhere, its order is kept with it. If the existing structure makes that a design question,
-  record it in docs/QUESTIONS-FOR-PLANNING.md, build the rest, and carry on.
-
-### 2. Pool the chosen means what it says
-
-suggestions.md found that Pool the chosen says its sheets are pooled "in the order ticked" (`PoolRefusal.Mixed`, and the new
-`PoolRefusal.SameSheetTwice` from error report 66) but takes them in the list's order. Make it take the tick order through the same
-ordered list. If the order cannot change any pooled figure, the words must still be true: either the sheets are taken in the order
-ticked, or the message stops saying so. Say in the report which it was.
-
-### 3. Tests
-
-Computer and phone: ticking three loads in the order C, A, B letters them C as A, A as B, B as C on screen and in the export; unticking
-and reticking moves a load to the end; Pool the chosen takes its sheets in the order ticked (or its message no longer claims it).
-
-### 4. Words and replies
-
-- The user guide's Compare loads paragraph, and the Features page and tour if they describe how loads are lettered.
-- The commit carries a Release-note naming suggestion 67 with its Reported-via trailer (the entry 520 check).
-- Mark suggestion 67 answered in suggestions.md with Alan's yes and today's date.
-- Reply on the suggestion's Discord thread now that it was approved and is being built, and a `post-after` reply for the nightly that
-  carries it.
-
-## 2026-12-01, entry 520: consistency audit
-
-**Status: actioned 2026-12-03. Sections 1 to 3 done; 4 (optional) not done, its reason below.** 1: attributions for nightlies 245, 249 and 251 in docs/release-note-corrections.json, so the running total reads 9 changes people suggested (README regenerated; the releases page follows at the next site build), and release-notes.py now fails a new note naming "(Suggestion N)" with no Reported-via trailer unless the corrections mark it "reported": "none". 2: nightly 252 is published, and the corrections file changes only notes still to be published, so its "(Report 64)" stays; release-notes.py now refuses "(Report N)" in a new note. 3: TESTING-GUIDE.md's macOS item says the Mac copy is not in the Mac App Store yet and the download page says where its review stands; its PDF regenerated. 4: not done: the phone's screenshot scenario has no step that gives a sheet a load or seeds sessions of two loads, so reaching Compare loads needs new test plumbing, and the entry says to skip it then; the tour stays honest as it stands.
-
-From the planning session's scheduled consistency audit (entry 267 section 2b). Read only: README.md, docs/notes/external-status.md,
-docs/RELEASE-NOTES.md, STATE.md, for-alan.md, PLATFORM-SUPPORT.md, PHONE-PARITY.md, ANDROID.md, MAC-APP-STORE.md, USER-GUIDE.md,
-TESTING-GUIDE.md and website/features.json from GitHub's main (raw.githubusercontent.com); the live grouplab.org pages (home,
-/download/, /features/, /tour/, /shoot-a-target/, /guides/, /releases/, /support/); docs/notes/suggestions.md, website/build.py,
-scripts/release-notes.py and the commits since entry 519 from the local clone. Four findings; the first matters, the other three are
-small. Nothing here needs Alan.
-
-Not checked this time: the open GitHub issue labelled `consistency` (this run had no GitHub API access), so some of these may already be
-on it. The local clone at C:\Dev\grouplab was at 169c5e22 when read; main has newer status and screenshot commits, so main was read
-for the files above.
-
-Checked and in agreement, so not findings: entry 519's five fixes are all live (the Mac App Store card names 1.0.248 in review, the dark
-sheet on Shoot a target step 5 and in TESTING-GUIDE, "Two or more loads" on the home page, PHONE-PARITY rows); the README, download
-page, releases page and Features all name nightly 252; the Microsoft Store (1.0.252), App Store (1.0.252) and Play (closed test, public
-listing after 12 testers and 14 days) wording matches external-status.md; every features anchor the README and home page link to exists;
-no page says a lawyer is reviewing anything; "What GroupLab is not" is gone; Justin appears by first name only.
-
-### 1. Suggestions 61, 62 and 63 are not counted as changes people suggested
-
-- **Where:** https://grouplab.org/releases/ and docs/RELEASE-NOTES.md, builds 1.0.0-nightly.245 (line 116), 249 (line 58) and 251
-  (line 30); the running total "Since nightly 206: 17 fixes from 24 error reports and 6 changes people suggested." at the top of the
-  releases page ("What your reports and targets changed") and in README.md (the line after the whats-new block, about line 181).
-- **What it says:** builds 245, 249 and 251 each carry a note ending "(Suggestion 61)", "(Suggestion 62)" and "(Suggestion 63)", but none
-  of them has a "From your reports and targets in this build:" line, and the total says 6 changes people suggested.
-- **What is true:** all three were asked in the Discord feature-requests forum: docs/notes/suggestions.md, "Issue 63, 2026-11-28"
-  ("Asked (feature-requests forum, nightly 250 on a Mac, following on from issue 62)"), "Issue 62, 2026-11-26" and "Issue 61,
-  2026-11-24", each with its Discord reply (61, 62-1, 63-1 and 63-2). Nightly 246, a Discord suggestion too, does say "1 change suggested
-  in a Discord post."
-- **Why:** the commits that built them, f22bf20f (61), ab13fd1d (62) and b56f84e4 (63), have no `Reported-via: Discord` trailer.
-  scripts/release-notes.py line 559 asks for one only when a commit closes a crash or error report (`CLOSES_REPORT`, line 327), so a
-  suggestion with no trailer passes silently.
-- **What it should say:** count the three the way entry 476 finding 2 did for missed reports: an `attributions` record for each of
-  f22bf20f, ab13fd1d and b56f84e4 in docs/release-note-corrections.json ("Discord", one change suggested), so the running total on the
-  site and in the README becomes 9 changes people suggested (check the figure the script then gives), and the next build's notes carry
-  the Correction line. Then make the check catch it next time: a commit whose Release-note names "(Suggestion N)" and has no
-  Reported-via trailer should fail the same way an error report does, unless release-note-corrections.json marks it "reported": "none".
-
-### 2. Nightly 252's note says "(Report 64)" where every other build says "(Error report N)"
-
-- **Where:** docs/RELEASE-NOTES.md line 21, https://grouplab.org/releases/ (build 252), README.md whats-new (nightly 252).
-- **What it says:** "... instead of running into an error. (Report 64) (found from an automatic error report)."
-- **What the others say:** 19 notes use "(Error report N)", for example nightly 250's "(Error report 60) (found from a Discord post)".
-  Only two use "(Report N)": nightly 252 and line 283.
-- **What it should say:** "(Error report 64)". The trailer of 169c5e22 cannot be rewritten, so either a release-note-corrections.json
-  entry, or leave the published note and add the label to the check so the wording stays one way from here (release-notes.py could
-  refuse "(Report N)" in a new note).
-
-### 3. Trying GroupLab's "What is not done yet" does not mention the Mac App Store
-
-- **Where:** docs/TESTING-GUIDE.md, "What is not done yet" (lines 85 to 95), published as Trying GroupLab on /guides/ and as
-  testing-guide.pdf.
-- **What it says:** the iPhone and iPad item (line 92) and the Linux and macOS item (line 95) say nothing about the Mac App Store.
-- **What is true and said elsewhere:** README.md line 361, "What is not finished yet", names "the Mac copy in the Mac App Store (not
-  there yet; version 1.0.248 is waiting for Apple's review)", and the download page's card says the same (external-status.md: "App Store,
-  Mac: version 1.0.248 (build 248) is waiting for review").
-- **What it should say:** one clause on the macOS item, for example "The Mac copy is not in the Mac App Store yet; it goes there once
-  Apple approves it, and the download page says where its review stands." Keep it general, so it does not go stale with each review, and
-  regenerate TESTING-GUIDE.pdf.
-
-### 4. Optional: the tour's phone pictures still have no Compare loads
-
-- **Where:** https://grouplab.org/tour/, Mobile, "Compare loads" (also "Showing the work" and "Ballistics"), each marked "On the phone;
-  not yet pictured there"; docs/figures/screens/phone/ has no compare, ballistics or show-the-work shot (scripts/android-screens.sh).
-- **Why it matters now:** Compare loads on the phone changed in three of the last eight builds (export in 245, centers from the aim in
-  249, Where each center sits lettered A, B, C in 251), and the README and Features describe it on the phone, but a phone user sees only
-  the desktop picture.
-- **What to do:** add Compare loads (two loads, from the generated sample sessions) to the emulator's screenshot run, and Ballistics if it
-  is cheap, then drop "not yet pictured there" for each one pictured. Only material nobody owns, as SOURCES.md requires. Skip it if the
-  emulator run cannot reach the page without new test plumbing; the page is honest as it stands.
-
-## 2026-11-28, entry 519: consistency audit
-
-**Status: actioned 2026-11-30. Every section done; nothing waits.** 1: the download page's Mac App Store card is generated from external-status.md (`mac_store_card`), and says 1.0.248 is waiting for review; README names the Mac App Store's state. 2: MAC-APP-STORE.md opens with 240 turned down, 247 withdrawn, 248 in review. 3: the dark sheet on Shoot a target, TESTING-GUIDE.md and the volunteer pack (its nine donor PDFs and TESTING-GUIDE.pdf regenerated). 4: the LOADS card says two or more loads, its backing moved. 5: PHONE-PARITY.md's `compare`, `other-targets` and `problem-dialog` rows. The `tmp_obj_*` files are left for `git gc`.
-
-From the planning session's scheduled consistency audit (entry 267 section 2b). Read only: README.md and
-docs/notes/external-status.md from GitHub's main (raw.githubusercontent.com), the live grouplab.org pages (home, /download/,
-/features/, /tour/, /shoot-a-target/, /guides/, /releases/, /support/), website/features.json, docs/RELEASE-NOTES.md (nightlies 243
-to 251), STATE.md, for-alan.md, PLATFORM-SUPPORT.md, PHONE-PARITY.md, ANDROID.md, MAC-APP-STORE.md, USER-GUIDE.md, TESTING-GUIDE.md
-and the commits since entry 516. Five findings. Nothing here needs Alan.
-
-Not checked this time: the open GitHub issue labelled `consistency` (this run had no GitHub API access), so some of these may
-already be on it. The local clone at C:\Dev\grouplab was behind origin/main when read (local HEAD 776e4e4f; main's
-external-status.md already says the Microsoft Store carries 1.0.251, and the live download page agrees, so that is not a finding).
-A `git fetch --dry-run` from the planning session's shell left four `tmp_obj_*` files under `.git/objects` (it cannot delete
-them); they are harmless and `git gc` prunes them.
-
-### 1. The download page's Mac App Store card says the newest build is in review
-
-- **Where:** https://grouplab.org/download/, Mac, "Not in the Mac App Store yet"; source `website/build.py` line 942.
-- **What it says:** "Apple turned down the first version, sent on 23 November 2026, and the newest build has gone in its place,
-  released automatically once Apple approves it."
-- **What is true:** the newest build is 251, but the version in App Review is 1.0.248 (build 248), submitted 2026-11-26 at 23:17 UTC,
-  after Mac 1.0.247 was withdrawn because it closed on launch in the sandbox (request 122). Builds after 248 wait until that review
-  ends.
-- **Evidence:** docs/notes/external-status.md on main, "The App Store version, 2026-11-28 14:13 UTC": "App Store, Mac: version
-  1.0.248 (build 248) is waiting for review; build 251 waits until the review ends." STATE.md, In flight, request 122.
-- **What it should say:** for example, "Apple turned down the first version, sent on 23 November 2026, because it closed as soon as
-  it opened. Version 1.0.248, which fixes that, is waiting for Apple's review, and is released automatically once Apple approves it;
-  later builds follow it one review at a time." Better: generate the version from external-status.md, the way `app_store_words()`
-  does for the iPhone panel, so the card follows each Mac review by itself.
-- **Also, optional:** README.md line 360, "What is not finished yet", names the newest iOS builds on the App Store but not the Mac
-  App Store, which the download page does name. One clause there would make the two agree.
-
-### 2. docs/MAC-APP-STORE.md opens with the state of 23 November
-
-- **Where:** docs/MAC-APP-STORE.md line 4.
-- **What it says:** "Its first version, 1.0 (build 240), went to App Review at 11:59 UTC on 2026-11-23 and is not approved yet. The
-  README, the site and the guides say nothing about it until it is released."
-- **What is true:** build 240 was turned down on 25 November for crashing on launch (the same file, line 102, says so); 1.0.247 was
-  withdrawn on 26 November (request 122); 1.0.248, the one-file store copy, has been in App Review since 2026-11-26 23:17 UTC. The
-  site does say something: the download page has the "Not in the Mac App Store yet" card (finding 1).
-- **What it should say:** the current state in one or two lines (240 turned down, 247 withdrawn, 248 in review), and that the
-  download page says the Mac copy is not in the Mac App Store yet.
-
-### 3. Only the user guide gives report 60's scanning advice
-
-- **Where:** https://grouplab.org/shoot-a-target/ step 5 (source `website/build.py` line 1120): "A 600 dpi flatbed scan too, if you
-  have one." docs/TESTING-GUIDE.md line 82 (Trying GroupLab): "or scan it flat at 600 dpi."
-- **What the user guide says since df1c5901 (report 60, nightly 250):** docs/USER-GUIDE.md line 204, "Lay a sheet of dark paper or
-  card behind the target on the glass before you scan it", because over a white backer a hole is as white as the paper round it.
-- **What they should say:** the same advice in one short clause where a scan is asked for, for example "A 600 dpi flatbed scan too,
-  if you have one, with a sheet of dark paper behind the target on the glass." If the donor scans should instead come as they are for
-  the research corpus, say that on the page and leave Trying GroupLab with the dark sheet. Check the donor pack's own instruction
-  pages too, in case they mention scanning, and regenerate TESTING-GUIDE.pdf if its text changes.
-
-### 4. The home page's LOADS card still says two loads
-
-- **Where:** https://grouplab.org/, card LOADS 03, "Compare loads honestly"; source `website/build.py` line 1959.
-- **What it says:** "Two loads side by side, and a plain answer when the data cannot yet tell them apart."
-- **What is true:** Compare loads takes two or more loads, lettered A, B, C since nightly 251 (suggestion 63).
-- **Evidence:** README.md line 66, "Two or more groups side by side"; the tour, Compare loads, "Two or more sessions side by side";
-  docs/USER-GUIDE.md line 778, "the sessions of two or more loads side by side"; the Features sentence for `compare`.
-- **What it should say:** "Two or more loads side by side, and a plain answer when the data cannot yet tell them apart." Update the
-  card's backing in docs/CLAIMS.md (line 4856) with it.
-
-### 5. PHONE-PARITY.md does not record the newest phone work
-
-- **Where:** docs/PHONE-PARITY.md line 47 (`compare`) and lines 33 and 35 (`other-targets`, `problem-dialog`).
-- **What is missing:** the `compare` row ends at suggestion 61; suggestions 62 (how far each center sits from the aim, with ranges,
-  on the phone and the export) and 63 (Where each center sits, lettered loads, on the phone) are not listed. The `other-targets` and
-  `problem-dialog` rows do not list entries 517 and 518 (on the phone, Which target is this? fills the screen, Back comes back to it,
-  its first choice shows its title, and it says when the picture still has no scale).
-- **What it should say:** one clause each, as the rows already do for earlier entries.
 
