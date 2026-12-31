@@ -29,8 +29,7 @@ only written record of why much of this project is the way it is.
 
 ## 2026-12-30, entry 539: disk cleanup on Alan's computer, Git's blocked maintenance, a gap in the nightly backup, and screenshots swelling the repository
 
-**Status: actioned 2026-12-30. Sections 1 to 4 done. Waiting on the world: the first real nightly backup with the range folder in it (30 to 31 December); the dry run holds
-it. Waiting on Alan: the screenshots (request 134), and the branches and four more folders (request 135).** From the planning session. Alan asked on 30 December what could be cleaned up in `C:\Dev`, was given the plan below, and
+**Status: actioned 2026-12-30. Sections 1 to 4 done; the backup of 31 December holds the range folder. Waiting on Alan: the screenshots (request 134), and the branches and four more folders (request 135).** From the planning session. Alan asked on 30 December what could be cleaned up in `C:\Dev`, was given the plan below, and
 answered "Do whatever you think is best". Take entry 538 (adjustments shown in both angle and length) first if both are waiting.
 
 **Already done by the planning session, 30 December, while Code was idle (5.7 GiB):** every `bin` and `obj` folder under `src`, `tests`,

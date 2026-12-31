@@ -737,7 +737,7 @@ Older results, whole and unedited, banded by the entry they belong to. Nothing h
 - **1, the 53 branches** ahead of `origin/main`: 20 are in it by the same patch or the same file contents, 32 only by a commit of the same title whose contents
   differ, and `ios-xcode27-trial` not at all. None deleted (request 135).
 - **2, the backup.** `grouplab-range-2026-09-20`: 67 files, 218 MB, none with a second copy, compared by hash with both repositories' history and every backed-up folder. In
-  `SOURCES` and RESTORE.md. Others with files that have none: `grouplab-crashreports` 103, `grouplab-site` 62, `grouplab-research-drafts` 25, `grouplab-logs` 3 (request
+  `SOURCES` and RESTORE.md. The nightly job, run by hand on 31 December at 07:52 UTC, says ok (4,600 MB), and its uploaded manifest lists all 67, each matching the disk. Others with files that have none: `grouplab-crashreports` 103, `grouplab-site` 62, `grouplab-research-drafts` 25, `grouplab-logs` 3 (request
   135). `grouplab-discord`'s are in `grouplab-crash-reports`; `grouplab-donor-pack`'s are in the repository.
 - **3, `bin/alt`.** 246 MB of scratch to the trash, 4 MB left. `cleanup.py` now moves there whatever nothing has written to for seven days.
 - **4, the screenshots, a proposal only** (request 134). 880 MB of pictures stored in 44 days, 600 a month; one set a week would have stored 239. The guide's PDF is 23 MB in Git's
