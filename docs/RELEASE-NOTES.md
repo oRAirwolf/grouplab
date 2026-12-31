@@ -12,6 +12,19 @@ GroupLab 1.0 is ready to use and still in active development, so a new build arr
 
 ---
 
+## 1.0.0-nightly.287
+
+**2026-12-31**, commit `80273aa`. Nightly.
+
+**What you will notice**
+
+- Elevation and windage adjustments now also show the length at the target's distance (inches or centimeters), for ballistic apps such as Applied Ballistics that take an elevation offset in length units, as Alan asked.
+- On the phone, the zero correction for a scope set in shooter's MOA (SMOA) is now shown in SMOA, with its clicks; it was shown in true MOA.
+
+[Downloads for this build](https://github.com/oRAirwolf/grouplab/releases/tag/v1.0.0-nightly.287)
+
+---
+
 ## 1.0.0-nightly.286
 
 **2026-12-29**, commit `c586dc7`. Nightly.
