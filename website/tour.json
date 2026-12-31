@@ -300,7 +300,7 @@
     ],
     [
      "Zero correction",
-     "How far the group center is from where you aimed, across and up and down, on the paper and in your scope's unit, mil or MOA, the rifle's where the session names one, and the distance the correction is for. Beneath it one line says what to dial, in clicks of your scope with the click value, or that the offset cannot yet be told from chance. Its why holds the give or take. Zero from this group opens the same in a window, with how well the center is known, and carries the offset into Ballistics."
+     "How far the group center is from where you aimed, across and up and down, on the paper and in your scope's unit, mil or MOA, the rifle's where the session names one, and the distance the correction is for. Beneath it one line says what to dial, in clicks of your scope with the click value and as an angle and a length at that distance, or that the offset cannot yet be told from chance. Its why holds the give or take. Zero from this group opens the same in a window, with how well the center is known, and carries the offset into Ballistics."
     ],
     [
      "Group",

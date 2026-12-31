@@ -111,7 +111,8 @@ public sealed record AnalysisPanel(ImmutableList<PanelBlock> Blocks, string? Pro
 
         double yards = distanceInches / 36;
         // Entry 294 section 1: the rifle's scope unit where it names one, and the scope unit in Settings where it does not.
-        string scope = units.Aiming(state.Rifle).Angular == Statistics.AngularUnit.Mrad ? "mil" : "moa";
+        var aim = units.Aiming(state.Rifle);
+        string scope = aim.Angular == Statistics.AngularUnit.Mrad ? "mil" : "moa";
         string headline = FourUnits.Headline(scope);
         var rows = ImmutableList.CreateBuilder<PanelFigure>();
         // Entry 424: each axis's words from ZeroWords, the computer's own, elevation first: what to dial, or "leave it" and why.
@@ -126,6 +127,11 @@ public sealed record AnalysisPanel(ImmutableList<PanelBlock> Blocks, string? Pro
                 yards,
                 FourUnits.Clicks(Math.Abs(axis.OffsetInches), yards, scope, state.Rifle?.ClickValue, state.Rifle?.SightScaleFactor));
 
+            // A scope in shooter's MOA has its own clicks; the four units know only true MOA and mil.
+            string? clicks = aim.Angular == Statistics.AngularUnit.Smoa && axis.Rounded is { } own && state.Rifle is { } rifle
+                ? string.Create(CultureInfo.InvariantCulture, $"{own.Count} click{(own.Count == 1 ? "" : "s")} at {rifle.ClickValue:0.##} {UnitSettings.Symbol(rifle.ClickUnit)}")
+                : four.Clicks;
+
             // Entry 282 section 7: an axis too close to center to dial showed only "right" above "left", with no number. It gives the
             // amount and where the group sits; entry 424, it says "leave it" and why, with the shots that would settle it where known.
             string settles = axis.ShotsToSettle is { } settle
@@ -134,10 +140,10 @@ public sealed record AnalysisPanel(ImmutableList<PanelBlock> Blocks, string? Pro
             rows.Add(new PanelFigure(
                 "zero",
                 label,
-                axis.Distinguishable ? four.Say(headline) : four.Say(headline) + " " + axis.Sits,
+                aim.Adjustment(axis.OffsetInches, distanceInches, axis.Distinguishable ? "" : axis.Sits), // entry 538: the angle and the length at the distance
                 Unit: null,
                 Interval: axis.Distinguishable
-                    ? four.Clicks is { } clicks ? axis.Dial + ", " + clicks : axis.Dial
+                    ? clicks is not null ? axis.Dial + ", " + clicks : axis.Dial
                     : insideScatter == InsideScatter.ClicksAnyway && axis.Rounded is not null ? axisSays : axisSays + settles,
                 Explanation: FigureExplanations.For("zero")?.Plain,
                 More: FigureExplanations.MoreAbout("zero-correction", sitePublished),

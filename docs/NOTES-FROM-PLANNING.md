@@ -27,6 +27,38 @@ only written record of why much of this project is the way it is.
 
 ---
 
+## 2026-12-30, entry 538: elevation and windage adjustments in both angular and length units
+
+**Status: actioned 2026-12-30. Every section done; no screen needed a layout choice, so there is no DESIGN NEEDED line.** Alan's request, 30 December, in the planning chat.
+
+Alan's words:
+
+> In the application, I would like the elevation and windage adjustments to be shown in both angular units and absolute units. The
+> reason for this is that in applied ballistics, when you set the elevation offset for a profile, it had to be input in inches or
+> centimeters instead of moa or mils and it is useful to have the length units for that reason. Put this in the patch notes.
+
+What to do:
+
+1. **Everywhere GroupLab shows an elevation or windage adjustment** (the result's adjustment to move the group to the aim, the zeroing
+   grid's adjustment, Compare loads if it shows one, shared and saved pictures, copied text, and any export that carries an adjustment),
+   show the length beside the angle. Example of the form: "Up 1.2 MOA (0.63 in at 50 yd)", "Left 0.4 mil (2.0 cm at 50 m)". Keep the
+   angle first, in the unit the person chose, with the clicks if they are shown today.
+2. **The length** is the offset at the sheet's own shot distance, in the person's length unit from Settings, Units and figures (inches or
+   centimeters). If a sheet has no distance, show the angle only, as now, and do not guess a distance.
+3. **Phone and computer alike** (phone parity). Follow the existing look of the adjustment line; this is a second figure on the same
+   line, not a new layout. If any screen has no room and a real layout choice comes up, build the rest and put a DESIGN NEEDED line in
+   for-alan.md for that screen only.
+4. **Tests:** the length equals the angle at the distance (true MOA, mil, and the shooter's MOA if GroupLab offers it), in both unit
+   systems, and the no-distance case shows the angle only.
+5. **Patch notes:** a release note line for the nightly that carries it, credited as Alan's request, for example "Elevation and windage
+   adjustments now also show the length at the target's distance (inches or centimeters), for ballistic apps such as Applied Ballistics
+   that take an elevation offset in length units." Update the user guide, the Features page and the README in the same change where they
+   describe the adjustment (entry 267).
+
+Record it in STATE and for-alan.md as usual.
+
+---
+
 ## 2026-12-28, entry 537: Alan's queue of 28 December: the Sighter tag, phone speed, the proof checklist, approved features, automation and an audit
 
 **Status: actioned 2026-12-29. Every section done; three things wait on the world.** 1: the phones' own times for the new speed work, from Test Lab's

@@ -714,6 +714,21 @@ Older results, whole and unedited, banded by the entry they belong to. Nothing h
 - [`docs/notes/archive/results-526-550.md`](notes/archive/results-526-550.md), entries 526 to 550, 2 section(s).
 - [`docs/notes/archive/results-milestones.md`](notes/archive/results-milestones.md), the milestone work, before results were written per entry, 145 section(s).
 
+## Entry 538: adjustments as an angle and as a length (2026-12-30)
+
+- **What it says now.** One shared form, `UnitSettings.Adjustment`: "1.15 MOA left (1.200 in at 100 yd)", the angle first in the scope's unit, the length in
+  the person's inches, centimeters or millimeters at the sheet's own distance. The clicks stay where they were.
+- **Where.** The line saying what to dial (`ZeroWords`), so the computer's analysis, the sighters' correction and the full PDF report; the phone's two zero rows
+  (`AnalysisPanel`); Zero from this group on both; the zero offset carried into Ballistics; the correction for the rifle's own zero distance and the one
+  carried to another distance, each with the length at that distance. A shared picture's "Center" line, which gave a length only, now has the angle too.
+- **Already had both, unchanged:** the analysis's "On the paper" and "Scope" columns, the one-page report's center row and Point blank's zero.
+- **Has no adjustment to show:** Compare loads (it shows where each center sits), the everything export and the shot CSV. The phone's dope table keeps
+  its angle and clicks: it is a table by range, not a group's adjustment, and five columns fill the screen.
+- **No distance:** nothing is guessed, and the words are the ones it had: there is no angle to show, so the length on the paper stands alone.
+- **Found on the way:** on the phone, a scope in shooter's MOA had its zero rows and clicks in true MOA. They are now in SMOA. Those rows also give MOA to two places, as every
+  other screen does.
+- **Tests:** `Entry538Tests` checks the length against the angle at the distance, worked out from each unit's definition, for MOA, mil and SMOA in both unit systems.
+
 ## Decision log
 
 One line per method choice where there was a real alternative: what was rejected, and why.

@@ -89,11 +89,11 @@ public static class ResultWords
         {
             string length = units.Length(Math.Abs(axis.OffsetInches));
             string? angle = units.AngleText(Math.Abs(axis.OffsetInches), distance);
-            string amount = angle is null ? length + " " + axis.Sits : $"{angle} {axis.Sits} ({length})";
-            string dial = (angle is null ? "dial " + axis.Dial : $"dial {angle} {axis.Dial}") + (axis.Clicks is { } c ? ", " + c.Describe() : "");
+            // Entry 538: the length goes with the adjustment, at the distance it is for.
+            string dial = (angle is null ? "dial " + axis.Dial : "dial " + units.Adjustment(axis.OffsetInches, distance, axis.Dial)) + (axis.Clicks is { } c ? ", " + c.Describe() : "");
             return axis.Distinguishable
-                ? $"{name}: the group sits {amount}; {dial}."
-                : $"{name}: the group sits {amount}, too little to dial at {zero.Shots} shots"
+                ? $"{name}: the group sits {angle ?? length} {axis.Sits}; {dial}."
+                : $"{name}: the group sits {units.Adjustment(axis.OffsetInches, distance, axis.Sits)}, too little to dial at {zero.Shots} shots"
                   + (axis.ShotsToSettle is { } n ? string.Create(CultureInfo.InvariantCulture, $"; about {n} shots would settle it.") : ".");
         }
 
@@ -129,11 +129,10 @@ public static class ResultWords
         static double Moa(double inches, double at) => Angular.Constant(AngularUnit.Moa) / 2 * Math.Atan(Math.Abs(inches) / at);
         double up = zero.Elevation.Dial == "up" ? Moa(zero.Elevation.OffsetInches, shotAt) : -Moa(zero.Elevation.OffsetInches, shotAt);
         double left = zero.Windage.Dial == "left" ? Moa(zero.Windage.OffsetInches, shotAt) : -Moa(zero.Windage.OffsetInches, shotAt);
-        var unit = (units ?? UnitSettings.Imperial with { Angular = UnitSettings.Unanswered }).Aiming(state.Rifle).Angular;
-        double per = Angular.Constant(unit) / Angular.Constant(AngularUnit.Moa);
-        string symbol = UnitSettings.Symbol(unit);
+        // Entry 538: each with its length at the distance shot, which is what a ballistic app's own zero offset is typed in.
+        var aim = (units ?? UnitSettings.Imperial with { Angular = UnitSettings.Unanswered }).Aiming(state.Rifle);
         string words = string.Create(CultureInfo.InvariantCulture,
-            $"With the zero offset of the group you carried in, {Math.Abs(up * per):0.00} {symbol} {(up >= 0 ? "up" : "down")} and {Math.Abs(left * per):0.00} {symbol} {(left >= 0 ? "left" : "right")} at every range, from {zero.Shots} shots{(zero.Worth ? "" : "; at this many shots it is not yet worth dialing")}.");
+            $"With the zero offset of the group you carried in, {aim.Adjustment(zero.Elevation.OffsetInches, shotAt, zero.Elevation.Dial)} and {aim.Adjustment(zero.Windage.OffsetInches, shotAt, zero.Windage.Dial)}, the same angle at every range, from {zero.Shots} shots{(zero.Worth ? "" : "; at this many shots it is not yet worth dialing")}.");
         return new ZeroOffset(up, left, zero.Shots, zero.Worth, words);
     }
 

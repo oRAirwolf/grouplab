@@ -8,7 +8,7 @@ him is mirrored in `docs/notes/panel.md` (local, not committed), and what needs 
 `docs/notes/for-alan.md`, which starts with the count of open requests.
 If something here disagrees with the logs, the logs are right and this file is out of date. Say so.
 
-**Last rewritten:** 2026-12-29, after entry 537.
+**Last rewritten:** 2026-12-30, after entry 538.
 
 ---
 
@@ -31,9 +31,9 @@ If something here disagrees with the logs, the logs are right and this file is o
   the iPad's own `read.capture` time, and Test Lab's `read.holes` marks time on a build with entry 537, in PERFORMANCE.md.
 - **Entry 537** (Alan's queue): the empty Sighter tag (issue 11) was a clip that lost the words of a picture made into a file on Android; the ring is now
   arcs (`LookInk.FreeArcs`). Torn fibers are searched from their set cells only. The emulator shares a session and the computer opens it. In nightly 286, with entry 536's Correction line.
-- **Report 100** (2026-12-26): "Some bulls took two or more" went back by itself, phone and computer; fixed, in nightly 282,
-  whose notes also carry entry 533's correction. Its Discord thread (101) led to **request 133, yes to both, built**: a tapped bull keeps every hole
-  nearest it (question 124 (a)), and a line under Fix holes opens How you shot this sheet. In nightly 284; the reply is posted and 101 closed.
+- **Entry 538** (2026-12-30): what to dial is an angle and a length at the shot distance (`UnitSettings.Adjustment`), in the nightly after 286. Entry 539 is next.
+- **Report 100** (2026-12-26): "Some bulls took two or more" went back by itself; fixed in 282. Its thread (101) led to **request 133, built** in 284: a
+  tapped bull keeps every hole nearest it (question 124 (a)), and a line under Fix holes opens How you shot this sheet. The reply is posted.
 - **Report 99** (2026-12-25, open): Android 281 closed on the printer check, cause not known. Alan's yes to both, built: Android's own exit reason
   is read at the next start (`RunEnd`); entry 534 could not make it happen (`scripts/android-printer-check.sh`); look for `app.ended` in the next log.
 

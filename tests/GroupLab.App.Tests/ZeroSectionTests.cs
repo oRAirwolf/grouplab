@@ -90,7 +90,7 @@ public class ZeroSectionTests
         var dial = Assert.Single(window.ZeroText, t => t.StartsWith("Dial", StringComparison.Ordinal));
         // Entry 169 section 2.2: the clicks with the click value stated, and what rounding leaves behind the line's "why".
         // Entry 424: the elevation, on the aim, is named rather than left out without a word.
-        Assert.StartsWith("Dial 5 clicks left, at 0.25 MOA a click. Elevation: leave it. It is on the aim", dial, StringComparison.Ordinal);
+        Assert.StartsWith("Dial 5 clicks left, at 0.25 MOA a click. That is 1.15 MOA left (1.200 in at 100 yd). Elevation: leave it. It is on the aim", dial, StringComparison.Ordinal);
         Assert.Contains(window.ZeroText, t => t.StartsWith("Rounding left to whole clicks leaves", StringComparison.Ordinal));
         window.Close();
     }
@@ -122,7 +122,7 @@ public class ZeroSectionTests
             window.RefreshForTests();
             Dispatcher.UIThread.RunJobs();
             var dial = Assert.Single(window.ZeroText, t => t.StartsWith("Dial", StringComparison.Ordinal));
-            Assert.Equal("Dial 1 click left, at 0.25 MOA a click. Elevation: no click. The left click is within the scatter; more shots would tell whether it is needed.", dial);
+            Assert.Equal("Dial 1 click left, at 0.25 MOA a click. That is 0.14 MOA left (0.150 in at 100 yd). Elevation: no click. The left click is within the scatter; more shots would tell whether it is needed.", dial);
         }
         finally
         {

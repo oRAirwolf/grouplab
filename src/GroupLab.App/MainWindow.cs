@@ -6967,7 +6967,7 @@ public sealed partial class MainWindow : Window
         }
 
         var (carried, _) = SolverUse.ToZeroDistance(SolverUse.Input(rifle, load, Air())!, zero, shotInches / 36, rifle);
-        string Say(CarriedAxis axis) => $"{units.Length(Math.Abs(axis.OffsetInches))} {axis.Dial}" + (axis.Clicks is { } clicks ? $", {clicks.Describe()}" : "");
+        string Say(CarriedAxis axis) => units.Aiming(rifle).Adjustment(axis.OffsetInches, zeroYards * 36, axis.Dial) + (axis.Clicks is { } clicks ? $", {clicks.Describe()}" : "");
         var parts = new[] { carried.Windage, carried.Elevation }.Where(a => a.Distinguishable).Select(Say).ToList();
         return parts.Count > 0
             ? $"For {rifle.Name}'s {zeroAt} zero: dial {string.Join(" and ", parts)}. Carried from {shotAt} by the ballistic solver, allowing for where the bullet should be at {shotAt}."

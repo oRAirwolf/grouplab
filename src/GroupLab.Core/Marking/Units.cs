@@ -193,4 +193,17 @@ public sealed record UnitSettings(LinearUnit Linear, AngularUnit Angular, Distan
     /// <summary>A length at the target as an angle with its symbol, or null without a shot distance.</summary>
     public string? AngleText(double inches, double? distanceInches) =>
         Angle(inches, distanceInches) is { } angle ? angle.ToString("0.00", CultureInfo.InvariantCulture) + " " + Symbol(Angular) : null;
+
+    /// <summary>
+    /// NOTES-FROM-PLANNING.md entry 538, Alan: an elevation or windage adjustment as an angle and as a length at the distance it is for,
+    /// "0.63 MOA up (0.660 in at 100 yd)", because a ballistic app such as Applied Ballistics takes a profile's elevation offset as a length.
+    /// The angle comes first, in the scope's unit. Without a distance there is no angle and none is guessed: the length stands alone.
+    /// </summary>
+    /// <param name="direction">What follows the first figure, such as "up"; empty for none.</param>
+    public string Adjustment(double inches, double? distanceInches, string direction = "")
+    {
+        string way = direction.Length > 0 ? " " + direction : "";
+        string length = Length(Math.Abs(inches));
+        return distanceInches is { } at && AngleText(Math.Abs(inches), at) is { } angle ? $"{angle}{way} ({length} at {DistanceText(at)})" : length + way;
+    }
 }

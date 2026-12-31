@@ -62,7 +62,7 @@ public class ZeroWordsTests
         Assert.True(zero.Windage.Distinguishable);
 
         var said = ZeroWords.For(zero, state, UnitSettings.Imperial);
-        Assert.StartsWith("Dial 1 click left, at 0.1 mil a click.", said.Verdict, StringComparison.Ordinal);
+        Assert.StartsWith("Dial 1 click left, at 0.1 mil a click. That is 0.08 mil left (0.288 in at 100 yd). ", said.Verdict, StringComparison.Ordinal);
         Assert.DoesNotContain("Windage: leave it", said.Verdict, StringComparison.Ordinal);
         Assert.Contains("Elevation: leave it.", said.Verdict, StringComparison.Ordinal);
         Assert.True(said.Dial);
@@ -78,14 +78,14 @@ public class ZeroWordsTests
         Assert.Null(zero.Windage.Clicks);
 
         var said = ZeroWords.For(zero, state, UnitSettings.Imperial, InsideScatter.ClicksAnyway);
-        Assert.Equal("Dial 1 click left, at 0.1 mil a click. Elevation: no click. The left click is within the scatter; more shots would tell whether it is needed.", said.Verdict);
+        Assert.Equal("Dial 1 click left, at 0.1 mil a click. That is 0.08 mil left (0.288 in at 100 yd). Elevation: no click. The left click is within the scatter; more shots would tell whether it is needed.", said.Verdict);
         Assert.Equal(["no click", "1 click left, within the scatter"], said.Axes);
         Assert.Contains(said.Why, w => w.StartsWith("Windage was given its click anyway, as Settings asks", StringComparison.Ordinal));
 
         // Just outside, the same click is simply dialled.
         var outside = Group(PointZeroEightMil, SigmaFor(0.95));
         var plain = ZeroWords.For(Zeroing.For(outside)!, outside, UnitSettings.Imperial, InsideScatter.ClicksAnyway);
-        Assert.Equal("Dial 1 click left, at 0.1 mil a click. Elevation: no click.", plain.Verdict);
+        Assert.Equal("Dial 1 click left, at 0.1 mil a click. That is 0.08 mil left (0.288 in at 100 yd). Elevation: no click.", plain.Verdict);
     }
 
     [Fact]

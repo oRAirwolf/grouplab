@@ -65,8 +65,8 @@ public class Entry294Tests
     public void TheZeroReadsInTheScopesUnitWithTheClicks()
     {
         var words = ResultWords.ZeroFrom(Off(new Rifle("Comp rifle", 0.1, AngularUnit.Mrad)), UnitSettings.Imperial);
-        Assert.Matches(@"^Up and down: the group sits \d+\.\d\d mil low \(\d+\.\d{3} in\); dial \d+\.\d\d mil up, \d+ clicks up\.$", words.Axes[0]);
-        Assert.Matches(@"^Across: the group sits \d+\.\d\d mil right \(\d+\.\d{3} in\); dial \d+\.\d\d mil left, \d+ clicks left\.$", words.Axes[1]);
+        Assert.Matches(@"^Up and down: the group sits \d+\.\d\d mil low; dial \d+\.\d\d mil up \(\d+\.\d{3} in at 100 yd\), \d+ clicks up\.$", words.Axes[0]);
+        Assert.Matches(@"^Across: the group sits \d+\.\d\d mil right; dial \d+\.\d\d mil left \(\d+\.\d{3} in at 100 yd\), \d+ clicks left\.$", words.Axes[1]);
         Assert.Equal(ResultWords.WhichRifle, ResultWords.ZeroFrom(Off(null), MilSettings, askWhichRifle: true).Scope);
     }
 

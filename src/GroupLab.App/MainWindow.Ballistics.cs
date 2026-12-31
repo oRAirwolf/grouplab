@@ -631,7 +631,7 @@ public sealed partial class MainWindow
         foreach (var (name, axis) in new[] { ("Windage", carried.Windage), ("Elevation", carried.Elevation) })
         {
             zeroPanel.Children.Add(Line(axis.Distinguishable
-                ? $"{name} at {at}: {Both(axis.OffsetInches)} {axis.Dial}, give or take {Both(axis.HalfWidthInches)}" + (axis.Clicks is { } clicks
+                ? $"{name} at {at}: {aim.Adjustment(axis.OffsetInches, toInches, axis.Dial)}, give or take {Both(axis.HalfWidthInches)}" + (axis.Clicks is { } clicks
                     ? string.Create(CultureInfo.InvariantCulture, $"; {clicks.Describe()}, leaving {Math.Abs(clicks.ResidualAngle):0.00} {UnitSettings.Symbol(clicks.Unit)}.")
                     : ".")
                 : $"{name}: not distinguishable from zero at {zero.Shots} shots, so there is nothing to carry to {at}."));

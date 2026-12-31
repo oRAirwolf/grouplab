@@ -67,6 +67,9 @@ public static class ZeroWords
             ? string.Create(CultureInfo.InvariantCulture, $"it is on the aim, as near as these {zero.Shots} shots can tell (about {Angle(axis.HalfWidthInches)} either way)")
             : string.Create(CultureInfo.InvariantCulture, $"{Angle(axis.OffsetInches)} {axis.Sits} is within what these {zero.Shots} shots can tell apart (about {Angle(axis.HalfWidthInches)} either way)");
 
+        // Entry 538: what is to be dialled as an angle and as a length at the distance, for an app that takes the offset as a length.
+        string Amounts(IEnumerable<ZeroAxis> dialled) => string.Join(" and ", dialled.Select(a => aim.Adjustment(a.OffsetInches, distance, a.Dial)));
+
         var axes = new[] { zero.Windage, zero.Elevation };
         var rifle = state.Rifle;
         bool clicksKnown = axes.All(a => a.Rounded is not null) && rifle is not null;
@@ -86,6 +89,11 @@ public static class ZeroWords
             verdict = turned.Count > 0
                 ? $"Dial {string.Join(" and ", turned.Select(a => a.Rounded!.Describe()))}, at {rifle!.DescribeClick()}."
                 : $"No click either way, at {rifle!.DescribeClick()}.";
+            if (turned.Count > 0)
+            {
+                rest += $" That is {Amounts(turned)}.";
+            }
+
             if (turned.Count > 0 && none.Count > 0)
             {
                 rest += " " + string.Join(" ", none.Select(a => $"{Name(zero, a)}: no click."));
@@ -114,6 +122,17 @@ public static class ZeroWords
                 verdict = clicksKnown
                     ? $"Dial {string.Join(" and ", dialled.Select(a => a.Rounded!.Describe()))}, at {rifle!.DescribeClick()}."
                     : $"Dial {string.Join(" and ", dialled.Select(a => a.Dial))} by the figures above.";
+                if (distance is > 0)
+                {
+                    if (clicksKnown)
+                    {
+                        rest += $" That is {Amounts(dialled)}.";
+                    }
+                    else
+                    {
+                        verdict = $"Dial {Amounts(dialled)}.";
+                    }
+                }
             }
             else
             {

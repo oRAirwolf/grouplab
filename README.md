@@ -441,7 +441,7 @@ Phases 5 and 9 are in progress in the nearest honest sense: parts of each are bu
 - **Done.** Composite groups, pooled groups and load comparison in the engine.
 - **Done.** Caliber-aware edge-to-edge extreme spread, with the reason printed in place of the figure when no caliber is set.
 - **Done.** Subgroups within one sheet: on the marking screen, shift and click chooses bulls and one field puts a load on all of them, so a ladder sheet is set five bulls at a time. Each subgroup has its own figures and they are compared by dispersion and by center, so one sheet can carry six charge weights. Its gate has been met on Alan's own scan read as a five-load ladder, a row a load: every row's figures equal that row's shots analyzed as a session of their own.
-- **Done.** The zero correction: the group center's offset from the point of aim with its uncertainty, and, where the offset is smaller than the shots can resolve, the number of shots that would settle it instead of a correction.
+- **Done.** The zero correction: the group center's offset from the point of aim with its uncertainty, and, where the offset is smaller than the shots can resolve, the number of shots that would settle it instead of a correction. What to dial is given as an angle and as a length at the shot distance.
 
 **Phase 3. Editor.**
 - **Built, not proven.** The review queue: contested assignments, possible merges, two marks closer than half a hole (taken as one shot or kept as two), doubled bulls, shots with no bull and refused candidates, each with the choices that settle it, and any answer asked again.

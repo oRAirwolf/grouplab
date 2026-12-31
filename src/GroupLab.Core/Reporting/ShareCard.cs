@@ -50,7 +50,7 @@ public static class ShareCard
 
             if (counted.CentreFromAim is { } c)
             {
-                lines.Add(new("center", $"Center {units.Length(Math.Abs(c.X))} {(c.X >= 0 ? "right" : "left")}, {units.Length(Math.Abs(c.Y))} {(c.Y >= 0 ? "low" : "high")}", false));
+                lines.Add(new("center", $"Center {Sized(Math.Abs(c.X))} {(c.X >= 0 ? "right" : "left")}, {Sized(Math.Abs(c.Y))} {(c.Y >= 0 ? "low" : "high")}", false));
             }
         }
 
