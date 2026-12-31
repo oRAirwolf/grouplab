@@ -479,7 +479,7 @@ From your reports and targets in this build: 3 fixes from 3 error reports.
 - The start-up picture's two colors are now made so that any part of the program can use them, which kept its own checks from failing now and then on one computer.
 - The test build's picture-taking run on the phone now also reaches Compare loads with two loads, Ballistics and the figures, so grouplab.org can show them.
 
-[Downloads for this build](https://github.com/oRAirwolf/grouplab/releases/tag/v1.0.0-nightly.258)
+**This build's release no longer exists on GitHub**, so there is nothing to download from it. The entry stays as the record of what the build was.
 
 ---
 
