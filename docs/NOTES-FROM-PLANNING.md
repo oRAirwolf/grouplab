@@ -27,6 +27,60 @@ only written record of why much of this project is the way it is.
 
 ---
 
+## 2026-12-30, entry 539: disk cleanup on Alan's computer, Git's blocked maintenance, a gap in the nightly backup, and screenshots swelling the repository
+
+**Status: actioned 2026-12-30. Sections 1 to 4 done. Waiting on the world: the first real nightly backup with the range folder in it (30 to 31 December); the dry run holds
+it. Waiting on Alan: the screenshots (request 134), and the branches and four more folders (request 135).** From the planning session. Alan asked on 30 December what could be cleaned up in `C:\Dev`, was given the plan below, and
+answered "Do whatever you think is best". Take entry 538 (adjustments shown in both angle and length) first if both are waiting.
+
+**Already done by the planning session, 30 December, while Code was idle (5.7 GiB):** every `bin` and `obj` folder under `src`, `tests`,
+`mobile` and `android` was deleted, with `C:\Dev\grouplab-run` and `C:\Dev\grouplab-cli` (published copies from September). No tracked
+file was touched. **The first build, restore and Android build after this are from nothing, so expect them to be slow once.** If a script
+expected `C:\Dev\grouplab-cli`, `CONTRIBUTING.md` has the publish line that makes it again.
+
+### 1. Git's maintenance has been blocked since 4 October
+
+- `.git\objects\maintenance.lock` is an empty file dated 2026-10-04 12:25 UTC. While it exists, Git's automatic maintenance most likely
+  skips itself: on 30 December there were 22,546 loose objects (1.38 GiB) and 108 packs (3.63 GiB), and `.git` was 5.1 GB, where the
+  nightly bundle of the whole history is 2.84 GB.
+- First check that the last nightly backup says "result: backup ok" and that no Git process is running. Then move the lock to
+  `C:\Dev\grouplab-trash\<date>\`, with the two empty leftovers `.git\index.lock.stale-from-cowork-status-2` and
+  `.git\index.lock.stale-planning-20260929`.
+- Then run `git gc` from Windows with its ordinary settings. Do not use `--prune=now` or `--aggressive`. Run `git fsck --connectivity-only`
+  after it, and record the size of `.git` before and after.
+- Make the weekly check say so when `maintenance.lock` or `index.lock` is over a day old, so this cannot sit unseen for months again.
+- Do not delete any branch. 53 local branches (most of them `worktree-agent-*`, from 29 September to 15 November) have commits that are not
+  in `origin/main` by their ids. Report whether their work reached main another way; Alan decides after that.
+
+### 2. The nightly backup does not hold the 20 September range day
+
+- `C:\Dev\grouplab-range-2026-09-20` (208 MB, 59 photographs, six 600 dpi scans and the plan) is not in `SOURCES` in `scripts/backup.py`,
+  and no other copy was found in the GroupLab folders. Tests and research refer to it. Add it to `SOURCES`, and to the table in
+  `docs/RESTORE.md`.
+- The backup's private repository is the only place it goes. Never read, print or log location data from the photographs.
+- Check the other `C:\Dev\grouplab-*` folders the same way and list any with no second copy. `grouplab-site` is one to look at. Do not
+  read or back up `C:\Dev\keys`.
+
+### 3. The repository's own scratch folder `bin\alt`
+
+- `C:\Dev\grouplab\bin\alt` (236 MB) looks like your scratch: suite logs, `hold`, `contact`, `tour`, `trx` and about 500 screenshots. The
+  planning session left it alone, because a build does not make it again. Delete what you no longer need, and have `scripts/cleanup.py`
+  clear this folder by age, through the trash, from now on.
+
+### 4. Screenshots are most of the repository's growth (a proposal only, build nothing yet)
+
+- Of about 1.8 GB of new objects on `origin/main` since 15 November, `docs/figures/screens` is about 1.29 GB (7,623 versions),
+  `docs/USER-GUIDE.pdf` about 0.27 GB (55 versions) and `docs/figures/readme` about 0.11 GB. Every nightly backup carries all of it, 14
+  times over.
+- Write a short proposal in `for-alan.md`: how the website, README and guide could keep fresh screenshots without a new committed copy
+  each nightly (for example a release asset, or committing a picture only when it visibly changed), what it would save a month, and what
+  could break. **Do not rewrite history**, and change nothing until Alan answers.
+
+**Done when:** sections 1 to 3 are done with the sizes before and after in the results, the next nightly backup is ok with the range
+folder in its manifest, and section 4's proposal is in `for-alan.md`.
+
+---
+
 ## 2026-12-30, entry 538: elevation and windage adjustments in both angular and length units
 
 **Status: actioned 2026-12-30. Every section done; no screen needed a layout choice, so there is no DESIGN NEEDED line.** Alan's request, 30 December, in the planning chat.

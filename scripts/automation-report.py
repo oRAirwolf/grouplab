@@ -71,6 +71,27 @@ def line(s: dict, log_text: str | None = None, today: date | None = None) -> str
     return "**This week, by itself** (not a request): " + "; ".join(p for p in parts if p) + "."
 
 
+#: Entry 539 section 1: a Git lock older than this, in hours, belongs to nothing that is still running.
+LOCK_HOURS = 24
+LOCKS = ("objects/maintenance.lock", "index.lock")
+
+
+def stale_locks(git: Path, now: datetime | None = None) -> str | None:
+    """Entry 539 section 1: an empty maintenance.lock from 4 October stopped Git's own upkeep for three months and nobody saw it."""
+    old = []
+    for name in LOCKS:
+        try:
+            since = datetime.fromtimestamp((git / name).stat().st_mtime, timezone.utc)
+        except OSError:
+            continue
+        if (now or datetime.now(timezone.utc)) - since > timedelta(hours=LOCK_HOURS):
+            old.append(f"`.git/{name}` since {day(since.isoformat())}")
+    if not old:
+        return None
+    return (f"**Git's upkeep is blocked by an old lock** (not a request; Code clears it at the start of its next run): {', '.join(old)}. With "
+            "no Git process running, move it to `C:\\Dev\\grouplab-trash\\<date>\\`, then run `git gc`.")
+
+
 FAILED = "**The nightly backup failed on"
 
 
@@ -127,12 +148,13 @@ def main() -> int:
     words = line(s, log_text)
     if args.print:
         print(failure(s, log_text=log_text) or "")
+        print(stale_locks(REPO / ".git") or "")
         print(words)
         return 0
     raw = FOR_ALAN.read_bytes().decode("utf-8")
     crlf = "\r\n" in raw
     text = raw.replace("\r\n", "\n")
-    failed = failure(s, log_text=log_text)
+    failed = "\n".join(p for p in (failure(s, log_text=log_text), stale_locks(REPO / ".git")) if p)
     block = f"{START}\n" + (f"{failed}\n" if failed else "") + f"{words}\n{END}"
     if START in text:
         text = re.sub(re.escape(START) + r".*?" + re.escape(END), lambda _: block, text, flags=re.S)

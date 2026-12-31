@@ -8,7 +8,7 @@ him is mirrored in `docs/notes/panel.md` (local, not committed), and what needs 
 `docs/notes/for-alan.md`, which starts with the count of open requests.
 If something here disagrees with the logs, the logs are right and this file is out of date. Say so.
 
-**Last rewritten:** 2026-12-30, after entry 538.
+**Last rewritten:** 2026-12-30, after entry 539.
 
 ---
 
@@ -31,7 +31,7 @@ If something here disagrees with the logs, the logs are right and this file is o
   the iPad's own `read.capture` time, and Test Lab's `read.holes` marks time on a build with entry 537, in PERFORMANCE.md.
 - **Entry 537** (Alan's queue): the empty Sighter tag (issue 11) was a clip that lost the words of a picture made into a file on Android; the ring is now
   arcs (`LookInk.FreeArcs`). Torn fibers are searched from their set cells only. The emulator shares a session and the computer opens it. In nightly 286, with entry 536's Correction line.
-- **Entry 538** (2026-12-30): what to dial is an angle and a length at the shot distance (`UnitSettings.Adjustment`), in the nightly after 286. Entry 539 is next.
+- **Entry 538** (2026-12-30): what to dial is an angle and a length at the shot distance (`UnitSettings.Adjustment`), in nightly 287. **Entry 539**: requests 134, 135.
 - **Report 100** (2026-12-26): "Some bulls took two or more" went back by itself; fixed in 282. Its thread (101) led to **request 133, built** in 284: a
   tapped bull keeps every hole nearest it (question 124 (a)), and a line under Fix holes opens How you shot this sheet. The reply is posted.
 - **Report 99** (2026-12-25, open): Android 281 closed on the printer check, cause not known. Alan's yes to both, built: Android's own exit reason
@@ -65,7 +65,7 @@ If something here disagrees with the logs, the logs are right and this file is o
 - **The iPhone Duo's inner screen** waits on Xcode 27.2; **the M220 labels** (entry 380) on request 77's photos.
 - **The phones**: not reachable over adb since 2026-09-30; one pairing each (request 33).
 
-Open requests in `docs/notes/for-alan.md`: **18**, sorted by what each needs under "Entry 531: which requests no longer need you".
+Open requests in `docs/notes/for-alan.md`: **20**, sorted by what each needs under "Entry 531: which requests no longer need you".
 **Before any device or platform request, Code does it itself** (entry 531; CLAUDE.md has the tools); a request is only for a secret, a
 physical object, a decision or another person, and Windows settings, the cloud account and the server are asked first with the undo.
 
@@ -76,7 +76,7 @@ Two, in `docs/QUESTIONS-FOR-PLANNING.md` (124 answered (a), 2026-12-26; 123 answ
 
 ## Builds and the site
 
-- **Last nightly:** 1.0.0-nightly.286 (2026-12-29), entry 537 with entry 536's Correction line. The stores follow by their workflows. GitHub had few
+- **Last nightly:** 1.0.0-nightly.287 (2026-12-31 UTC), entry 538. The stores follow by their workflows. GitHub had few
   Mac runners: a Mac job cancelled with no steps after about 15 minutes is that, and is rerun (286 needed it).
 - **The site** follows main by itself (website.yml), and after the Store's version, a changed App Store or Mac App Store line (entry 530) and
   either screenshot job (entry 476).

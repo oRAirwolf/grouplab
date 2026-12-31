@@ -729,6 +729,21 @@ Older results, whole and unedited, banded by the entry they belong to. Nothing h
   other screen does.
 - **Tests:** `Entry538Tests` checks the length against the angle at the distance, worked out from each unit's definition, for MOA, mil and SMOA in both unit systems.
 
+## Entry 539: disk, Git's upkeep, the backup's gap and the screenshots (2026-12-30)
+
+- **1, Git.** The newest backup said ok and no Git process ran; the three empty locks are in `grouplab-trash/2026-12-30/`. `git gc`, ordinary settings: `.git` 5,174 MB to
+  2,719 MB, 22,618 loose objects to none, 108 packs to 2; `git fsck --connectivity-only` found nothing missing. `automation-report.py` now says when `maintenance.lock` or
+  `index.lock` is over a day old, each week and at the start of every run.
+- **1, the 53 branches** ahead of `origin/main`: 20 are in it by the same patch or the same file contents, 32 only by a commit of the same title whose contents
+  differ, and `ios-xcode27-trial` not at all. None deleted (request 135).
+- **2, the backup.** `grouplab-range-2026-09-20`: 67 files, 218 MB, none with a second copy, compared by hash with both repositories' history and every backed-up folder. In
+  `SOURCES` and RESTORE.md. Others with files that have none: `grouplab-crashreports` 103, `grouplab-site` 62, `grouplab-research-drafts` 25, `grouplab-logs` 3 (request
+  135). `grouplab-discord`'s are in `grouplab-crash-reports`; `grouplab-donor-pack`'s are in the repository.
+- **3, `bin/alt`.** 246 MB of scratch to the trash, 4 MB left. `cleanup.py` now moves there whatever nothing has written to for seven days.
+- **4, the screenshots, a proposal only** (request 134). 880 MB of pictures stored in 44 days, 600 a month; one set a week would have stored 239. The guide's PDF is 23 MB in Git's
+  own packing, not the 0.27 GB its versions add up to.
+- **Tests:** five more in `tests/python/backup-tests.py`, 36 in all.
+
 ## Decision log
 
 One line per method choice where there was a real alternative: what was rejected, and why.

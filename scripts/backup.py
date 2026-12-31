@@ -61,6 +61,8 @@ SOURCES = [
     (REPO / ".claude", "repository/.claude"),
     (LOCAL, "grouplab-local"),
     (DEV / "grouplab-originals", "grouplab-originals"),
+    # Entry 539 section 2: the range day the tests and the research refer to, which had no second copy anywhere until 30 December 2026.
+    (DEV / "grouplab-range-2026-09-20", "grouplab-range-2026-09-20"),
 ]
 NEVER = {"bin", "obj", "out", "backups", "node_modules", "__pycache__", ".git"}
 NEVER_PATHS = [DEV / "keys"]

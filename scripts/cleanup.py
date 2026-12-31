@@ -9,7 +9,8 @@
 - **Deleted directly, because it rebuilds itself:** the numbered build folders `bin\\alt2` onwards in this repository's projects (entry 132
   keeps `bin\\alt` and no others), test run folders under `bin\\alt\\t*`, and the test suites' leftovers in `%TEMP%` named `grouplab-*`,
   each over a day old.
-- **Moved to the trash first**, because it does not rebuild itself: the desktop's debug logs in `out\\logs` over thirty days old. The trash
+- **Moved to the trash first**, because it does not rebuild itself: the desktop's debug logs in `out\\logs` over thirty days old, and, since
+  entry 539, what nothing has written to for seven days in the repository's own scratch folder `bin\\alt`. The trash
   is `C:\\Dev\\grouplab-trash\\<date>\\`; a day's folder is emptied after fourteen days, and **never before a nightly backup has succeeded
   since that day**, which `C:\\Dev\\grouplab-local\\automation.json` records.
 
@@ -36,6 +37,7 @@ STATUS = Path(os.environ.get("GROUPLAB_LOCAL", DEV / "grouplab-local")) / "autom
 TEMP = Path(os.environ.get("GROUPLAB_CLEANUP_TEMP", tempfile.gettempdir()))
 DAY = 86400
 LOG_DAYS = 30
+SCRATCH_DAYS = 7
 TRASH_DAYS = 14
 NEVER = [DEV / "keys", DEV / "grouplab-site", DEV / "grouplab-submissions", DEV / "grouplab-originals", Path.home() / "Downloads"]
 
@@ -46,6 +48,12 @@ def size(path: Path) -> int:
 
 def age(path: Path) -> float:
     return time.time() - path.stat().st_mtime
+
+
+def untouched(path: Path) -> float:
+    """Seconds since anything in the path was last written; a folder's own time says only when something was added or removed."""
+    times = [path.stat().st_mtime] + ([f.stat().st_mtime for f in path.rglob("*") if f.is_file()] if path.is_dir() else [])
+    return time.time() - max(times)
 
 
 def allowed(path: Path) -> bool:
@@ -67,9 +75,15 @@ def regenerable() -> list[Path]:
 
 
 def to_trash() -> list[Path]:
-    """What does not rebuild itself and is old enough to go: the desktop's debug logs over thirty days old."""
+    """What does not rebuild itself and is old enough to go: the desktop's debug logs over thirty days old, and entry 539 section 3's
+    scratch: whatever nothing has written to for seven days in the repository's own bin/alt, the test runs' folder t looked into, not taken."""
     logs = REPO / "out" / "logs"
-    return [p for p in logs.glob("*") if p.is_file() and age(p) > LOG_DAYS * DAY] if logs.is_dir() else []
+    old = [p for p in logs.glob("*") if p.is_file() and age(p) > LOG_DAYS * DAY] if logs.is_dir() else []
+    scratch = REPO / "bin" / "alt"
+    if scratch.is_dir():
+        inside = [q for p in scratch.iterdir() for q in (p.iterdir() if p.is_dir() and p.name == "t" else [p])]
+        old += [p for p in inside if untouched(p) > SCRATCH_DAYS * DAY]
+    return old
 
 
 def last_backup() -> datetime | None:
@@ -110,7 +124,7 @@ def main() -> int:
         if not args.dry_run:
             shutil.rmtree(p, ignore_errors=True) if p.is_dir() else p.unlink(missing_ok=True)
     for p in trashed:
-        print(f"{verb} move to the trash {p}")
+        print(f"{verb} move to the trash {p} ({size(p) / 1e6:.1f} MB)")
         if not args.dry_run:
             into = TRASH / today.isoformat() / p.relative_to(DEV)
             into.parent.mkdir(parents=True, exist_ok=True)

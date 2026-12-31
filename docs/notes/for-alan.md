@@ -1,5 +1,6 @@
-**Open: 18.** Most urgent: none is; the smallest is **74**, one photo of a target on a table, whenever suits.
-**Adjustments as an angle and as a length, your request of 30 December, built** (not a request, 2026-12-30, entry 538): wherever GroupLab says what to dial, the length at the target's distance now follows the angle, for example "0.80 mil up (2.880 in at 100 yd)", in inches or centimeters as your units are set: the analysis, the phone's result, Zero from this group, the PDF report, and the offset carried into Ballistics. The clicks are still there. A sheet with no distance reads as before. In the next nightly after 286.
+**Open: 20.** Most urgent: none is; the smallest is **74**, one photo of a target on a table, whenever suits.
+**The disk cleanup, done** (not a request, 2026-12-30, entry 539): Git's own upkeep had been blocked by an empty leftover file since 4 October; with it out of the way the repository's hidden folder went from 5.2 GB to 2.7 GB, checked whole afterwards, and the weekly line now says so if it ever happens again. Your 20 September range day (59 photos, six scans and the plan) had no second copy anywhere; it goes into every nightly backup from tonight. Code's old scratch files, 246 MB, are in the trash folder for 14 days, and are cleared by themselves from now on. Two things are yours to decide: requests **134** and **135**.
+**Adjustments as an angle and as a length, your request of 30 December, built** (not a request, 2026-12-30, entry 538): wherever GroupLab says what to dial, the length at the target's distance now follows the angle, for example "0.80 mil up (2.880 in at 100 yd)", in inches or centimeters as your units are set: the analysis, the phone's result, Zero from this group, the PDF report, and the offset carried into Ballistics. The clicks are still there. A sheet with no distance reads as before. In nightly 287.
 **The empty Sighter tag, fixed** (not a request, 2026-12-29, entry 537 item 1): on Android, a picture GroupLab made into a file with a sighter bull on it could lose every word, the tags included; the screen itself was right. The ring is now drawn another way. Seen on the emulator before and after; issue 11 is closed with it, and it is in nightly 286.
 **Scans read faster again on the phone** (not a request, 2026-12-29, entry 537 item 2): on Test Lab's three real phones the last change took judging the marks to about four tenths of its time. The same step is now shorter by over a third again on the computer, with 810 readings of 270 sheets here the same as before. It is in nightly 286, and the phones time it by themselves in their daily run.
 **Sharing a session from the phone to the computer is proven** (not a request, 2026-12-29, entry 537 item 3), on the emulator, for every nightly that changes the application. 15 of the 31 "built, not proven" features are left, and none of them can be proven by a machine alone: they need a sheet shot at the range, a sheet on real paper, a person's two minutes, or a decision.
@@ -448,6 +449,40 @@ It was taken off on 24 December with your yes, for that one time, and Windows ma
 **The learning loop's baseline: yes, 24 December, and done** (the copy made first is `2026-12-25T051356Z-baseline-98` on the server). As it was asked: it reported three photos as read worse (report 98). Code looked at every mark: what is no longer
 found is handwriting and shadows, so nothing is worse. A yes lets Code change two numbers in one file on the server, `baseline.jsonl` (10 to
 7 and 11 to 9), so it stops raising them. To undo it: Code puts back the dated copy it makes first.
+
+## 134. How often should new screenshots be kept in the repository? One minute, whenever suits (entry 539 section 4)
+
+**Opened 2026-12-30.** Nothing changes until you answer, and no history is rewritten either way.
+
+The website, the README and the user guide show pictures of every screen, and each change to the application stores a fresh set in the repository for ever. Since
+15 November that is 880 MB, about **600 MB a month**, and every nightly backup carries all of it. Most of it says nothing new: in 400 changed pictures looked at,
+58 in 100 differ from the one before by at most one dot in ten thousand. (The guide's PDF looked large too, but Git stores its versions as differences: 23 MB in all.)
+
+- **A, recommended: keep a new set at most once a week, and only the pictures that visibly changed.** The once a week part alone brings it to about 160 MB a month; leaving
+  out the unchanged ones takes more off. The checks on every screen still run as often as now. **What could go wrong:** the pictures on the site can be up to a
+  week behind the newest nightly, and a change of a few dots could be missed, so a set is stored whole whenever you or I ask for one.
+- **B: keep the pictures outside the repository**, as one file on a GitHub release that is replaced each time. Close to nothing a month. **What could go wrong:** the
+  README's pictures, the guide's PDF, the website build and several tests all read them from the repository today, so each has to be changed, and an old version
+  of the guide could no longer be rebuilt with the pictures of its day.
+- **C: leave it as it is.**
+
+A smaller file type for the same picture, with nothing lost, is a further step for later: 46 percent of the size on 64 pictures tried.
+
+**A good answer:** "134: A".
+
+## 135. Old branches, and four folders with no second copy: two answers, one minute, whenever suits (entry 539 sections 1 and 2)
+
+**Opened 2026-12-30.** Nothing is deleted until you answer.
+
+1. **May Code delete old local branches whose work is in the main line?** 53 on this computer have commits that are not in it by their numbers. **20** are there exactly, the
+   same change or the same file contents. **32** match by title only: a commit of the same name is in the main line, but its contents were changed on the way in, so a few
+   lines could exist only on the branch. **One**, `ios-xcode27-trial`, was a trial for Xcode 27.2 that never went in, and is worth keeping. I recommend yes for the 20, and leaving
+   the other 33. It saves almost no space; it is only tidiness. The nightly backup holds every branch as it is today.
+2. **May the nightly backup take four more folders?** Files in them have no second copy that Code can find: `grouplab-crashreports` (103 files, 1 MB: the logs people sent with error reports),
+   `grouplab-site` (62 of its 70 files, 11 MB: the website as it was before it moved here), `grouplab-research-drafts` (25 of 91, early article drafts) and `grouplab-logs` (three
+   logs from September). I recommend yes: 13 MB together, to the same private place. The others are covered.
+
+**A good answer:** "135: yes to the 20, yes".
 
 ## 133. Two yes or no answers from the Discord bug report about bulls with two or more shots, one minute, whenever suits (issue 101, question 124)
 

@@ -117,6 +117,36 @@ check("one still inside its hour is left running", report.failure(good, datetime
 check("one that wrote its exit line is not stopped", report.failure(good, later, cut + "2026-12-03 09:42 Nightly, backup, exit 0\n") is None)
 check("a log ending on a finished night is not stopped", report.stopped_run(cut.rsplit("2026-12-03", 1)[0], later) is None)
 
+# Entry 539: the 20 September range day is in the backup; an old Git lock is said, a fresh one is not; and the scratch folder is cleared by age.
+check("the 20 September range day is backed up", any(inside == "grouplab-range-2026-09-20" for _, inside in backup.SOURCES)
+      and backup.included(backup.DEV / "grouplab-range-2026-09-20" / "photos" / "a.jpg"))
+spec = importlib.util.spec_from_file_location("cleanup", REPO / "scripts" / "cleanup.py")
+cleanup = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(cleanup)
+with tempfile.TemporaryDirectory() as folder:
+    git = Path(folder) / ".git"
+    (git / "objects").mkdir(parents=True)
+    check("no lock, no line", report.stale_locks(git) is None)
+    lock = git / "objects" / "maintenance.lock"
+    lock.touch()
+    check("a lock from this minute is a Git at work", report.stale_locks(git) is None)
+    os.utime(lock, (datetime(2026, 10, 4, 12, 25, tzinfo=timezone.utc).timestamp(),) * 2)
+    check("a lock over a day old is said, with its day", "`.git/objects/maintenance.lock` since 4 October" in (report.stale_locks(git) or ""))
+
+    cleanup.REPO = Path(folder)
+    alt = Path(folder) / "bin" / "alt"
+    long_ago = datetime.now(timezone.utc).timestamp() - 8 * 86400
+    for name in ("old.log", "tour/a.png", "t/old/x.log", "t/new/x.log", "busy/old.txt", "busy/new.txt"):
+        f = alt / name
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text("x", encoding="utf-8")
+        if "new" not in name:
+            os.utime(f, (long_ago, long_ago))
+    for d in (alt / "tour", alt / "busy", alt / "t", alt / "t" / "old"):
+        os.utime(d, (long_ago, long_ago))
+    went = {p.relative_to(alt).as_posix() for p in cleanup.to_trash()}
+    check("scratch nothing has touched for a week goes, and what is in use stays", went == {"old.log", "tour", "t/old"}, str(went))
+
 print(f"backup tests: {passed} passed, {len(failed)} failed")
 for f in failed:
     print("  FAILED  " + f)
