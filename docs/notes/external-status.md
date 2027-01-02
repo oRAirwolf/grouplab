@@ -10,12 +10,12 @@ Written by scripts/status-note.py from the testflight and store status workflows
 <!-- /status:testflight -->
 
 <!-- status:app-store -->
-## The App Store version, 2027-01-01 23:50 UTC
+## The App Store version, 2027-01-02 06:20 UTC
 
 - App Store version 1.0.287 (build 287): released on the App Store.
 - The App Store page: https://apps.apple.com/app/id6817635137
 - App Store, iPhone and iPad: nothing newer to submit; on the App Store: version 1.0.287.
-- App Store, Mac: build 287 submitted for App Review as version 1.0.287, released by itself once approved.
+- App Store, Mac: version 1.0.287 (build 287) is waiting for review.
 <!-- /status:app-store -->
 
 <!-- status:store -->
